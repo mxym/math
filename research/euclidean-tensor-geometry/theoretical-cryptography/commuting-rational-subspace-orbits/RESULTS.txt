@@ -1,0 +1,16 @@
+Exact standard-library Python replay:
+
+verify_cyclic_bound.py
+cyclic norm/coboundary tables 6377; explicit cohomology classes 12382
+complete single-block degree partitions 7337; equal-bound cases 24; strict multiple-odd cases 6448
+
+verify_matrix_orbits.py
+proper ranks attaining the bound 28; direct and dual orbit points 13272; checked contragredients 6636
+nontrivial unipotent shear checks 61; unchanged six-state orbit 6
+
+The first script checks the cyclic auxiliary calculation in finite
+modules and exact field-degree budget comparisons. The second
+computes rational row spaces and their contragredient images at
+every nontrivial rank in dimensions 2 through 8, and checks a
+nontrivial commuting unipotent component. No third-party data,
+network, or floating-point comparisons are needed.
