@@ -24,14 +24,24 @@ Every order \(m\ge3\) is attained at degree \(\varphi(m)\) over
 \(\mathbf Q\). The least degrees for \(m=1,2\) are respectively
 \(1,2\).
 
-**Arbitrary rational polynomials.** If \(f\in\mathbf Q[X]\) has \(d\)
-distinct nonzero roots, then
+**Exact degree cost over \(\mathbf Q\).** Define
 \[
- \sum_{\substack{p\mid T(f)\\p\ \mathrm{odd}}}(p-1)\le d,\qquad
- \varphi(p^e)\le d\ \ (p\ \mathrm{odd},\ p^e\mid T(f)),\qquad
- 2^e\le4d\ \ (2^e\mid T(f),\ d\ge1). \tag{2}
+  w(m)=\sum_{\substack{p^e\parallel m\\p\ \mathrm{odd}}}
+        \varphi(p^e)
+        +\begin{cases}
+           \varphi(2^{v_2(m)}) & 4\mid m,\\
+           0 & 4\nmid m.
+         \end{cases}                                            \tag{2}
 \]
-In particular for polynomial degree \(D\) tending to infinity,
+If \(f\in\mathbf Q[X]\) has \(d\) distinct nonzero roots then
+\(w(T(f))\le d\). Conversely for every \(m\ge3\) a rational
+polynomial with \(T(f)=m\) attains degree \(w(m)\). Thus the
+minimum positive polynomial degree for torsion order \(m\)
+is \(w(m)\) for \(m\ge3\), and is \(1,2\) for \(m=1,2\)
+respectively. Extra polynomial degree can be filled by linear
+factors without changing the order in these examples.
+
+In particular as \(D\to\infty\),
 \[
   \max_{\substack{f\in\mathbf Q[X]\\ \deg f=D}}\log T(f)
                     \sim\sqrt{D\log D}. \tag{3}
@@ -39,10 +49,9 @@ In particular for polynomial degree \(D\) tending to infinity,
 This identifies the exact leading constant in the extremal
 problem considered in Dubickas (2012), equation (4): the lower
 constant there was \(1\) and the upper constant was \(2\).
-We reuse its elementary cyclotomic lower construction, and do not
-claim a sharp lower-order term. The same leading asymptotic (3)
-holds over each fixed number field \(K\), with the maximum taken
-over \(K[X]\) instead.
+The same asymptotic holds over each fixed number field \(K\).
+We reuse the elementary cyclotomic lower construction, and do
+not claim a sharp lower-order term.
 
 **Conjugate quotient sets.** Let \(E(\alpha)\) be the set of orders
 of root-of-unity ratios of conjugates of \(\alpha\ne0\) over
@@ -222,135 +231,264 @@ of a single ratio. This pinpoints the invalid primitive-pair
 inference in the old proof of Corollary 2.1 of Drungilas and
 Dubickas (2004), which the 2012 paper acknowledged as flawed.
 
-## 4. Squarefree conductor cost for an arbitrary class
+## 4. The combined prime-power degree charge
 
-Return to arbitrary rational \(f\). Fix a representative class
-with parameters \(a,b,m\) as in Section 2. Let \(M\mid m\)
-be the product of its distinct odd prime divisors; if \(M=1\)
-there is no cost here. Use the affine image modulo \(M\)
-and its translation quotient of period \(M'=M/t\).
-Since \(M\) is squarefree, the prime divisors of \(t\) and
-\(M'\) split those of \(M\). The translation cost is
+We prove a finite affine bound. Suppose an abelian affine
+group \(A\) modulo \(M\) preserves a nonempty set \(S'\)
+whose differences generate \(\mathbf Z/M\). Write \(B\)
+for the multiplier subgroup and let \(a\) be any bound
+on its index in \((\mathbf Z/M)^\times\). We show
 \[
-              \sum_{p\mid t}(p-1)\le t-1,
+                         w(M)\le a|S'|. \tag{5}
 \]
-by expanding \(\prod_{p\mid t}(1+(p-1))\).
+Throughout this section ignore \(2^1\) if it is the exact
+\(2\)-part of \(M\): its unit group is trivial and its
+charge in (2) is zero. For other prime powers use \(p^E\)
+for the exact factor of \(M\).
 
-Let \(B\) be the multiplier subgroup modulo \(M'\).
-Call a prime of \(M'\) active if the projection of \(B\) to
-\(\mathbf F_p^\times\) is nontrivial. For the other primes
-put \(A_0=\prod_{\text{inactive }p}(p-1)\). Write
-\(\beta\) for the index of the projected multiplier group in
-the product of the full unit groups for active primes.
-The inactive projections are trivial, so
+### Local charges
+
+Call an odd prime active if the multiplier projection to
+\(\mathbf F_p^\times\) is nontrivial. Each remaining prime
+with a nonzero charge is passive; this includes \(2\) when
+\(4\mid M\). At an active prime one affine map has a unique
+fixed point modulo \(p^E\), since its multiplier minus \(1\)
+is a unit. The whole commuting action fixes that center.
+A unit difference in \(S'\) ensures a point with a unit
+centered coordinate, and every point in its orbit has that
+property. Assign the cost \(\varphi(p^E)\) to such a full
+\(A\)-orbit. The point stabilizer has trivial multiplier
+on that assigned coordinate.
+
+At a passive odd prime the local multiplier subgroup \(B_p\)
+lies in the cyclic principal unit group. Put \(s_p=|B_p|\)
+and \(w_p=\varphi(p^E)/s_p\). To assign its cost \(w_ps_p\),
+lift a generator \(u\) of \(B_p\) to an affine map \(g\).
+If \(s_p=1\) no motion is needed. Otherwise put \(k=v_p(u-1)\),
+so \(1\le k<E\). For a pair with unit difference, at least
+one of the two \(g\)-displacements has valuation at most
+\(k\), because their difference is \((u-1)\) times a unit.
+For that point \(z\) the relation
 \[
-           A_0\beta=[(\mathbf Z/M')^\times:B]\le a. \tag{5}
+         g^n z-z=(gz-z)(1+u+\cdots+u^{n-1})\pmod{p^E}
 \]
+shows that the orbit length is at least \(p^{E-k}=s_p\).
+Here the sum has valuation \(v_p(n)\), by the usual lifting
+identity for odd \(p\) and \(u=1\bmod p\). The identity
+follows by expanding the \(p\)-th power of \(1+p^k w\)
+for unit \(w\) and then iterating; powering by an integer
+prime to \(p\) leaves \(v_p(u-1)\) unchanged. Applied to
+\(1+p\) it also proves the asserted cyclicity. We assign
+the charge to an orbit containing the chosen point. The
+local group is a \(p\)-group, so its relevant orbit size
+is divisible by \(s_p\). If the lift is chosen in a
+particular subgroup, this divisibility holds for that
+subgroup's orbit.
 
-Consider an active prime \(p\). Some affine transformation
-on its \(\mathbf F_p\) coordinate has multiplier \(u\ne1\)
-and hence a unique fixed point. Since the quotient affine
-image is abelian, every transformation preserves that
-fixed point. After translating it to zero, all transformations
-use only their multipliers on this coordinate. The set
-\(S'\) has two elements with different \(p\)-coordinates
-since its differences generate, so there is at least one
-nonzero centered coordinate. Assign \(p\) to a full
-quotient-affine orbit \(O\) in \(S'\) containing such a point.
-Nonzero centered coordinates remain nonzero throughout
-that orbit.
+Here is the corresponding statement at \(2^E\), \(E\ge2\).
+It applies to any abelian local affine group with invariant
+set meeting both parities, and also when that group is
+the projection of a specified subgroup. Let \(B_2\) be its
+multiplier group. The subgroup \(B_0=B_2\cap(1+4\mathbf Z/2^E)\)
+is cyclic of order \(s\), and has index at most \(2\) in \(B_2\).
+For \(E=2\) this subgroup is trivial. For larger \(E\),
+cyclicity follows from repeated squaring of \(5\); the same
+lifting identity just used holds at \(2\) for \(u=1\bmod4\).
+If \(B_0=B_2\), a generator lift and the unit-difference
+argument give one local orbit divisible in size by \(|B_2|\).
+If \([B_2:B_0]=2\) and \(s=1\), lift \(r=3\bmod4\).
+A unit-difference pair shows its displacement is nonzero
+at some point, giving an orbit of even size, sufficient
+when \(|B_2|=2\).
 
-If the set \(I\) of primes assigned to \(O\) is nonempty,
-the point stabilizer has trivial multiplier projection on
-every \(p\in I\). The projected subgroup on those primes
-has index at most \(\beta\) in their product of unit groups.
-Counting cosets of the stabilizer therefore gives
+In the remaining case lift a generator \(u\) of \(B_0\)
+to \(g:x\mapsto ux+v\) and a multiplier \(r=3\bmod4\)
+to \(h\). Put \(k=v_2(u-1)\ge2\), so \(s=2^{E-k}\).
+If \(v_2(v)<k\), every \(g\)-displacement has valuation
+less than \(k\) and the lifting identity gives orbit size
+at least \(2s\). Otherwise change the origin to a fixed
+point of \(g\), solving \((1-u)x=v\), so \(g\) is pure
+multiplication. The new translation \(v_h\) of \(h\)
+satisfies \((u-1)v_h=0\), by commutation, hence \(s\mid v_h\).
+The \(g\)-orbit of an odd point has \(s\) points, all in
+one residue class modulo \(4\). If \(v_h=0\bmod4\)
+(in particular if \(s\ge4\)), \(h\) sends it to the other
+odd residue class and supplies \(s\) further points.
+In every such case the local orbit size is divisible by
+\(2s=|B_2|\), since all affine group orders at \(2^E\)
+are powers of \(2\).
+
+The only remaining case has \(s=2\), \(v_h=2\bmod4\).
+Now an odd point is moved by \(g\), and every even point
+is moved by \(h\), because the latter's displacement is
+\(2\bmod4\) on even points. Both maps preserve parity.
+If the local group contains a parity-changing map, one
+orbit contains at least two points of each parity, and
+its size is divisible by \(4=|B_2|\). If it does not,
+we can assign two pieces of size \(2\) in different
+parity orbits. Thus the \(2\)-charge
+\(\varphi(2^E)=w_2|B_2|\), where \(w_2=\varphi(2^E)/|B_2|\),
+can be assigned to one orbit with size divisible by
+\(|B_2|\), or, only in this last case, as two costs \(2w_2\)
+on opposite parity orbits of even size.
+
+### Summing the charges without double counting
+
+Let \(B_g\) be the projection to the product of the active
+unit groups, and let \(\beta\) be its index in that product.
+The passive projections have pairwise coprime primary orders,
+so the projected passive subgroup is the full product
+\(B_b=\prod B_p\): raising to suitable CRT exponents separates
+the coordinates of any subgroup that projects onto each.
+Let \(c=[B_g\times B_b:B]\) and \(W=\prod_{\rm passive}w_p\).
+Then the index of \(B\) in the full unit group is precisely
 \[
-    \sum_{p\in I}(p-1)
-           \le \prod_{p\in I}(p-1)
-           \le \beta |O|.
+                         \beta Wc\le a. \tag{6}
 \]
-The first inequality uses that each factor is at least \(2\).
-Summing over orbits bounds the active-prime cost by
-\(\beta b'\). The inactive cost is at most \(A_0\) if
-that set of primes is nonempty, by the same product
-inequality. In that case \(A_0\ge2\) and \(b'\ge2\), the
-latter because an inactive prime still has nonconstant
-coordinates on \(S'\). Therefore the total cost for the
-class satisfies
+Choose the passive lifts from all of \(A\) if \(c>1\).
+If \(c=1\), we can choose them from the subgroup \(A_p\)
+whose multipliers are identity on all coordinates other
+than \(p\): it projects onto the full \(B_p\).
+For \(p=2,\ c=1\), perform the entire local \(2\)-argument
+in the projection of \(A_2\). If it splits into two parity
+orbits, those are in distinct full \(A\)-orbits. Indeed in
+that exceptional case \(A_2\) preserves parity, and any
+element of \(A\) differs from some \(A_2\) element by a map
+whose local multiplier at \(2\) is \(1\). A pure local
+translation commuting with the lift of \(r=3\bmod4\)
+is even, since \((r-1)v=0\bmod2^E\) implies \(2^{E-1}\mid v\).
+Thus the whole action preserves parity. For \(c>1\) the
+local \(2\)-argument was instead run in the image of all
+of \(A\), so its two-orbit option already has this property.
+
+Fix a full orbit \(O\) of \(A\) on \(S'\). Let \(I_g,I_b\)
+be the active and passive primes with charges assigned
+to this orbit. For a passive prime, write \(s'_p=s_p\)
+except for a split \(2\)-charge, where \(s'_2=2\).
+Write \(W_I=\prod_{p\in I_b}w_p\).
+The stabilizer \(A_z\) of any point \(z\in O\) is the same
+throughout the orbit because \(A\) is abelian.
+The projected active multiplier subgroup on \(I_g\)
+has size at least \(\prod_{p\in I_g}\varphi(p^E)/\beta\),
+and the stabilizer annihilates that projection. Hence
+the active charge on this orbit is at most \(\beta |O|\):
+the sum of costs, if nonempty, is at most their product
+because each is at least \(2\).
+
+The passive sizes \(s'_p\) divide the full orbit size,
+and are pairwise coprime across the assigned primes.
+This follows by first projecting the orbit of the selected
+point to the local orbit in the respective coordinate.
+Therefore \(\prod s'_p\mid |O|\) and the passive charge
+alone is at most \(W_I|O|\); again the sum is at most
+the product of its costs, each at least \(2\).
+If \(c>1\), adding the charges gives at most
 \[
- \sum_{\substack{p\mid m\\p\ {\rm odd}}}(p-1)
- \le (t-1)+A_0+\beta b'
- \le t A_0\beta b'\le ab.
+   (\beta+W_I)|O|\le2\beta W_I|O|\le c\beta W|O|,
 \]
-The middle inequality uses \(x+y\le xy\) for integers
-\(x,y\ge2\), with \(x=A_0,\ y=\beta b'\).
-If there are no inactive primes, omit their cost:
-\((t-1)+\beta b'\le t\beta b'\le ab\).
-These formulas include the cases with no active primes
-or with \(M'=1\). Summing the cost over all Galois orbits
-of classes gives the first inequality of (2); an odd prime
-occurring in several classes need only be counted once on
-the left.
+also valid when a type has no charges.
 
-## 5. Individual prime-power costs
-
-Let \(p\) be odd and \(p^e\) divide \(T(f)\).
-It divides \(m\) for some representative: a prime-power
-valuation of an lcm is its maximum across the classes.
-Apply Section 2 to \(M=p^e\) for that class, with quotient
-modulus \(M'=p^{e-c}\) and \(t=p^c\).
-If \(M'=1\), then \(\varphi(p^e)\le t\le b\).
-Otherwise write \(E=e-c\ge1\) and let \(B\) be the
-multiplier subgroup modulo \(p^E\). Its index is at most \(a\).
-
-We claim that some quotient-affine orbit contains at least
-\(|B|\) points. If \(B\) contains a multiplier \(u\ne1\bmod p\),
-its affine lift has a unique fixed point modulo \(p^E\)
-because \(1-u\) is a unit. Every transformation in the
-abelian affine image fixes this center. The difference
-generation condition guarantees a point whose centered
-coordinate is a unit, so its orbit has exactly \(|B|\)
-points.
-
-Otherwise \(B\) is contained in the principal unit group
-\(1+p\mathbf Z/p^E\mathbf Z\), which is cyclic for odd \(p\).
-If it is trivial, any point suffices. If it is not, choose
-a generator \(u\), an affine lift \(g:x\mapsto ux+v\),
-and set \(k=v_p(u-1)<E\), so \(k\ge1\).
-Take points \(x,y\in S'\) with unit difference. Their
-displacements under \(g\) differ by \((u-1)(x-y)\)
-of valuation \(k\); at least one has displacement of
-valuation at most \(k\). For that point \(z\),
+If \(c=1\), we can multiply the orbit factors.
+The quotient \(A/A_z\) maps onto the multiplier projection
+on the assigned active coordinates. In its kernel are
+the images of all chosen \(A_p\) for passive \(p\).
+The order of each such image is divisible by its \(s'_p\):
+project the \(A_p\)-orbit of the selected point to the
+local orbit, and use the common \(A_z\) for this full orbit.
+Thus the order of the kernel is divisible by
+\(\prod_{p\in I_b}s'_p\). The total product of assigned
+costs on this orbit is at most
 \[
-      g^n z-z=(gz-z)(1+u+\cdots+u^{n-1})\pmod{p^E}.
+       W_I\left(\prod_{p\in I_b}s'_p\right)
+            \left(\prod_{p\in I_g}\varphi(p^E)\right)
+       \le W_I\beta |O|\le W\beta |O|.
 \]
-The sum has valuation \(v_p(n)\) by the elementary lifting
-identity for odd \(p\) and \(u\equiv1\bmod p\).
-Thus its orbit under \(g\) has length at least
-\(p^{E-k}=\operatorname{ord}(u)=|B|\), establishing the claim.
-The lifting identity follows by expanding a \(p\)-th power
-of \(1+p^k w\) with \(w\) a unit and then iterating, and
-a multiplier prime to \(p\) leaves the valuation unchanged.
-The same identity applied to \(1+p\) proves cyclicity of
-the principal unit group by its size \(p^{E-1}\).
+Each individual charge, including either half of the
+special \(2\)-charge, is at least \(2\). Its sum is at most
+the product when the assigned set is nonempty.
+Summing the result over orbits and using (6) proves (5).
 
-Now \(\varphi(p^E)\le a|B|\le ab'\). As \(E\ge1\),
-\(\varphi(p^e)=t\varphi(p^E)\le atb'\le ab\le d\),
-which proves the second inequality of (2).
+## 5. Restoring translations and realizing every exact cost
 
-For \(2^e\mid T(f)\) with \(e\ge3\), the full splitting
-field over \(\mathbf Q\) contains \(\zeta_{2^e}\). Its
-Galois group therefore surjects onto the full unit group
-modulo \(2^e\), which has an element of order \(2^{e-2}\)
-(for example \(5\)). The order of \(5\) follows from
-\(v_2(5^{2^j}-1)=j+2\), proved by repeated squaring.
-Lift that element to a permutation of the \(d\) nonzero
-roots. Its order is divisible by \(2^{e-2}\), so some
-cycle has length at least \(2^{e-2}\). Thus \(2^e\le4d\).
-For \(e\le2\) the stated bound is automatic if \(d\ge1\).
-The argument only requires the action on the distinct
-nonzero roots, and the splitting field is generated by them.
+For an arbitrary rational polynomial, apply Section 2
+to a class with original parameters \(a,b,m\), using
+\(M=m\). The quotient modulus is \(M'=m/t\); its acting
+group is abelian and has multiplier index at most \(a\).
+Equation (5) applies with budget \(a b'\).
+
+For each prime write \(p^e\parallel m\), \(p^c\parallel t\),
+so its residual exponent is \(E=e-c\). Put \(t_0\) equal
+to the product of the factors \(p^c\) fully removed,
+meaning \(E=0\). Their original costs have sum at most
+\(t_0-1\), since each is at most \(p^c-1\).
+For a surviving odd prime, or for \(2\) with \(E\ge2\),
+the original cost is \(p^c\) times the residual cost.
+If there is no special surviving \(2\)-factor described
+next, the sum of surviving original costs is at most
+\((t/t_0)ab'\). Adding the removed costs gives at most
+\(tab'\le ab\).
+
+The special case is an original \(2^e\) with \(e\ge2\)
+but residual exponent \(E=1\). Its residual charge was
+zero by definition, while the original \(2\)-cost is
+\(t_2=2^c\ge2\). The surviving odd costs have sum at most
+\(z=(t/(t_0t_2))ab'\). If any survive, \(z\ge2\), so
+their sum plus \(t_2\) is at most \(z+t_2\le zt_2\).
+If none survive just charge \(t_2\le zt_2\).
+Again adding at most \(t_0-1\) gives \(tab'\le ab\).
+There is no charge for original \(2^1\).
+
+This proves \(w(m)\le ab\) for each representative.
+For every prime power in the global torsion order \(T(f)\),
+at least one class orbit realizes that maximal exponent.
+Summing the individual class budgets over the disjoint
+orbits gives \(w(T(f))\le d\).
+
+For exact attainment when \(m\) is odd, take the product of
+\(\Phi_{p^e}(X)\) over its exact prime powers. These factors
+have degree \(\varphi(p^e)\). For odd \(p\), the units \(1,2\)
+give a primitive ratio of order \(p^e\) in this factor,
+and all roots of the product lie in \(\mu_m\).
+Thus its torsion order is \(m\) at cost \(w(m)\).
+
+If \(4\mid m\), add the shifted factor \(\Phi_{2^e}(X-1)\)
+to the unshifted odd factors. If \(m=2m_0\) with odd
+\(m_0>1\), instead replace one odd factor \(\Phi_{p^e}(X)\)
+by \(\Phi_{2p^e}(X-1)\), of the same degree. By Section 3
+the shifted factor realizes the needed order. In either
+case every root belongs to \(\mathbf Q(\zeta_m)\), and since
+\(m\) is even any root of unity in this field has order
+dividing \(m\). In fact a root of order \(q\) in this field
+would give \(\varphi(\operatorname{lcm}(q,m))=\varphi(m)\)
+by taking the compositum of the cyclotomic fields; enlarging
+any exponent of even \(m\), or adding any odd prime, strictly
+increases this totient. Thus no cross ratio adds unwanted
+torsion, and the order is exactly \(m\). The cases \(m=1,2\)
+use \(X-1\) and \((X-1)(X+1)\). Additional degree can always
+be filled with factors \(X-1\) in these constructions.
+
+As a consequence, for degree \(D\ge2\) the largest possible
+ratio torsion order is exactly the maximal order of a
+finite-order element of \(\mathrm{GL}_D(\mathbf Q)\).
+The latter is the classical totient budget
+\[
+  \max\{\operatorname{lcm}(m_i):\sum_i\varphi(m_i)\le D\},
+\]
+appearing for direct root orders in Berstel and Mignotte
+(1976), §2. Indeed a rational finite-order matrix is
+semisimple with cyclotomic factors, and its order is the
+LCM of their orders. For a desired order \(m\ge3\) the
+cheapest set of such orders has cost \(w(m)\): assign
+each maximal prime power to one factor realizing it,
+and use the inequality that a product of totient costs
+at least \(2\) dominates their sum. The factor \(2^1\)
+may be attached to any odd prime power for no extra
+cost; it contributes cost \(1\) only when it occurs alone.
+Taking separate prime-power factors, with this optional
+attachment, attains the bound. The ratio order \(2\)
+needs degree \(2\), rather than the matrix dimension \(1\);
+this does not affect the maximum for \(D\ge2\) because
+order \(6\) is already realizable in degree \(2\).
 
 ## 6. The exact asymptotic constant for rational polynomials
 
@@ -359,8 +497,9 @@ An odd prime contributing a power \(p^e\mid T(f)\) with
 primes lie below \(\sqrt{(3/2)d}\), and each adds at
 most \(\log(2d)\) beyond its first exponent.
 The prime number theorem bounds their total additional
-logarithm by \(O(\sqrt d)\). The full \(2\)-power adds
-\(O(\log(d+1))\). It remains to bound \(\sum\log p\)
+logarithm by \(O(\sqrt d)\). The full \(2\)-power contributes
+\(O(\log(d+1))\), since its totient is at most \(d\) for
+exponents at least two. It remains to bound \(\sum\log p\)
 over the odd primes with total cost \(\sum(p-1)\le d\).
 
 Let \(x\) be the last odd prime for which the initial
@@ -411,9 +550,8 @@ their degrees and their compositum; hence
 is Galois, the stated degree follows.
 In Sections 4 and 5 we may therefore retain only odd primes not
 dividing \(c\), and the multiplier index bound by \(a\) holds
-with the same proof over \(K\). The distinct-prime budget and
-the individual odd prime-power bound apply to these retained
-primes. Omitting finitely many primes does not change the
+with the same proof over \(K\). The combined budget applies to these retained primes; omit
+all other components when forming the affine image. Omitting finitely many primes does not change the
 asymptotic knapsack upper estimate.
 
 For any remaining prime \(p\), put \(r=[K:\mathbf Q]\). The

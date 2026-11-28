@@ -4,7 +4,10 @@ This note proves the irreducible torsion-order inequality
 \(\varphi(T)\le d\) stated as equation (5) by Dubickas in 2012,
 and the exact leading constant \(1\) in the general polynomial
 extremum \(\max_{\deg f=D}\log T(f)\sim\sqrt{D\log D}\).
-The latter holds over every fixed number field. It also gives
+The latter holds over every fixed number field. For rational
+polynomials it comes from an exact minimum-degree formula for each
+torsion order, including all prime powers and the exceptional role
+of a single factor 2. It also gives
 the sharp leading constant \(\log 2\) for the distinct orders of
 root-of-unity quotients of the conjugates of a single algebraic
 number under a degree budget.

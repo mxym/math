@@ -102,3 +102,50 @@ for pset in [(3,),(3,5),(3,5,7),(3,7,11),(5,7,13),(3,5,7,11,13)]:
 print(f"shifted cyclotomic orders {shifts}; exact conjugate-pair checks {comparisons}; even unshifted checks {even_checked}")
 print(f"Gaussian-period degree {len(coeff)}; equal-period pairs {equalperiod}; different-period pairs {differentperiod}; orders {sorted(orders)}; lcm {lcm(*orders)}")
 print(f"prime-product sharp-budget fixtures {lower}")
+
+
+def primepowers(m):
+    t=m
+    out=[]
+    p=2
+    while p*p<=t:
+        e=0; v=1
+        while t%p==0:
+            t//=p; e+=1; v*=p
+        if e:
+            out.append((p,e,v))
+        p+=1
+    if t>1:
+        out.append((t,1,t))
+    return out
+
+
+exact = 0
+three_arms = [0,0,0]
+rotations = 0
+for m in range(3,121):
+    R=power_table(m)
+    ps=primepowers(m)
+    even=next((e for p,e,v in ps if p==2),0)
+    ncost=sum(len(cyclo(v))-1 for p,e,v in ps if p!=2 or e>=2)
+    family=[(v,False) for p,e,v in ps if p!=2]
+    if even>=2:
+        family.append((2**even,True))
+    if even==1:
+        v,_=family[0]
+        family[0]=2*v,True
+    terms=[(0,j*m//v) if shifted else (j*m//v,)
+           for v,shifted in family for j in range(v) if gcd(j,v)==1]
+    assert len(terms)==ncost
+    allroots={summed(*(R[j] for j in t)) for t in terms}
+    assert len(allroots)==ncost
+    found=[]
+    for t in terms:
+        for k in range(1,m):
+            if summed(*(R[(j+k)%m] for j in t)) in allroots:
+                found.append(m//gcd(m,k))
+            rotations+=1
+    assert lcm(*found)==m
+    three_arms[min(even,2)]+=1
+    exact+=1
+print(f"exact minimum-degree constructions {exact}; odd / twice-odd / divisible-by-4 {three_arms}; root rotations {rotations}")

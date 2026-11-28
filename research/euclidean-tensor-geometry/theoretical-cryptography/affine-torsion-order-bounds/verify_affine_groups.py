@@ -80,13 +80,32 @@ def quotient(m, group, s):
 rng = Random(609322)
 groups_tested = actions = transitive = radical = powers = 0
 active = inactive = principal = translation = 0
-for m in list(range(1,17))+[21,23,25,27,35,45,49,63,81,105,125,165]:
+full_charges = split_coupling = nonsplit_coupling = two_parity = two_coupled = restored_two = 0
+for m in list(range(1,17))+[21,23,25,27,35,45,49,63,81,105,125,165,24,40,56,72,88,120,144]:
     ambient = list(product(unit(m),range(m)))
     if m <= 13:
         gens = list(combinations(ambient,2))+[(g,) for g in ambient]
     else:
         gens = [tuple(rng.choice(ambient) for _ in range(rng.randrange(1,5))) for _ in range(240)]
         gens += [((1%m,1%m),),((1%m,0),)]
+    if m in (8,24,40,56,88,120):
+        def emb(q,u,v):
+            a = next(x for x in unit(m) if x%q==u%q and x%(m//q)==1%(m//q))
+            b = next(x for x in range(m) if x%q==v%q and x%(m//q)==0)
+            return a,b
+        if m%8==0 and m%16!=0:
+            a2,b2 = emb(8,3,0),emb(8,5,4)
+            gs=[a2,b2]
+            if m//8>1:
+                odd=m//8
+                u=next(x for x in unit(odd) if x!=1)
+                og=emb(odd,u,0)
+                glued=(a2[0]*og[0]%m,0)
+                gens.append((glued,b2))
+                gs.append(og)
+            gens.append(tuple(gs))
+    if m>=4 and m%4==0:
+        gens.append(((1%m,m//2),))
         for p,e in factors(m):
             if e>1 and gcd(1+p,m)==1:
                 gens.extend([((1+p,0),),((1+p,1),)])
@@ -142,6 +161,41 @@ for m in list(range(1,17))+[21,23,25,27,35,45,49,63,81,105,125,165]:
                 active += bool(good)
                 inactive += bool(bad)
                 radical += 1
+            # Full finite degree cost, including 2-primary and translations.
+            direct_cost = sum((p-1)*p**(e-1) for p,e in factors(m) if p!=2 or e>=2)
+            t,q,gh,sh = quotient(m,group,s)
+            assert direct_cost <= a*len(s)
+            restored_two += m%4==0 and q%4==2
+            factorq = [(p,e) for p,e in factors(q) if p!=2 or e>=2]
+            pp = {p:p**e for p,e in factorq}
+            g = [p for p,e in factorq if p!=2 and len({u%p for u,v in gh})>1]
+            b = [p for p,e in factorq if p not in g]
+            gg = {tuple(u%pp[p] for p in g) for u,v in gh}
+            bb = {tuple(u%pp[p] for p in b) for u,v in gh}
+            all_u = {u for u,v in gh}
+            c = len(gg)*len(bb)//len(all_u)
+            assert len(gg)*len(bb)==c*len(all_u)
+            split_coupling += bool(c==1 and g and b)
+            nonsplit_coupling += c>1
+            cost = sum(phi(pp[p]) for p in pp)
+            assert cost <= phi(q)//len(all_u)*len(sh)
+            for p in b:
+                u_p = {u%pp[p] for u,v in gh}
+                ghp = gh if c>1 else [pair for pair in gh
+                       if all(pair[0]%pp[r]==1 for r in pp if r!=p)]
+                assert {u%pp[p] for u,v in ghp}==u_p
+                loc = image(pp[p],ghp)
+                loc_orbits = orbits(pp[p],loc,{x%pp[p] for x in sh})
+                if any(len(o)%len(u_p)==0 for o in loc_orbits):
+                    continue
+                # The only fallback needs two separate parity orbits.
+                assert p==2 and len(u_p)==4
+                assert all(v%2==0 for u,v in gh)
+                assert all(any(len(o)%2==0 and min(o)%2==r for o in loc_orbits)
+                           for r in (0,1))
+                two_parity += 1
+                two_coupled += c>1
+            full_charges += 1
             for p,e in factors(m):
                 if p%2==0:
                     continue
@@ -157,3 +211,6 @@ assert active and inactive and principal and translation
 print(f"affine groups {groups_tested}; generating invariant sets {actions}; transitive quotient checks {transitive}")
 print(f"odd radical charges {radical}; odd prime-power charges {powers}")
 print(f"active branches {active}; inactive branches {inactive}; principal-unit branches {principal}; with translations {translation}")
+assert split_coupling and nonsplit_coupling and two_parity and two_coupled and restored_two
+print(f"combined finite charges {full_charges}; split mixed actions {split_coupling}; coupled actions {nonsplit_coupling}")
+print(f"two-parity actions {two_parity}; two-parity coupled {two_coupled}; restored 2-primary weight {restored_two}")
