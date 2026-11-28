@@ -1,0 +1,7 @@
+Expected output, python3 -B verify_block_incidence.py:
+PASS: 48 exact incidence checks on planes, pencils and cross-color overlaps
+
+Expected output, python3 -B verify_ap_pair_covers.py:
+PASS: 402 exact AP-list pair-cover checks; 149 cross-line repeats; 645 bad-step incidences
+
+The first checker uses projective planes and pencils, partitions them across colors and allows duplicated blocks in different colors. It checks the incidence inequality with fractions. The other constructs 402 fixed finite examples (including seeded small random cases, constants, decreasing steps, bad primes and overlapping lines), and directly counts which distinct prime pairs have a common integer witness. The checks take no input, do not test an actual asymptotic conjecture, and do not stand in for the proof.
