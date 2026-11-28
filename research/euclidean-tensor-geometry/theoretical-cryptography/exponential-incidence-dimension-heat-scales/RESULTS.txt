@@ -1,0 +1,9 @@
+Two Python 3 standard-library exact replays, each exit 0.
+
+$ python3 check_frozen_ridgeline.py
+frozen panels / Gaussian components / directional jets / certified-large panels: 120 283 600 360
+
+$ python3 check_scale_plates.py
+sharp plates / origin signs / noncentral strict gaps / frozen penalty pairs: 40 120 6048 432
+
+The first tests the frozen weighted stationary point and Hessian against directional Taylor coefficients, then verifies negative definiteness on rational large-scale panels. Its profiles are frozen algebraic weights, not numerical approximations of its exponential fixed points. The second tests the exact degenerate parameter plate, a rational upper bound ruling out its noncentral scalar degeneracy, and the frozen log-Laplace penalty equations. These finite checks accompany, rather than prove, the dimension theorem.
