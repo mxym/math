@@ -1,0 +1,12 @@
+$ python3 -B verify_weighted_coarsening.py
+PASS: 48 weighted tree panels, 3072 raw runs, 2861 frontier atoms and 144 squared-step bounds
+
+$ python3 -B verify_variance_relative.py
+PASS: six scalable centroid laws through 2^64 exact atoms, peak 128 stored atoms, 640 final atoms in total, and five stale-seed controls
+
+The first checker compares centered finite coarsenings with full
+run enumeration, including distinct conditional states and weights.
+The second uses independent signed dyadic increments as a large
+support test, checks exact variance loss without enumerating that
+support, and tests the failure of stale-metric seed replacement.
+Neither is a benchmark for arbitrary input rank.
