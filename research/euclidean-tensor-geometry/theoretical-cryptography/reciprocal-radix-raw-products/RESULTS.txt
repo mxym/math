@@ -1,0 +1,19 @@
+Both are finite arithmetic checks, not proofs or factoring implementations.
+
+$ python3 verify_reciprocal_decoding.py
+PASS observation: 23648 vectors; 122958 queries; 891 two-degree values (within the tested degrees)
+
+The reference lists every reciprocal vector of height at most b(b-1)
+of a fixed degree D=0,...,5 for b=2,...,5, with positive outer
+coefficient. It compares evaluation and all positive queries through
+one past each tested maximum. Degree-pair counts are only for this
+truncated test range.
+
+$ python3 verify_sharp_threshold.py
+PASS sharpness: 882 packed collisions; height-boundary, final-carry, normalization, and content fixtures
+
+The second script checks exact same-degree collision families with
+b=2,...,8 and r=1,...,6 and independent integer convolution on fixed
+prime examples. The b=4 example has height 12 exactly. The b=5 product
+has a nonzero final outgoing carry, and two smaller examples separate
+prime-base normalization from composite-base scalar content.
