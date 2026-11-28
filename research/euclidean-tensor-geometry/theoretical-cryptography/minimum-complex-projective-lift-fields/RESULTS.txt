@@ -1,0 +1,7 @@
+$ python3 -B verify_phase_stabilizers.py
+conductor / phase tuples / minimum degree / cores / fields: [(24, 24, 2, 3, 3), (24, 24, 2, 2, 2), (48, 48, 4, 3, 6), (96, 96, 8, 3, 12), (24, 24, 3, 1, 3), (72, 72, 6, 3, 9), (120, 14400, 8, 4, 8), (144, 20736, 12, 3, 18), (24, 576, 4, 6, 6)]
+
+$ python3 -B verify_quadratic_cores.py
+degree-bounded multiquadratic fields / saturated cores / distinct magnitude spaces: 67 62 16
+saturated core counts by roots-of-unity order: [(2, 40), (4, 8), (6, 11), (12, 3)]
+saturation roots-of-unity orders via finite totient checks: [2, 4, 6, 12]
