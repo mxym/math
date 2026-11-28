@@ -1,0 +1,16 @@
+# Precedents and scope
+
+* The companion [Primary dimension spectra](https://github.com/mxym/math/blob/ce3bdf4b9458fc33586cf3b50f35136e9d68ee3c/research/euclidean-tensor-geometry/theoretical-cryptography/primary-rational-projective-determinant-spectra/PROOF.md), fixed proof SHA256 `4a5eac316ebaf6ba465ce88fdc93be420290aa759e9b1b5ca21f9d5916cf7d1f`, gives the one-prime two-generator semigroup and related dyadic estimates. It explicitly does not assert independent simultaneous attainability. The new argument is the shared multiple-prime packet stabilizer and exact realization of additive combinations of product generators, along with the two complement results below.
+* [A. H. Clifford, Representations Induced in an Invariant Subgroup](https://doi.org/10.2307/1968599), Ann. Math. 38 (1937), 533–550, is prior for restriction and multiplicity theory. [Gerald J. Janusz, Some remarks on Clifford's theorem and the Schur index](https://msp.org/pjm/1970/32-1/pjm-v32-n1-p12-p.pdf), Pacific J. Math. 32 (1970), 119–132, (1.6), Theorem 2.8, and §3 Lemma 3.2, gives the standard tensor decomposition through a commutant and related self-twist counts. Our weighted tagged orbit descent is an arithmetic application, not a new ordinary Clifford decomposition.
+* [E. Aljadeff, J. Sonn and A. R. Wadsworth, Projective Schur groups of Henselian fields](https://doi.org/10.1016/j.jpaa.2006.03.019), [author PDF](https://mathweb.ucsd.edu/~wadswrth/ASW.pdf), Proposition 2.1, gives the established commutator pairing and symplectic symbol factors. [Aljadeff and Sonn, Bounds on Orders of Finite Subgroups of PGL_n(K)](https://doi.org/10.1006/jabr.1998.7551), proof of Theorem 3.4, p. 358, is prior for radical lifts, with a different full-group-order objective.
+* A. S. Besicovitch, [On the Linear Independence of Fractional Powers of Integers](https://doi.org/10.1112/jlms/s1-15.1.3), and Richard Carr and Cormac O'Sullivan, [On the Linear Independence of Roots](https://arxiv.org/pdf/math/0703522v2), Theorem 1.1, give the standard positive radical degree. Keith Conrad, [Gauss and Jacobi Sums](https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf), §2, records the classical quadratic Gauss sum evaluation. Neither is claimed new.
+* Peter Stevenhagen and Hendrik W. Lenstra Jr., [Chebotarev and his density theorem](https://websites.math.leidenuniv.nl/algebra/chebotarev.pdf), Math. Intelligencer 18 (1996), 26–37, supplies the complete-splitting existence choice. Romyar Sharifi, [Algebraic Number Theory, Chapter 9](https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html), gives standard Kummer norm-symbol and tame unit facts; R. Brauer, H. Hasse and E. Noether, [Beweis eines Hauptsatzes in der Theorie der Algebren](https://doi.org/10.1515/crll.1932.167.399), is the original global splitting reference together with Albert's local–global work.
+
+The bounded prior search checked simultaneous primary determinant
+images, projective dimension and Schur-algebra bounds, and
+Clifford multiplicity/twist decompositions. The present scope is
+the joint semigroup for all odd types, the exact even complements
+at their joint minimum, and the tagged determinant descent at
+small single-prime excess. It is not a claim of exhaustive
+priority, a result about ordinary fixed-group representation
+degree, or a solution of unrestricted dyadic coupling.
