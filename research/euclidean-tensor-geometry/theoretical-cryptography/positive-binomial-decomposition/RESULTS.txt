@@ -1,0 +1,11 @@
+Run with standard-library Python:
+
+    python3 -B check_sparse_positive_decoder.py
+    python3 -B check_angle_and_uniqueness.py
+
+Expected outputs:
+
+weighted panels / listed terms / tested exponents / max dense degree / rejections: 80 4932 7054 8 1
+exact products / coefficient-collision cases / primitive-angle pairs: 3876 3608 3600
+
+The first checker uses exact rational coset gcds, exact Sturm signs and root counts; it recovers colliding and nonprimitive steps, representatives with more than fifty decimal digits, and negative-root groups with irrational individual odds. It also tests a misleading shorter rational binomial having a nonnegative quotient and a nondecomposable positive example. The independent second checker enumerates products with known smaller factors, including many coefficient collisions inside each product, and checks the primitive-angle order condition by exact divisibility of exponents. The finite checks do not replace the theorem.
