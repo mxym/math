@@ -11,6 +11,7 @@ These are kissing codes of unit vectors with pairwise angles at least 60°. Thre
 - [Seven-dimensional proof and continuous-parameter certificate](KissingSevenThreeIndependentThirdTurns.md) · [fixed research source](https://github.com/mxym/math/commit/d2381c12458ad5a7b0aa01c92568e54691dcf405)
 - [Five-dimensional local orbit packing](KissingFiveThreePairOrbits.md) · [fixed source](https://github.com/mxym/math/commit/bf671a0f09868057f11698789a5f9543308fbae2): at most three double-support 9-orbits, sharply. This improves the seven-dimensional structural cutoff from >118 to >117.
 - [Quantitative symmetry breaking in six dimensions](KissingSixApproximateThirdTurns.md) · [fixed source](https://github.com/mxym/math/commit/5721d8eb30c21bffe76e9d736bcb5ecfb10804c0): in every arbitrary code larger than 72 some generator moves some point farther than 1/√41 from the code. This neither rules out 73 nor proves the constant best possible.
+- [Quantitative symmetry breaking in seven dimensions](KissingSevenApproximateThirdTurns.md) · [fixed source](https://github.com/mxym/math/commit/fd769a4bc7ec43c6f8fa1a4f360e8f2429c8e473): for any code larger than 126, at least one generator moves some point farther than 1/√1501 from the code. No exclusion of 127 or optimality of this constant is asserted.
 - [Independent checks and their scope](AUDIT.md)
 
 Use normal Python 3. NumPy is needed for the five-dimensional author verifier and the independent seven-dimensional grid. The other verifiers use the standard library. Do not disable assertions with `-O`.
@@ -22,6 +23,7 @@ python3 independent-seven-third-turns-grid.py
 python3 verify_kissing_five_three_pair_orbits.py
 python3 verify_kissing_six_approximate_third_turns.py
 python3 independent-six-approximate-third-turns.py
+python3 verify_kissing_seven_approximate_third_turns.py
 sha256sum -c SHA256SUMS
 ```
 
