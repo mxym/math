@@ -1,0 +1,8 @@
+$ python3 -B verify_transverse_words.py
+two-phase exact word/box comparisons: 112305 ; exact zeros: 121
+aligned-diagonal carries: 95 ; right-language comparisons: 9025
+$ python3 -B verify_local_strips.py
+finite-place residue carries: 510 ; exact steps: 7188 ; distinct-suffix comparisons: 510
+bridge subspace rank panels: 576
+
+The first program compares exact raw vector recurrence with a claimed finite box and tests the spectral-diagonal lookalike with distinct suffixes. The second checks the finite-place strip construction over rationals with a nontrivial bridge and a non-axis complementary projection, using exact modular residue and integer-box computations. These finite examples are not a substitute for the number-field proof.
