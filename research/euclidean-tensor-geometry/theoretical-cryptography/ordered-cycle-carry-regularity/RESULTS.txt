@@ -1,0 +1,9 @@
+$ python3 -B verify_cycle_test.py
+fixed graph/scope sentinels: 5 ; random exact graph panels: 650
+regular / finite-only / real-only / both: 461 40 45 104
+$ python3 -B verify_productive_carries.py
+exact word/box DFA comparisons: 73812 ; exact zeros: 92
+finite-place carries: 96 ; backwards steps: 4656 ; right language comparisons: 9216
+complex neutral selected carries: 24 ; updates: 487 ; commuting Jordan panels: 150
+
+The seeded graph panels compare exact simple-cycle enumeration and small-prime valuation flags with an independent gcd-free ordered closed-walk test. The second checker compares a finite carry box with raw exact word evaluation, distinguishes finite-place and non-torsion complex neutral carries, and checks the commuting nilpotent product identity. These are finite tests, not a proof for all graphs or fields.
