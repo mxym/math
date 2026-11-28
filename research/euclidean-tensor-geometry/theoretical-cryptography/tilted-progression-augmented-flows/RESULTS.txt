@@ -1,0 +1,9 @@
+Python 3 exact replay, both scripts exit 0.
+
+$ python3 check_reflection_and_trend.py
+common-tilt panels / positive positions / gcd refinements / special checks: 60 2639 33076 5
+
+$ python3 check_signed_harmonic_charts.py
+signed paired charts / isolated mixed moment differences / canceling groups / shared harmonics: 24 6048 48 348
+
+The reflection checker generates weighted and unweighted laws independently; checks exact de-tilting and coprime exponent representations, including one 161-bit coordinate and a 202-bit symbolic exponent; rejects a false linear trend despite valid reflected pairs; and verifies the positive but unfactorable quotient. The signed checker uses rational complex arithmetic and two different factor-reference charts with the same telescoped product, then perturbs their increments independently and checks each signed mixed moment against direct enumeration. These finite checks do not stand in for the analytic stability argument.
