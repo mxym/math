@@ -1,0 +1,7 @@
+# Integer factorization under a noncommuting polynomial-orbit promise
+
+Fix finitely many integer matrices, one integer linear observation, and finitely many integer polynomials. The matrices have a common real algebraic expanding line and invariant transverse space, with polynomial norm growth for all words on that transverse space. Only the binary integer N is supplied. Its promise is that its prime divisors are all polynomial observations of the word orbit of one hidden integer initial vector in a prescribed thin tube about the line. Words, including their orders, and multiplicities are unknown.
+
+The proof gives deterministic polynomial bit time for recognition of this stipulated class and complete factorization on membership. The main new step beyond the scalar orbit argument is compression of potentially exponentially many words to polynomially many exact integer states. A Fibonacci and Heisenberg example exhibits two genuine positive prime observations from opposite orders with the same count vector. A second example shows that a relative spectral gap alone does not bound the number of states.
+
+This is a theorem for a fixed structured promise, not a result on arbitrary integers, prevalence or hardness. The two Python 3 scripts use only the standard library and take no external input; they replay fixed arithmetic certificates, not an input-general factoring implementation. See PROOF.md, UPSTREAM.md and RESULTS.txt. Run `sha256sum -c SHA256SUMS`, `python3 -B verify_fibonacci_shear.py`, and `python3 -B verify_word_fibers.py`.
