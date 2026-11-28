@@ -1,0 +1,8 @@
+$ python3 -B verify_fibres.py
+exact vector-fibre scan, accepted phases, full individual Pell panels: 40000 3 120
+rational grid/irreconcilable intercept panels: 10000 10000
+$ python3 -B verify_bridge_orbits.py
+bridge bound, normalized norm orbits, matched strip quadruples, large support panels: 5000 72 106 100
+two-field sample trace counts and sample overlap: 261 350 0
+
+The first checker compares the two exact integer inequalities of the higher-order fixture with a Pell recurrence and its parity phase, and tests a rational-periodic and an incompatible-intercept control. The second independently enumerates a fixed bridge strip through both direct integer comparisons and all bounded norm representatives. These are geometric candidate comparisons, not claims about actual productivity. Its two-field trace comparison is a finite sanity panel only; it does not establish the effective finiteness theorem.
