@@ -1,9 +1,0 @@
-Fixed toy arithmetic checks; Python 3 standard library only.
-
-$ python3 -B verify_digits.py
-PASS: 34529 quadratic bases, 62687 exact phase tests, 41 square endpoints
-
-$ python3 -B verify_profile.py
-PASS: 9243 primitive quadratics, 1308 reducible, 114 repeated; 5050 exact profile residues
-
-The first check compares exact digit content with the half-open fractional interval, including integer square endpoints. The second compares the primitive discriminant test with the positive-factor counting map, and finite residue averages of the truncated prime profile with their exact theoretical weights. Neither check estimates the error term or the limiting law, and neither is a factorization procedure.
