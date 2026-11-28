@@ -1,0 +1,5 @@
+# Exact language growth under a polynomial bridge
+
+A fixed pair of two-sided hyperbolic rational matrix digit recurrences is joined by an integral unimodular polynomial bridge. Under disjoint opposite denominator supports and rational real spectral projections, every sufficiently large instance has a finite zero evaluator. This package gives a computable polynomial-degree invariant: degree zero forces the whole fixed-digit language eventually constant, while positive degree is attained as the size of productive interface carries and yields exactly logarithmic minimal DFA-state growth for a fixed rich alphabet. An evaluator is constructible in bit time polynomial in the binary parameter length when the other data are fixed.
+
+See [PROOF.md](PROOF.md), [UPSTREAM.md](UPSTREAM.md), and [RESULTS.txt](RESULTS.txt). Run `sha256sum -c SHA256SUMS`, `python3 -B verify_bridge_interfaces.py`, and `python3 -B verify_bridge_automata.py`. No dependency outside the standard library. The theorem specifically concerns a single scheduled bridge and full-vector equality, not arbitrary switching, sparse encodings, or variable input data complexity.
