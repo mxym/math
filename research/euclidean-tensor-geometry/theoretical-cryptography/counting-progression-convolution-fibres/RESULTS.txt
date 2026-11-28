@@ -1,0 +1,9 @@
+Python 3 standard-library replays, each exit 0.
+
+$ python3 check_matching_gadgets.py
+matching panels / degree-three vertices / subdivision vertices / original matchings: 80 2312 7252 622
+
+$ python3 check_divisibility_flows.py
+flow panels / representations / direct matching products / total coefficient slots: 42 3066 70 21075
+
+The first computes perfect matchings before and after both graph replacements, also checking degrees and the excluded quadrilaterals. The second performs independent vertex-balance enumeration of the finite divisor DAG, verifying total, minimum, tag-restricted and prime-restricted counts and exact polynomial equality across direct matchings. The finite replays accompany rather than replace the proofs.
