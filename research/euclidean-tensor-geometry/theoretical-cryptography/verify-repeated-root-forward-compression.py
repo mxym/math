@@ -203,6 +203,47 @@ def check_grouping(F,roots,P):
         c+=1
     return c
 
+def squarefree_radical(F,g):
+    if len(g)==1:
+        return [1]
+    dg=polytrim([F.mul(j%F.p,g[j]) for j in range(1,len(g))])
+    if dg==[0]:
+        assert all(g[j]==0 for j in range(len(g)) if j%F.p)
+        return squarefree_radical(F,[F.power(x,F.q//F.p) for x in g[::F.p]])
+    b=pgcd(F,g,dg)
+    t,rm=pdiv(F,g,b)
+    assert rm==[0]
+    br=squarefree_radical(F,b)
+    ans,rm=pdiv(F,pmul(F,t,br),pgcd(F,t,br))
+    assert rm==[0]
+    return ans
+
+def check_arbitrary_modulus(F,roots,rng):
+    count=0
+    for powers in product(range(1,F.p+2),repeat=len(roots)):
+        gs=[[F.neg(a),1] for a in roots]
+        g=mul_all(F,[u for u,r in zip(gs,powers) for _ in range(r)])
+        assert squarefree_radical(F,g)==mul_all(F,gs)
+        for n in sorted({len(g)-1,max(1,len(g)-2)}):
+            if F.q**n>6000:
+                continue
+            P=1
+            while P<max(n,len(g)-1):
+                P*=F.p
+            ts=[{(x,)*len(roots):rng.randrange(1,5) for x in range(F.q)} for i in range(n)]
+            ds=defaultdict(int)
+            for terms in product(*(w.items() for w in ts)):
+                vs,ws=zip(*terms)
+                rem=tuple(pdiv(F,polytrim([v[0] for v in vs]),g)[1])
+                ds[rem]+=prod(ws)
+            ts.extend([{(0,)*len(roots):1}]*(P-n))
+            for _ in range(5):
+                t=[rng.randrange(F.q) for _ in range(n)]
+                rem=tuple(pdiv(F,polytrim(t.copy()),g)[1])
+                assert rec([F]*len(roots),roots,ts,powers,[t+[0]*(P-n)]*len(roots),F.p)==ds[rem]
+                count+=1
+    return count
+
 def check():
     rng=Random(713)
     F2,F3,F5,F4=(Field(2,[0,1]),Field(3,[0,1]),Field(5,[0,1]),Field(2,[1,1,1]))
@@ -229,6 +270,8 @@ def check():
     assert x*y!=n*256 and x*y==75*256
     print("PASS weighted joint labels, via direct Hasse sums =",c)
     print("PASS multiplicity grouping, distinct CRT dependence =",g,(n,x*y//256))
+    h=sum(check_arbitrary_modulus(F,roots,rng) for F,roots in ((F2,[0,1]),(F3,[1,2]),(F4,[1,2])))
+    print("PASS zero-padding for arbitrary polynomial remainder =",h)
 
 if __name__=="__main__":
     check()

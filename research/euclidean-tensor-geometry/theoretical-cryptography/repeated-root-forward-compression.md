@@ -99,6 +99,23 @@ Take \(F=\mathbb F_2,\ P=2,\ h(U)=U(U+1)\). Each row is \(A_i+B_iU\), with all f
 \]
 The exact probability is \((9/16)(5/8)=45/128\), while multiplying the separate CRT marginal masses gives \((3/4)(5/8)^2=75/256\). The example has nontrivial fibers and no fitted model. Synchronized tables retain this correlation and also remain valid when two surviving partial cutoffs use different branches in (6).
 
+## 6. Corollary: no repeated-root promise on the ambient quotient
+
+Given any monic \(g\in F[X]\), an independent rational scalar input for \(Z(X)\) of length \(n\), and a specified remainder modulo \(g\), the same method uses
+\[
+ \operatorname{poly}(\text{input length},n,\deg g,p,\log q)\;q^{p\,\deg\operatorname{rad}(g)}
+ \tag{7}
+\]
+bit operations, where \(\operatorname{rad}(g)\) is the product of its distinct monic prime factors. The constant case \(g=1\) is immediate. In particular this applies to any declared forward polynomial ring \(F[X]/(m)\) and any ideal fiber with \(g\mid m\), without a restriction on the multiplicities or the other factors of \(m\). In this application \(n=\deg m\), using the ordinary power basis. The claim is for scalar-coordinate product weights in that basis; a change to an arbitrary dense basis is not an independence-preserving input conversion.
+
+To prove (7), let \(h_0=\operatorname{rad}(g)\), and let \(P\) be the smallest power of \(p\) at least \(\max(n,\deg g,1)\). Then \(g\mid h_0^P\), and \(h_0(X)^P=h(X^P)\) where \(h\) is obtained by applying \(P\)-Frobenius to the coefficients of \(h_0\). Its degree is \(d=\deg h_0\). Pad the independent coefficient input with deterministic zeros to length \(dP\). The forward remainder modulo \(g\) is unchanged: the polynomial drawn is literally the same polynomial and reduction factors through the known map \(F[X]/h_0^P\to F[X]/g\). Apply the theorem in that ambient ring. The padding and all arithmetic outside the exponential factor have size polynomial in \(n,\deg g,p,\log q\); the \(p\)-factor when \(p\) is variable is absorbed because \(P=O(p\max(n,\deg g,1))\), the sum of groups is \((P-1)/(p-1)\), and the bound displays the polynomial factor in \(p\). The initial nontrivial row tables in this padding use only the scalar values in the diagonal copy of \(F\) inside \(S\).
+
+For completeness, the radical does not require factoring into irreducibles. For a nonconstant \(f\) with \(f'\ne0\), set \(b=\gcd(f,f')\); then \(f/b\) is squarefree and
+\[
+          \operatorname{rad}(f)=\operatorname{lcm}(f/b,\operatorname{rad}(b)).
+\]
+For \(f'=0\), take its polynomial \(p\)-th root by dividing the exponents by \(p\) and applying inverse Frobenius to coefficients, then recurse on that root. This strictly decreases degree whenever \(f\) is nonconstant. The squarefree assertion follows by looking at each irreducible \(v\): with multiplicity \(r>0\), the valuation of \(f'\) is \(r-1\) when \(p\nmid r\), since \(v'\) is coprime to \(v\), and is at least \(r\) otherwise. This is ordinary positive-characteristic squarefree arithmetic. Thus (7) is independent of how \(g\)'s multiplicities are given or factored.
+
 ## Prior scope
 
 - van Lint, [Repeated-root cyclic codes](https://pure.tue.nl/ws/files/2368525/593510.pdf), Sections I–II, gives the binary \((u,u+v)\) and general characteristic repeated-root decompositions, including a multi-root ternary example. These algebraic decompositions are not claimed here as new.
