@@ -1,0 +1,10 @@
+Exact replay (Python standard library only)
+
+$ python3 -B verify_stable_fibres.py
+split boundary and stable fibres: 48 exact congruence counts, 7128 evaluated candidates
+nonsplit sharp boundary: 498630 quadratic residues tested
+simultaneous principal-ring Smith: 1920 coordinate kernel counts
+
+$ python3 -B verify_graph_orders.py
+hard boundary: 89 explicit split orders, 22400 tuple tests, 18584 full assignments, 2127 products
+binary positional metric extraction: 16 cloned graphs checked
