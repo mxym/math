@@ -1,0 +1,9 @@
+Exact finite checks, both Python 3 replays exit 0.
+
+$ python3 check_refinement.py
+panels / full frames / proper norm-Gram refinements / relative tests / accidental Gram-wedge / rational witness grid: 2 15648 13824 6168 292 441
+
+$ python3 check_gram_slices.py
+affine panels / nonintegral centers / exact norm identities / level checks / odd scales / quaternions / oriented frames: 120 118 63480 44437 50 24824 12412
+
+The first script forms exact observable cells in two boxes, checks intersections of cells, and tests relative rational matrices and an index-five rational refinement witness. The second independently verifies affine binary norm identities at nonintegral centers and the quaternion Gram and sign constraints in finite rank-three examples. These are reproducibility checks, not evidence substituted for either asymptotic inference.
