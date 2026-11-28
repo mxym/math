@@ -1,0 +1,9 @@
+All fixtures use only Python 3 standard library and exact arithmetic.
+
+$ python3 check_distinct_triple_map.py
+source instances / arithmetic precheck no / nonempty / multiple / solutions / fully expanded laws: 2131 336 428 13 441 44
+
+$ python3 check_sparse_fair_atoms.py
+fair products / rational grids / rejected perturbed laws / large binary exponents / pair partitions: 3003 3003 3002 1716 495
+
+The first check independently enumerates the source assignments and target unordered additive triples, checks the bijection on actual steps, and multiplies source and target probability polynomials exactly on the expanded panels. The second verifies the sparse sign-safe divisions on both rational and integer grids, rejects perturbed laws, and compares allowed pair multisets with occurrence matchings on small exact inputs.
