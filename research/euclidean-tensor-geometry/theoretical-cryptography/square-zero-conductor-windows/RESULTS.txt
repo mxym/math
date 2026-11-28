@@ -1,0 +1,9 @@
+Exact replay (Python standard library only)
+
+$ python3 -B verify_windows.py
+bounded similarity and exact truncated Smith: 180 matrices, 436 valuations, 48 sharp cases
+nonmaximal cubic: exact conductor exponent 3; Smith profile (2,2,2) -> (0,1,2)
+
+$ python3 -B verify_normalized_minors.py
+finite-precision Cauchy-Binet: 2484 exact minors, 12 equal-level panels, max stabilized offset 15
+unit period shifts, including huge quotient exponents: PASS; finite-submodule window trials 1105
