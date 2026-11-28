@@ -1,0 +1,17 @@
+Exact fixed arithmetic checks, not general minimum-degree solvers.
+
+$ python3 -B verify_dilation_transfer.py
+PASS transfer: 30 exact degree fixtures, 60 shortest witnesses; includes a monomial and a skew certificate
+
+The finite checks enumerate ternary columns for orders through
+three, along with degree-one factors including T. They use both
+a reciprocal and a skew quotient-height certificate, and verify
+the forced shortest-witness factorization by exact convolution.
+
+$ python3 -B verify_wrap_boundary.py
+PASS wrap: 62 attaining dilations and 19520 exhaustively rejected shorter multipliers
+
+The wrap example checks the explicit witness for m=3,...,64
+and exhausts the shorter degree-bounded scalar multipliers for
+m=3,...,7. The analytic two-coefficient contradiction in the
+proof covers all m>=3.
