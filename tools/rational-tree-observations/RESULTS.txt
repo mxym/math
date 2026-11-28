@@ -1,0 +1,6 @@
+$ python3 -B verify_tool.py
+PASS: 28 exact rational grammars, 10439 ranked runs, 297 exterior-Gram checks, 5 normalized laws and 6 CLI calls
+
+The check enumerates the small abstract grammars independently, compares
+every root count and mass, checks exact rank/unrank and conditional outside
+moments, and exercises the public command-line interface with stdin models.
