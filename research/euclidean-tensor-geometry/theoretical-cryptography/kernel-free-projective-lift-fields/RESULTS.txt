@@ -1,0 +1,17 @@
+verify_character_fields.py:
+(2, 2) (0, 0) () None None 0 0 0
+(2, 3) (1, 0) ((3, 2),) 3 6 3 1 1
+(4,) (2,) () 2 2 2 2 1
+(4,) (2,) ((2, 2),) 2 2 2 2 1
+(8,) (4,) ((2, 2),) 2 2 4 4 1
+(16,) (8,) ((2, 2),) 8 8 8 8 1
+(4, 8) (2, 0) ((2, 2),) 2 2 16 16 2
+(4, 9) (2, 0) ((6, 3),) 6 6 18 2 1
+(4, 9) (2, 0) ((6, 21),) 6 12 18 2 1
+(4, 8, 3) (2, 0, 0) ((2, 2), (4, 5), (3, 7)) 24 96 48 16 1
+(4, 8, 2) (2, 0, 0) ((4, 5), (2, 2)) 16 16 32 32 1
+finite parameter panels, all detecting characters, dyadic exact comparisons: 187 3430 3430
+
+verify_parity_and_tensor.py:
+parity profiles, feasible order/visible pairs, compatible halvings: 610 1769 496
+rational tensor words, projective classes, scalar kernel, Gaussian section: 32 16 2 PASS
