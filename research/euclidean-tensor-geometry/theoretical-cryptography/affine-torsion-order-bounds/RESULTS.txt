@@ -1,0 +1,19 @@
+Exact standard-library Python replays:
+
+verify_affine_groups.py
+affine groups 1566; generating invariant sets 20723; transitive quotient checks 3070
+odd radical charges 19222; odd prime-power charges 31643
+active branches 17694; inactive branches 3712; principal-unit branches 534; with translations 2545
+
+verify_cyclotomic_witnesses.py
+shifted cyclotomic orders 78; exact conjugate-pair checks 36234; even unshifted checks 39
+Gaussian-period degree 48; equal-period pairs 72; different-period pairs 1056; orders [15, 21, 35]; lcm 105
+prime-product sharp-budget fixtures 6
+
+The first replay builds finite affine groups from generators,
+checks their actual orbits and induced quotient actions, and
+tests all branches against exact cardinalities. The second
+uses integer polynomial arithmetic in cyclotomic fields,
+checks the no-primitive-pair example exactly, and tests
+six prime-product constructions. Neither uses a network or
+third-party data.
