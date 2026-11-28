@@ -1,0 +1,7 @@
+$ python3 -B verify_marked_correction.py
+local marked panels=24; distinct global outputs=147; negative local terms=136
+projection collision retained in the baseline and cancelled; exceptional term included
+
+$ python3 -B verify_weighted_cutoffs.py
+integer weighted-cutoff panels=18; angle sublevel and full checks=153; count sum=29379
+pairwise coprimality enumeration agrees with unmarked prime support expansion
