@@ -1,0 +1,11 @@
+$ python3 -B verify_small_ring_orbits.py
+Z4 (44, 1, 28, '1/6', '2', (1, 28, 608, 13056))
+F2dual (44, 1, 28, '1/6', '2', (1, 28, 608, 13056))
+Z8 (205, 7, 0, '7/24', '15/8', (1, 120, 11264, 1064960))
+Z9 (145, 1, 117, '1/24', '3/2', (1, 117, 11907, 1384371))
+Z16 (885, 1, 28, '1/48', '7/24', (1, 496, 200704, 90177536))
+
+$ python3 -B verify_field_tradeoff_and_lifts.py
+field commuting spaces/maxima/tradeoff equality: 439 183 49
+tradeoff nil/split and maximal unit/square-zero histogram: {'nil': 21, 'split': 28} [((1, 1), 28), ((2, 2), 84), ((3, 1), 28), ((4, 2), 21), ((4, 4), 14), ((7, 1), 8)]
+3x3 length-two lifts/total stabilizer/second coefficient, Z4 and F2dual: (784, 35840, '5/12') (784, 35840, '5/12')
