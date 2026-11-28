@@ -1,0 +1,15 @@
+All fixtures use only Python 3 standard library and exact integer/rational arithmetic.
+
+$ python3 check_unknown_odds_descent.py
+positive quadratic Galois panels / sparse resultant checks / max exponent bits: 18 18 93
+independent lifted choices / Galois-symmetric choices: 72 36
+
+$ python3 check_orbit_modular_system.py
+algebraic panels / listed columns / nonzero net atoms / singular retries: 3 108 8 4
+split no-unit-entry matrix / nonreduced ring: 1 1
+base-field orbit panels / signed nonzero entries / singular retries: 2 4 0
+
+$ python3 check_positive_flow_fibres.py
+finite laws / ambiguous laws / length restrictions / exact rejections: 363 34 1089 362
+
+The first replay extracts a bounded-degree residue factor and verifies its cyclotomic resultant for six positive quadratic odds orbits at three exponents, then verifies the distinct independent and symmetric graph lifts. The second exercises binary-exponent evaluations and exact modular linear recovery, including split and nonreduced coefficient algebras, and sums disjoint root columns in the base field. The third independently enumerates the exact finite factor fibres and tests invalid candidate verification. These are finite fixtures, not a substitute for Lenstra's sparse factorization theorem, the unconditional expected bit bound, or full-source factorization software.
