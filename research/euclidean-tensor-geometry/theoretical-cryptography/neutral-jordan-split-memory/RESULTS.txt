@@ -1,0 +1,8 @@
+$ python3 -B verify_slice_counts.py
+direct lattice-state/slice panels, states, split pairs: 42 46298 147
+exact-radical comparison panels and last error ceilings (ppm): 21 [(1, 203), (3, 203), (5, 203)]
+
+$ python3 -B verify_switch_fill.py
+rational sum-up/Euler panels, steps, max scaled error ceiling: 72 4344 2
+noncommuting forward/backward reserve endpoints and integer updates: 162 12150
+exact nonsymmetric alternating macro/remainder panels and states: 32 25328
