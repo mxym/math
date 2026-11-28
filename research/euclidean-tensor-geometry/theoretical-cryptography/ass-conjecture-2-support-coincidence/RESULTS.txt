@@ -1,0 +1,13 @@
+Fixed, tiny ring checks. Run the two Python 3 scripts without arguments. These checks are not the asymptotic proof.
+
+verify_support_law.py (exit 0)
+p=3, q=5, r=2: 9+25 vectors, equality=9/25
+p=5, q=7, r=3: 125+343 vectors, equality=125/343
+p=5, q=7, r=4: 625+2401 vectors, equality=625/2401
+
+verify_etale_orders.py (exit 0)
+ell=29, r=7, field orbit degree=1, checked=27
+ell=31, r=7, field orbit degree=6, checked=27
+exact source guard: r=7 > |31|_29=6
+
+The first checker exhausts all coefficient vectors on either side, including nonunits, and compares the two support histograms by exact rational arithmetic. It uses fixtures for the order criterion, not for the large-gap estimate or for the strict source guard. The second checker uses Frobenius orbits to establish the order criterion in an admissible fixed toy case, then independently checks its pointwise power identities and inverse on specified elements, including zero and a nonunit. Neither script takes a target input.
