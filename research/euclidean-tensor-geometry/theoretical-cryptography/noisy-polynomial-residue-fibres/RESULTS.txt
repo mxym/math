@@ -1,0 +1,6 @@
+Reproduction: python3 verify_finite_sections.py; python3 verify_embedding_fixtures.py
+
+PASS: 120 exact quotient-box count panels, one exact twofold Salem fiber, 35 finite-section growth witnesses
+PASS: 54 rational strip and exact-endpoint panels, 18 rounded false candidates rejected, 13 signed-binary Pell witnesses
+
+The first checker compares a quotient transfer against direct finite enumeration. The second checks rational strip rounding on small two-dimensional panels and exact Pell coefficients. Neither checker implements general LP, root isolation or Lenstra's algorithm. The proofs of the bit bounds and full scope are in PROOF.md.
