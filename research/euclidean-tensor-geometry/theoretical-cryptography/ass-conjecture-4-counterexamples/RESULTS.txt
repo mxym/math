@@ -1,0 +1,11 @@
+Expected output, python3 -B verify_fixed_pair.py:
+PASS: fixed complete candidate interval = (29, 31, 37, 41, 43)
+PASS: every candidate is primitive; canonical logs = (27, 29, 35, 39, 41)
+PASS: specified dependency and strict degree/coefficient conditions
+
+Expected output, python3 -B verify_density_cells.py:
+PASS: exact local residue panels = 50
+PASS: CRT failure cells = 384 of 576
+PASS: third-gate positive-power comparisons = 480
+
+The first verifier checks the published interval for μ=d=2 using rational bounds on log 3, primality of the two fixed synthetic integers by complete trial division, exact primitive orders and the inverse-log obstruction. The second enumerates reduced pairs in small prime residue groups, independently checks a two-modulus CRT count and verifies the rational polynomial evaluations for selected small prime pairs. Neither is a factoring or discrete-log procedure for arbitrary inputs. The proof of the limits does not rely on computation.
