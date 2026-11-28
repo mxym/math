@@ -90,6 +90,8 @@ For \(\ell=(l,0,0)\), \(l\ne0\), the second factor forces \(a_1=0\). For \((a_2,
 \(q^{-2}\big(\sum_{a_2,a_3\in K}\chi(a_2a_3/(\beta l))-1\big)=q^{-1}-q^{-2}\).
 Permute registers for the other coordinate cases. Smallness of each parity does not assert small total variation distance of the full output distribution.
 
+An [addendum on affine-coset biases](FactorOutputFibreCosetPrecisionAddendum.md) shows why selecting the lowest surviving derivative rank or asking for relative precision can already be hard in a restricted three-round family, even when the additive approximation is deterministic polynomial time.
+
 ## 4. Fixed-dimension field-path reduction to exact point counts
 
 A field-level description achieves exact simulation beyond the binary rank bounds. Let \(K=\mathbb F_{2^m}\) be presented by an explicit binary irreducible polynomial. A register stores a field element with \(m\) qubits. Allow:
