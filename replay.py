@@ -14,4 +14,6 @@ if len(raw) != 235094 or hashlib.sha256(raw).hexdigest() != "5652e646f8cddc56e01
     raise ValueError("wrong frozen witness")
 subprocess.run([sys.executable, str(P / "independent-even-eight-boxes.py")], input=raw, check=True)
 subprocess.run([sys.executable, str(P / "independent-even-eight-graphs.py")], check=True)
-print("PASS: frozen exact boxes and independent graph enumeration", flush=True)
+subprocess.run([sys.executable, str(P / "verify_kissing_even_eight_equality.py")], check=True)
+subprocess.run([sys.executable, str(P / "independent-eight-quartic-equality-sturm.py"), str(P / "kissing_even_eight_equality_witness.json")], check=True)
+print("PASS: sharp value, graph census and both exact full-equality replays", flush=True)
