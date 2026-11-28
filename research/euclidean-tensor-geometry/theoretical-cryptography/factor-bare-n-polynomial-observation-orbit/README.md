@@ -1,7 +1,0 @@
-# Integer factorization under a fixed polynomial-orbit promise
-
-Fix an integer a ≥ 2 and a finite list of nonconstant integer polynomials with positive leading coefficients. The **only input** is the binary integer N. Its structural promise is that every prime divisor is some P_i(a^j t), for one common unknown positive integer t and nonnegative integer j. The types, exponents, prime support and multiplicities are not given. Intermediate orbit values may be composite, zero or negative.
-
-[The proof](PROOF.md) gives unconditional deterministic polynomial bit time for recognizing this class and returning the full factorization on membership. It uses one integer candidate for each of polynomially many aggregate exponent summaries, up to a constant-width adjustment. The result does not bound the density of the promised prime patterns, and does not apply to unrestricted N. [UPSTREAM.md](UPSTREAM.md) explains the overlap with supplied algebraic dependencies and earlier aggregate work. A one-label affine orbit is a special case; the packaged increment is the full fixed nonlinear observation dictionary with unrestricted support and multiplicity.
-
-Replay the finite arithmetic certificates with `python3 -B verify_bounds.py` and `python3 -B verify_tiny_oracle.py`. Both use only the Python standard library and accept no external inputs. They are checks of the mathematics on fixed fixtures, not a factorization program for arbitrary inputs. [RESULTS.txt](RESULTS.txt) records their output. `sha256sum -c SHA256SUMS` checks the other six files.

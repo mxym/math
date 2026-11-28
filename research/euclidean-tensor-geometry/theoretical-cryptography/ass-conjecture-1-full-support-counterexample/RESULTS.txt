@@ -1,9 +1,0 @@
-Expected output, python3 -B verify_quotient.py:
-PASS: fixed quotient tested all 11 shifts; full support = 0
-PASS: nonzero shift classes = [(1, 5), (10, 5)] missing-count histogram = [(1, 5), (2, 5), (4, 1)]
-
-Expected output, python3 -B verify_forbidden_ratios.py:
-PASS: exact two-term probability panels = 201 binomial shifts = 9988
-PASS: zero-probability triplets with q<=11 = [(7, 11, 5)]
-
-The first checker uses iterative multiplication in the fixed quotient ring. The second uses ordinary integer binomial expansion and reduction by residue classes, independently comparing with the subgroup-image formula on fixed toy panels. Neither script accepts an input or applies a factoring procedure.
