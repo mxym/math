@@ -73,7 +73,34 @@ def hats():
     return got
 
 
+def family():
+    nr=nt=0
+    for q in (2,3,6):
+        m=2*q;R0=6;M0=m*R0
+        for D in (((2,4),(0,6)),((3,0),(3,3)),((4,6),)):
+            d=len(D)
+            def F0(I):
+                u=[sum(a*b for a,b in zip(row,I))%M0 for row in D]
+                j,v=zip(*(divmod(x,R0) for x in u))
+                w=tuple((sum(x*x for x in v)+(i+1)*sum(v))%m for i in range(d))
+                return tuple((x+z)%m for x,z in zip(j,w))
+            H=Counter()
+            for I in product(range(M0),repeat=2):
+                out=F0(I)
+                H[out]+=1
+                nr+=1
+                if (3*I[0]+5*I[1])%23==0:
+                    for g in product(range(q),repeat=2):
+                        J=tuple((x+(M0//q)*y)%M0 for x,y in zip(I,g))
+                        new=F0(J)
+                        tilt=tuple((m//q)*sum(a*b for a,b in zip(row,g)) for row in D)
+                        assert new==tuple((x+y)%m for x,y in zip(out,tilt))
+                        nt+=1
+            assert len(H)==m**d and len(set(H.values()))==1
+    return nr,nt
+
+
 if __name__=="__main__":
     mp.mp.dps=53
-    print("PASS matched integer grid and shifts / rational trace / positive hats =",
-          grid(),trace(),hats())
+    print("PASS matched integer grid and shifts / rational trace / positive hats / common encoding =",
+          grid(),trace(),hats(),family())
