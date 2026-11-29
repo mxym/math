@@ -1,0 +1,10 @@
+$ python3 verify_column_weight_spaces.py
+Q 8 weighted graph/degree fixtures; 79 weight-space ranks; nonsparse controls are not theorem assertions
+F_2 8 weighted graph/degree fixtures; 79 weight-space ranks; nonsparse controls are not theorem assertions
+F_3 8 weighted graph/degree fixtures; 79 weight-space ranks; nonsparse controls are not theorem assertions
+F_101 8 weighted graph/degree fixtures; 79 weight-space ranks; nonsparse controls are not theorem assertions
+316 exact comparisons altogether
+
+$ python3 verify_parallel_ranks.py
+parallel matrix vs Dilworth: 1023 exact ranks; 299 sparse tight-flat classifications
+cyclic wall controls: 126 (dimension, length) pairs
