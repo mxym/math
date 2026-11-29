@@ -117,8 +117,10 @@ def observed_histogram(R, p, a, d, ideal):
         B,V,U,Z = (matrices[k] for k in "BVUZ")
         term = V
         P = V
-        for _ in range(1, len(p)):
+        for _ in range(1, len(p)*R.size):
             term = [[R.neg(x) for x in row] for row in matmul(R,B,term,od[-1])]
+            if not any(any(row) for row in term):
+                break
             P = mv_sum(R,P,term)
         S = mv_sum(R,Z,[[R.neg(x) for x in row]
                         for row in matmul(R,U,P,od[-1])])
@@ -127,7 +129,7 @@ def observed_histogram(R, p, a, d, ideal):
     return counts
 
 
-def predicted_histogram(R, p, a, d, ideals):
+def predicted_histogram(R, p, a, d, ideals, cyclic):
     """Separate exact process: condition on residual row modules, never use pivots."""
     cols = offsets(d)
     width = cols[-1]
@@ -145,12 +147,15 @@ def predicted_histogram(R, p, a, d, ideals):
 
     outputs = defaultdict(Q)
 
+    def record(W, T, mass):
+        choices = [A for n,A in zip(a,T) for _ in range(n)]
+        pr = mass / prod(len(A) for A in choices)
+        for rows in product(*choices):
+            outputs[W, rows] += pr
+
     def visit(i, W, T, mass):
         if i == len(p):
-            choices = [A for n,A in zip(a,T) for _ in range(n)]
-            pr = mass / prod(len(A) for A in choices)
-            for rows in product(*choices):
-                outputs[W, rows] += pr
+            record(W,T,mass)
             return
         S = receiving(i, W)
         h = Counter(R.span(rows,width) for rows in product(S, repeat=p[i]))
@@ -159,10 +164,37 @@ def predicted_histogram(R, p, a, d, ideals):
             assert pr == Q(len(V),len(S))**p[i]*qproduct(R.q,p[i],R.b(V))
             visit(i+1,W+(V,),T+(S,),mass*pr)
 
-    visit(0,(),(),Q(1))
-    maximal = ()
-    for i in range(len(p)):
-        maximal += (receiving(i,maximal),)
+    maximal = (zero,)*len(p)
+    while True:
+        step = tuple(receiving(i,maximal) for i in range(len(p)))
+        if step == maximal:
+            break
+        assert all(A<=B for A,B in zip(maximal,step))
+        maximal = step
+
+    def submodules(S):
+        found, stack = {zero}, [zero]
+        while stack:
+            W = stack.pop()
+            for r in S-W:
+                Z = R.span(set(W)|{r},width)
+                if Z not in found:
+                    found.add(Z)
+                    stack.append(Z)
+        return found
+
+    if not cyclic:
+        visit(0,(),(),Q(1))
+    else:
+        # Joint mass of compatible modules, not an iteration of conditional laws.
+        for W in product(*(submodules(S) for S in maximal)):
+            T = tuple(receiving(i,W) for i in range(len(p)))
+            if all(A <= B for A,B in zip(W,T)):
+                mass = prod(Q(len(A),len(B))**r * qproduct(R.q,r,R.b(A))
+                            for A,B,r in zip(W,T,p))
+                if mass:
+                    record(W,T,mass)
+    assert sum(outputs.values()) == 1
     flags = sum(v for (W,_),v in outputs.items() if W == maximal)
     gens = [R.b(S) for S in maximal]
     assert flags == prod(qproduct(R.q,n,g) for n,g in zip(p,gens))
@@ -175,7 +207,7 @@ def predicted_histogram(R, p, a, d, ideals):
     tv = sum(abs(prob-observed[key]) for key,prob in uniform.items())/2
     bound = sum((Q(R.q)**(-n)*(R.q**g-1)/(R.q-1) for n,g in zip(p,gens)),Q(0))
     assert tv <= 1-flags <= min(1,bound)
-    direct = [receiving(i, [zero]*i) for i in range(len(p))]
+    direct = [receiving(i, [zero]*len(p)) for i in range(len(p))]
     assert (tv==0) == all(not u or D==S for u,D,S in zip(a,direct,maximal))
     origin = ((0,)*width,)*sum(a)
     assert (observed[origin] == uniform[origin]) == (tv==0)
@@ -231,17 +263,21 @@ def cases():
         (z4,triangle,{(1,0):z4.m,(2,1):z4.el,(2,0):z4.m}),
         (squarezero,((0,1,1),(0,0,1),(1,1,0)),
          {(1,0):(0,2),(2,1):squarezero.el,(2,0):(0,4)}),
+        (z4,((1,1),(1,1),(1,1)),{(1,0):z4.el,(0,1):z4.m}),
+        (cubic,((1,1),(1,0),(1,1)),{(1,0):cubic.m,(0,1):cubic.m}),
     ]
     n, c = 0, 0
     for R,(p,a,d),ideals in specs:
         actual = observed_histogram(R,p,a,d,ideals)
         total = sum(actual.values())
-        formula = predicted_histogram(R,p,a,d,ideals)
+        formula = predicted_histogram(R,p,a,d,ideals,any(j>=i for i,j in ideals))
         assert {key:Q(n,total) for key,n in actual.items()} == formula
         n += total
         c += len(actual)
         if (R,p,a,d)==(f2,*fork):
             assert Q(sum(v for (_,rows),v in actual.items() if rows==((0,),(0,))),total)==Q(5,8)
+        if R is cubic and (0,1) in ideals:
+            assert Q(sum(v for (_,rows),v in actual.items() if rows[0][0]==0),total)==Q(3,4)
         if (R,p,a,d)==(cubic,*chain):
             assert Q(sum(v for (_,rows),v in actual.items() if rows==((0,),)),total)==Q(5,8)
     count = scalar_generation_tests((f2,z4,z8,squarezero,cubic))
