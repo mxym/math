@@ -1,0 +1,14 @@
+These are finite checks, not evidence of a finite onset or an exhaustive search
+over all non-overlapping codes. Run Python 3 without the -O flag.
+
+python3 -B check_derivative_order.py
+Rational panels / strict slope tests / mixed Hessian checks / transfers: 192 / 6264 / 114168 / 192
+
+python3 -B check_integer_formula.py
+Linear-alphabet panels / near-centre quadratic competitors / strict second differences / nonzero second layers: 72 / 624 / 3120 / 27
+
+The first computes exact formal reciprocal coefficients by rational convolution,
+then checks the slope ordering, mixed Hessians and finite real transfers.
+The second compares integer recurrence and independent binomial expansion
+for feasible two-layer candidates, tests concavity, and compares first-size
+competitors in a prescribed near-central interval.
