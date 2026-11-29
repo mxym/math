@@ -1,0 +1,20 @@
+Python 3, standard library only. Run each command below without -O so its assertions are active.
+
+$ python3 -B check_exhaustive_binary_conflicts.py
+Complete weighted conflict-graph optimizations / above-threshold / balanced pair equations: 26 / 12 / 556
+
+$ python3 -B check_gap_antichains.py
+Exhaustive antichains versus rational recurrence: 80
+Exact finite threshold panels (all gap cuts): 3740
+Balanced activation formulas / fine-grid right-window panels: 600 / 14
+
+$ python3 -B check_sparse_bias_markers.py
+Brute weighted prefixes / finite weighted sandwich panels: 26496 / 18
+Sparse tuning branch panels / partial-prefix probabilities: [32, 24] / 902
+
+$ python3 -B check_gap_profile_grid.py
+Exact directed literal and gap conflict comparisons: 21845
+Outward integer blow-ups / common-representative reverse samples: 72 / 72
+Exact simplex-grid loss panels / retained unordered cells: 50 / 2147
+
+The first checker compares the unrestricted weighted optimum on small explicit conflict graphs with the antichain upper bound and balanced lower bound. The second enumerates small gap antichains independently, then uses rational arithmetic for the discrete recurrence, threshold samples and activation curve. The third enumerates weighted marker-code cases, independently checks the avoidance sandwich, and confirms both tuning branches by exact rational arithmetic. The fourth checks the literal gap conflict criterion, integer blow-ups, common-representative reverse samples, and exact simplex-cell volume losses. These checks are not substitutes for the infinite-length proofs.
