@@ -1,0 +1,10 @@
+All finite replays use Python 3 standard library and exact arithmetic.
+
+$ python3 check_tagged_views.py
+tagged views / repeated-label panels / commuting swaps / identical-label swaps / recovered edges: 1208 479 14232 1574 6735
+ordered trace lists / exact polynomial collisions: 38304 11940
+
+$ python3 check_tag_norms.py
+quadratic tags / relative degree-four norm tags / invariant digraphs / cyclic / directed acyclic: 1024 1024 4096 3807 288
+
+The first checks the genuine normalized tagged projection on every dependence graph on three letters, then performs arbitrary permitted swaps within views and reconstructs every labelled trace and its noncommuting comparison directions. It separately enumerates exact full trace-law collisions. The second independently computes the valuation tags from explicit norm polynomials in two kinds of number fields and checks the orbit-quotient implication across the invariant digraph panels. These tests concern the underlying mechanisms, not an implementation of general dense number-field factorization.
