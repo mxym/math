@@ -1,0 +1,13 @@
+Exact checker outputs (Python 3, standard library only)
+
+python3 check_iid_distance_laws.py
+Exact full-law panels / ordered iid tuples: 6 255848
+First total variations: 1/18, 6/625, None, None, 6/625, 4/2187
+False-twin iid/injective tuples: 1151436
+False-twin first iid / deck total variation: 3840/371293, 32/1287
+
+python3 check_parity_thresholds.py
+Incidence systems / finite thresholds / first-syndrome TV checks: 105 41 64
+Sharp width-path / one-bias circulant panels: 28 4
+Exact-cover/permanent panels / yes instances / counted covers: 48 20 37
+Parsimonious maximum-degree-three matching lifts: ((10, 10, 1), (14, 14, 3), (14, 14, 1))
