@@ -68,10 +68,10 @@ The last inequality follows by expanding the product and comparing with the harm
 
 Without a known retained contribution, the omission in (1) can be arbitrarily large. If $N=pq$ with distinct $q>p>T$, then $Q=1$ and at $B=p$ the estimate (1) is just $p$, whereas the true value is $p-1+p^k$. Thus a valid full-period truncation is not a valid relative prefix truncation.
 
-The general approximation problem for these powers also stays equivalent to classical factorization even at polynomial-in-bit-length error factors. More precisely, fix an integer $D\ge0$. An estimate $A'$ on arbitrary variable prefixes satisfying
+The general approximation problem for these powers also stays equivalent to classical factorization even at polynomial-in-bit-length error factors. More precisely, fix an integer $D\ge1$. An estimate $A'$ on arbitrary variable prefixes satisfying
 $$
 G_{N,k}(B)/L^D\le A'\le G_{N,k}(B)
 $$
-would suffice for the same deterministic polynomial-time Turing reduction. This is because small prime divisors up to $2L^D$ can be handled directly in polynomial bit time. After their exclusion, the least prime $p$ is greater than $2L^D$, and for $B\ge p$ the earlier gap proof gives $G_{N,k}(B)\ge B(1+p/2)$, using $(p^k-1)/(2p-1)\ge p/2$. For $B<p$ the sum is exactly $B$. The uniform threshold therefore still separates these two cases. The reverse reduction follows from the earlier factored-input approximation; this equivalence does not provide such an unfactored-input estimate.
+would suffice for the same deterministic polynomial-time Turing reduction. This is because small prime divisors up to $2L^D$ can be handled directly in polynomial bit time. After their exclusion, the least prime $p$ is greater than $2L^D$, and for $B\ge p$ the earlier gap proof gives $G_{N,k}(B)\ge B(1+p/2)$, using $(p^k-1)/(2p-1)\ge p/2$. For $B<p$ the sum is exactly $B$. The uniform threshold therefore still separates these two cases. The reverse reduction follows from the earlier factored-input approximation; this equivalence does not provide such an unfactored-input estimate. At $D=0$ the requested count is exact: the forward implication still holds, but the reverse implication does not follow from the approximation scheme.
 
 The integer bounds were separately checked in 27,424 finite tail cases, 94 certificate checks on long prefixes (including large known parts), and 124,749 first-nonunit quadratic gap checks. These tests are arithmetic checks only and are not used by the proofs.
