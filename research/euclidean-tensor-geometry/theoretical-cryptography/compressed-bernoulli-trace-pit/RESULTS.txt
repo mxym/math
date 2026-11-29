@@ -1,0 +1,12 @@
+Both Python 3 scripts were run as frozen, exiting 0.
+
+$ python3 -B check_compressed_suffix_gcd.py
+acyclic panels / primitive-prefix span tests / nontrivial gcds: 179 1074 99
+small span basis vectors / enumerated support terms: 3456 651
+PASS exact compressed basis and gcd comparisons
+
+$ python3 -B check_nonnegative_envelope.py
+signed path panels / bit schedules / canonical words / stochastic steps / trace zero: 16 15232 874 858 2
+PASS nonnegative signed perturbation and trace quotient controls
+
+The first checker compares exact finite-field word-vector span gcds with ordinary sparse gcds from independently enumerated path polynomials. The second uses rational stochastic transitions, checks the individual canonical-schedule mass and the exact probability normalization, and compares free-word and quotient zeros (including the same commutator in commuting and noncommuting alphabets). These are diagnostic small panels; no large-support expansion is used by the theorem's extraction algorithm.
