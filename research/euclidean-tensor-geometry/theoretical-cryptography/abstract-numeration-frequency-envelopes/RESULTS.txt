@@ -1,0 +1,16 @@
+Two independent finite exact checks (standard-library Python 3).
+
+python3 check_growth_and_rank_recurrences.py
+growth exact counts / leading phase extractions / invisible branching tests: 300 5 60
+explicit genealogy ranks / periodic endpoint ranks / integer recurrence checks: 363 160 151
+
+python3 check_tribonacci_frequency_tiers.py
+Tribonacci exact frequency tiers / pair eigenvectors / endpoint parity panels: 200 9 60
+Hausdorff and radius packing coefficients, ascending basis 1,beta,beta^2: (Fraction(20, 1), Fraction(12, 1), Fraction(-12, 1)) (Fraction(-4, 1), Fraction(4, 1), Fraction(4, 1))
+
+The first check tests dominant extractions, including periodic growth and
+polynomial-prefactor graphs, and independent Fibonacci and Tribonacci
+rank calculations. The second obtains legal factor frequencies from a
+direct variable-length substitution count in the exact Tribonacci field,
+independently of Arnoux–Rauzy recurrence of the frequency tiers. These
+examples do not replace the proofs or run the full general construction.
