@@ -57,7 +57,7 @@ $$
 R_N(t)=
 \frac{\mathbf E\,e^{t(Y_N-S/2)}}{\mathbf E\,e^{-t(Y_N-S/2)}}.
 $$
-For arbitrary binary rational $t$ and $0<\varepsilon\le1$, a multiplicative $(1+\varepsilon)$ estimate for $R_N(t)$ is computable in deterministic time polynomial in $L$, the bit lengths of $t,\varepsilon$, and $1/\varepsilon$. There is no bound on the **numerical** magnitude of $t$ in the running time. The conclusion is for this ratio, not for either transform separately.
+For arbitrary binary rational $t$ and $0<\varepsilon\le1$, a multiplicative $(1+\varepsilon)$ estimate for $R_N(t)$ is computable in deterministic time polynomial in $L$, the bit lengths of $t$ and $\varepsilon$, and the **numerical** value of $1/\varepsilon$. There is no bound on the **numerical** magnitude of $t$ in the running time. The conclusion is for this ratio, not for either transform separately.
 
 For $t\ge0$, put $r=p^{-t}$ and $S_a(r)=1+r+\cdots+r^a$. In each prime-power coordinate the uniform geometric sum about its midpoint is even in $t$. The extra mass at exponent zero adds unequal terms to the two transforms. Dividing the numerator and denominator by the common dominant exponential and collecting the terms gives
 $$
