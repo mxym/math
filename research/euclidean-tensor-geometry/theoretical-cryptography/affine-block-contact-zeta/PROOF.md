@@ -1,0 +1,147 @@
+# Joint affine contact zeta functions at every prime
+
+## 1. Statement
+
+Let \(K\) be a non-archimedean local field with valuation ring \(O\), uniformizer \(\pi\), normalized valuation \(v(\pi)=1\), and residue field of size \(q\). Give \(O^n\) Haar measure one. Let
+\[
+        L_i(x)=B_i x+b_i,\qquad 1\le i\le m,
+\]
+be non-identically-zero affine vector-valued maps with coefficients in \(O\). A block can have one or several coordinates. Put \(h_i(x)=\min_j v(L_{i,j}(x))\) and discard the measure-zero set where any block vanishes. The joint local series is
+\[
+               G(\mathbf Z)=\int_{O^n}\prod_i Z_i^{h_i(x)}\,dx .            \tag{1}
+\]
+It is a generating function of exact finite contact probabilities, with **one independent variable per block**. Constant nonzero blocks are allowed.
+
+For \(A\subseteq [m]\), let \(H_A=\{x\in K^n:L_i(x)=0\ (i\in A)\}\), and let \(U_A\) be the sum of the row spaces of the \(B_i\) in \(A\). Write \(r(A)=\dim_K U_A\). A nonempty set \(A\) is an **active flat** if \(H_A\cap O^n\ne\varnothing\) and \(A\) contains every label whose block vanishes identically on \(H_A\). It is **connected** if no nontrivial partition \(A=A_1\sqcup A_2\) has \(U_A=U_{A_1}\oplus U_{A_2}\). Each label in an active flat has nonzero row space, since a constant block in it would be zero. Write \(\mathcal D\) for the connected active flats, \(Z_A=\prod_{i\in A}Z_i\), and
+\[
+                       D_q(\mathbf Z)=
+               \prod_{A\in\mathcal D}(1-q^{-r(A)}Z_A).                   \tag{2}
+\]
+
+**Theorem A.** For every \(O\), including at primes of bad reduction, the reduced denominator of (1), normalized to have constant term one, is exactly (2). In particular, each listed multivariate polar component is simple. The domain of absolute convergence at positive real \(\mathbf z\) is exactly \(q^{-r(A)}z_A<1\) for all \(A\in\mathcal D\).
+
+To describe coincident positive boundary factors, call a subfamily \(\mathcal N\subseteq\mathcal D\) compatible if its sets are laminar, meaning any two are disjoint or nested. In its inclusion forest require additionally that the union of any group of all immediate children is a flat and that their row spaces are in direct sum. The same condition applies to the maximal sets, as children of a formal root. Empty groups impose no condition. In this definition a flat of labels is required to be active; equivalently for a sibling union one asks for the closure condition and a common point of all maximal sets in \(O^n\). A one-member group automatically satisfies the condition.
+
+**Theorem B.** Let \(\mathbf z\) be positive with \(q^{-r(A)}z_A\le1\) for all \(A\in\mathcal D\). Along \(\mathbf Z=t\mathbf z\), \(t\uparrow1\), the pole order is exactly the largest cardinality of a compatible family consisting entirely of the tight flats \(q^{-r(A)}z_A=1\). Order zero means the series stays finite. In particular multiple tight factors need not produce their total number as the order.
+
+**Theorem C (effective form).** The same active-flat denominator works over every finite unramified extension. With a formal residue-size variable \(Q\), there is one numerator in \(\mathbb Z[Q^{-1},\mathbf Z]\) that works for all those extensions. In the explicit unramified mixed-characteristic input model \(O=\mathbb Z_p[T]/(f)\), with \(f\) monic of irreducible reduction and coefficients of all maps in the rational power basis, the exact numerator and factor list can be computed in deterministic polynomial bit time when the number of **blocks** \(m\) is fixed. No fixed bound on \(n\), on the lengths of the blocks, or on the written field degree is assumed. The method gives an explicit finite numerator bound, not an expansion of all possible contact values. It makes no assertion of polynomial time at varying \(m\).
+
+These are fully multivariate statements, not an assertion that all candidate poles persist after a univariate specialization, nor a statement about a Bernstein–Sato polynomial or monodromy.
+
+## 2. One uniform gap bound
+
+All statements until the bit accounting hold over an arbitrary such \(O\). Put all the rows of the \(B_i\) in one array, with their constant column appended. Include the ordinary \(n\) coordinate rows with zero constant, and also the homogenizing coordinate row with only its constant entry one. Choose a positive integer \(H\) upper-bounding the valuations of all nonzero square minors of this array. It also bounds the minors when the constant column is removed. In the eventual bit model we will choose a bound without enumerating minors. Set \(C=2H+1\).
+
+Two elementary facts will be used. First, if there is an \(x\in O^n\) with all the coordinates of every block in \(A\) divisible by \(\pi^a\), where \(a\ge C\), then \(H_A\cap O^n\ne\varnothing\). To see this, choose independent coefficient rows from \(A\), with a nonsingular minor in suitable coordinate columns. Every other coefficient row of \(A\) is their rational linear combination, with coefficients of valuation at least \(-H\) by Cramer. If the affine equations were inconsistent, some row's constant minus this combination of constants would be nonzero, with valuation at most \(H\) by the augmented minor formula. Yet at \(x\) its valuation is at least \(a-H>H\), impossible. The rank-zero case makes the same argument with a nonzero constant and the empty minor. If the equations are consistent, correct \(x\) in the chosen coordinate columns by applying the inverse of the minor to the independent residuals with a minus sign. The correction has entries of valuation at least \(a-H>0\) and so is integral. It solves the independent equations and hence all of \(A\).
+
+Second, the \(O\)-module generated by any given list of integral rows has a basis drawn from that very list. This holds also when its rank is less than the number of coordinates: choose a nonzero entry of minimum valuation as a pivot in the remaining panel, and eliminate all lower rows with integral row multipliers. The processed pivot rows form a basis of the preserved row module, and they differ from the selected original rows by triangular integral operations with diagonal ones. Thus the selected originals form a basis. In particular, for label subset \(A\) we may choose \(r(A)\) original rows that are an \(O\)-basis of the row module \(M_A\). Complete them to a \(K\)-basis by selecting some ordinary coordinate rows, giving a matrix \(T\) with \(0\le v(\det T)\le H\). Its inverse has entries of valuation at least \(-H\). Allow the empty set \(A\), with \(T=I\).
+
+Here is the essential separation. Suppose that a profile gives exact values \(h_j<a-C\) for outside labels \(j\notin A\), and the depths of all blocks in \(A\) are at least \(a\), where \(a\ge C\). If this profile is nonempty, choose \(z\in H_A\cap O^n\) by the first fact. Write \(y=T(x-z)=(y_A,y_{\mathrm{out}})\) with the first \(r(A)\) coordinates the selected rows of \(M_A\). The domain is the lattice \(TO^n\), which is contained in \(O^n\) and contains \(\pi^H O^n\). The high inequalities are exactly \(y_A\in\pi^a O^{r(A)}\): the chosen rows are required individually, and every row of \(A\) is an integral combination. Membership in the domain lattice now depends only on \(y_{\mathrm{out}}\) because \((y_A,0)\in TO^n\). In the outside affine expressions the contribution of \(y_A\) has valuation at least \(a-H>h_j\) in each coordinate. Thus the remaining outside exact observations also depend only on \(y_{\mathrm{out}}\). If an outside block is identically zero on \(H_A\), the outside low observation is impossible; hence positive mass requires \(A\) to be a flat.
+
+This proves an exact, not asymptotic, factorization of that region of (1):
+\[
+          \gamma\,Z_{\mathrm{out}}^{\,h_{\mathrm{out}}}\,
+                    q^{-a r(A)}Z_A^a\,F_A(\mathbf Z_A),                  \tag{3}
+\]
+where \(\gamma\ge0\) is independent of the high variables and their depths. Here and below \(Z_{\mathrm{out}}^{h_{\mathrm{out}}}\) means the corresponding product of individual powers. The constant \(\gamma\) is the mass of the allowed outside coordinate set including the fixed Jacobian of \(T\); it is rational because these conditions cut a finite union of cosets in a sufficiently fine quotient of a compact open lattice. If there are no admissible outside coordinates, \(\gamma=0\). The function \(F_A\) is the following intrinsic normalized centered function: its source is \(\operatorname{Hom}_O(M_A,O)\) with total mass one; each \(B_{i,j}\in M_A\) is evaluated by the source functional, and its block depth is their minimum. In (3), it appears by replacing \(y_A\) with \(\pi^a\) times coordinates on this source. Set \(F_\varnothing=1\). Neither \(F_A\) nor the high factor depends on which integral solution \(z\) or basis of \(M_A\) was chosen.
+
+We also use (3) in any \(F_S\) where \(S\) is an active flat and the outside labels refer only to \(S\setminus A\). In these centered states no affine inconsistency can arise. Use a basis of \(M_A\) drawn from its original rows and extend it to a \(K\)-basis of \(U_S\) by selecting more original rows from \(S\). Its entries relative to a chosen original-row basis of \(M_S\) are integral. Its determinant is a ratio of two nonzero original square minors on the same independent coordinate columns: those columns restrict to an isomorphism of the row space, so both bases have nonzero minors there. The valuation of the determinant is again at most \(H\), and the coefficient loss in the inverse is at most \(H\). Thus the very same \(C\) suffices. Any flat in that centered restriction corresponds to a global active affine flat contained in \(S\): translate by an integral point of \(H_S\); for an outside label vanishing on the larger common zero set of \(A\), it would also vanish on \(H_S\) and so already belong to \(S\). Nonempty centered flats retain an integral common point, namely the chosen point of \(H_S\).
+
+## 3. Recursion and the denominator upper bound
+
+Partition all finite profiles of (1) by the first empty one of the \(m+1\) consecutive integer slabs
+\[
+                       [jC,(j+1)C-1],\qquad 0\le j\le m .
+\]
+At least one is empty. At the first empty slab \(j\), the outside labels have exact depths \(h_i<jC\), and the high set \(A\) has all depths at least \(a=(j+1)C\). Earlier slabs are nonempty; this condition involves only the outside exact depths and is preserved by arbitrary choices of the high depths above \(a\). Thus each branch is either empty, wholly bounded (\(A=\varnothing\)), or precisely a region to which (3) applies. This is a finite disjoint partition, without requiring that the original reduction preserve any ranks. Its nonzero terms are nonnegative constants times monomials times \(F_A\) for active \(A\).
+
+A centered \(F_S\) has two simple operations. If \(S\) is connected, the valuation profile has every depth at least one exactly when the entire source functional belongs to \(\pi\operatorname{Hom}_O(M_S,O)\), since all supplied rows generate \(M_S\). Scaling gives
+\[
+             (1-q^{-r(S)}Z_S)F_S
+             = \text{the part of \(F_S\) with some depth zero}.          \tag{4}
+\]
+For the right side use the same first-empty-slab partition in \(S\); the high sets are proper since one outside depth is zero, and the preceding gap lemma applies.
+
+If \(S\) is disconnected, uniquely split it into its finest direct-sum components \(S_i\). Existence of the finest partition follows because the common refinement of any two direct-sum partitions is direct: within any part of the first partition, its row spaces split according to the second partition's direct spaces. Each component is a flat in the restriction, because a different component has nonzero row spaces in a disjoint summand. Thus the components are global active flats, and \(M_S=\bigoplus_i M_{S_i}\) as well, since it is the sum of the row modules with disjoint fraction-field spans. Normalized Haar measure factors on the duals, and
+\[
+                             F_S=\prod_i F_{S_i}.                        \tag{5}
+\]
+This introduces no factor indexed by the disconnected set \(S\) itself.
+
+Equations (3)–(5) give a finite expression for (1) by descending through proper label subsets after each centered step. At most \(m+1\) finite-slab/monomial steps occur along any coordinate. Every monomial contributed at such a step has exponent at most \((m+1)C\) per coordinate. Every rational term has a denominator consisting of distinct factors \(1-q^{-r(A)}Z_A\), \(A\in\mathcal D\): nesting passes to a proper subset, and split factors have disjoint label sets. The indexing families are compatible. Indeed a connected state adds its full set to the top of its terms, then branches to one high flat; the maximal nodes of the terms from that high flat are either that flat (connected) or all its direct-sum components. Their union is the high flat. At the outermost step their common integral point is guaranteed by the gap lemma. If a bounded region has no high flat its family is empty. Thus no duplicated factor arises. Coefficients of the terms are nonnegative, and all exponents are finite. In particular, on the region of strict positive inequalities in Theorem A the power series converges by these geometric-series formulas.
+
+The expression also yields a numerator bound after multiplication by \(D_q\): for every individual variable its degree is at most
+\[
+                             B_*=(m+1)^2 C+|\mathcal D| .                \tag{6}
+\]
+In fact nonnegative monomial contributions before multiplication have at most the first bound on each coordinate; multiplying by missing denominator factors adds at most one for each such factor. This bound does not assert a small number of branches or small enumeration when \(m\) varies.
+
+We record a useful closure property for the order calculation. Every subfamily of a compatible family is compatible. For this it suffices to delete one node, replacing it in its sibling group by its immediate children. More generally, suppose sibling sets have a flat union and direct row spans, and each is replaced by a subflat (possibly empty). The new union is flat and direct: use the common affine center of the old union. A label outside the old union could not lie in the span of the smaller row spaces, since the old union is closed. Within each old part the intersection with the span of all new parts is just the corresponding new part's span, by directness. Closedness of that replacement then excludes any new label. The nonempty common integral zero set cannot be lost by removing labels. This proves the needed subfamily property, even when a maximal node is deleted.
+
+## 4. Positive tubes, actual factors, and exact orders
+
+Fix a nonempty compatible family \(\mathcal N\) and let \(A_0\) be the union of its maximal sets, an active flat. Pick \(x_*\in H_{A_0}\cap O^n\) at which no outside block is zero. Such a choice always exists: in the affine subspace \(H_{A_0}\), every outside block's zero set is proper, and its integral part includes a nonempty relatively open ball obtained by translating and scaling tangent directions. A finite union of proper affine subspaces cannot cover such a ball over \(K\). Fix a small open ball in the tangent space to \(H_{A_0}\) on which the outside valuations at \(x_*\) are unchanged and the points remain integral.
+
+For each \(A\in\mathcal N\), write \(U_A\) as the direct sum of the row spaces of its immediate children and a chosen complement \(V_A\). The maximal \(U_A\)'s are direct, so these \(V_A\)'s together form a direct decomposition of \(U_{A_0}\). Choose primal coordinates dual to these summands, together with tangent coordinates dual to a complement of \(U_{A_0}\) in the full row space. Every label in \(A_0\) lies in a unique minimal \(A\in\mathcal N\) containing it. For such a label, some row has nonzero projection on \(V_A\): otherwise its entire row space would lie in the sum of the immediate children, so their closed union would contain the label. Also each node has at least one label of this kind, and \(\dim V_A>0\). If there were no remaining label with several children, the node would be disconnected; if one proper child exhausted the labels it would not be proper. Zero complementary dimension would violate closedness of the children's union. A leaf has nonzero row space.
+
+In the \(V_A\) dual coordinates pick a fixed compact open ball on which the projection of every such minimal label has a finite, constant block valuation. The relevant block maps are each nonzero, so the ball exists by avoiding a finite union of proper linear subspaces and then shrinking. For integers \(k_A\ge M\) (\(A\in\mathcal N\)), choose independently points in those balls multiplied by
+\[
+                    \pi^{s_A},\qquad
+                    s_A=\sum_{\substack{B\in\mathcal N\\B\supseteq A}} k_B .
+\]
+Add the tangent-ball variable and translate by \(x_*\). The constant \(M\) can be taken sufficiently large, uniformly: all changes of coordinates are fixed, all balls compact, and there are finitely many observed rows. At a minimal label of \(A\), its rows lie in \(U_A\) and hence ignore all complementary components outside the subtree rooted at \(A\). The chosen \(V_A\) block evaluation has valuation \(s_A\) plus a fixed finite offset; descendant coordinates have at least one additional factor \(\pi^M\) and do not change this valuation, including when the leading block has some zero coordinates. The high perturbations also preserve every outside valuation and make all added normal coordinates integral in the original \(x\) system. Thus the obtained region has the exact profile
+\[
+                        h^*+\sum_{A\in\mathcal N} k_A\mathbf 1_A           \tag{7}
+\]
+for a fixed offset vector \(h^*\). Its mass is
+\[
+                        c\,q^{-\sum_{A\in\mathcal N} r(A)k_A},
+                        \qquad c>0.                                     \tag{8}
+\]
+Indeed an invertible fixed affine change of coordinates contributes only a constant to measure, and scaling the coordinate balls gives \(q^{-\sum_A(\dim V_A)s_A}\). For each \(B\) the sum of the complementary dimensions over its descendants including itself is \(r(B)\). The profiles (7) are distinct for distinct vectors of the \(k_A\): use a remaining label in each node to read its cumulative scale, then subtract the ancestors' scales. Hence the regions are disjoint. This exact tube argument does not use good reduction or an assumption on the size of the residue field.
+
+In particular a single active connected flat gives a geometric lower bound. Whenever \(q^{-r(A)}z_A\ge1\), its tail from (7)–(8) already diverges at that positive point. Together with Section 3 this proves the exact positive convergence domain.
+
+For the order claim let \(\mathbf z\) satisfy the non-strict inequalities, and use \(\mathbf Z=t\mathbf z\), \(t<1\). In the expression of Section 3 each factor corresponding to a tight flat is \(1-t^{|A|}\), and every other factor is bounded away from zero as \(t\uparrow1\). The tight subfamily in each term is compatible by the preceding subfamily argument. Therefore the order is at most the maximum in Theorem B. For any compatible tight family, sum the disjoint regions (7)–(8). Each parameter \(k_A\) has its own geometric sum with ratio \(t^{|A|}\). All constant factors, including the offset evaluated at \(t\mathbf z\), are strictly positive and bounded away from zero as \(t\uparrow1\). This gives the matching lower growth \(\gg(1-t)^{-|\mathcal N|}\). Because (1) is rational, its growth along this line has that integer pole order. If nothing is tight all denominators stay nonzero.
+
+Finally every \(A\in\mathcal D\) can be individually exposed on the positive boundary. The basis-averaging argument is the block and local-field version of the scalar hyperplane argument in Davis–Yang, Lemmas 6.4–6.5; see `UPSTREAM.md`. Take all bases of the row space \(U_A\) drawn from the explicitly labelled row list of \(A\). For each label \(i\in A\), let \(w_i\) be the average number of its rows in such a basis, and set \(w_i=0\) outside \(A\). Then \(\sum_{i\in A}w_i=r(A)\), and for every nonempty proper \(S\subset A\),
+\[
+                          \sum_{i\in S}w_i<r(S).
+\]
+All bases have at most \(r(S)\) rows in \(S\). At least one has strictly fewer: first take a basis among the complement's rows and extend, using \(r(S)+r(A\setminus S)>r(A)\) by connectedness. For another active connected flat \(B\), if \(B\cap A\) is proper use this inequality (or nonzero \(r(B)\) when disjoint). If \(B\supsetneq A\), then \(r(B)>r(A)\): with both affine intersections nonempty, equality of ranks would give \(H_B=H_A\), contradicting closedness of \(A\). It follows that \(z_i=q^{w_i}\) makes exactly \(A\) tight. The one-flat tube now forces divergence there while all other factors remain nonzero. Hence cancellation of the entire factor for \(A\) is impossible. The binomials in (2) are irreducible and distinct in \(\mathbb Q[\mathbf Z]\) (each is linear in one of its participating variables with coprime constant and leading coefficient). This proves the exact reduced denominator and completes Theorems A and B.
+
+## 5. Uniform residue size and the fixed-block algorithm
+
+Here is an independent way to compute the individual coefficients that avoids traversing the slab partition. For a given lower bound profile \(h=(h_i)\), homogenize all the affine rows using an extra coordinate \(x_0\). Require each row in block \(i\) to be divisible by \(\pi^{h_i}\), and restrict to the chart \(x_0\) a unit. The homogeneous constraints alone define a lattice \(\Lambda\subseteq O^{n+1}\). Append the standard identity rows of depth zero. The dual lattice is generated by all supplied rows scaled by their inverse depth powers. If \(\delta\) is its index exponent over the standard dual, then \(\mu(\Lambda)=q^{-\delta}\). If the anchor form \(x_0\bmod\pi\) is zero on \(\Lambda/\pi\Lambda\), no affine solution exists at that precision. Otherwise exactly \(1-1/q\) of its mass lies in the unit chart. Dividing by the unit mass \(1-1/q\) of the homogeneous anchor gives affine lower-bound probability precisely \(q^{-\delta}\): multiplication by \(x_0^{-1}\) on the other coordinates preserves Haar measure for each fixed unit. Thus
+\[
+       \Pr(h_i(x)\ge h_i\ \text{all }i)\quad\text{is }0\text{ or }q^{-\delta}.
+                                                                         \tag{9}
+\]
+The chart criterion is an exact arithmetic rank test, not an assumption of an integral root.
+
+For clarity the needed compressed computation can be implemented directly. Keep the unscaled homogeneous coefficient array in exact field arithmetic. At each Gaussian step choose a nonzero residual entry minimizing its valuation minus the current row's depth. Its use to clear any lower scaled row has multiplier of nonnegative valuation. As in the ordinary row-basis argument, the chosen original scaled rows are a lattice basis: the residual pivots differ by triangular integral operations. Thus if the chosen unscaled square matrix is \(C_0\) with row depths \(t_j\), then \(\delta=\sum_j t_j-v(\det C_0)\). Express the unscaled anchor in those original unscaled rows. After adjusting valuations by the selected depths, its reduction on the dual coordinate basis is nonzero exactly when at least one coefficient has valuation zero after adjustment. All coefficient arithmetic is on unscaled ratios of minors; the exponents are compared as binary integers. Equivalently one may tighten the anchor from depth zero to one: the index exponent increases by one exactly when the anchor form is nonzero. This is the scalar-anchor specialization of the [compressed leading-residue algorithm](https://github.com/mxym/math/blob/125bc0d2cdb7fba90470f295bec6c050a26ee41d/research/euclidean-tensor-geometry/theoretical-cryptography/compressed-leading-residue-counts/PROOF.md); no residual arrangement counting is needed for (9).
+
+Both \(\delta\) and the anchor test are unchanged after any unramified extension. The scaled row basis remains a basis and residue-field rank is preserved. This also proves that activity of a flat is unchanged: by the gap correction of Section 2, its integral common zero set is nonempty exactly when the lower-bound event at common depth \(C\) on that flat is nonempty, with other depths zero. Conversely an integral common zero gives an open ball of sufficiently high approximations, hence positive mass. Over an unramified extension \(q\) in (9) is simply replaced by its residue cardinality \(Q\).
+
+Use finite differences in the depth of each whole block:
+\[
+              [\mathbf Z^h]G
+              =\sum_{J\subseteq[m]}(-1)^{|J|}
+                  \Pr\bigl(h_i(x)\ge h_i+\mathbf1_{i\in J}\ \forall i\bigr).
+                                                                         \tag{10}
+\]
+This applies to vector minimum valuations without marking individual coordinates. Thus every coefficient is a polynomial in \(Q^{-1}\) with integer coefficients, simultaneously for all unramified extensions. Multiply formally by \(D_Q\). Coefficients beyond the bound (6) vanish for every finite unramified extension by the previous proof. A polynomial in \(Q^{-1}\) with infinitely many such zeros is zero, so they vanish identically. This supplies the uniform numerator in Theorem C.
+
+In the bit model of that theorem, \(H\) itself can be chosen of polynomial **numeric** size. Indeed use the power basis modulo monic \(f\). Valuations of nonzero elements are minima of the rational coefficient valuations, since the residue power basis is independent. Clear a common rational denominator on the raw matrix; its binary length is bounded by the input size, and entries integral at \(p\) allow a denominator prime to \(p\). For any raw minor its determinant summands multiply at most \(n+1\) polynomials of degree less than \(\deg f\) and add at most \((n+1)!\) such products. Monic reduction by \(f\) uses at most \((n+1)\deg f\) degree steps, with coefficient growth at each step bounded by \(1+\deg f\,\max|f_j|\). Together with polynomial bit lengths of all cleared coefficients, these bounds give a polynomial bit height of all power-basis determinant coefficients. A nonzero valuation is at most that height in bits, uniformly over all minors. Choose \(H\) by this bound, without enumerating minors. Exact unscaled ratios of minors have polynomial coefficient bits as well, since inversion in the field is rational linear algebra on the multiplication matrix of dimension \(\deg f\); full pivoting does not change these size bounds. Computing valuations and residue reductions uses ordinary integer division and modular arithmetic. No power with a large input depth is expanded.
+
+When \(m\) is fixed, enumerate its label subsets to determine affine flats by exact rank of the augmented affine rows, test their activity by (9) at depth \(C\), and check connectedness by testing all their partitions. This yields (2). There are polynomially many \(\mathbf Z\)-exponents in the box (6), and the denominator product has a constant number of factors. To recover the numerator in that box, convolve denominator terms with the coefficients (10), which use \(2^m\) lower-bound computations. All exponents of \(Q^{-1}\) in these coefficients are polynomially bounded: the homogeneous lattice contains the common power of the full ambient lattice at maximum depth, so \(\delta\le(n+1)\max_i h_i\). A fixed-\(m\) polynomial-time computation therefore produces either the formal numerator or its exact value at the given \(q\), with output coefficient bits bounded polynomially. This proves Theorem C. The proof does not rely on polynomial-time enumeration of a quotient of size \(q^C\), nor on factoring any large integer or polynomial.
+
+## 6. Contrasts at bad reduction and boundary intersections
+
+For odd \(p\), take the three scalar affine observations
+\[
+                         x,\quad x+p y-1,\quad 2x+p y-1
+\]
+on \(\mathbb Z_p^2\). Their dense rank-two affine flat is the common point \((0,1/p)\), so it is inactive. All three singleton flats are active. Modulo \(p\) the three high loci have distinct residues in \(x\). The exact series is \(1-3/q+(1-q^{-1})\sum_i Z_i/(q-Z_i)\) over every unramified extension. This displays genuinely missing dense factors in the arithmetic setting, not cancellation after identifying variables.
+
+In contrast, the center of \(x,\ x+p^a y,\ y\) is integral and its connected full flat gives the factor \(1-q^{-2}Z_1Z_2Z_3\) even when \(a\ge1\) and two reduced rows agree. The singleton \(x\) is nested in that full flat; at the positive point \((q,\sqrt q,\sqrt q)\) they give order two. The independent observations \(x,x-p^a\) on one coordinate instead have two tight singleton factors at \((q,q)\), but no compatible pair since their affine zeros are distinct, so the order is one. Finally the overlapping two-coordinate blocks \((x,y)\) and \((y,z)\) have connected ranks \(2,2,3\) and denominator factors with precisely those exponents. These examples distinguish bad reduction, absence of an integral center, and coincident factors on a positive slice. Exact finite checks use full quotient rings and a separate determinant-volume computation.
