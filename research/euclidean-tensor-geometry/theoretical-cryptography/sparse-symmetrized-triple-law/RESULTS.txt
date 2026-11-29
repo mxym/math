@@ -1,0 +1,16 @@
+Finite exact checks (Python 3, standard library only).
+
+python3 check_sparse_identities.py
+exact sparse triple identities / derivative columns / zero-base slots / encoded type replays: 240 1260 660 240
+two-site exact stratified comparisons: 136
+
+python3 check_recognition_boundaries.py
+exact reconstruction / wide exponent cases / malformed tables / quadratic conjugate roots: 144 48 144 42
+cyclic lift residue pair cells / persistent dihedral lower bound: 39095 1/10
+three-site pair ambiguity: exact
+positive non-law with exact rational odd square / input cells: rejected 61
+
+python3 check_coherent_wasserstein.py
+flag fixtures / nested levels / exact near comparisons: 24 663 283554
+good registrations / nonzero residuals / full plans / strict mass merges: 1326 176 48 62
+labeled line metric inverse checks: 6561
