@@ -1,0 +1,12 @@
+Both frozen scripts were run exactly under Python 3 and exited 0.
+
+$ python3 -B check_homogeneous_contraction.py
+tensor module panels / compressed basis vectors / sparse classes / nontrivial gcds: 108 717 378 72
+PASS exact contraction-coordinate gcd
+
+$ python3 -B check_homogeneous_runs.py
+probability panels / canonical runs / primitive candidate checks / support terms: 72 156 342 4489
+correlated primitive controls / nonrepresentable controls: 3 2
+PASS exact highest tensor cuts and full run recognition
+
+The first compares vector-space-compressed gcds with expanded tensor contractions over a prime field. The second uses exact rational probability laws to check independent tensor cuts and complete sparse recovery of non-point-mass runs, including two invalid inputs. They are diagnostics rather than substitutes for the uniform proofs and bit bounds.
