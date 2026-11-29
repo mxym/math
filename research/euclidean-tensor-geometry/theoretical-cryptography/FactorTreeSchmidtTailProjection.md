@@ -1,0 +1,88 @@
+# Squared Schmidt-tail simulation on a supplied tree of cuts
+
+A deterministic restricted simulation theorem for ordinary, explicitly listed quantum circuits. Unlike a hard rank search, the algorithm uses a convex nuclear-norm projection before soft rank reduction. This yields a root-sum-square budget for the Schmidt tails of the *true states*, across both time and tree cuts. The statement includes a uniform finite-bit implementation without singular-value gaps.
+
+## Statement
+
+Fix a supplied tree of maximum degree three with the \(n\ge2\) physical qubits at its labeled leaves. Every tree edge \(e\) defines an unordered bipartition. Use an initial computational basis state (more generally, an explicit normalized rational complex tree tensor network can be supplied). Let \(U_1,\ldots,U_T\) be an ordinary circuit, with each stage a finite explicit Pauli sum exactly representing a unitary; coefficients are binary rationals in \(\mathbb Q(i,\sqrt2)\). This includes the usual fixed-locality gates at arbitrary locations. It does not assume one stage of arbitrary succinct global Clifford has small rank: such a circuit may be supplied as its local gates. Let \(u_t=U_t\cdots U_1u_0\) denote the true unit state. For supplied positive ranks \(r_e\) put
+\[
+ d_{t,e}^2=\sum_{j>r_e}\sigma_{e,j}(u_t)^2,\qquad
+ D^2=\sum_{t=1}^T\sum_e d_{t,e}^2 ,
+\]
+where \(\sigma_{e,j}\) are the Schmidt coefficients across \(e\) in decreasing order. No joint approximant, Schmidt bases, or projector is supplied.
+
+Given rational \(\zeta>0\) with \(D+\zeta\le1/2\), a deterministic algorithm returns a normalized state described by a rational tree tensor network and a scalar normalization, with trace distance at most \(D+\zeta\) from \(u_T\). Its bit time is polynomial in the explicit input, \(\max_e r_e\), and \(1/\zeta\). It computes any specified joint computational-basis marginal of the returned state exactly as a rational probability. Classical sampling of its entire computational readout uses random bits and can add any desired \(\epsilon\) of variation at polynomial cost in \(\log(1/\epsilon)\). For example \(D\le1/8\) and a chosen \(\zeta<1/24\) give deterministic P for promised \(2/3\)-versus-\(1/3\) decision when the supplied \(r_e\) are polynomial. There is no statement about relative errors of rare true events, or about all BQP circuits.
+
+## 1. An analytic update for one cut
+
+For the flattening at \(e\), let \(P_C\) be metric projection in Frobenius norm onto the convex nuclear-norm ball \(\|M\|_*\le C\), where \(C=\lceil\sqrt{r_e}\rceil\). Matricization is an isometry in the Euclidean tensor norm. The distance from \(u_t\) to this ball is at most \(d_{t,e}\): its top-\(r_e\) Schmidt truncation has Frobenius norm at most one, nuclear norm at most \(\sqrt{r_e}\), and discarded norm \(d_{t,e}\).
+
+For any closed convex ball or set \(K\) in a Hilbert space, let \(p=P_K(q)\) and \(w=P_K(u)\). From the variational inequality \(\operatorname{Re}\langle q-p,w-p\rangle\le0\),
+\[
+ \begin{split}
+ \|q-u\|^2
+ &\ge \|p-u\|^2+\|q-p\|^2
+        -2\|q-p\|\,\|w-u\|\\
+ &\ge \|p-u\|^2-\operatorname{dist}(u,K)^2 .
+ \end{split}                                                \tag{1}
+\]
+This is also the Hilbert-space estimate used in the companion [atomic-extent statement](FactorAtomicExtentTrajectoryProjection.md).
+
+Follow \(P_C\) by ordinary singular-value soft threshold \(S_\tau\) at positive \(\tau\). Both maps are nonexpansive in Frobenius norm. For \(P_C\), this is the metric-projection property. For \(S_\tau\), it is the proximal map of \(\tau\|\cdot\|_*\): by the singular-value trace inequality the proximal minimization can use the same singular vectors, and reduces to scalar soft thresholding. The same argument shows \(P_C\) is simplex projection of the nonnegative singular values onto their \(\ell_1\)-ball. Both maps fix zero. On a matrix of nuclear norm at most \(C\), soft thresholding moves it by at most \(\sqrt{C\tau}\), since \(\min(s,\tau)^2\le \tau s\), and has rank at most \(C/\tau\). Thus for a current error \(e_0\) relative to \(u_t\), the ideal combined update has error at most
+\[
+ \sqrt{e_0^2+d_{t,e}^2}+\sqrt{C\tau}.
+ \tag{2}
+\]
+This differs from accumulating the norm of each true-state soft-threshold error as a linear sum.
+
+The combined map changes only the singular values and never toggles a zero singular value to nonzero. It is implementable as an operator on either side of the chosen cut, diagonal in that side's Schmidt vectors. For any other tree edge, at least one side of the first cut lies wholly on one side of the other. Choose the supported implementation on that side: it cannot increase the rank of the other cut. In a finite tensor representation the elementary update below has the same rank guarantee on all other edges, directly from its bond dimensions.
+
+## 2. Rational orthogonal gauges with finite error
+
+Here are details to specify a uniform bit algorithm, including degenerate spectra. A tree tensor network is a finite list of small complex tensors, one at each vertex; virtual bonds are contracted along the tree, and a qubit index remains at each leaf. Maximum degree three makes all local flattenings polynomial size in the maximum bond dimension. When applying an explicit gate with \(K\) Pauli terms, each term applies a product of local unitaries to the leaf tensors. Sum the \(K\) networks using common term labels on direct-sum bonds, a block-diagonal tensor at each internal vertex, and the gate coefficient at one vertex. Hence the largest bond grows by at most \(K\), regardless of the qubits' positions. Exact algebraic gate coefficients can be replaced by dyadic complex coefficients of any requested error; the induced operator error is at most the sum of coefficient errors. The finite-bit tensor manipulations below use rational numbers.
+
+We use the following finite matrix operation. Given a rational complex \(m\)-by-\(k\) matrix \(A\) of known Frobenius norm bound \(U\ge1\), one can produce an exactly isometric rational \(Q\) with \(\min(m,k)\) columns and a rational \(R\), with
+\[
+ \|A-QR\|_F\le\delta,\qquad \|R\|_F\le\|A\|_F ,
+ \tag{3}
+\]
+in bit time polynomial in the matrix dimensions, input bit length, and \(\log(U/\delta)\). Perform Givens elimination, using rational unitaries approximating the exact two-row Givens rotations, and explicitly set each resulting small subdiagonal entry to zero. Exact rotations have entries obtained by a division by the norm of the selected pair. If that norm is already smaller than the per-elimination absolute tolerance, skip the rotation and set the tiny target entry to zero. Otherwise approximate the normalized components to sufficient accuracy. It is possible to approximate a two-dimensional special unitary by an **exact** rational special unitary with polynomial bit length: identify it with a unit quaternion, choose one of the two stereographic charts whose denominator \(1+|q_0|\) is at least one, approximate its three bounded real coordinates dyadically, and map back by the rational stereographic formula. This parametrization is uniformly Lipschitz on the bounded coordinate domain. The residual to zero at each pivot is at most the chosen per-elimination tolerance, and previous exact zeros are unchanged by the rotation. Products of the exact rotations preserve the Frobenius norm, and setting entries to zero only decreases it. Triangularization error is at most the sum of all zeroed residual norms. Taking the appropriate columns of the adjoint of the accumulated rotation yields \(Q\). This algorithm uses no division by a tiny unbounded denominator: skip the tiny case, and allocate polynomially many logarithmic precision bits otherwise.
+
+To center a tensor network at a selected edge, work inward from both sides, using (3) on each local tensor with rows indexed by its child bonds (and a qubit if present) and columns indexed by its parent bond. Absorb \(R\) toward the edge. Both resulting branch maps are isometries (composition of isometries), and all remaining interaction is a small center matrix \(M\) on the edge. Internal bond sizes do not increase. Centering approximates the old state to any requested absolute Euclidean tolerance in polynomial bit time. To see absolute error propagation, if all original tensor Frobenius norms and the square roots of all virtual dimensions are bounded by \(U_0\ge2\), every centripetal transfer norm is bounded by \(U_0^{v}\) where \(v\) is its subtree's vertex count, by (3) and successive norm multiplication. Replacement by isometries never exceeds this bound. Contracting a tree multiplies Frobenius bounds, so a local perturbation is magnified by at most \(U_0^{O(v_{\rm tot}^2)}\). Choose each of the \(O(v_{\rm tot})\) local errors sufficiently smaller than the global target by this factor. The required number of bits is polynomial in the tree size and \(\log U_0\), even for a noncanonical initial network with large binary coefficients. The rational operations have polynomial bit length throughout one centering: common denominators increase additively in logarithm through each exact rational rotation, and tree transfer factors multiply only from disjoint subtrees, not repeatedly squaring previously used factors. Fresh tensor rounding after each edge update, described next, prevents denominator growth across stages.
+
+## 3. A gap-independent center shrink with exact rank bound
+
+In the two isometric branch bases it suffices to approximate \(F(M)=S_\tau(P_C(M))\) for the small center. Transpose or adjoint the problem if necessary so the number \(l\) of columns is no larger than the number of rows. First find an exactly rational unitary \(Q\) such that with \(B=M Q\) the off-diagonal part of \(B^\dagger B\) has Frobenius norm at most \(\delta_g\). This uses Hermitian Jacobi rotations on \(M^\dagger M\), each replaced by a sufficiently accurate exactly rational special unitary as above. Choose a largest off-diagonal magnitude. An exact rotation diagonalizes the \(2\)-by-\(2\) Hermitian pivot; its parameters are elementary square roots and ratios, with spectral separation at least twice that entry's modulus. While the off-diagonal norm exceeds \(\delta_g\), this modulus is at least \(\delta_g/l\), so the required rational approximation precision is polynomial in logarithmic sizes. Choose the approximation so the new pivot off-diagonal entry is at most half its previous modulus (accuracy a small multiple of its modulus divided by an upper bound on \(\|M^\dagger M\|_F\) suffices). An exact unitary on two coordinates preserves the summed two squared magnitudes coupling them to each outside coordinate, so the off-diagonal square decreases by at least a constant multiple of the largest squared magnitude. It follows that \(O(l^2\log(2+\|M\|_F^2/\delta_g))\) rotations suffice up to fixed constants. Every rational rotation is represented at its own fresh requested bit precision.
+
+Let \(s_j^2=(B^\dagger B)_{jj}\). For the analysis, choose a polar decomposition \(B=W(B^\dagger B)^{1/2}\) with \(W\) extended to an isometry on all \(l\) columns, possible since the center is tall. The hypothetical matrix \(\widetilde B=W\operatorname{diag}(s_j)\) has exactly orthogonal scaled columns and satisfies
+\[
+ \|B-\widetilde B\|_F\le\sqrt{l\,\delta_g}.
+ \tag{4}
+\]
+For positive matrices \(G,H\) with \(\|G-H\|_{\rm op}\le\delta_g\), operator monotonicity of the positive square root gives \(\sqrt G\le\sqrt{H+\delta_g I}\le\sqrt H+\sqrt{\delta_g}I\), and the reverse bound interchanging \(G,H\). The scalar inequality in the middle uses the spectral theorem on \(H\). This gives (4). Neither \(W\) nor any eigenvectors of a narrow spectral cluster need be computed.
+
+Approximate the \(s_j\)'s by nonnegative dyadic \(s'_j\) to each error \(\varepsilon_s\). Project \(s'\) in Euclidean norm onto the positive \(\ell_1\)-ball of radius \(C\), then subtract \(\tau\) with positive part, obtaining scalars \(u_j\). These operations on dyadics are exact rational arithmetic (sort and use the common simplex threshold). They are nonexpansive. The result has at most \(C/\tau\) nonzero entries, exactly regardless of near-equalities. Choose dyadic \(\alpha_j\in[0,1]\) approximating the clipped ratio \(u_j/s_j\), using zero whenever \(u_j=0\). If \(u_j>0\), then \(s'_j>\tau\), so \(s_j>\tau/2\) by taking \(\varepsilon_s<\tau/2\). There is no division by a possibly zero singular value. The coefficient approximation and the clipping contribute at most the requested norm slack: \(u_j\le s'_j\), hence clipping loses at most \(\varepsilon_s\) per coordinate; dyadic errors multiply at most \(\|B\|_F\).
+
+Output the center
+\[
+ M'=(B\,\operatorname{diag}(\alpha_j))Q^\dagger .
+\]
+Explicitly contract only the indexed columns with \(u_j>0\) and the corresponding rows of \(Q^\dagger\). Its new bond dimension is at most \(C/\tau\). Both ideal maps are unitarily equivariant and nonexpansive, so (4) accounts for at most two times \(\sqrt{l\delta_g}\) of center error: once replacing \(B\) by \(\widetilde B\) under \(F\) and once applying the same diagonal attenuation to \(B\) instead of \(\widetilde B\). Scalar input approximation, clipping and attenuation rounding give the independent additional errors just bounded. This proves that for any requested absolute error, using polynomially many bits, one obtains a rational factorization of that rank and within that error of the exact map.
+
+The two factor matrices have Frobenius norms bounded respectively by \(\|M\|_F\) and \(\sqrt l\), and can be absorbed into the two endpoint tensors in the isometric branch representation. All other dimensions are unchanged. Branch isometries have Frobenius norms at most the square root of their bond size. Round all the resulting tensor entries dyadically to **fresh** accuracy, without increasing any dimension. A product-of-Frobenius-norms estimate and telescoping over vertices bounds this roundoff; with polynomial dimensions and a bounded center norm it requires only \(O(\mathrm{poly}(v_{\rm tot})\log(\mathrm{poly}(B)/\delta))\) bits, where \(B\) bounds all bond sizes of this operation. This resets the stored lengths rather than allowing repeated symbolic denominators to compound.
+
+## 4. Whole simulation and readout
+
+Let \(E\) be the number of tree edges and \(b=\zeta/[4T(1+E)]\) for \(T\ge1\). After each approximately applied gate, visit every edge once with \(\tau=b^2/C\). Take gate-implementation error at most \(b\) in state norm, and take the total centering, center approximation and dyadic tensor rounding error at each edge to be at most \(b\). Both can be enforced with the preceding arithmetic on states of norm at most two; declare failure if the norm exceeds two, which cannot occur under the theorem's error promise. At each cut, centering perturbation is charged only once because \(F\) is nonexpansive. Before rounding the ideal soft move is at most \(b\) by the choice of \(\tau\). The update against the unchanged exact \(u_t\) at each edge therefore satisfies
+\[
+ e_{\mathrm{new}}\le\sqrt{e_{\mathrm{old}}^2+d_{t,e}^2}+2b .
+\]
+A gate changes the error by at most \(b\), by unitary isometry and the bounded perturbation. Iterating the Euclidean two-component triangle inequality gives \(e_T\le D+Tb+2TEb\le D+\zeta\); the partial bounds also justify the norm condition used by the arithmetic. Initial \(T=0\) is immediate.
+
+Every edge after the pass has bond dimension \(O(C^2/b^2)=O(r_e/b^2)\); processing other edges does not raise it. Before a pass, the only expansion is the explicit polynomial number of gate terms. Each cut update is on a bounded-degree small tensor network, and all local operations have the stated bit bounds. Contract the final network with its conjugate and with the chosen leaf projectors to obtain the exact probability numerator; the squared norm gives the denominator. Normalization is performed only once. The pure-state trace distance from \(u_T\) to this normalized output is the distance from \(u_T\) to its output line, hence at most \(e_T\).
+
+The squared budget is genuinely different from a worst-case linear sum of true tails even at fixed rank one. Prepare a small rational rotation with sine \(\epsilon_n\) of order \(1/(100n)\), fan its bit out by CNOTs, then keep the state unchanged for \(n\) listed identity stages. On every nontrivial tree cut the completed state has tail \(\epsilon_n\) after its first Schmidt value. The total time and number of cuts are both \(O(n)\), so the square-sum bound is small and constant, whereas the linear sum for just those final stages has order \(n\). This does not imply classical hardness of the example.
+
+## Relation to prior work
+
+[Vidal](https://arxiv.org/abs/quant-ph/0301063) relates efficient classical simulation to exact low Schmidt ranks, and [Van den Nest et al.](https://arxiv.org/abs/quant-ph/0608060) study Schmidt-rank width and tree networks for measurement-based computation. [Bachmayr–Schneider](https://arxiv.org/abs/1501.07714) already give hierarchical soft thresholding, its nonexpansiveness, and compatible rank behavior. [Bachmayr, Jin, Sachsenmaier and Vismara](https://arxiv.org/abs/2608.06905) develop soft-thresholded time integration for high-dimensional Schrödinger problems. The result here adds a **nuclear-ball metric projection before that known soft threshold**, picks a uniform rank and bit budget for explicitly supplied finite quantum gates, and charges a squared sum of true Schmidt-tail norms across stages and cuts. No original credit for the underlying soft-threshold map or for exact bounded-rank simulation is asserted; unrestricted P versus BQP remains open.
