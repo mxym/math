@@ -1,0 +1,11 @@
+Both original Python 3 scripts were run with -B and exited 0.
+
+$ python3 -B check_partition_pinning.py
+Partitions / exact cuts / no-singleton classes: 1154 / 124892 / 220
+Full determinant witnesses / one-direction collapses / triple-block gap: 105 / 105 / 1
+
+$ python3 -B check_one_sided_gluing.py
+Decorated couplings / bounded-support extremes / power and max checks: 192 / 846 / 768
+Recorded marginal labels / exactly certified inconsistent-grid optima: 4614 / 756
+
+The first checks restricted partition ranks and all cuts through seven labels, explicit tree determinant specializations, and the rank loss from pairing triple fibers. The second independently forms corrected rational plans starting from more competitor atoms than source atoms, breaks the glued label distribution into exact marginal-preserving extreme vectors, and checks weighted powers and the maximum. Its inconsistent-grid panels certify the LP optimum by a pointwise lower bound, not a numerical solver. These are finite diagnostics of the mechanisms, not stand-ins for the proofs.
