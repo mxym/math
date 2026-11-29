@@ -1,0 +1,7 @@
+$ python3 check_fixtures.py
+Balanced ordinary roundtrips=2016; mixed-width roundtrips=243
+Synthetic fixture: N=87805962592121; factor gcds=[9365333, 9375637]; raw height=305; filtered height=144; wide slots=[]
+Synthetic fixture: N=607541997335721619; factor gcds=[525504923, 1156110953]; raw height=243; filtered height=94; wide slots=[0, 5, 10]
+
+$ python3 check_digit_walks.py
+Dense-carry digit walks: moderate=60; buffered large base=24; exact content products=24
