@@ -1,0 +1,33 @@
+Both Python 3 checkers were run exactly as frozen.
+
+$ python3 check_exact_fibers.py
+genus / residue tuples / shift-rank0 / shift-rank1 / allowed targets / lifts: 1 18 9 9 72 1920
+genus / residue tuples / shift-rank0 / shift-rank1 / allowed targets / lifts: 2 486 81 405 7776 8749056
+PASS exhaustive determinant-constrained fibers in two rings
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 0 1 0 4 16 8 40 20
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 0 1 1 4 16 8 40 8
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 0 2 0 18 144 72 1920 480
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 0 2 1 18 144 72 1920 288
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 0 3 0 90 1440 720 116736 14592
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 0 3 1 90 1440 720 116736 6144
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 1 1 0 90 1440 720 116736 14592
+comm / squares / mixed / resid / levels / feasible / lifts / neutral: 1 1 1 90 1440 720 116736 6144
+PASS characteristic distinction for square and mixed words
+
+$ python3 check_affine_stabilizers.py
+odd cycle (shift rank / parameters / feasible): 1 27 9
+paired-word panels Z/9 (summed shift ranks / parameters / feasible): 1 612 523
+rank-two translations W2(F4): 2 1024 64
+weighted Jordan (2,1) translation W2(F4): 1 64 16
+PASS odd, quartic and Jordan finite-difference witnesses
+F4 exact square sign n2 / n4 (rank, levels, feasible): (1, 16, 4) (2, 64, 4)
+odd mixed reflection / nonidentity residue level / anti-Jordan: (2, 243, 27) (1, 27, 9) (1, 9, 3)
+PASS odd reflection and dyadic square criteria independently
+noncyclic SL4(F4) translation quotient size: 4
+ideal dimension / mixed / characters / stabilizers / exact trace tests: 1 0 8 4 20
+ideal dimension / mixed / characters / stabilizers / exact trace tests: 1 1 8 4 20
+ideal dimension / mixed / characters / stabilizers / exact trace tests: 2 0 64 5 928
+ideal dimension / mixed / characters / stabilizers / exact trace tests: 2 1 64 5 928
+PASS noncyclic shift quotient and finite stabilizer-extension controls
+
+The first checker exhausts the 2-by-2 finite ring fibers in each specified word and each normalized scalar-word and determinant target. It shows the strict mixed/equal characteristic difference for the neutral square counts, without computing irreducible characters. The second constructs actual correction systems, separately computes tester spaces over F3 and F4, checks signed square reflections and noncyclic translations, and verifies directly all congruence character pairings on the indicated finite stabilizer derived subgroups. Neither finite replay replaces the proofs.
