@@ -1,0 +1,13 @@
+Both Python 3 scripts were run as frozen, exiting 0.
+
+$ python3 check_trace_block_views.py
+trace lists / repeated-annotation gaps / strict cuts / joins: 512 620 311 309
+two-view directed refinements / final sizes: 2 2 2 1 2
+PASS exact trace block boundaries and regrouping
+
+$ python3 check_trace_tangents.py
+tangent trace lists / blocks / independent columns / output rows: 320 1551 1801 15128
+real simple root-pair families / exact scaling identities: 7 28
+PASS grouped derivative and root perturbation controls
+
+The first uses a heap topological normal form independent of the run tests. The second uses dependent projections as a multiplicative trace key; it determines tangent ranks over the prime field of order 65521 and checks the signed real disjoint root intervals and coefficient scaling over the rationals. Both are finite controls, not substitutes for the analytic proof.
