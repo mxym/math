@@ -1,0 +1,16 @@
+$ python3 verify_cycle_transfer.py
+graph cycle transfer: 168 panels; 3758 power profiles; 574108 raw splits; 53074 feasible target coefficients
+verified 54 below-critical cancellations; 399 tight equal-coefficient profiles; 3083 first-digit checks
+K4 in characteristic three: all 6 compatible targets cancel
+
+$ python3 verify_matroid_support.py
+parallel/series exact recurrence: 63 matrices; 1057 base-polytope lattice points; 152 higher-depth vanishings; 36 prime-depth full supports
+excluded-minor checks: 148 odd-prime obstructions; 32 lifted or higher-depth cases; 1000 first-binary basis coefficients
+
+$ python3 verify_modular_hardness.py
+invertible permanent lift: 279 full matrices; 69 singular inputs; 68 zero modular permanents
+multilinear tight coefficient: 180 direct expansions with explicitly independent row blocks
+
+$ python3 verify_binary_depth.py
+binary group algebra transfer: 96 direct quartic coefficients; 144 deeper private-variable lifts
+binary parity reduction: 320 matching instances, 143 odd; 11 full unsimplified coefficient/grid replays
