@@ -1,0 +1,13 @@
+Both checkers use the Python 3 standard library, without -O.
+
+python3 -B check_transport_charts.py
+Atomic transport charts / extreme costs / common-plan zero checks: 240 / 1440 / 480
+
+python3 -B check_exact_repair.py
+Nonnegative product-trimming panels / discarded coordinates / sharp obstruction scales: 640 / 7040 / 40
+
+The first uses exact two-atom linear programs and multiple source geometries
+in each weak sign chamber. It checks the projected lower bound and the same
+zero-cost full plan across all zero vertices. The second independently tests
+nonnegative vertex trimming and the two-site mass-gap calculation for finite
+orders p. These are finite controls, not proofs of the uniform statements.
