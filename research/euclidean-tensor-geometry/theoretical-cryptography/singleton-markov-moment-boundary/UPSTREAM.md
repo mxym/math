@@ -1,0 +1,13 @@
+# Sources and comparison
+
+- **[C] Earlier coarse-count obstruction**, [Sharp moment blindness for binary coarse Markov occupation counts](https://github.com/mxym/math/tree/a1caa46fd4286c77f279b8ba1235b0b7b2fdd0e8/research/euclidean-tensor-geometry/theoretical-cryptography/coarse-markov-moment-blindness), §§2–4. That proof lifts a five-state split emission to ten strictly positive states and does not claim minimality. The present four-state nilpotent interpolation, minimality, classification by binary multiplicities and the singleton moment theorem are separate additions.
+- **David A. Levin and Yuval Peres, with Elizabeth L. Wilmer**, *Markov Chains and Mixing Times*, [authors' second edition](https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf), §1.3 (periodicity), Theorem 4.9 (exponential convergence for irreducible aperiodic finite chains), and the standard cyclic-class decomposition. No convergence theorem or renewal identity is claimed as new. The inverse use here is the triangular principal part at the return pole, uniform over the entire initial-law observation space despite an unbounded chain-dependent cutoff.
+- **Aihua Xia and Mei Zhang**, *On approximation of Markov binomial distributions*, Bernoulli 15 (2009), 1335–1350, [preprint](https://arxiv.org/pdf/1001.2144), Eq. (1.1) and main approximation results, [DOI](https://doi.org/10.3150/09-BEJ194). A two-state underlying process is not a general aggregation into two labels, and approximation of the count law is not its finite-horizon moment fibre.
+- **Daniel Hsu, Sham M. Kakade and Tong Zhang**, *A spectral algorithm for learning hidden Markov models*, [arXiv:0811.4413](https://arxiv.org/pdf/0811.4413), §3 and Theorem 6. Their spectral inference uses ordered word observations. Neither the sharp singleton one-time moment order nor the rank-drop instances here are claims about ordered data.
+- The earlier [fully labelled initial-law result](https://github.com/mxym/math/tree/9c3a7a6888c32b5c7e06da0db8fb6aa7be3047dc/research/euclidean-tensor-geometry/theoretical-cryptography/periodic-markov-initial-law-fibres) uses second moments of the vector of all labelled counts. One selected scalar count, even for a singleton, has a genuinely different observation space; its larger eventual moment threshold and nonuniform horizon do not contradict the fully labelled result.
+
+The comparison search concerned exact binomial occupation counts,
+renewal return generating functions, singleton observations and
+hidden-state moment identifiability. It did not identify the sharp
+four-state boundary, exact cyclic order and nonuniform threshold
+combination. This is not an exhaustive priority claim.
