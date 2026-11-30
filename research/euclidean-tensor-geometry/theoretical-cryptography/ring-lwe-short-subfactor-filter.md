@@ -51,6 +51,8 @@ Let \(B=\lceil q^{1-1/h}\rceil\). The cube \(\{0,\ldots,B\}^h\) has more than \(
 
 Whenever the right-hand side is below \(q\), this \(g\) cannot be a nonzero vector of \(q\mathbb Z^h\), so \(c\ne0\) and (3) is valid. The lattice basis is computable by integer Hermite normal form from \(qI_h\) and the column \((1,\eta,\ldots,\eta^{h-1})^T\). The [Micciancio--Voulgaris exact-SVP algorithm](https://cseweb.ucsd.edu/~daniele/papers/Voronoi.pdf) takes \(2^{O(h)}\operatorname{poly}(h,\log q)\) time and space. Thus (4) is *algorithmic* when \(h=O(\log N)\), although it does not solve the resulting Ring-LWE instance.
 
+The required \(\eta\) can be found by scanning field elements and checking \(\eta^h=-1\). This takes at most \(q\operatorname{poly}(\log q,h)\) time, which is polynomial in \(N\) under the stated polynomial-modulus regime; a random search is faster on average. No unproved deterministic primitive-root algorithm is needed for the complexity claim.
+
 The arithmetic uncertainty bound in the companion note gives the reverse inequality \(\|g\|_2\ge q^{1-1/h}\) for every usable filter of this form. Thus (4) is within a factor \(\sqrt h(1+q^{-(1-1/h)})\) of the best possible coefficient norm for this support size. The reduction does not obtain a hidden extra noise saving from the quotient structure.
 
 There is also an LLL-only version: for \(\delta=3/4\), its first basis vector obeys
@@ -84,6 +86,22 @@ r=N/h=\Theta\!\left(\frac{N\log\log N}{\log N}\right), \tag{8}
 \]
 
 and each output coefficient's first additive character has real bias at least \(1-2\pi^2\sigma^2\|g\|_2^2/q^2=1-O(1/(\log N\log\log N))\), by \(\cos x\ge1-x^2/2\). The coefficient error remains nontrivial: its absolute width can approach \(q/\sqrt{\log N\log\log N}\). This construction therefore gives an explicit efficiently computable signal at the same *order* of CRT support where the earlier entropy counting argument said information must reappear. It does **not** give an efficient search over the \(q^r\) possible projected secrets.
+
+The output error also has an **enumerable typical alphabet**, despite its large numerical width. For any fixed \(D>0\), take \(T=\lceil\sigma\sqrt{2(D+2)\log N}\rceil\) and form
+
+\[
+\mathcal E_g=\left\{\sum_{k<h}g_kz_k\bmod q:|z_k|\le T\right\}. \tag{9}
+\]
+
+The subgaussian tail puts one output coefficient in this set with probability at least \(1-2hN^{-(D+2)}\). It can be enumerated in \((2T+1)^h\operatorname{poly}(h,\log q)\) time, and (6) implies
+
+\[
+|\mathcal E_g|\le(2T+1)^h
+\le q^{\frac{A+1/2}{A+1}+o(1)}=\operatorname{poly}(N),
+\qquad |\mathcal E_g|/q\le q^{-\frac1{2(A+1)}+o(1)}. \tag{10}
+\]
+
+Thus every proposed projected secret can be checked against a sparse, explicitly known error alphabet in polynomial time. Finding the secret without enumerating \(q^r\) candidates remains the unresolved step; the large alphabet does not meet the constant-degree conditions of small-support algebraic elimination.
 
 ## 4. What this does and does not reduce
 
