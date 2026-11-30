@@ -33,7 +33,7 @@ WITNESSES = {
     (18,6): [[0,2],[-197,-63],[-72,-63],[4096,856],[269,-63],[-1100,856],[-2996,856],[0,-4096]]
 }
 
-def prefix(n, rank):
+def feature_kernel(n):
     M=matchings(n); A,B=M[:2]
     blocks=(0,1) if n==15 else (0,2,4)
     S={x for i in blocks for x in A[i]};T=set(range(n))-S
@@ -42,6 +42,11 @@ def prefix(n, rank):
     q=distribution([g for i,g in enumerate(A) if i not in blocks],[set(g)&T for g in D])
     P=[F(a,sum(p)) for a in p];Q=[F(a,sum(q)) for a in q]
     N=len(p); H=[[(-1)**((u&v).bit_count()&1) for v in range(N)] for u in range(N)]
+    return M,S,T,D,P,Q,H
+
+def prefix(n, rank):
+    M,S,T,D,P,Q,H=feature_kernel(n)
+    N=len(P)
     W=WITNESSES[(n,rank)];m=N-rank
     assert len(W)==N and all(len(row)==m for row in W)
     A0=[[sum(P[u]*W[u][i]*W[u][j] for u in range(N)) for j in range(m)] for i in range(m)]
@@ -53,6 +58,10 @@ def prefix(n, rank):
     er=sum(P[u]*Q[v]*D0[u][v]**2 for u in range(N) for v in range(N))
     keep=sum(P[u]*Q[v]*H0[u][v]**2 for u in range(N) for v in range(N))
     assert er+keep==1 and 0<er<1
+    return fixed_prefix(n,M,S,T,D,H0,D0,er)
+
+def fixed_prefix(n,M,S,T,D,H0,D0,er):
+    A,B=M[:2];N=len(H0)
     X=np.arange(1<<n); k=len(A); z=np.zeros(len(X),dtype=np.int64)
     sign=np.ones(len(X),dtype=np.int64)
     for g in A:
