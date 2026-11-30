@@ -34,6 +34,15 @@ Y=\sum_{\rho\in S}t_\rho b_{\rm sam}(\rho)
 
 is an ordinary scalar-LWE row of dimension \(N/2\): the public coordinates \(t_\rho a_{\rm sam}(\rho)\) are independent uniform field elements. Its error variance is \(q\) times the input coefficient variance; the error is a convolution of two scaled discrete Gaussians, not exactly a discrete Gaussian. Its first character has exact bias \(\psi_\sigma(c/q)\psi_\sigma(d/q)\). In the target-width regime \(\sigma^2=\omega(\log N)\), if also \(\sigma^2=o(q)\), its log bias is \(-\pi\sigma^2/q+o(\sigma^2/q)\), so the bias tends to 1. This is a constructive rank-halving **interface**. A polynomial-time algorithm for the resulting dimension-\(N/2\) LWE instance is still needed to turn it into Ring-LWE recovery.
 
+The complementary choice \(f_-=c-dX^{N/2}\) has the opposite half of the CRT roots as its frequency support. Fourier inversion shows that the two scalar observations are simply
+
+\[
+Y_+=c\,b_{{\rm sam},0}+d\,b_{{\rm sam},N/2},\qquad
+Y_-=c\,b_{{\rm sam},0}-d\,b_{{\rm sam},N/2}. \tag{3a}
+\]
+
+Their \(2\times2\) coefficient matrix has determinant \(-2cd\not\equiv0\pmod q\). Together, they are an invertible change of basis of the original two response coefficients. More specifically, \(\lambda Y_++\mu Y_-\) has error \(c(\lambda+\mu)e_0+d(\lambda-\mu)e_{N/2}\). If both \(\lambda\) and \(\mu\) are nonzero, the secret term has support on **all \(N\)** CRT slots because the two supports are disjoint. Setting \(\lambda=\pm\mu\) cancels one error term but retains all \(N\) secret slots; keeping only one view retains \(N/2\) slots and the \(q\)-fold error-variance increase. Hence combining these complementary scalar views alone does not close the polynomial-time recovery step.
+
 ## 2. Applying the bound to a joint error character
 
 Let the error polynomial \(e=\sum_{k<N}e_kX^k\) have independent coefficient discrete Gaussians with mass proportional to \(\exp(-\pi z^2/\sigma^2)\). Choose a set \(S\) of CRT roots and a nonzero frequency vector \(t=(t_\rho)_{\rho\in S}\), with \(r=|\operatorname{supp}t|\). Its joint character has bias
@@ -91,7 +100,7 @@ Equation (7) also says that every *individual* joint Fourier character on at mos
 
 ## 4. Exhaustive finite verification
 
-Run `python verify_ntt_arithmetic_uncertainty.py`. The script builds all indicated sparse CRT frequency vectors, converts them to centered integer coefficient lifts, checks (1) without floating point, and independently checks determinant divisibility and Hadamard's bound on representative vectors. It also checks the Gaussian character bound (7) for all 83,520 nonzero frequency vectors at \(N=4,q=17,\sigma=3\), and checks the exact rank-halving identity (3) at \((N,q,c,d)=(4,17,4,1)\) and \((8,97,9,4)\).
+Run `python verify_ntt_arithmetic_uncertainty.py`. The script builds all indicated sparse CRT frequency vectors, converts them to centered integer coefficient lifts, checks (1) without floating point, and independently checks determinant divisibility and Hadamard's bound on representative vectors. It also checks the Gaussian character bound (7) for all 83,520 nonzero frequency vectors at \(N=4,q=17,\sigma=3\), and checks the rank-halving identity (3) and complementary identity (3a) at \((N,q,c,d)=(4,17,4,1)\) and \((8,97,9,4)\).
 
 | \(N,q\) | NTT support \(r\) | vectors checked | least observed \(\|v\|_2^2\) | lower bound from (1) |
 |---|---:|---:|---:|---:|

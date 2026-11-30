@@ -111,8 +111,15 @@ def check_halving_interface(n: int, q: int, c: int, d: int) -> dict[str, object]
     inverse_n = pow(n, -1, q)
     frequencies = [inverse_n * (c + d * pow(root, -n // 2, q)) % q
                    for root in roots]
+    complementary = [inverse_n * (c - d * pow(root, -n // 2, q)) % q
+                     for root in roots]
     support = [j for j, value in enumerate(frequencies) if value]
+    other_support = [j for j, value in enumerate(complementary) if value]
     assert len(support) == n // 2
+    assert len(other_support) == n // 2
+    assert set(support).isdisjoint(other_support)
+    assert set(support) | set(other_support) == set(range(n))
+    assert (-2 * c * d) % q != 0
     a = [(3 * k + 1) % q for k in range(n)]
     s = [(5 * k + 2) % q for k in range(n)]
     e = [(-1) ** k * (k + 1) for k in range(n)]
@@ -128,8 +135,25 @@ def check_halving_interface(n: int, q: int, c: int, d: int) -> dict[str, object]
     right = (sum(frequencies[j] * evaluate(a, roots[j]) * evaluate(s, roots[j])
                  for j in support) + c * e[0] + d * e[n // 2]) % q
     assert left == right
+    assert left == (c * b[0] + d * b[n // 2]) % q
+    complementary_left = sum(complementary[j] * evaluate(b, roots[j])
+                             for j in other_support) % q
+    assert complementary_left == (c * b[0] - d * b[n // 2]) % q
+    for lam, mu in ((1, 0), (0, 1), (1, 1), (1, -1)):
+        combined_support = [j for j in range(n)
+                            if (lam * frequencies[j] + mu * complementary[j]) % q]
+        assert len(combined_support) == (n // 2 if lam == 0 or mu == 0 else n)
+        combined = (lam * left + mu * complementary_left) % q
+        coefficient_noise = c * (lam + mu) * e[0] + d * (lam - mu) * e[n // 2]
+        secret_term = (combined - coefficient_noise) % q
+        expected_term = sum((lam * frequencies[j] + mu * complementary[j])
+                            * evaluate(a, roots[j]) * evaluate(s, roots[j])
+                            for j in combined_support) % q
+        assert secret_term == expected_term
     return {"N": n, "q": q, "sum_of_squares": [c, d],
-            "frequency_support": len(support), "identity_verified": True}
+            "frequency_support": len(support),
+            "complementary_support": len(other_support),
+            "identity_verified": True}
 
 
 if __name__ == "__main__":
