@@ -80,6 +80,8 @@ s=a_0^{-1}(b_0-e_0)\pmod q. \tag{9}
 
 For any fixed polynomial number of later samples, choose \(D\) in (4) larger than its degree and the desired failure exponent. The Gaussian-tail failure and the table-construction cost remain polynomially controlled. Thus a polynomial-time search algorithm for the **specified** twisted short-secret distribution, with inverse-polynomial success probability, would give a polynomial-time search algorithm for the original split-prime coefficient-Gaussian Ring-LWE distribution. No such twisted-instance solver is supplied here; algebraic isomorphism with a standard negacyclic ring need not preserve this error law.
 
+The companion [scalar torus-LWE reduction](ring-lwe-sublinear-scalar-lwe-interface.md) extracts one coefficient per projected row and adds negligible-width public Gaussian smoothing. It gives a search-preserving interface to **ordinary scalar LWE** of the same reduced dimension, with a precisely stated continuous Gaussian error law.
+
 ## 4. Constant-sample uniqueness, without efficient search
 
 Let \(E=F_g([-T,T]^h)\subseteq\mathbb F_q\), so \(|E|=K\) and \(\delta=K/q\le q^{-1/[2(A+1)]+o(1)}\) by (6). Suppose \(m\) reduced rows are generated from a fixed true secret and their error coefficients lie in \(E\). A candidate \(t\in Q_\eta\) passes if every coefficient of every residual \(b'_i-a'_it\) belongs to \(E\). The true candidate passes.

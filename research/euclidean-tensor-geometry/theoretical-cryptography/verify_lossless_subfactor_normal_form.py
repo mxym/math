@@ -6,6 +6,7 @@ instances verify the algebra; the asymptotic injectivity proof is in the note.
 """
 
 from itertools import product as cartesian_product
+from math import exp, pi, sqrt
 from random import Random
 
 from sympy import Poly, invert, isprime, symbols
@@ -71,9 +72,21 @@ def search_reconstruction_check(trials=40):
             a_reduced = project(a_normal, eta, h, q)
             b_reduced = filter_coeffs(b_normal, g, q)
             e_reduced = filter_coeffs(e, g, q)
+            ring_product = product(a_reduced, reduced_secret, q, eta)
             expect_reduced = [(x + y) % q for x, y in zip(
-                product(a_reduced, reduced_secret, q, eta), e_reduced)]
+                ring_product, e_reduced)]
             assert b_reduced == expect_reduced
+            scalar_row = [a_reduced[0]] + [
+                eta * a_reduced[r - k] % q for k in range(1, r)]
+            assert sum(x * y for x, y in zip(
+                scalar_row, reduced_secret)) % q == ring_product[0]
+            mask = [rng.randrange(q) for _ in range(r)]
+            masked_secret = [(x + y) % q for x, y in zip(
+                reduced_secret, mask)]
+            masked_label = (b_reduced[0] + sum(x * y for x, y in zip(
+                scalar_row, mask))) % q
+            assert masked_label == (sum(x * y for x, y in zip(
+                scalar_row, masked_secret)) + e_reduced[0]) % q
         recovered_e0 = [0] * n
         for j, value in enumerate(reduced_secret):
             for k, digit in enumerate(table[value]):
@@ -84,6 +97,28 @@ def search_reconstruction_check(trials=40):
         assert recovered_s == s
     return {"N": n, "q": q, "h": h, "bound": bound,
             "alphabet_size": len(table), "reconstruction_trials": trials}
+
+
+def smoothing_density_check():
+    sigma, tau = 1.0, 0.5
+    variance = sigma * sigma + tau * tau
+    v_squared = sigma * sigma * tau * tau / variance
+    normalizer = sum(exp(-k * k / (2 * sigma * sigma))
+                     for k in range(-30, 31))
+    relative_bound = (4 * exp(-2 * pi * pi * v_squared)
+                      / (1 - exp(-2 * pi * pi * v_squared)))
+    maximum = 0.0
+    for j in range(2001):
+        y = (-5 + j / 200) * sqrt(variance)
+        mixture = sum(exp(-k * k / (2 * sigma * sigma))
+                      * exp(-(y - k) ** 2 / (2 * tau * tau))
+                      for k in range(-30, 31)) / (normalizer * tau)
+        reference = exp(-y * y / (2 * variance)) / sqrt(variance)
+        maximum = max(maximum, abs(mixture / reference - 1))
+    assert maximum < relative_bound
+    return {"sigma": sigma, "tau": tau,
+            "max_relative_deviation": round(maximum, 6),
+            "pointwise_bound": round(relative_bound, 6)}
 
 
 def main():
@@ -100,6 +135,7 @@ def main():
                "tuple_count": expected, "image_count": len(table),
                "criterion": criterion})
     print(search_reconstruction_check())
+    print(smoothing_density_check())
 
 
 if __name__ == "__main__":
