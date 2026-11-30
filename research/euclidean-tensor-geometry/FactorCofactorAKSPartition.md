@@ -183,6 +183,51 @@ infinitude statement for this stronger condition at a prescribed $r>2$ is
 asserted here; $r=2$ is the unconditional case because every prime divisor
 of a Carmichael number is odd.
 
+## A provable separating family
+
+There is also an infinite family on which one test separates, although it is
+not a hard factoring family.  Let $p<q$ be odd primes such that
+
+$$
+                         q\equiv1\pmod {p-1},
+$$
+
+and put $N=pq$.  Then
+
+$$
+                         D_{p-1,1}=p.                             \tag{13}
+$$
+
+To see the accepting side, work modulo $p$.  The polynomial
+$X^{p-1}-1$ splits into distinct linear factors.  At every root $\zeta$,
+the congruence $q\equiv1\pmod {p-1}$ gives
+
+$$
+                 (\zeta+1)^q=\zeta+1,\qquad \zeta^q=\zeta,
+$$
+
+including the zero value $\zeta+1=0$.  Thus the cofactor-$q$ residual
+vanishes modulo $p$.
+
+Modulo $q$, cofactor localization reduces acceptance to the exponent-$p$
+residual.  But
+
+$$
+ (X+1)^p-X^p-1=\sum_{k=1}^{p-1}\binom pkX^k.
+$$
+
+After reduction modulo $X^{p-1}-1$, its constant coefficient is exactly
+$\binom p{p-1}=p$, which is nonzero modulo $q$.  Hence the $q$ component
+fails and (13) follows from the exact selector theorem.
+
+For each fixed $p$, Dirichlet's theorem supplies infinitely many such $q$.
+One may also let $p$ grow and, for each $p$, choose such a $q>2^p$; then
+$r=p-1<\log_2N$, so enumerating all $r\le\log_2N$ and $a=1$ finds the
+splitter.  This last subclass deliberately has $p<\log_2N$, so trial
+division already factors it in polynomial bit complexity.  It proves that
+the cofactor-local selector can separate an infinite, unbounded family; it
+does not establish a new difficult factoring class.
+
 ## Scope and prior art
 
 The polynomial congruence (1), its efficient evaluation modulo $X^r-1$,
@@ -208,7 +253,7 @@ components.  A residual can be nonzero modulo every prime divisor, yielding
 $D_{r,a}=1$, or zero modulo all of them, yielding $D_{r,a}=N$.  Establishing
 a uniform cofactor-separation theorem is the remaining gap.
 
-The companion `verify_factor_cofactor_aks_partition.py` checks (4)--(12),
+The companion `verify_factor_cofactor_aks_partition.py` checks (4)--(13),
 including repeated-prime saturation, the examples (9)--(10), and the
 Korselt obstruction on fixed ranges.  It is finite verification of the
 identities and of instances of the proved obstruction, not evidence for
