@@ -233,6 +233,37 @@ $0$ and $v_2(q-1)\ge1$.  Again this is only an existence statement using the
 unknown factors.  Finding a small separating base is exactly the strong-
 witness selection problem.
 
+### The full prime-adic order signature
+
+The same elementary threshold identity is not special to $2$.  Let
+$\ell$ be any prime divisor of $N-1$, write
+$N-1=\ell^s u$ with $\ell\nmid u$, and keep $N$ odd, squarefree and
+Carmichael.  For a unit base define
+$\nu^{(\ell)}_{p,a}=v_\ell(\operatorname{ord}_p(a))$.  Then
+
+$$
+ G^{(\ell)}_{a,j}=\gcd(N,a^{\ell^j u}-1)
+ =\prod_{\substack{p\mid N\\\nu^{(\ell)}_{p,a}\le j}}p,
+ \qquad 0\le j\le s.                                    \tag{11}
+$$
+
+Thus the prime-adic chain splits exactly when the local $\ell$-adic order
+valuations are not all equal.  Refining by several $\ell$ and $a$ groups
+the prime factors by their full tested valuation signatures.  In particular,
+if bases $a\le A$ and primes $\ell\le L$ dividing $N-1$ give pairwise
+different signatures for the prime divisors, these gcd chains factor $N$.
+For $A,L\le(\log N)^c$ this is a deterministic polynomial-bit procedure:
+trial division finds the relevant $\ell$, each chain has at most
+$\log_2N$ levels, and all exponents have $O(\log N)$ bits.  A base sharing a
+factor with $N$ is handled first by its ordinary gcd.
+
+This is again an order identity and a sufficient-class theorem, not a
+uniform small-signature result.  It can nevertheless be strictly stronger
+than the $2$-adic chain at the same base.  For example,
+$561=3\cdot11\cdot17$ and $a=50$ have local $2$-adic order valuations
+$(1,1,1)$, so (10) is trivial, whereas the $5$-adic valuations are
+$(0,1,0)$ and $\gcd(561,50^{112}-1)=51$.
+
 ## What remains open
 
 The theorem does **not** prove that polynomial budgets $A,K$ always suffice.
@@ -257,7 +288,7 @@ $k\ge1$,
 
 $$
  a^{k(N-1)}\equiv1\pmod N,
- \qquad h_{a,k}=D_{a,k}=N.                               \tag{11}
+ \qquad h_{a,k}=D_{a,k}=N.                               \tag{12}
 $$
 
 Hence no fixed finite base bank, even with an unbounded multiplier budget,
@@ -275,7 +306,7 @@ nonzero $c_i$.  Choose a Carmichael number $N\equiv1\pmod M$ by Wright's
 theorem.  Since
 
 $$
- F_i(N)\equiv c_i\pmod N,                                \tag{12}
+ F_i(N)\equiv c_i\pmod N,                                \tag{13}
 $$
 
 a zero constant term gives $D_{F_i(N),k}=1$, while a nonzero constant term
@@ -293,7 +324,7 @@ Pomykała and Radziejewski explicitly organize related gcds as
 Fermat--Euclid compositeness witnesses and identify small-base exceptional
 characters as the selection obstruction in their stronger oracle setting
 [*Integer factoring and compositeness witnesses*](https://nutmic2019.imj-prg.fr/confpapers/FactoringWitnesses.pdf).
-The infinite obstruction (11) uses
+The infinite obstruction (12) uses
 [Wright's arithmetic-progression theorem](https://doi.org/10.1112/blms/bdt013),
 together with Korselt's classical criterion.  Equations (2), (3), and (6)
 are elementary order identities; no priority claim is made for them.  The
@@ -326,7 +357,7 @@ not covered: proving a comparable lower bound there would require a genuine
 algorithmic lower bound and is not inferred from the Carmichael construction.
 
 The companion `verify_factor_fermat_residual_partition.py` exhaustively checks
-(3)--(10), the refinement theorem, repeated-prime saturation and the
+(3)--(11), the refinement theorem, repeated-prime saturation and the
 semiprime specialization on fixed toy ranges.  The checker is evidence for
 the finite identities only; it is not evidence that the separation condition
 holds at all sizes.

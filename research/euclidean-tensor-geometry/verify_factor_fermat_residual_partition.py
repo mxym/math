@@ -32,13 +32,18 @@ def divisors(n):
     return [d for d in range(1, n + 1) if n % d == 0]
 
 
-def v2(n):
+def valuation(n, p):
     assert n > 0
+    assert p > 1
     out = 0
-    while n % 2 == 0:
-        n //= 2
+    while n % p == 0:
+        n //= p
         out += 1
     return out
+
+
+def v2(n):
+    return valuation(n, 2)
 
 
 def order_mod(a, p):
@@ -132,6 +137,8 @@ def main():
     strong_chain_checks = 0
     strong_chain_split_checks = 0
     strong_signature_checks = 0
+    prime_adic_chain_checks = 0
+    prime_adic_split_checks = 0
 
     # The local formula and whole-primary-component saturation.
     for n in range(2, 4001):
@@ -219,7 +226,8 @@ def main():
         units = [a for a in range(1, n) if gcd(a, n) == 1]
         signatures = {p: [] for p in ps}
         for a in units:
-            vals = {p: v2(order_mod(a % p, p)) for p in ps}
+            orders = {p: order_mod(a % p, p) for p in ps}
+            vals = {p: v2(orders[p]) for p in ps}
             for p in ps:
                 signatures[p].append(vals[p])
             has_nontrivial = False
@@ -235,11 +243,38 @@ def main():
             assert has_nontrivial == (len(set(vals.values())) > 1), (n, a, vals)
             strong_chain_split_checks += 1
 
+            # The same threshold formula for every odd prime-adic part of
+            # N-1; ell=2 was checked immediately above.
+            for ell, _ in factor(n - 1):
+                if ell == 2:
+                    continue
+                ss = valuation(n - 1, ell)
+                uu = (n - 1) // (ell ** ss)
+                ell_vals = {p: valuation(orders[p], ell) for p in ps}
+                ell_nontrivial = False
+                for j in range(ss + 1):
+                    got = gcd(n, pow(a, (ell ** j) * uu, n) - 1)
+                    want = 1
+                    for p in ps:
+                        if ell_vals[p] <= j:
+                            want *= p
+                    assert got == want, (n, a, ell, j, got, want, ell_vals)
+                    ell_nontrivial |= 1 < got < n
+                    prime_adic_chain_checks += 1
+                assert ell_nontrivial == (len(set(ell_vals.values())) > 1), (
+                    n, a, ell, ell_vals
+                )
+                prime_adic_split_checks += 1
+
         # Over all unit bases the valuation signatures of distinct local
         # prime factors are pairwise different (the finite CRT endpoint).
         sigs = [tuple(signatures[p]) for p in ps]
         assert len(sigs) == len(set(sigs)), (n, ps)
         strong_signature_checks += len(ps)
+
+    # The odd-prime-adic chain can split when the strong (2-adic) chain at
+    # the same base does not: 561=3*11*17, base 50, ell=5.
+    assert gcd(561, pow(50, 112, 561) - 1) == 51
 
     # A mutation witness showing why saturation cannot be dropped.
     n, a, k = 27, 2, 1
@@ -257,6 +292,9 @@ def main():
     print("2-adic strong-chain identities:", strong_chain_checks)
     print("2-adic split-criterion identities:", strong_chain_split_checks)
     print("all-unit 2-adic signature separations:", strong_signature_checks)
+    print("odd-prime-adic chain identities:", prime_adic_chain_checks)
+    print("odd-prime-adic split-criterion identities:", prime_adic_split_checks)
+    print("odd-prime-adic strict witness: N=561, a=50, ell=5, gcd=51")
     print("repeated-prime saturation witness: N=27, raw=3, saturated=27")
 
 
