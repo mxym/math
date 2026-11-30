@@ -142,7 +142,7 @@ For all sufficiently large split primes, \(2T<q\), so this difference is **nonze
 6\pi^2\sigma^2N(q^{1/3}+2)^2\le q^2\log N. \tag{6b}
 \]
 
-For split \(q=\Theta(N)\), (6b) allows \(\sigma^2\) up to a positive constant times \(N^{1/3}\log N\), including every fixed polylogarithmic noise width in the target regime. This is a **deterministic existence bound**, not a polynomial-time construction: the direct collision search has \(q^N\) possible residues. It identifies a fixed-rank-3 Ring-SIS search problem as a sufficient algorithmic target, with only an ordinary Euclidean norm requirement.
+For split \(q=\Theta(N)\), (6b) allows \(\sigma^2\) up to a positive constant times \(N^{1/3}\log N\), including every fixed polylogarithmic noise width in the target regime. In fact, at \(\sigma=\operatorname{polylog}(N)\), substituting (6a) into (4b) gives \(\mu(u)\ge\exp[-O(\sigma^2N^{-1/3})]-\operatorname{negl}(N)=1-o(1)\), so a successfully found relation would have nearly maximal one-coefficient distinguishing bias. This is a **deterministic existence bound**, not a polynomial-time construction: the direct collision search has \(q^N\) possible residues. It identifies a fixed-rank-3 Ring-SIS search problem as a sufficient algorithmic target, with only an ordinary Euclidean norm requirement.
 
 There is no information-theoretic noise obstruction in a broad oversampled regime. Set
 
