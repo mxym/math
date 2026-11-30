@@ -1,0 +1,36 @@
+# The actual seven-wire detector is not determined by all its two-body marginals
+
+This tests a different input/readout compression: transmit only the exact two-wire reduced density matrices of the final active light cone to a small reader, without carrying a full pure state through that join. We grant those reduced matrices **for free**. Even the exact noncommuting data for all 21 pairs cannot certify the requested bias on unrestricted physical completions of the supplied marginals. The witness is tied to the actual gate table and input of each frozen schedule.
+
+## A fixed local detector, with no chosen layout
+
+Use the [alternating Fourier frame](FactorAlternatingFourierFrame.md) at the cut just before the last two whole banks. Let the last readout triple be $(t,u,v)$ with $t$ the target. In the penultimate bank let the distinct triples of $u,v$ be $(u,a,b),(v,c,d)$. They give the [seven-wire cone](FactorTwoBankReadoutCone.md). At this cut the final reflected gate gives $Z_t(I+X_u+X_v-X_uX_v)/2$. Conjugating by the penultimate diagonal bank sends $X_u$ to $X_u\operatorname{CZ}_{ab}$ and likewise for $v$. Rotate just $u,v$ by local Hadamards, which preserves the notion of all two-body marginals up to local conjugation. The true detector then is diagonal, with entries
+$$O=\tfrac12 Z_t(I+A+B-AB),\qquad A=Z_u\operatorname{CZ}_{ab},\quad B=Z_v\operatorname{CZ}_{cd}.$$
+This is a signed $\pm1$ table. No final simulation answer is needed to build it. An independent exact modular matrix check constructs both local banks and the indicated two Hadamards to verify the entire table.
+
+Let $\rho$ be the reduced state on these seven wires for the **true prefix**, expressed in this local basis. Away from the measured cone all wires are traced out. Information granted to the compressed reader is the *full* two-qubit density on every detector pair, including noncommuting components, not merely the commuting Walsh moments of the diagonal detector. The mathematical failure test is two trace-one positive matrices with those exact same pair marginals whose detector expectation gap exceeds $1/10$: no common scalar estimate is certified to absolute error $1/20$ across both physical possibilities.
+
+## A gate- and input-dependent witness with exact linear constraints
+
+To plan a witness, compute an approximate $\widehat\rho$ from a single prefix (as an independent diagnostic, not an assumed cheap reader). Use a Cholesky factor $L$ of it and the span of $B_P=L^TP L$, with $P$ running over all real symmetric Pauli matrices of weight at most two, including identity. Project $L^T O L$ away from this span in Frobenius inner product and call the result $K$. The float Gram solve only proposes a direction: after scaling $K$ to numerical spectral radius $0.85$, form $L K L^T$ and round its entries to a symmetric integer matrix $M$ with scale $2^{40}$.
+
+No precision assumption on that optimizer enters the verified witness. With $D=128$, define the exact integer numerator
+$$J = D M-\sum_{P}\operatorname{Tr}(P M)P,\qquad \Delta=J/(D\,2^{40}).$$
+Here each Pauli is a signed permutation matrix in the real $X^aZ^b$ convention; the orthogonal projection removes **all** real symmetric coefficients of weight at most two. Skew Pauli labels have zero pairing with a symmetric real matrix. In code we additionally check directly by integer partial traces that **every** one of the 21 two-wire marginals of $J$ is zero. Thus $\rho-\Delta$ and $\rho+\Delta$ have the exact pair marginals of the actual prefix, and trace one. They are neither claimed to be reachable by the written prefix nor to match pair marginals involving spectator wires.
+
+The float compilation of $\widehat\rho$ also has an a posteriori enclosure relative to $\rho$. Start from the normalized input and alternate the stated exact sign updates with the eight-cell rank-one reflected updates. Their relative binary64 error bounds are $32u$ each, $u=2^{-53}$. The two final local Hadamards have relative bound covered by eight further units. If $r$ is the reflected gate count, let $g=\gamma_{32r+8}$ for $\gamma_k=ku/(1-ku)$. The normalized rectangular amplitude is within Euclidean/Frobenius distance $g$ of its exact value. A Gram product to trace out the other wires has operator error at most $g(2+g)+\gamma_{2^{n-7}+8}(1+g)^2$, including symmetrization; for the multiplication error use $\|\,|V||V|^T\,\|_F\le\|V\|_F^2$. All normalizers used on the rectangular unnormalized array are powers of two.
+
+For positivity, convert $\Delta$ exactly to binary64 (integer numerator checked below $2^{53}$; dyadic denominator). Propose a Cholesky factor $C$ of each shifted approximation $W=\widehat\rho\pm\Delta-2^{-18}I$. No LAPACK correctness assumption is needed: use the computed maximum entry residual of $W-CC^T$, plus a conservative rounding envelope $10(D+1)\gamma_{2D+8}$ per entry. This covers forming both signs of $W$, each length-$D$ inner product and its subtraction because entries of $\widehat\rho$, $\Delta$ and $C$ are checked to have magnitudes at most one. Multiply the entry bound by $D$ to bound the operator norm; include a negligible absolute underflow allowance and the separate bound on $\widehat\rho-\rho$. The exact matrices $\rho\pm\Delta$ are therefore positive whenever that total is below the proposed shift. Their expectation gap is then exactly $2|\operatorname{Tr}(O J)|/(D\,2^{40})$. It uses the known diagonal gate-table effect and exact integer $J$, not an unverified float difference of two biases.
+
+## Actual scope and end-to-end check
+
+| Wires / banks | Exact feasible opposing gap | Certified lower PSD eigenvalue for both witnesses |
+|---|---:|---:|
+| 15 / 16 | $171723030619/549755813888$ = 0.3123623730… | $>3.80\cdot10^{-6}$ |
+| 18 / 10 | $9872298701/34359738368$ = 0.2873217076… | $>3.80\cdot10^{-6}$ |
+
+These differences exceed $0.10$ by a wide margin, even though all internal detector pair data are granted exactly. Both candidates this test compares are actual physical density matrices. Each could also be purified using the available spectator dimension if only purity of a larger completion were required. This is an insufficiency proof for **marginal-only information at this join**, not a lower bound on the bias error for the known deterministic circuit when extra gate history is used. It is not an obstruction to any compression carrying a few additional targeted higher-order observables.
+
+Seven cold pinned interleaved replays included matching generation, prefix, witness construction and exact verification. Median wall **68.32 / 109.91 ms** for the ambiguity proof versus **21.76 / 72.70 ms** for the complete [alternating Fourier frame](FactorAlternatingFourierFrame.md). The proof computes a diagnostic detector value from the true reduced state only for an independent after-clock comparison with the known bias; this value is not used to fit $J$ or certify the two completions. The proposed marginal reader is not executed as an alternative solver, since its free-data information bound already fails.
+
+Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verify_factor_detector_marginal_ambiguity.py --test` with NumPy 2. No result about arbitrary circuits or P versus BQP follows.
