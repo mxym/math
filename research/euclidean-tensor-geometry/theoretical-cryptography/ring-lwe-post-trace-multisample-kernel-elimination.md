@@ -61,7 +61,7 @@ If (H_j=c_jI_p) with (c_j>0) at every place, exact scalar-prior retuning is poss
  A'_j\ge c_jA_j,\qquad B'_j\ge c_jB_j,\qquad k'_j\ge k_j. \tag{6}
 \]
 
-Draw each increment once per place and use conditionally independent Gaussian rows. This follows from the Gamma convolution criterion in the [trace-image interface](ring-lwe-trace-image-module-hardness-interface.md). In particular a trace-image shape (2r>2) for LPR, or (r>2) for PRSD, cannot be independently padded *down* to the shape-two LS law. Enlarging to a compatible higher-shape prior is a different possible target, still subject to (1), the shortness of (U), and the theorem's rank/modulus conditions.
+The target parameters (A'_j,B'_j,k'_j) must be fixed in advance and (6) must hold for every (U) the algorithm can output; otherwise discarding (U) leaves another shared mixture. Draw each increment once per place and use conditionally independent Gaussian rows. This follows from the Gamma convolution criterion in the [trace-image interface](ring-lwe-trace-image-module-hardness-interface.md). In particular a trace-image shape (2r>2) for LPR, or (r>2) for PRSD, cannot be independently padded *down* to the shape-two LS law. Enlarging to a compatible higher-shape prior is a different possible target, still subject to (1), the shortness of (U), and the theorem's rank/modulus conditions.
 
 ## 3. The short-kernel parameter is an algorithmic question
 
