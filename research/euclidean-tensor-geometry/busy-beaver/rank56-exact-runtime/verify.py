@@ -1,4 +1,4 @@
-"""Exact physical running time of the published rank-56 eight-state machine; no new machine."""
+"""Independent check of maxilism’s published exact rank-56 clock, with the uniform error bound."""
 from functools import lru_cache
 U,V,K='01','11','011'
 D,T=U*4,V*2
@@ -30,7 +30,7 @@ def run(n,l='',r='',q='F'):
     return q,l,r
 def admissible(r,p,x):
     y,c=blocks(r,p,x)
-    return 32*(y*y-x*x)<=c<=32*(y*y-x*x)+1000*r*r*(y-x)
+    return 0 <= (c-32*(y*y-x*x))*4**r <= 4096*(4**r-3**r)*(y-x)
 def check():
     for k in range(1,6):
       for x in range(5):
@@ -51,5 +51,16 @@ def check():
     assert run(45803)==mprefix(V+U+D+T+D*2+T*55+V+K,'')
     for k,p,x in [(1,20,3),(2,2,0),(2,1,4),(3,1,0)]:
         assert admissible(k,p,x)
-    print('75 physical macro clocks, six block programs, real halt, and the 35,243/45,803 blank checkpoints passed.')
+    for a,b in [(56,56),(56,100),(100,100),(70,300)]:
+        for c in [3000*b*b,30000*b*b]:
+            # Polynomial reconstruction of all upper residuals, with the uniform coefficient 4096.
+            direct=35243+32*a*a+4096*a+feedback(56,a)+32*b*b+4096*b+feedback(4*a+1,b)+32*c*c+4096*c+terminal(4*b,c)+1
+            K0=128*c*c+(832*b+464)*c
+            excess=4096*c+128*a*a+128*b*b+1664*a*b+29472*a+6176*b+50901
+            assert direct-K0==excess and excess<4097*c
+            assert (direct-(16*c+8*b+24)**2//2)<(704*b+4177)*c
+    for r in range(2,41):
+        for x in range(51):
+            assert 256*r*(8*x*x+16*x+6) >= 128*x*x+(208*r+352+4096)*x+184*r+256
+    print('75 physical macro clocks, six block programs, real halt, and the 35,243/45,803 blank checkpoints passed; uniform-bound coefficient and application checks passed.')
 if __name__=='__main__':check()
