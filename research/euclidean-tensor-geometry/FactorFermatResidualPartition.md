@@ -264,6 +264,16 @@ $561=3\cdot11\cdot17$ and $a=50$ have local $2$-adic order valuations
 $(1,1,1)$, so (10) is trivial, whereas the $5$-adic valuations are
 $(0,1,0)$ and $\gcd(561,50^{112}-1)=51$.
 
+If all prime divisors $\ell$ of $N-1$ are included, every chain at one
+unit base $a$ is trivial exactly when $\operatorname{ord}_p(a)$ is the
+same for every $p\mid N$: equality of all prime-adic valuations is equality
+of the orders themselves.  For squarefree composite $N$, this is precisely
+the established notion of an **overpseudoprime to base $a$**, equivalently
+invariance of the order over all divisors $d>1$ of $N$.  Thus the full
+prime-adic obstruction already has a name and literature; (11) is a factor-
+partition restatement, not a new pseudoprime class.  See Shevelev et al.,
+[*Overpseudoprimes, and Mersenne and Fermat Numbers as Primover Numbers*](https://www.math.bgu.ac.il/~shevelev/shevelev_et_alJIS2012.pdf).
+
 ## What remains open
 
 The theorem does **not** prove that polynomial budgets $A,K$ always suffice.
@@ -324,6 +334,8 @@ Pomykała and Radziejewski explicitly organize related gcds as
 Fermat--Euclid compositeness witnesses and identify small-base exceptional
 characters as the selection obstruction in their stronger oracle setting
 [*Integer factoring and compositeness witnesses*](https://nutmic2019.imj-prg.fr/confpapers/FactoringWitnesses.pdf).
+The no-split endpoint of the complete prime-adic signature is the classical
+overpseudoprime condition cited above.
 The infinite obstruction (12) uses
 [Wright's arithmetic-progression theorem](https://doi.org/10.1112/blms/bdt013),
 together with Korselt's classical criterion.  Equations (2), (3), and (6)
