@@ -1,6 +1,6 @@
 # A prepared width-six wrapper with a clean width-four subcall
 
-This is a **prepared-input** result, not a standard all-zero halter or a Busy Beaver bound. One deterministic eight-state, two-symbol machine executes a full width-four computation inside a specified width-six input format, removes its temporary marks and returns its entire output bank. The machine has no halt instruction. The eleven-cell control word in the wrapper is supplied as part of the input, not produced from blank.
+This is a **prepared-input** result, not a standard all-zero halter or a Busy Beaver bound. One deterministic eight-state, two-symbol machine executes a full width-four computation inside a specified width-six input format, removes its temporary marks and returns its entire output bank. The machine has no halt instruction. The five- and eleven-cell control words in the wrapper are supplied as part of the input, not produced from blank.
 
 ## Table and notation
 
@@ -30,5 +30,15 @@ Start at width six with any positive bank size `M`. To the right of `h`, the ele
 4. **The real width-four subcall.** D is now at `h+9` on zero. D0, G1 consume the mark at `h+10`, reaching the positive at `h+11` with four actual separating zeroes. This is a canonical width-four entry of mass `M+16`, reached after `4M+105` steps. It executes the full arithmetic of the preceding section and returns.
 
 In particular, if `M` is even, the output is a dense bank of `48+5M/2` marks ending at `h+6`, with D on zero at `h+10`. The total time is `4M+106+U(M+16)`. For odd `M`, put `M_0=M+16`, `r=v_2(3M+59)` and `M_{j+1}=(5M_j+11)/2` for `0 ≤ j < r`. The return is at `h+10-r` with a dense bank of `8+5M_r/2` ending at `h+6-r`; the clock is `4M+106 + Σ U(M_j)` for `j=0,…,r`. The program is consumed: any remaining marks in its interval belong to the output bank, not to scratch or control. For `M=2` the positive child is entered at tick 113, does ten real width-two calls, and returns at tick 1,372 with 53 consecutive ones.
+
+## A five-cell alternative
+
+The same table accepts the shorter right word `01011` at offsets 1 through 5, with the rest arbitrary. This uses three marked control cells instead of seven. It enters the same width-four arithmetic on a bank of `M+16`, but by a different launch path.
+
+The fifteen-step width-six opening is unchanged. Its width-two child at `h-1` initially sees `10`. At tick `4M+45` it has finished all bank arithmetic and is at D on zero, with bank size `M+8` ending at `h-2`. Now D0, G0, E0, C0, F0 stamp `h+1,h` and bring A to the old bank top `h-2`. A1 scans the old bank of `M+8`; A0, B0, H0 write three new marks to its left. The next `M+10` three-step staples restore every encountered bank mark and reach D at `h-1`. D0, G1 clear the stamp at `h`, so the upper stamp is a genuine width-two positive at `h+1`, bank `M+11`, at tick `8M+93`.
+
+The supplied mark at `h+2` makes this an ordinary `11` child. Its clock `4(M+11)+20` puts D at `h+3` on zero, bank `M+16` ending at `h`. A final D0, G1 remove the mark at `h+4`, enter the positive at `h+5`, and leave four actual separating zeroes. This is a canonical width-four child reached at tick `12M+159`. The tail beyond `h+5` has not been read.
+
+With `M_j` and `r` as above, the full return is D at `h+4-r` on zero with a bank of `8+5M_r/2` ending at `h-r`; the clock is `12M+160 + Σ U(M_j)` over `j=0,…,r`. For `M=2` the child is entered at tick 183 and returns at tick 1,442. Run `python3 verify-five-cell.py` for 384 translated launch cases and 16 complete returns. This is still a prepared-input result.
 
 Run `python3 verify.py` for literal checks of the cleanup and separator, 144 translated even-mass width-six compositions, and 12 complete odd-mass compositions. The input format and return theorem do not show that this table reaches the format from blank or that another table's halt can be appended to it.
