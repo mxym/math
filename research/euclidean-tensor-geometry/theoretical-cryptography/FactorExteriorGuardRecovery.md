@@ -141,9 +141,17 @@ compiled circuit.
 
 For background compare degree-drop structure in
 [Carlet–Feukoua–Sălăgean](https://doi.org/10.1007/s10623-025-01702-z).
-The extra promise here uses the **support dimension**
-of a contraction, not just whether its algebraic
-degree falls. There is no claim of a general
+In degree three the Hessian slice threshold \(2k\) and
+rank-profile recovery of randomly planted independent
+spaces by sampling are prior [Algorithm 1 and Theorem
+67](https://arxiv.org/html/2609.39918v1); that work's
+Theorem 41 also gives the Gaussian branching once a cubic
+independent space is supplied. The present distinction
+is support dimension for general fixed degree, and
+deterministic coset-basis extraction under the stated
+pointwise separation promise. There is no priority
+claim for the cubic rank indicator or the known-chart
+Gaussian branching. There is no claim of a general
 recognition of maximum Gaussian fibres. At the
 absolute minimum possible \(k=D-2\), one can
 instead recover candidates without a gap: every
