@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from math import gcd
 from time import perf_counter
-from itertools import permutations
+from itertools import permutations, product
 from random import Random
 import sys
 import numpy as np
@@ -92,6 +92,21 @@ def show(n,d):
           'moment/symmetry/total seconds',tr,ta,perf_counter()-ts,flush=True)
 
 def self_test():
+    # All two-bit relabelings are affine (AGL(2,2) has order 24).
+    H=np.array([[(-1)**((i&j).bit_count()&1) for j in range(4)] for i in range(4)])
+    mono=0
+    for perm in permutations(range(4)):
+        assert perm[0]^perm[1]^perm[2]^perm[3]==0
+        for phaseidx in product(range(4),repeat=4):
+            U=np.zeros((4,4),dtype=np.complex128)
+            U[perm,np.arange(4)]=[1j**j for j in phaseidx]
+            V=H@U@H
+            ismono=all(np.count_nonzero(V[:,j])==1 for j in range(4))
+            a,b,c,d=[(j-phaseidx[0])%4 for j in phaseidx]
+            linear=(b in (0,2) and c in (0,2) and d==(b+c)%4)
+            assert ismono==linear
+            mono+=ismono
+    assert mono==384
     rng=Random(861891)
     for n in (3,6):
         for _ in range(4):
