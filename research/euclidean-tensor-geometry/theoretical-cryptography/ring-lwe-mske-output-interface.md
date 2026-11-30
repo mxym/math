@@ -92,3 +92,13 @@ This existence result also shows why \(\sqrt m\,q^{c/m}\) cannot be a uniform lo
 
 The finite verifier `verify_ms_kernel_interface.py` exhausts subset sums only at \(N=2,q=97,m=15\). It finds a surjective \(\{-1,0,1\}\) relation after 795 enumerated subsets with \(L(u)=7\). In 5,000 seeded trials, the coefficient-window test accepted 100% of the Ring-LWE samples and 25.1% of uniform samples; the exact uniform acceptance probability is 25.52%. This checks the algebra and distribution formulas at a toy size. The 795-subset search is exponential in its worst-case parameter and is not the requested polynomial-time algorithm.
 
+## 6. Conditional search closure in the split cyclotomic model
+
+Suppose a polynomial-time algorithm finds the relation of §5 with inverse-polynomial success probability on fresh public rows, and suppose the noise condition there holds. The test of §3 then distinguishes Ring-LWE from uniform with inverse-polynomial advantage for **every fixed secret**, since the kernel cancels that secret. In the split-prime power-of-two cyclotomic model, this can be turned into full secret recovery in polynomial time by the known [Lyubashevsky–Peikert–Regev search-to-decision method](https://cims.nyu.edu/~regev/papers/ideal-lwe.pdf) (Section 5). For completeness, its elementary form for this coefficient-error law is:
+
+1. Let \(H_j\) replace the first \(j\) CRT response slots of each sample by fresh independent uniforms. \(H_0\) is Ring-LWE and \(H_N\) is uniform. A distinguisher of advantage \(\epsilon\) has some adjacent hybrid gap at least \(\epsilon/N\), found by estimating its acceptance probabilities.
+2. At that slot, for a guess \(g\in\mathbb F_q\), replace its public multiplier \(a_j\) by fresh uniform \(a'_j\) and its response by \(b'_j=b_j+(a'_j-a_j)g\). If \(g=s_j\), this is exactly \(H_{j-1}\). Otherwise \(a_j(s_j-g)\) makes that response exactly uniform, giving \(H_j\). Scanning \(q=\operatorname{poly}(N)\) guesses recovers \(s_j\).
+3. Cyclotomic Galois automorphisms \(X\mapsto X^h\) for odd \(h\) act transitively on the split CRT slots. In the power-of-two ring they act as signed permutations of coefficient positions, so the iid symmetric coefficient Gaussian error law is invariant. Transforming fresh samples lets the same procedure recover each CRT coordinate of the original secret. Inverse CRT reconstructs \(s\).
+
+Standard concentration gives polynomial overhead in \(N,q,1/\epsilon\). Thus the missing binary-collision search is sufficient for a **search** Ring-LWE algorithm under these precise hypotheses, not merely a decision distinguisher. No polynomial-time collision finder is supplied here.
+
