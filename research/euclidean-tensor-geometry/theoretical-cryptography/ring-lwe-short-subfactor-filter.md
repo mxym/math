@@ -115,6 +115,8 @@ The lower bound \(\|g\|_2\ge q^{1-1/h}\) also quantifies the price of a growing 
 
 The companion [two-row filter theorem](ring-lwe-short-filter-two-row-closure.md) shows that a random public ratio almost surely destroys the shortness of **every** filter on one such factor fiber. Thus the enumerable alphabet above is the remaining useful object for this quotient route; applying one of these filters directly to a two-row secret-elimination observable does not yield a decision algorithm.
 
+The [lossless normal-form reduction](ring-lwe-lossless-subfactor-normal-form.md) proves that this filter is injective on the typical short-error cube at the chosen asymptotic parameters. Applying normal form before filtering makes the degree reduction search-preserving: recovery of the projected short secret permits polynomial-time recovery of the original uniform secret.
+
 ## 5. Finite algebra verification
 
 Run `python verify_short_subfactor_filter.py` (SymPy required). It constructs \(\Lambda_\eta\), LLL-reduces it, checks its determinant and \(g_k\equiv c\eta^k\), counts the exact NTT support, verifies (3) on forty seeded samples per case, and checks the disjoint error-coordinate groups.
