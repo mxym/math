@@ -87,3 +87,5 @@ function test(){
  return reports;
 }
 if(typeof module!=="undefined"&&require.main===module)console.log(JSON.stringify(test(),null,2));
+
+if(typeof module!=="undefined")module.exports={bit,at,par,ok,trans,design,measure,dense,qr};
