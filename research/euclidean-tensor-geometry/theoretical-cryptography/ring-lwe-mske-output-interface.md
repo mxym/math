@@ -1,6 +1,6 @@
 # Exact label and joint-noise interface for multisample Ring-LWE kernel elimination
 
-**Status, 2026-11-30.** This is an audit of the multisample kernel-elimination route toward a polynomial-time Ring-LWE algorithm. It gives the exact condition under which a public short kernel matrix produces standard uniform rank-reduced labels, the correct *joint* Gaussian-padding operator, a decision-Ring-LWE sufficient condition, and deterministic existence of a spectrally short relation from \(O(cN\log q)\) samples. It does not give a polynomial-time method to find that relation. The frequently stated \(\sqrt m\,q^{c/m}\) kernel-length expression is a Gaussian-heuristic scale in some regimes, not a deterministic lower bound.
+**Status, 2026-11-30.** This is an audit of the multisample kernel-elimination route toward a polynomial-time Ring-LWE algorithm. It gives the exact condition under which a public short kernel matrix produces standard uniform rank-reduced labels, the correct *joint* Gaussian-padding operator, a negligible-TV smoothing theorem from discrete to continuous spherical output, a decision-Ring-LWE sufficient condition, and deterministic existence of a spectrally short relation from \(O(cN\log q)\) samples. It does not give a polynomial-time method to find that relation. The frequently stated \(\sqrt m\,q^{c/m}\) kernel-length expression is a Gaussian-heuristic scale in some regimes, not a deterministic lower bound.
 
 ## 1. Setup and uniform-label criterion
 
@@ -34,7 +34,28 @@ L(U)=\max_j\lambda_{\max}(U_jU_j^*). \tag{3}
 
 For an algorithmic output with a **fixed** noise width, choose a deterministic public threshold \(L_0\) and use only matrices with \(L(U)\le L_0\). Add an independent, public-conditionally sampled Gaussian with covariance \(\sigma^2(L_0I_k-U_jU_j^*)\) in every embedding, respecting conjugate-pair symmetry. The added covariance is positive semidefinite and the **whole collection** of output errors is then exactly jointly spherical Gaussian of the same variance \(\sigma^2L_0\), independent of \(U\). Thus it has independent output rows, not merely spherical marginals. Choosing \(L_0=L(U)\) for each instance gives a public-label-dependent width and does not by itself match a fixed-width Ring-LWE oracle. For \(k=1\), \(L(U)=\max_j\sum_i|\sigma_j(u_i)|^2\), the familiar single-row formula.
 
-If several output rows reuse the same original errors, padding each marginal separately is insufficient: the off-diagonal covariances \(\sigma^2\sum_i\sigma_j(u_{ai})\overline{\sigma_j(u_{bi})}\) remain. Formula (3) pads the joint covariance. The exact equality here assumes continuous Gaussian input; discrete-Gaussian errors require a separate distributional comparison before calling the output exact Gaussian or exact standard Ring-LWE.
+If several output rows reuse the same original errors, padding each marginal separately is insufficient: the off-diagonal covariances \(\sigma^2\sum_i\sigma_j(u_{ai})\overline{\sigma_j(u_{bi})}\) remain. Formula (3) pads the joint covariance. The exact equality there assumes continuous Gaussian input; the following theorem closes the comparison for the **coefficientwise discrete Gaussian** in the power-of-two cyclotomic model, with negligible rather than zero total variation.
+
+**Joint discrete-to-continuous smoothing theorem.** Flatten the \(m\) input error polynomials into \(D=mN\) integer coefficients, each independently distributed with mass proportional to \(e^{-x^2/(2\sigma^2)}\). Let \(B\) be the real \(kN\times D\) coefficient matrix of the public multiplication-and-combination operator \(U\). Under the normalized power-of-two canonical embedding, \(\|B\|_{\rm op}^2=L(U)\). Fix a public threshold \(L_0\ge L(U)\) that is the same for all accepted instances. For a freely chosen \(\tau>0\), sample and add an independent continuous Gaussian with the **joint** covariance
+
+\[
+C_B=(\sigma^2+\tau^2)L_0I_{kN}-\sigma^2BB^T\succeq0. \tag{3a}
+\]
+
+Then the complete \(kN\)-coordinate output noise vector, before or after reduction modulo \(q\), is within total variation at most
+
+\[
+D\,\varepsilon_{\sigma,\tau},\qquad
+\varepsilon_{\sigma,\tau}
+=\frac{2e^{-2\pi^2v^2}}{1-e^{-2\pi^2v^2}},\qquad
+v^2=\frac{\sigma^2\tau^2}{\sigma^2+\tau^2}, \tag{3b}
+\]
+
+of a **jointly spherical continuous Gaussian** of covariance \((\sigma^2+\tau^2)L_0I_{kN}\). In particular the comparison target has independent output coefficients and rows, and its width is fixed independently of the chosen \(U\).
+
+*Proof.* The one-dimensional Poisson/theta calculation in the [scalar smoothing lemma](ring-lwe-sublinear-scalar-lwe-interface.md) gives \(\operatorname{TV}(D_{\mathbb Z,\sigma}+\mathcal N(0,\tau^2),\mathcal N(0,\sigma^2+\tau^2))\le\varepsilon_{\sigma,\tau}\). By tensorization the \(D\) independent input coordinates incur at most \(D\varepsilon_{\sigma,\tau}\). Write the Gaussian in (3a) in distribution as \(BH+G_{\rm pad}\), with independent \(H\sim\mathcal N(0,\tau^2I_D)\) and \(G_{\rm pad}\sim\mathcal N(0,(\sigma^2+\tau^2)(L_0I_{kN}-BB^T))\). Both covariances are positive semidefinite. Apply \(B\) to the smoothed inputs and add \(G_{\rm pad}\); data processing preserves the TV bound, and the comparison Gaussian has covariance exactly \((\sigma^2+\tau^2)L_0I_{kN}\). Reduction modulo \(q\) cannot increase TV. \(\square\)
+
+If \(m,k=\operatorname{poly}(N)\), \(\sigma^2=\omega(\log N)\), and \(\tau^2=\sqrt{\sigma^2\log N}\), then \(\tau^2=\omega(\log N)\) and \(\tau^2=o(\sigma^2)\). Thus \(D\varepsilon_{\sigma,\tau}\) is negligible against every fixed polynomial batch size while \(\sqrt{\sigma^2+\tau^2}/\sigma=1+o(1)\). A fixed \(\tau^2=K\log N\) would yield only a chosen inverse-polynomial error bound. The discrete input therefore costs only an asymptotically vanishing *relative* width increase. This is an interface to a continuous spherical torus/Module-LWE oracle; a discrete-output oracle requires a separately specified discretization. The remaining algorithmic condition is still finding a short, surjective \(U\) with a usable fixed \(L_0\) in polynomial time.
 
 ## 3. A concrete sufficient condition for a decision algorithm
 
@@ -101,4 +122,3 @@ Suppose a polynomial-time algorithm finds the relation of §5 with inverse-polyn
 3. Cyclotomic Galois automorphisms \(X\mapsto X^h\) for odd \(h\) act transitively on the split CRT slots. In the power-of-two ring they act as signed permutations of coefficient positions, so the iid symmetric coefficient Gaussian error law is invariant. Transforming fresh samples lets the same procedure recover each CRT coordinate of the original secret. Inverse CRT reconstructs \(s\).
 
 Standard concentration gives polynomial overhead in \(N,q,1/\epsilon\). Thus the missing binary-collision search is sufficient for a **search** Ring-LWE algorithm under these precise hypotheses, not merely a decision distinguisher. No polynomial-time collision finder is supplied here.
-

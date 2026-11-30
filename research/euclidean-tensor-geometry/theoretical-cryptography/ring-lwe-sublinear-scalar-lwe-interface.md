@@ -54,7 +54,7 @@ Now publicly add \(G_i\sim\mathcal N(0,\tau^2\|g\|_2^2)\) to each scalar label \
 w^2=(\sigma^2+\tau^2)\|g\|_2^2. \tag{5}
 \]
 
-For \(m\) independent scalar rows, the whole transcript is within \(mh\varepsilon_{\sigma,\tau}\) of ordinary scalar torus-LWE. Choose \(\tau^2=K\log N\), with fixed \(K\) large enough for the desired polynomial row count and failure exponent. Since \(\sigma^2/\log N\to\infty\), we have \(v^2=(1-o(1))K\log N\), \(\tau/\sigma=o(1)\), and (4) makes the batch distance negligible. The filter norm bound from the previous note gives
+For \(m\) independent scalar rows, the whole transcript is within \(mh\varepsilon_{\sigma,\tau}\) of ordinary scalar torus-LWE. Choose, for example, \(\tau^2=\sqrt{\sigma^2\log N}\). Because \(\sigma^2/\log N\to\infty\), this gives \(\tau^2=\omega(\log N)\) and \(\tau^2=o(\sigma^2)\). Hence \(v^2=(1-o(1))\tau^2=\omega(\log N)\), so (4) makes the batch distance **negligible against every fixed polynomial row count**, while \(\tau/\sigma=o(1)\). A fixed choice \(\tau^2=K\log N\) would give only a chosen inverse-polynomial error bound, not cryptographic negligibility. The filter norm bound from the previous note gives
 
 \[
 \frac wq

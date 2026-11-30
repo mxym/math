@@ -29,20 +29,20 @@ Assume \(2N+1\le q\le N^C\), and independent centered coefficient discrete Gauss
 H=\frac{\log q}{(A+1)\log\log N},\qquad r=N/h, \tag{3}
 \]
 
-and compute \(g,c\) by the degree-\(h\) exact-SVP step of the preceding note. That step is polynomial time because \(h=O(\log N/\log\log N)\), and its bound gives \(c\ne0\) for large \(N\). For any fixed \(D>0\), put
+and compute \(g,c\) by the degree-\(h\) exact-SVP step of the preceding note. That step is polynomial time because \(h=O(\log N/\log\log N)\), and its bound gives \(c\ne0\) for large \(N\). Choose any function \(D_N\to\infty\) with \(D_N=o(\log\log N)\), for example \(D_N=\sqrt{\log\log N}\), and put
 
 \[
-T=\left\lceil\sigma\sqrt{2(D+2)\log N}\right\rceil. \tag{4}
+T=\left\lceil\sigma\sqrt{2(D_N+2)\log N}\right\rceil. \tag{4}
 \]
 
 Then \(q^{1/h}\ge(\log N)^{A+1}\), \(h=O(\log N/\log\log N)\), and therefore
 
 \[
 \frac{2T\sqrt h}{q^{1/h}}
-=O_{A,C,D}\!\left(\frac1{\sqrt{\log\log N}}\right)<1 \tag{5}
+=O_{A,C}\!\left(\sqrt{\frac{D_N+2}{\log\log N}}\right)=o(1)<1. \tag{5}
 \]
 
-for sufficiently large \(N\). Thus (2) holds. The discrete-Gaussian subgaussian tail and a union bound put an entire \(N\)-coefficient error polynomial in \([-T,T]^N\) with probability at least \(1-2N^{-(D+1)}\). The lookup table has exactly \((2T+1)^h\) distinct entries by injectivity and is constructible in polynomial time:
+for sufficiently large \(N\). Thus (2) holds. The discrete-Gaussian subgaussian tail and a union bound put an entire \(N\)-coefficient error polynomial in \([-T,T]^N\) with probability at least \(1-2N^{-(D_N+1)}\), a negligible failure probability. The lookup table has exactly \((2T+1)^h\) distinct entries by injectivity and is constructible in polynomial time:
 
 \[
 \log(2T+1)^h
@@ -78,7 +78,7 @@ This is a degree-\(r\) Ring-LWE instance over the twisted quotient \(Q_\eta=\mat
 s=a_0^{-1}(b_0-e_0)\pmod q. \tag{9}
 \]
 
-For any fixed polynomial number of later samples, choose \(D\) in (4) larger than its degree and the desired failure exponent. The Gaussian-tail failure and the table-construction cost remain polynomially controlled. Thus a polynomial-time search algorithm for the **specified** twisted short-secret distribution, with inverse-polynomial success probability, would give a polynomial-time search algorithm for the original split-prime coefficient-Gaussian Ring-LWE distribution. No such twisted-instance solver is supplied here; algebraic isomorphism with a standard negacyclic ring need not preserve this error law.
+For any fixed polynomial number of later samples, the growing \(D_N\) in (4) makes the joint Gaussian-tail failure negligible, while the table-construction cost remains polynomial. Thus a polynomial-time search algorithm for the **specified** twisted short-secret distribution, with inverse-polynomial success probability, would give a polynomial-time search algorithm for the original split-prime coefficient-Gaussian Ring-LWE distribution. No such twisted-instance solver is supplied here; algebraic isomorphism with a standard negacyclic ring need not preserve this error law.
 
 The companion [scalar torus-LWE reduction](ring-lwe-sublinear-scalar-lwe-interface.md) extracts one coefficient per projected row and adds negligible-width public Gaussian smoothing. It gives a search-preserving interface to **ordinary scalar LWE** of the same reduced dimension, with a precisely stated continuous Gaussian error law.
 
