@@ -65,7 +65,7 @@ This gives a polynomial-time usable filter for, for example, \(h=\Theta(\sqrt{\l
 
 ## 3. A near-entropy-scale asymptotic corollary
 
-Suppose \(2N+1\le q\le N^C\) and \(\sigma\le(\log N)^A\) for fixed \(A>1/2,C>0\), with iid centered coefficient errors of variance at most \(\sigma^2\). Choose the largest power-of-two \(h\) not exceeding
+Suppose \(2N+1\le q\le N^C\) and \(\sigma\le(\log N)^A\) for fixed \(A>1/2,C>0\), with iid centered **\(\sigma\)-subgaussian** coefficient errors. In particular their variance is at most \(\sigma^2\), and this assumption includes the usual discrete Gaussian with standard-deviation parameter \(\sigma\). Choose the largest power-of-two \(h\) not exceeding
 
 \[
 H=\frac{\log q}{(A+1)\log\log N}. \tag{6}
@@ -112,6 +112,8 @@ For \(h=2\), the construction recovers the earlier \(c+dX^{N/2}\) rank-half char
 The output ring \(Q_\eta=\mathbb F_q[X]/(X^r-\eta)\) is *twisted*: for \(h>1\), \(\eta\ne-1\), so it is not literally the standard negacyclic \(\mathbb F_q[X]/(X^r+1)\) with the same coefficient-noise law. An abstract field-algebra isomorphism can change coefficient noise, so it cannot be used silently to iterate the reduction or invoke a standard Ring-LWE solver. The construction reduces polynomial degree, not the module rank of the earlier same-modulus MSKE problem.
 
 The lower bound \(\|g\|_2\ge q^{1-1/h}\) also quantifies the price of a growing compression factor. If \(h\to\infty\) and \(q=N^{O(1)}\), then \(q^{-1/h}=N^{-o(1)}\): this one-filter construction cannot give an output standard-deviation ratio \(\sigma_{\rm out}/q\le N^{-\epsilon}\) for any fixed \(\epsilon>0\) when the input coefficient variance is bounded below by a positive constant. A downstream polynomial-time solver would have to work with the subpolynomial relative-noise gap in (7), or use information beyond this quotient instance.
+
+The companion [two-row filter theorem](ring-lwe-short-filter-two-row-closure.md) shows that a random public ratio almost surely destroys the shortness of **every** filter on one such factor fiber. Thus the enumerable alphabet above is the remaining useful object for this quotient route; applying one of these filters directly to a two-row secret-elimination observable does not yield a decision algorithm.
 
 ## 5. Finite algebra verification
 
