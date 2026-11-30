@@ -139,6 +139,7 @@ def main():
     strong_signature_checks = 0
     prime_adic_chain_checks = 0
     prime_adic_split_checks = 0
+    overpseudoprime_checks = 0
 
     # The local formula and whole-primary-component saturation.
     for n in range(2, 4001):
@@ -276,6 +277,22 @@ def main():
     # the same base does not: 561=3*11*17, base 50, ell=5.
     assert gcd(561, pow(50, 112, 561) - 1) == 51
 
+    # A certified Carmichael overpseudoprime to base 2: even the complete
+    # prime-adic signature at that base is constant on its prime factors.
+    over_n = 65700513721
+    over_ps = [2221, 4441, 6661]
+    assert over_n == 2221 * 4441 * 6661
+    assert all(factor(p) == [(p, 1)] for p in over_ps)
+    assert all((over_n - 1) % (p - 1) == 0 for p in over_ps)
+    assert [order_mod(2, p) for p in over_ps] == [2220, 2220, 2220]
+    for ell, _ in factor(over_n - 1):
+        ss = valuation(over_n - 1, ell)
+        uu = (over_n - 1) // (ell ** ss)
+        for j in range(ss + 1):
+            got = gcd(over_n, pow(2, (ell ** j) * uu, over_n) - 1)
+            assert got in (1, over_n), (ell, j, got)
+            overpseudoprime_checks += 1
+
     # A mutation witness showing why saturation cannot be dropped.
     n, a, k = 27, 2, 1
     raw = gcd(n, pow(a, k * (n - 1), n) - 1)
@@ -295,6 +312,7 @@ def main():
     print("odd-prime-adic chain identities:", prime_adic_chain_checks)
     print("odd-prime-adic split-criterion identities:", prime_adic_split_checks)
     print("odd-prime-adic strict witness: N=561, a=50, ell=5, gcd=51")
+    print("base-2 Carmichael overpseudoprime chain checks:", overpseudoprime_checks)
     print("repeated-prime saturation witness: N=27, raw=3, saturated=27")
 
 

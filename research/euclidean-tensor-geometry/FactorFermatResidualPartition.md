@@ -273,6 +273,21 @@ invariance of the order over all divisors $d>1$ of $N$.  Thus the full
 prime-adic obstruction already has a name and literature; (11) is a factor-
 partition restatement, not a new pseudoprime class.  See Shevelev et al.,
 [*Overpseudoprimes, and Mersenne and Fermat Numbers as Primover Numbers*](https://www.math.bgu.ac.il/~shevelev/shevelev_et_alJIS2012.pdf).
+There are Carmichael examples, not merely general overpseudoprimes.  A
+fully explicit one is
+
+$$
+ 65700513721=2221\cdot4441\cdot6661,
+ \qquad \operatorname{ord}_{2221}(2)
+ =\operatorname{ord}_{4441}(2)
+ =\operatorname{ord}_{6661}(2)=2220.                    \tag{12}
+$$
+
+Each displayed prime minus one divides $65700513720$, so Korselt's
+criterion applies.  Yet every complete prime-adic chain at base $2$ is
+trivial by the equal orders.  This is a certified counterexample to using
+that one base even when every prime divisor of $N-1$ is allowed; it is not
+an asymptotic lower bound for a growing multi-base bank.
 
 ## What remains open
 
@@ -298,7 +313,7 @@ $k\ge1$,
 
 $$
  a^{k(N-1)}\equiv1\pmod N,
- \qquad h_{a,k}=D_{a,k}=N.                               \tag{12}
+ \qquad h_{a,k}=D_{a,k}=N.                               \tag{13}
 $$
 
 Hence no fixed finite base bank, even with an unbounded multiplier budget,
@@ -316,7 +331,7 @@ nonzero $c_i$.  Choose a Carmichael number $N\equiv1\pmod M$ by Wright's
 theorem.  Since
 
 $$
- F_i(N)\equiv c_i\pmod N,                                \tag{13}
+ F_i(N)\equiv c_i\pmod N,                                \tag{14}
 $$
 
 a zero constant term gives $D_{F_i(N),k}=1$, while a nonzero constant term
@@ -336,7 +351,7 @@ characters as the selection obstruction in their stronger oracle setting
 [*Integer factoring and compositeness witnesses*](https://nutmic2019.imj-prg.fr/confpapers/FactoringWitnesses.pdf).
 The no-split endpoint of the complete prime-adic signature is the classical
 overpseudoprime condition cited above.
-The infinite obstruction (12) uses
+The infinite obstruction (13) uses
 [Wright's arithmetic-progression theorem](https://doi.org/10.1112/blms/bdt013),
 together with Korselt's classical criterion.  Equations (2), (3), and (6)
 are elementary order identities; no priority claim is made for them.  The
