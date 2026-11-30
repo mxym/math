@@ -64,6 +64,19 @@ In the canonical embedding, all these norms acquire the same factor \(\sqrt N\).
 
 For a small exact instance \((N,q,a)=(4,17,16)\), \(\det_\mathbb Z M_a=17^4=83521\), \(\det_\mathbb Z S=(17\cdot257)^4=364357890361921\), and \([M_a:S]=257^4=4362470401\). The line-only/short-vector ratio is at least \(\sqrt{257/2}=11.33578\). The attached verifier checks these numbers without floating-point lattice reduction.
 
+### The stated CRT-scaled implementation can leave the module
+
+Part II §6, Algorithm 1 additionally chooses a rounding coefficient \(c_{ji}\in P^{-1}R\) and executes \(b_j\leftarrow b_j-c_{ji}b_i\). If \(b_1,\ldots,b_d\) is a free **\(R\)-basis**, this is an \(R\)-basis operation only when \(c_{ji}\in R\): uniqueness of basis coordinates shows that \(b_j-c_{ji}b_i\in M\) itself requires \(c_{ji}\in R\). The stated denominator allowance is therefore incompatible with preserving the input module.
+
+This happens under the algorithm's own rounding instructions. Set \(N=4\), \(R=\mathbb Z[X]/(X^4+1)\), \(P=p=17\), and take the free basis \(b_1=(1,4),\ b_2=(0,1)\) of \(M=R^2\). The Gram–Schmidt coefficient is \(\mu_{21}=4/17\). Algorithm 1 forms \(\alpha=P\mu_{21}=4\); its NTT values are all \(4\), so symmetric lifting, rounding, and inverse NTT return \(\widehat\alpha=4\). It then sets \(c_{21}=4/17\) and obtains
+
+\[
+b'_2=b_2-\frac4{17}b_1=\left(-\frac4{17},\frac1{17}\right)\notin R^2.
+\tag{4a}
+\]
+
+The input has \(C=1\). In coefficient norm the non-module vector has length \(1/\sqrt{17}\), whereas \(\lambda_1(R^2)=1\). Multiplying \(b'_2\) by any ring **unit** cannot restore membership in \(R^2\), since that would require the unit to be divisible by \(17\). In fact the correct line intersection is \(M\cap Kb'_2=R(-4,1)=17R\,b'_2\). Algorithm 1's Phase 2 instead runs its short-generator routine on \(R b'_2\), omitting this multiplier ideal. This is a second, implementation-level manifestation of the missing glue: its line candidate need not be a vector of the original module at all.
+
 ## 2. The determinant generator does not contain the module direction
 
 Part IV Algorithm 1 explicitly outputs a short generator \(g_0\) of \((\det B)\), not a vector in the input module. For the whole family \(M_a\), this ideal is \((q)\), independent of \(a\). The missing step is a **direction-preserving lift** from an ideal generator back to a short module vector. Part II's proposed line selection does not supply that lift because of (1)–(4).
