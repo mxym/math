@@ -5,7 +5,7 @@ The subset-sum search is exponential. This verifies the algebra and noise
 criterion at a toy parameter; it is not a polynomial-time Ring-LWE attack.
 """
 
-from math import ceil, exp, log, log2
+from math import ceil, cos, exp, log, log2, pi
 from random import Random
 
 
@@ -38,7 +38,38 @@ def find_binary_collision(rows, q):
     raise AssertionError("pigeonhole guarantee violated")
 
 
+def check_non_surjective_fourier():
+    """A nonunit kernel row still makes one output coefficient uniform."""
+    q, sigma = 5, 0.5
+    u, a = (-2, 1), (2, 1)
+    assert mul_negacyclic(u, a, q) == (0, 0)
+    assert (u[0] + 2 * u[1]) % q == 0  # missing one CRT slot
+    counts = [0] * q
+    for b0 in range(q):
+        for b1 in range(q):
+            counts[(u[0] * b0 - u[1] * b1) % q] += 1
+    assert counts == [q] * q
+
+    xs = range(-8, 9)
+    weights = [exp(-x * x / (2 * sigma * sigma)) for x in xs]
+    total = sum(weights)
+    phases = [sum(w * cos(2 * pi * c * x / q)
+                  for x, w in zip(xs, weights)) / total
+              for c in (u[0], -u[1])]
+    bias = phases[0] * phases[1]
+    qnorm = sum(c * c for c in u)
+    theta_upper = 1 + 2 * exp(-2 * pi * pi * sigma * sigma) / (
+        1 - exp(-2 * pi * pi * sigma * sigma))
+    lower_bound = exp(-2 * pi * pi * sigma * sigma * qnorm / (q * q)) / (
+        theta_upper * theta_upper)
+    assert bias >= lower_bound
+    print({"non_surjective_kernel": True, "coefficient_uniform_counts": counts,
+           "Q_u": qnorm, "fourier_bias": round(bias, 6),
+           "fourier_lower_bound": round(lower_bound, 6)})
+
+
 def main():
+    check_non_surjective_fourier()
     n, q, sigma, seed = 2, 97, 1.5, 20261130
     m = ceil(n * log2(q)) + 1
     rng = Random(seed)
@@ -83,4 +114,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

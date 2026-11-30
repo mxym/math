@@ -1,6 +1,6 @@
 # Exact label and joint-noise interface for multisample Ring-LWE kernel elimination
 
-**Status, 2026-11-30.** This is an audit of the multisample kernel-elimination route toward a polynomial-time Ring-LWE algorithm. It gives the exact condition under which a public short kernel matrix produces standard uniform rank-reduced labels, the correct *joint* Gaussian-padding operator, a negligible-TV smoothing theorem from discrete to continuous spherical output, a decision-Ring-LWE sufficient condition, and deterministic existence of a spectrally short relation from \(O(cN\log q)\) samples. It does not give a polynomial-time method to find that relation. The frequently stated \(\sqrt m\,q^{c/m}\) kernel-length expression is a Gaussian-heuristic scale in some regimes, not a deterministic lower bound.
+**Status, 2026-11-30.** This is an audit of the multisample kernel-elimination route toward a polynomial-time Ring-LWE algorithm. It gives the exact condition under which a public short kernel matrix produces standard uniform rank-reduced labels, the correct *joint* Gaussian-padding operator, a negligible-TV smoothing theorem from discrete to continuous spherical output, and two decision criteria. The less restrictive one-coefficient Fourier criterion requires only a nonzero kernel relation of small coefficient norm, with no surjectivity or spectral-norm condition. A polynomial-time method to find such a relation remains missing. The frequently stated \(\sqrt m\,q^{c/m}\) kernel-length expression is a Gaussian-heuristic scale in some regimes, not a deterministic lower bound.
 
 ## 1. Setup and uniform-label criterion
 
@@ -71,6 +71,41 @@ For coefficientwise independent **integer discrete Gaussian** error of mass prop
 
 Condition (4) isolates the missing algorithmic step: find a short **surjective** Ring-SIS relation with sufficient spectral control in polynomial time. Merely proving short relations exist does not supply such a procedure.
 
+### A weaker, one-coefficient Fourier criterion
+
+The full-output label and spherical-noise requirements above can be removed when the sole aim is **decision** Ring-LWE. Suppose a polynomial-time procedure depending only on the public \(a_i\) returns integer-polynomial lifts \(u_i\), not all zero modulo \(q\), with \(\sum_i u_i a_i=0\pmod q\). Center their coefficients modulo \(q\), and write
+
+\[
+Q(u)=\sum_{i=1}^m\|u_i\|_{2,\mathrm{coeff}}^2,\qquad
+z=\left[\sum_i u_i b_i\right]_0\in\mathbb F_q. \tag{4a}
+\]
+
+On uniform input \(b\), the scalar \(z\) is **exactly uniform**, even if \(U\) misses some CRT slots. Indeed, for a nonzero coefficient \(u_{ik}\), the coefficient-zero functional \(b_i\mapsto[u_i b_i]_0\) contains the nonzero weight \(\pm u_{ik}\); over the prime field it is onto \(\mathbb F_q\). On Ring-LWE input, the kernel identity cancels the secret, and \(z\) is the modulo-\(q\) sum of \(D=mN\) independent discrete-Gaussian coefficients with signed weights whose squared sum is exactly \(Q(u)\). Let
+
+\[
+\Theta_\sigma(0)=\sum_{\ell\in\mathbb Z}e^{-2\pi^2\sigma^2\ell^2}.
+\]
+
+Poisson summation for each coefficient gives a **positive real** first Fourier moment
+
+\[
+\mu(u):=\mathbb E\!\left[e^{2\pi i z/q}\mid a,u\right]
+\ge \exp\!\left(-\frac{2\pi^2\sigma^2 Q(u)}{q^2}\right)
+\Theta_\sigma(0)^{-D}. \tag{4b}
+\]
+
+To see this, the discrete-Gaussian characteristic function at an integer weight \(c\) equals \(\sum_{\ell\in\mathbb Z}e^{-2\pi^2\sigma^2(\ell-c/q)^2}/\Theta_\sigma(0)\); keep only its \(\ell=0\) term, then multiply across independent coordinates. The sign of each weight is immaterial. In particular, for \(m=\operatorname{poly}(N)\), \(\sigma^2=\omega(\log N)\), and
+
+\[
+0<Q(u)\le\frac{q^2\log N}{2\pi^2\sigma^2}, \tag{4c}
+\]
+
+we have \(\Theta_\sigma(0)^D=1+\operatorname{negl}(N)\) and \(\mu(u)\ge(2N)^{-1}\) for all sufficiently large \(N\). Across \(O(N^2)\) successful independent batches, the sample mean of \(\cos(2\pi z/q)\) separates Ring-LWE from uniform with constant advantage by Hoeffding concentration. If the relation finder succeeds with inverse-polynomial probability, discard failed public batches and repeat polynomially many times. The known split-cyclotomic search-to-decision reduction of §6 then recovers the secret.
+
+This criterion relaxes the noise allowance from order \(q^2/(\sigma^2\log N)\) in (4) to order \(q^2\log N/\sigma^2\) in coefficient norm, a \(\log^2N\) factor, and removes surjectivity. For the target \(\sigma=\omega(\sqrt{\log N})\), (4c) still demands \(\sqrt{Q(u)}=o(q)\). Thus the missing step is now precise: construct a **nonzero sub-\(q\) Euclidean Ring-SIS relation** in polynomial time on random public rows. Its existence or finite toy recovery is not a construction algorithm.
+
+The finite verifier gives a non-surjective example at \(N=2,q=5\): \(u=X-2\), \(a=X+2\), and \(ua=0\pmod{X^2+1,5}\). The map \(b\mapsto[ub]_0\) nevertheless sends the 25 uniform inputs to each field value exactly five times. At \(\sigma=1/2\), its first Fourier bias is \(0.523507\), above the rigorous lower bound \(0.362139\) from (4b).
+
 ## 4. What the shortest-vector heuristic does and does not say
 
 When \(A_D\) is surjective, the integer coefficient kernel lattice has dimension \(mN\) and determinant \(q^{cN}\). Minkowski's theorem gives an **upper** bound on its first minimum on the scale \(\sqrt{mN}\,q^{c/m}\); a Gaussian heuristic suggests a similar typical scale in a regime where dense lattice vectors dominate. Neither is a lower bound for every kernel vector. If two drop-label rows coincide, \(u=(1,-1,0,\ldots,0)\) is a surjective kernel relation with \(L(u)=2\), regardless of \(m\). Such a collision is rare for random rows, but it disproves a deterministic \(\Omega(\sqrt m\,q^{c/m})\) claim.
@@ -109,6 +144,8 @@ L(u)=\sum_i u_i^2=\|u\|_2^2\le M. \tag{7}
 
 For rank-one decision Ring-LWE, if \(q^2\ge64\sigma^2M\log(4N)\), **finding** one such collision in polynomial time would satisfy (4) and immediately give the decision algorithm of §3. In particular, for split \(q=\Theta(N)\), this noise condition allows \(\sigma=o(\sqrt N/\log N)\), which intersects the target regime \(\sigma=\omega(\sqrt{\log N})\) (for example \(\sigma=\log N\)). The width interval is nonempty; the unresolved step is the collision search.
 
+The Fourier criterion (4c) is less restrictive: the same binary collision has \(Q(u)\le M\), so it suffices that \(2\pi^2\sigma^2M\le q^2\log N\). At split \(q=\Theta(N)\), this permits \(\sigma^2\) up to a positive constant times \(N\). This enlarges the viable noise range, while the polynomial-time collision search remains unresolved.
+
 This existence result also shows why \(\sqrt m\,q^{c/m}\) cannot be a uniform lower bound as the available sample count \(m\) grows: once \(m\ge M\), one may ignore later samples and retain the relation with spectral norm at most \(\sqrt M\). Restricting \(u_i\) to constants turns the search **exactly** into generic binary collision SIS with \(cN\) scalar equations: the coefficient arrays of independent uniform ring rows are independent uniform columns over \(\mathbb F_q^{cN}\). A recent [dense-regime SIS algorithm](https://arxiv.org/pdf/2610.25338) improves the search below brute force under high oversampling, but remains subexponential rather than polynomial and treats power-of-two moduli, so it is not a ready solver for this split-prime Ring-LWE interface. A ring-specific polynomial algorithm would need to exploit nonconstant \(u_i(X)\) while preserving their spectral bound, or find a different global statistic.
 
 The finite verifier `verify_ms_kernel_interface.py` exhausts subset sums only at \(N=2,q=97,m=15\). It finds a surjective \(\{-1,0,1\}\) relation after 795 enumerated subsets with \(L(u)=7\). In 5,000 seeded trials, the coefficient-window test accepted 100% of the Ring-LWE samples and 25.1% of uniform samples; the exact uniform acceptance probability is 25.52%. This checks the algebra and distribution formulas at a toy size. The 795-subset search is exponential in its worst-case parameter and is not the requested polynomial-time algorithm.
@@ -122,3 +159,5 @@ Suppose a polynomial-time algorithm finds the relation of §5 with inverse-polyn
 3. Cyclotomic Galois automorphisms \(X\mapsto X^h\) for odd \(h\) act transitively on the split CRT slots. In the power-of-two ring they act as signed permutations of coefficient positions, so the iid symmetric coefficient Gaussian error law is invariant. Transforming fresh samples lets the same procedure recover each CRT coordinate of the original secret. Inverse CRT reconstructs \(s\).
 
 Standard concentration gives polynomial overhead in \(N,q,1/\epsilon\). Thus the missing binary-collision search is sufficient for a **search** Ring-LWE algorithm under these precise hypotheses, not merely a decision distinguisher. No polynomial-time collision finder is supplied here.
+
+The same search-to-decision method applies to any decision distinguisher obtained from the one-coefficient Fourier criterion (4a)--(4c), including a non-surjective short relation. The full-output uniform-label lemma is needed only when an actual rank-reduced Ring-LWE *sample distribution* is passed to another oracle.
