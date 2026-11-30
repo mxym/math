@@ -1,6 +1,6 @@
 # CRT block Fourier recovery: a conditional polynomial Ring-LWE algorithm
 
-**Status, 2026-11-30.** This note gives an exact algorithm and a checkable success condition. It does not solve the target family $q=\operatorname{poly}(N)$, $\sigma=\omega(\sqrt{\log N})$: the required inverse-polynomial Fourier bias has not been proved and is absent in the tested growing instances. The finite experiment uses coefficientwise discrete Gaussian errors and a split prime modulus. Transferring its parameters to a canonical/dual-ideal Ring-LWE specification requires the corresponding width and ideal normalization.
+**Status, 2026-11-30.** This note gives an exact finite-parameter algorithm and a checkable success condition. The companion [constant-support mixing theorem](ring-lwe-crt-constant-support-mixing.md) now proves that the required inverse-polynomial bias is impossible for fixed block size, polynomial split prime modulus, and coefficient Gaussian width $\sigma=\omega(\sqrt{\log N})$. The finite experiment uses coefficientwise discrete Gaussian errors. Transferring its parameters to a canonical/dual-ideal Ring-LWE specification requires the corresponding width and ideal normalization.
 
 ## 1. Model and character identity
 
@@ -54,7 +54,7 @@ $$
 
 To evaluate all $q^r$ candidates at once, bin each sample at $u_i=t(a_i(\rho_{j,h}))_{h<r}$ with complex weight $\exp(2\pi i t\sum_h b_i(\rho_{j,h})/q)$, then take an $r$-dimensional FFT of the weighted histogram. This costs $O(mN+Nq^r\log q)$ arithmetic operations and $O(q^r)$ working memory per block. For constant module rank $d$, replace $q^r$ by $q^{dr}$.
 
-**Conditional algorithmic consequence.** If $r=O(1)$, $q=\operatorname{poly}(N)$, and $\mu_r^{-1}=\operatorname{poly}(N)$, this is a polynomial-time, polynomial-sample recovery algorithm for the specified Ring-LWE law. Proving this bias condition at the target width, or removing the $q^r$ search when $r$ grows, is the unresolved step.
+**Conditional algorithmic consequence.** If $r=O(1)$, $q=\operatorname{poly}(N)$, and $\mu_r^{-1}=\operatorname{poly}(N)$, this is a polynomial-time, polynomial-sample recovery algorithm for the specified Ring-LWE law. The companion theorem rules out that bias condition at the target coefficient width. A growing-support method would need to control the $q^r$ search and exploit correlations across many slots.
 
 ## 3. An information test for arbitrary block postprocessing
 
@@ -69,7 +69,7 @@ $$
 \operatorname{TV}(P_S,U_S)\le\tfrac12\sqrt{\chi^2(P_S\Vert U_S)}. \tag{6}
 $$
 
-When this TV is negligible, every statistic of only that block has negligible secret information for a polynomial row count by a batch hybrid and data processing, including nonlinear processing of classical block samples. The numerical values below are finite diagnostics, not an asymptotic theorem.
+When this TV is negligible, every statistic of only that block has negligible secret information for a polynomial row count by a batch hybrid and data processing, including nonlinear processing of classical block samples. The companion theorem proves asymptotic negligibility uniformly for *every fixed-size slot set*, not only the equal-weight statistic; the numerical values below remain finite diagnostics.
 
 ## 4. Finite tests
 
@@ -94,11 +94,11 @@ Numerical evaluations of the exact upper-bound expression (6) for an opposite sl
 | $16,257$ | $2.17\cdot10^{-6}$ | $1.29\cdot10^{-25}$ |
 | $32,641$ | $4.46\cdot10^{-16}$ | $4.07\cdot10^{-65}$ |
 
-Exhaustive support/weight search at $N=8,q=17,\sigma=1.5$ found non-subgroup two- and three-slot characters with larger bias than equal-weight blocks. At $N=16,q=257$, the best two-slot character was an opposite pair. Adaptive small-support characters remain a concrete search direction, subject to the information test (6).
+Exhaustive support/weight search at $N=8,q=17,\sigma=1.5$ found non-subgroup two- and three-slot characters with larger bias than equal-weight blocks. At $N=16,q=257$, the best two-slot character was an opposite pair. The companion theorem shows that no *fixed* support size retains inverse-polynomial bias at the target coefficient width, despite these finite improvements.
 
 ## 5. Other algorithm screens and the open step
 
-For this framework to solve the target, it would require inverse-polynomial bias at constant block size, or a method to find a heavy coefficient from random examples in time polynomial in $\log(q^r)$ when $r$ grows. The tested bias instead collapses as $N$ and $\sigma$ grow. A generic sparse-FFT claim is insufficient: when $m\ll q^r$, the desired coefficient has roughly $m\mu_r^2/q^r$ of total Fourier energy. Standard heavy-coefficient promises do not follow.
+The fixed-block framework cannot solve the target coefficient-error family: the companion theorem bounds *every* fixed-size CRT projection by negligible total variation from uniform. A global method using a growing number of slots remains open. A generic sparse-FFT claim is insufficient: when $m\ll q^r$, the desired coefficient has roughly $m\mu_r^2/q^r$ of total Fourier energy. Standard heavy-coefficient promises do not follow.
 
 An independent route-3 screen used sparse degree-four Boolean SOS with a $\{\pm1\}$ coefficient secret, two samples, and a three-bit quotient. At $N=4,q=31,\sigma=1.5$, its bound matched the exact maximum-likelihood objective $22$ and the secret moment matrix had rank one. At $N=8,q=31$, the exact objective was $66$, while the bound was approximately zero and secret moment rank $37$. Coupling each adjacent pair of error coordinates in one clique still yielded approximately zero and rank $37$. This is a finite negative result for that **short-secret sparse relaxation**, not for full SOS or uniform-secret Ring-LWE.
 
