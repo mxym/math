@@ -66,6 +66,16 @@ python ring_lwe_likelihood_landscape.py --n 16 --q 97 --m 1024 --sigma 2.8 --see
 python ring_lwe_likelihood_landscape.py --n 32 --q 193 --m 512 --sigma 3.5 --seed 17 --restarts 2
 ```
 
-## 5. Constructive implication
+## 5. Why a sparse Fourier transform of the score is already the input data
+
+For \(0\le j,k<N\), put \(v_{ik,j}=[a_iX^j]_k\), so \([a_i t]_k=\langle v_{ik},t\rangle\). With \(\omega=e^{2\pi i/q}\), the score has the exact sparse Fourier representation
+
+\[
+F(t)=\operatorname{Re}\sum_{i,k}\omega^{b_{ik}}\omega^{-\langle v_{ik},t\rangle}. \tag{4}
+\]
+
+For any fixed \(k\), \(v_{ik}\) is a signed permutation of the coefficient vector of \(a_i\), so these vectors are uniform and independent across \(i\). Moreover \(b_{ik}=\langle v_{ik},s\rangle+e_{ik}\pmod q\). Thus each fixed-\(k\) slice of (4) is exactly a list of ordinary scalar-LWE examples; the only extra information is the negacyclic coupling among the \(N\) slices from the same ring row. When the polynomially many frequencies \(v_{ik}\) are distinct **up to sign**, the Fourier magnitudes of (4) are all the same; their phases are precisely the given noisy labels. A sparse Fourier transform merely restates the input and does not locate \(s\). A useful spectral method must exploit the cross-slice orbit coupling or another nonlinear statistic.
+
+## 6. Constructive implication
 
 The missing operation is not evaluating or certifying a candidate: both are polynomial. It is finding the narrow peak using correlations across many residual coefficients or an algebraic transformation that creates a useful search direction far from the secret. Any proposed polynomial algorithm based on (1) needs a provable nonlocal move or relaxation whose rounding reaches \(s\) from a generic starting point. This screen does not restrict such methods.
