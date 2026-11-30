@@ -111,10 +111,31 @@ def permute_frobenius(coeffs, p):
     return out
 
 
+def is_carmichael_korselt(n):
+    """Korselt's criterion, used only to enumerate finite check cases."""
+    fac = factor(n)
+    return (
+        len(fac) >= 2
+        and all(e == 1 for _, e in fac)
+        and all((n - 1) % (p - 1) == 0 for p, _ in fac)
+    )
+
+
+def r2_fermat_accepts(n, p, a):
+    """The two evaluations of the r=2 residual at X=+1,-1."""
+    return (
+        (pow((a + 1) % p, n, p) - (a + 1)) % p == 0
+        and (pow((a - 1) % p, n, p) - (a - 1)) % p == 0
+    )
+
+
 def main():
     selector_checks = 0
     cofactor_checks = 0
     partition_checks = 0
+    r2_checks = 0
+    carmichael_checks = 0
+    split_modulus_checks = 0
 
     # Exact selector and repeated-prime saturation.
     for n in range(2, 1501):
@@ -150,6 +171,36 @@ def main():
             assert prod == n
             partition_checks += 1
 
+    # For odd p, X^2-1=(X-1)(X+1), so the r=2 local test is exactly
+    # the pair of Fermat residuals at a+1 and a-1.
+    for n in range(3, 3001, 2):
+        for p, _ in factor(n):
+            for a in range(21):
+                got = local_accepts(n, p, 2, a)
+                want = r2_fermat_accepts(n, p, a)
+                assert got == want, (n, p, a, got, want)
+                r2_checks += 1
+
+    # Every odd Carmichael number is a simultaneous pass at r=2 for every
+    # a.  We enumerate a finite prefix only as a regression check of the
+    # proved Korselt argument.  The theorem itself is not inferred from it.
+    carmichaels = [n for n in range(3, 50001, 2) if is_carmichael_korselt(n)]
+    assert carmichaels and carmichaels[0] == 561
+    for n in carmichaels:
+        fac = factor(n)
+        for a in range(21):
+            assert saturated_splitter(n, 2, a) == n, (n, a)
+            assert all(local_accepts(n, p, 2, a) for p, _ in fac)
+            carmichael_checks += 1
+
+        # Conditional extension: if r | p-1 for every p|N, then all local
+        # r-th roots lie in F_p and every component passes for every a.
+        for r in range(2, 13):
+            if all((p - 1) % r == 0 for p, _ in fac):
+                for a in range(11):
+                    assert saturated_splitter(n, r, a) == n, (n, r, a)
+                    split_modulus_checks += 1
+
     # Repeated-prime saturation is genuinely used here.
     witness = None
     for n in range(4, 500):
@@ -181,6 +232,10 @@ def main():
     print("local selector identities:", selector_checks)
     print("cofactor-Frobenius identities:", cofactor_checks)
     print("fingerprint partition identities:", partition_checks)
+    print("r=2 evaluation identities:", r2_checks)
+    print("Carmichael simultaneous-pass checks:", carmichael_checks)
+    print("split-modulus simultaneous-pass checks:", split_modulus_checks)
+    print("Carmichael prefix checked through 50000:", carmichaels)
     print("repeated-prime saturation witness:", witness)
     print("order-obstruction split: N=65700513721, r=8, a=1, D=4441")
     print("toy splits: D_4,2(561)=51; D_3,2(1105)=65")
