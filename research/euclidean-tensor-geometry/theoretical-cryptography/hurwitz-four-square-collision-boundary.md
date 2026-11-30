@@ -9,31 +9,31 @@ Let $N=pq$ with distinct odd primes and $P=\min(p,q)$. Let $S_N$ be the integral
 
 A candidate is a signed coordinate permutation of one of the samples. The allowed output is the norm of a greatest common **left** or **right** divisor of two candidates. Even if the candidates are chosen adaptively from all signed permutations and all samples, the probability of a proper divisor is at most
 
-$
+$$
 O_\epsilon\!\left(\frac{m^2+mN^\epsilon}{P}\right)
 \qquad(\epsilon>0).
+$$
 
-$
 For either law, $m=\Theta(\sqrt P)$ gives constant success probability with just right-divisor comparisons of the original untransformed samples as $P\to\infty$. Consequently the sample scale is $\Theta(\sqrt P)$ for fixed positive probability in the above model on any family $P\ge N^\delta$, $\delta>0$ fixed (choose $\epsilon<\delta/2$). This condition does not require a constant ratio $p/q$. The sufficiency of $O(\sqrt P)$ untransformed samples needs only $P\to\infty$ (and the stated preprocessing condition for the §4 law); the full symmetry upper bound above has the displayed $N^\epsilon$ term, and may be weak outside the fixed-power range.
 
 ## 1. Actual divisors versus coincident local lines
 
 Write $H$ for the Hurwitz order. For any odd prime $\ell$, reduction $H/\ell H$ is $M_2(\mathbb F_\ell)$, with reduced norm corresponding to determinant and conjugation to adjugation. One elementary verification uses $a^2+b^2=-1$ over $\mathbb F_\ell$ and maps the two standard quaternion generators to
 
-$
+$$
 I=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
 J=\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+$$
 
-$
 The conic is nonempty since two translates of the set of squares, each of size $(\ell+1)/2$, intersect. These matrices satisfy $I^2=J^2=-1,\ IJ=-JI$ and give a basis $1,I,J,IJ$ of the matrix algebra. For $\alpha\in S_N$ its reduction at each $\ell\mid N$ has rank one, not zero: reduction to zero would imply $\ell^2\mid N$. Write $L_\ell(\alpha)$ for its row line.
 
 The greatest common right divisor $\gamma$ of $\alpha,\beta\in S_N$ is a generator of $H\alpha+H\beta$, and its norm divides $N$. At $\ell\mid N$ the rows allowed in this left ideal are precisely the span of the two input row lines. Hence
 
-$
+$$
 \ell\mid \operatorname{nrd}(\gamma)
 \quad\Longleftrightarrow\quad L_\ell(\alpha)=L_\ell(\beta).
+$$
 
-$
 The same assertion with columns holds for a left divisor, or follows by conjugating both candidates. In particular, a collision at **exactly one** of $p,q$ gives a proper divisor, both collisions give the whole $N$, and neither gives $1$.
 
 For the uniform law, the pair of row lines is independent and uniform on
@@ -45,32 +45,32 @@ Use the seed notation of [Pollack–Treviño, §4 and Lemmas 2–5](https://www.
 
 Over a field containing a root $s$ of $s^2=-1$, the seed matrix is
 
-$
+$$
 \begin{pmatrix}U(s)&V(s)\\-\overline V(s)&\overline U(s)\end{pmatrix},
+$$
 
-$
 where bars on Gaussian integers send $i$ to $-i$. Its row slope is $\tau(s)=(U/V)(s)$; all displayed entries in its first row are nonzero because both Gaussian norms are units. The slope determines the full residue of $\tau=U/V$ in $\mathbb F_\ell[i]$: in the nonsplit case evaluation is an isomorphism, and in the split case the other evaluation equals $-1/\tau(s)$ because $\tau\overline\tau=-1$. Extending scalars does not change whether two row lines agree. In particular, for **any** two such seeds, including correlated ones, the norm of the right gcd of the normalized outputs equals
 
-$
+$$
 \gcd\bigl(N,\operatorname{Re}(U_1V_2-U_2V_1),\operatorname{Im}(U_1V_2-U_2V_1)\bigr).
+$$
 
-$
 Thus in this chart, quaternion normalization does not turn a double collision into a separable one.
 
 Condition on the accepted $r$ and on the auxiliary choices that determine $V$. The trial accepts through $r$ and these auxiliary choices only, so $U$ is uniform on its norm fiber modulo the padded modulus. In §4 this modulus is $N$ times a product of distinct primes not dividing $N$. CRT splits off the two local fibers at $p,q$, so the projections are independent and uniform there. Division by $V$ gives a bijection onto the norm-$-1$ fiber in each $\mathbb F_\ell[i]$, of size
 
-$
+$$
 h_\ell=\ell-\left(\frac{-1}{\ell}\right);
+$$
 
-$
 the split algebra has $\ell-1$ possibilities, and in the nonsplit field the norm map has kernel size $\ell+1$. The two conditional laws do not depend on the conditioning, so this is the unconditional law of the sampled row slopes as well. This is not the full-shell law in the split case. In particular, under this sampler each specified output $\alpha\in S_N$ has probability at most $1/(h_ph_q)$, because its row pair is determined. Since $|S_N|=8(p+1)(q+1)\le32h_ph_q$, the point masses are dominated by 32 times the uniform law. No symmetry or independence between the two sides of a single quaternion beyond the stated row laws is assumed.
 
 Without the coordinate permutations, the exact probability that an independent sample pair has a proper right divisor is
 
-$
+$$
 \frac1{h_p}+\frac1{h_q}-\frac2{h_ph_q},
+$$
 
-$
 where $h_\ell=\ell+1$ for the full-shell law and $h_\ell=\ell-(-1/\ell)$ for the actual §4 law. The subtraction excludes the double collision. At $m$ proportional to $\sqrt P$, the birthday formula at the smaller prime has probability bounded below by a positive constant, whereas the probability that **any** sampled pair collides at both primes is $O(m^2/(h_ph_q))=O(1/\max(p,q))$. Thus a separable collision occurs with constant probability.
 
 ## 3. Why the coordinate symmetry menu does not help
