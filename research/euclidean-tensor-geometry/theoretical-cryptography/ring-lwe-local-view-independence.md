@@ -8,7 +8,7 @@ Let \(N\) be a power of two, let \(q\) be prime with \(q\equiv1\pmod {2N}\), and
 
 **Theorem.** With probability at least \(1-r/q\) over \(s\), the joint law of the restricted view \((a_T,b_S)\) is exactly the uniform law on \(\mathbb F_q^{t+r}\). This equality holds for any number of independent samples sharing that secret. In particular, once this fixed local view is selected, its law is independent of the good secret and of the error distribution.
 
-The theorem is a *per-view* statement: \(S,T\) must be fixed before selecting \(s\). It does not assert that a random secret is simultaneously good for all exponentially many choices of \(S,T\). It does not imply that the complete observation \((a,b)\) is independent of \(s\).
+The theorem is a *per-view* statement: \(S,T\) must be fixed before selecting \(s\). It does not assert that a random secret is simultaneously good for all exponentially many choices of \(S,T\). Section 3 gives a separate simultaneous guarantee for views of sublinear order. It does not imply that the complete observation \((a,b)\) is independent of \(s\).
 
 ## Proof: an explicit negacyclic Cauchy matrix
 
@@ -39,17 +39,47 @@ Fix \(S,T\) as in the theorem. Pick any \(r\) columns \(C_0\subseteq T^c\), poss
 
 For every secret outside this failure event, condition on any value of \(a_T\) and of \(e_S\). The remaining \(a_{T^c}\) are uniform, and the full-row-rank linear map \(M_s[S,T^c]\) sends them uniformly onto \(\mathbb F_q^r\). Therefore \(b_S=M_s[S,T]a_T+M_s[S,T^c]a_{T^c}+e_S\) is uniform and independent of \(a_T,e_S\). Independence across samples proves the batch claim. □
 
-## Exact finite checks
+## 3. Stronger probability bound for small views
+
+There is a second bound that does **not** require the split-prime assumption. For every \(r\ge1\) and every fixed \(S,T\),
+
+\[
+\Pr_s[\operatorname{rank}M_s[S,T^c]<r]
+\le \min\!\left\{1,\frac{q^r-1}{q-1}\,
+q^{-\lceil(N-t)/r\rceil}\right\}. \tag{4}
+\]
+
+To prove this, take a nonzero row combination \(y\in\mathbb F_q^S\) with \(k=|\operatorname{supp}y|\le r\). The linear map
+
+\[
+s\longmapsto y^\top M_s[S,T^c]
+\]
+
+has one row \(y^\top P^j\) for each \(j\in T^c\), where \(P\) is the negacyclic shift. Each such row has exactly \(k\) nonzero coordinates. Across *all* \(N\) shifts, each input coordinate appears in exactly \(k\) rows. Deleting the \(t\) rows indexed by \(T\) can leave at most \(t\) input coordinates completely untouched: each untouched coordinate accounts for \(k\) deleted nonzero incidences, while there are only \(tk\) deleted incidences. Consequently, the retained rows collectively touch at least \(N-t\) input coordinates. If their rank is \(\rho\), a basis of \(\rho\) of these \(k\)-sparse rows must cover the same coordinates, so \(\rho k\ge N-t\). Thus \(\rho\ge\lceil(N-t)/r\rceil\). A uniform \(s\) satisfies \(y^\top M_s[S,T^c]=0\) with probability at most \(q^{-\lceil(N-t)/r\rceil}\). Union-bound over the \((q^r-1)/(q-1)\) projective choices of \(y\), which have identical zero events within each scalar class, to obtain (4).
+
+The first theorem and (4) can be combined by taking the smaller bound. Equation (4) is strongest when \(r,t\) are small. In particular, if \(q\ge N+1\) and \(d=o(\sqrt N)\), a union bound over **all** coefficient sets with \(1\le |S|\) and \(|S|+|T|\le d\) shows that, with probability \(1-q^{-\Omega(N/d)}\) over \(s\), every such view is simultaneously uniform. Explicitly, the failure probability is at most
+
+\[
+\sum_{r=1}^{d}\sum_{t=0}^{d-r}
+\binom Nr\binom Nt\frac{q^r-1}{q-1}
+q^{-\lceil(N-t)/r\rceil}. \tag{5}
+\]
+
+For any fixed \(d\), (5) is exponentially small in \(N\) on the \(\log q\) scale. Therefore all bounded-degree moments in the **raw coefficient variables** \((a_0,\ldots,a_{N-1},b_0,\ldots,b_{N-1})\) match the moments of independent uniform coordinates for a typical uniform secret, even with arbitrary independent error. This covers moment statistics formed from a bounded number of raw coordinates per sample. It is not a statement about SOS constraints involving additional unknown secret or quotient variables, nor about features that use all coefficients of \(a\).
+
+## 4. Exact finite checks
 
 Run `python verify_ring_lwe_local_views.py`. The standard-library script checks the matrix identity in (1)–(2) and enumerates every square minor:
 
 | \(N,q\) | explicit \(s^*\) coefficients | square minors checked | zero minors |
 |---|---|---:|---:|
-| \(4,17\) | \((16,1,10,10)\) | 70 | 0 |
-| \(8,97\) | \((83,14,60,63,73,73,63,60)\) | 12,870 | 0 |
+| \(4,17\) | \((16,1,10,10)\) | 69 | 0 |
+| \(8,97\) | \((83,14,60,63,73,73,63,60)\) | 12,869 | 0 |
 
 For \(N=4,q=17,S=\{0,1\},T=\{0\}\), exhaustive enumeration of all \(17^4=83{,}521\) secrets finds 289 rank failures, a fraction \(1/17^2\) in this finite instance. For a good secret, fixing \(a_0=7\) and an error pair \((1,-1)\), exhaustive enumeration of the remaining \(17^3\) public values sends exactly 17 inputs to each of the \(17^2\) response pairs. These counts test the theorem but do not replace its general proof.
 
-## Consequence for the polynomial-time search
+The script also enumerates all 12,608 triples \((S,T,[y])\) with \(N=4,q=17\), \(1\le|S|\) and \(|S|+|T|\le4\), where \([y]\) denotes a projective row combination, and checks the rank lower bound used in (4). No violation occurs.
+
+## 5. Consequence for the polynomial-time search
 
 A method that keeps only a fixed \(t\)-coefficient slice of each \(a\) and an \(r\)-coefficient slice of each \(b\), with \(r+t\le N\), receives an exactly secret-independent distribution for the good-secret event. More samples cannot recover information discarded by that projection. This rules out a direct fixed-coordinate local-histogram route under the stated uniform-secret, split-prime model. It does **not** rule out dense functions of the complete public \(a\), adaptive views, or joint high-order structure across the \(N\) response coordinates. Those remain the relevant targets for a polynomial-time solver.

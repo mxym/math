@@ -42,6 +42,30 @@ def determinant_mod(matrix: list[list[int]], rows: tuple[int, ...], columns: tup
     return det % q
 
 
+def rank_mod(rows: list[list[int]], q: int) -> int:
+    if not rows:
+        return 0
+    work = [row[:] for row in rows]
+    height, width = len(work), len(work[0])
+    rank = 0
+    for column in range(width):
+        pivot = next((i for i in range(rank, height) if work[i][column] % q), None)
+        if pivot is None:
+            continue
+        work[rank], work[pivot] = work[pivot], work[rank]
+        inverse = pow(work[rank][column] % q, -1, q)
+        for j in range(column, width):
+            work[rank][j] = work[rank][j] * inverse % q
+        for i in range(rank + 1, height):
+            factor = work[i][column] % q
+            for j in range(column, width):
+                work[i][j] = (work[i][j] - factor * work[rank][j]) % q
+        rank += 1
+        if rank == height:
+            break
+    return rank
+
+
 def cauchy_secret(n: int, q: int) -> tuple[int, tuple[int, ...], list[list[int]]]:
     assert (q - 1) % (2 * n) == 0
     alpha = next(x for x in range(2, q) if pow(x, n, q) == q - 1 and pow(x, 2 * n, q) == 1)
@@ -96,6 +120,34 @@ def exact_local_failure_and_uniformity() -> dict[str, int]:
             "all_secrets": q**n, "outputs_per_pair_given_a0": q}
 
 
+def check_sparse_shift_rank_bound() -> dict[str, int]:
+    # Exhaustive N=4, q=17 test of every S,T with |S|+|T| <= N,
+    # and every projective row vector y supported inside S.
+    n, q = 4, 17
+    checks = 0
+    for r in range(1, n + 1):
+        for support in combinations(range(n), r):
+            for t in range(n - r + 1):
+                for deleted in combinations(range(n), t):
+                    retained = tuple(j for j in range(n) if j not in deleted)
+                    for pivot in range(r):
+                        for tail in product(range(q), repeat=r - pivot - 1):
+                            y = [0] * n
+                            for index, value in enumerate((1, *tail), start=pivot):
+                                y[support[index]] = value
+                            active = sum(value != 0 for value in y)
+                            shift_rows = [
+                                [((1 if j + k < n else -1) * y[(j + k) % n]) % q
+                                 for k in range(n)]
+                                for j in retained
+                            ]
+                            lower_bound = (n - t + active - 1) // active
+                            assert rank_mod(shift_rows, q) >= lower_bound
+                            checks += 1
+    assert checks == 12608
+    return {"N": n, "q": q, "support_view_projective_checks": checks}
+
+
 def main() -> None:
     constructions = []
     for n, q in ((4, 17), (8, 97)):
@@ -105,7 +157,8 @@ def main() -> None:
         constructions.append({"N": n, "q": q, "alpha": alpha,
                               "secret": secret, "minors": counts})
     print(json.dumps({"cauchy_negacyclic": constructions,
-                      "local_view": exact_local_failure_and_uniformity()}, indent=2))
+                      "local_view": exact_local_failure_and_uniformity(),
+                      "sparse_shift_rank_bound": check_sparse_shift_rank_bound()}, indent=2))
 
 
 if __name__ == "__main__":
