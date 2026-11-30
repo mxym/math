@@ -1,6 +1,6 @@
 # Exact label and joint-noise interface for multisample Ring-LWE kernel elimination
 
-**Status, 2026-11-30.** This is an audit of the multisample kernel-elimination route toward a polynomial-time Ring-LWE algorithm. It gives the exact condition under which a public short kernel matrix produces standard uniform rank-reduced labels, the correct *joint* Gaussian-padding operator, a negligible-TV smoothing theorem from discrete to continuous spherical output, and two decision criteria. The less restrictive one-coefficient Fourier criterion requires only a nonzero kernel relation of small coefficient norm, with no surjectivity or spectral-norm condition. A polynomial-time method to find such a relation remains missing. The frequently stated \(\sqrt m\,q^{c/m}\) kernel-length expression is a Gaussian-heuristic scale in some regimes, not a deterministic lower bound.
+**Status, 2026-11-30.** This is an audit of the multisample kernel-elimination route toward a polynomial-time Ring-LWE algorithm. It gives the exact condition under which a public short kernel matrix produces standard uniform rank-reduced labels, the correct *joint* Gaussian-padding operator, a negligible-TV smoothing theorem from discrete to continuous spherical output, and two decision criteria. The less restrictive one-coefficient Fourier criterion requires only a nonzero kernel relation of small coefficient norm, with no surjectivity or spectral-norm condition; for split \(q=\Theta(N)\), three ring samples already guarantee existence at polylogarithmic noise width. A polynomial-time method to find such a relation remains missing. The frequently stated \(\sqrt m\,q^{c/m}\) kernel-length expression is a Gaussian-heuristic scale in some regimes, not a deterministic lower bound.
 
 ## 1. Setup and uniform-label criterion
 
@@ -128,7 +128,21 @@ This is a genuine, though weak, lower-tail statement for random instances. It ha
 
 For comparison, the [Ducas–Engelberts–Loyer SIS\(^{\infty}\) algorithm](https://arxiv.org/pdf/2503.23238) reaches a coordinate bound \(q/\operatorname{polylog}(n)\) in \(\exp(O(n/\log\log n))\) time. That result is subexponential and controls a different norm from the spectral \(L(u)\) required in (4); it does not yet supply this Ring-LWE decision step.
 
-## 5. Deterministic existence of a spectrally short, surjective relation
+## 5. Deterministic existence bounds for three and many samples
+
+**Three-sample Euclidean existence for the Fourier test.** The relaxed criterion (4c) has a much smaller sample threshold than the full-output construction below. Take any three public ring elements \(a_1,a_2,a_3\) and set \(T=\lceil q^{1/3}/2\rceil\). There are \((2T+1)^{3N}>q^N\) triples of integer polynomials whose coefficients lie in \([-T,T]\), but only \(q^N\) possible values of \(\sum_i u_i a_i\pmod q\). Two triples collide. Their difference \(u\ne0\) satisfies the kernel equation and
+
+\[
+Q(u)\le 3N(2T)^2\le3N(q^{1/3}+2)^2. \tag{6a}
+\]
+
+For all sufficiently large split primes, \(2T<q\), so this difference is **nonzero modulo \(q\)** and qualifies for the one-coefficient Fourier test. Consequently, a polynomial-time finder achieving this bound would solve decision Ring-LWE whenever
+
+\[
+6\pi^2\sigma^2N(q^{1/3}+2)^2\le q^2\log N. \tag{6b}
+\]
+
+For split \(q=\Theta(N)\), (6b) allows \(\sigma^2\) up to a positive constant times \(N^{1/3}\log N\), including every fixed polylogarithmic noise width in the target regime. This is a **deterministic existence bound**, not a polynomial-time construction: the direct collision search has \(q^N\) possible residues. It identifies a fixed-rank-3 Ring-SIS search problem as a sufficient algorithmic target, with only an ordinary Euclidean norm requirement.
 
 There is no information-theoretic noise obstruction in a broad oversampled regime. Set
 
