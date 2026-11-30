@@ -49,3 +49,15 @@ There are also nonzero middle coefficients in an infinite family. Take \(d=1\) a
 The result is nonzero for all \(e\ge1\). This example illustrates genuine access far from either end; it is not evidence of improved factoring on rough integers.
 
 **Checks and scope.** 9,416 sparse coefficients for odd dimensions through 245 and \(1\le d\le11\) were checked against direct products. With an intentionally tiny cutoff \(B=3\), every one of the 9,377 approved runs agreed and 39 honestly declined; 2,855 approved values were nonzero. The infinite-family formula was additionally tested through \(e=10\). For a general binary index, neither the short divisor list nor the unit condition \(p\nmid r\) is automatic; even on the sparse index a wide Lucas digit is not handled by the above proof.
+
+## 4. An unconditional doubly sparse case for rough inputs
+
+Set \(d=1\), and take \(j=2^k\) where \(k\) itself is a positive power of two. An actual candidate is then \(p=1+2^u\) with \(u\) a power of two: if \(u\) had any odd factor greater than one then \(2^u+1\) would factor by the sum-of-odd-powers identity. The condition \(u\le k\) implies \(u\mid k\), so
+\[
+                     r=(p-1)^q,\qquad q=k/u-1 .
+\]
+Every base-\(p\) digit \(b_i\) of \(r-1\) is within \(2^q+2\) of zero or \(p-1\) provided \(2^q+2<p\). Indeed expand \((p-1)^q-1\) as a polynomial in \(p\). Its coefficients have absolute values at most \(2^q+1\). Normalize from low degree upwards; each signed carry is either \(-1\) or \(0\), so each normalized digit is near an edge by the same bound. If \(a_i\ge b_i\), a digit near zero gives a small \(b_i\) and a digit near \(p-1\) gives a small \(a_i-b_i\). The short-Lucas condition follows.
+
+In particular take an odd input all of whose prime factors satisfy \(p\ge N^{1/3}\), including a balanced semiprime. At any actual candidate with \(u\ge4\), \(2^k\le N\le(1+2^u)^3\) yields \(k\le3u\). Since \(k/u\) is a power of two this gives \(q=0\) or \(1\), so \(r=1\) or \(p-1\) and the edge digits are immediate. The small \(p=3,5\) are handled directly. Thus all such doubly sparse queries are approved deterministically on every input of this promised family, not merely on average. The algorithm itself still only tests its relevant digit conditions; it does not need to recognize the global roughness promise. More generally any candidate \(p\ge 2^{L/\log_2 L}\) satisfies \(q\le\log_2 L\) for sufficiently large \(L\), giving a cutoff \(O(L)\) for those large candidates.
+
+For a small squarefree nonzero example, \(N=17\cdot67=1139\), \(k=8\), \(j=256\). Only \(17\) contributes, with \(r=16\) and \(h_p-1=66\) having digits \(15,3\) in base \(17\). Thus \(C_{256}\equiv1\bmod17\), \(C_{256}\equiv0\bmod67\), giving \(1072\bmod1139\), also verified by the direct product. A separate signed-carry check covered 994 emitted digits.
