@@ -98,6 +98,18 @@ Then \(q^{-2R/N}\ge e^{-2A}\), \(Ne^{-\pi\sigma^2/2}=o(1)\), and (8) is negligib
 
 Equation (7) also says that every *individual* joint Fourier character on at most \(A N/\log q\) slots has superpolynomially small population bias at the target width, even though (8) only proves full-projection uniformity for the smaller range (9). Finding a polynomial-time solver therefore requires a dense global statistic, a growing-support feature beyond these bounds, or a different input transformation. It does not follow that such methods are impossible.
 
+### Short-secret normal form does not supply a local CRT prior
+
+The standard [Ring-LWE normal-form transformation](https://sites.cc.gatech.edu/fac/cpeikert/pubs/ideal-lwe.pdf) makes the secret coefficientwise short but does not change the conclusion for a small CRT view. Assume the original secret \(s\) is uniform, and use a first sample \((a_0,b_0=a_0s+e_0)\) with \(a_0\) a unit; in the split ring this has probability \((1-1/q)^N\). For every later row set \(\widetilde a_i=-a_i a_0^{-1}\) and \(\widetilde b_i=b_i-a_i a_0^{-1}b_0\). Then exactly
+
+\[
+\widetilde b_i=\widetilde a_i e_0+e_i\pmod q.
+\]
+
+Conditional on the first public row and response, \(e_0\) retains its product-Gaussian prior because \(a_0s\) is uniform and independent of \(e_0\); the later \(\widetilde a_i\) are fresh uniform public rows. Hence the new secret has exactly the same coefficient law as an error polynomial. Bound (8) applies directly to its prior on any \(R\)-slot CRT view satisfying (9): that view is statistically close to uniform even though the **full** short secret is highly structured. A solver can still exploit the full prior or data-dependent posterior; the normal-form step alone provides no low-order CRT initialization.
+
+The companion [short-subfactor filter construction](ring-lwe-short-subfactor-filter.md) explicitly reaches a larger, sublinear CRT support with polynomial-time preprocessing and maps samples to a lower-degree twisted quotient. Its error remains narrower than the modulus for a polylogarithmic-width subclass, but the quotient still has growing dimension and needs a recovery algorithm.
+
 ## 4. Exhaustive finite verification
 
 Run `python verify_ntt_arithmetic_uncertainty.py`. The script builds all indicated sparse CRT frequency vectors, converts them to centered integer coefficient lifts, checks (1) without floating point, and independently checks determinant divisibility and Hadamard's bound on representative vectors. It also checks the Gaussian character bound (7) for all 83,520 nonzero frequency vectors at \(N=4,q=17,\sigma=3\), and checks the rank-halving identity (3) and complementary identity (3a) at \((N,q,c,d)=(4,17,4,1)\) and \((8,97,9,4)\).
