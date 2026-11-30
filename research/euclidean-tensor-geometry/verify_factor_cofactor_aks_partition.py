@@ -129,6 +129,10 @@ def r2_fermat_accepts(n, p, a):
     )
 
 
+def is_prime(n):
+    return n >= 2 and factor(n) == [(n, 1)]
+
+
 def main():
     selector_checks = 0
     cofactor_checks = 0
@@ -136,6 +140,7 @@ def main():
     r2_checks = 0
     carmichael_checks = 0
     split_modulus_checks = 0
+    separating_family_checks = 0
 
     # Exact selector and repeated-prime saturation.
     for n in range(2, 1501):
@@ -201,6 +206,27 @@ def main():
                     assert saturated_splitter(n, r, a) == n, (n, r, a)
                     split_modulus_checks += 1
 
+    # Uniform separating family: N=pq, q=1 mod (p-1), r=p-1, a=1.
+    # For each p in this finite prefix, check several q in the progression.
+    for p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]:
+        qs = []
+        k = 2
+        while len(qs) < 5:
+            q = 1 + k * (p - 1)
+            if q > p and is_prime(q):
+                qs.append(q)
+            k += 1
+        for q in qs:
+            n = p * q
+            r = p - 1
+            assert local_accepts(n, p, r, 1), (p, q, "p must pass")
+            assert not local_accepts(n, q, r, 1), (p, q, "q must fail")
+            assert saturated_splitter(n, r, 1) == p, (p, q)
+            # The proof's rejecting coefficient is the constant p in the
+            # cofactor-p residual reduced modulo X^(p-1)-1.
+            assert aks_residual(p, r, 1, q)[0] == p
+            separating_family_checks += 1
+
     # Repeated-prime saturation is genuinely used here.
     witness = None
     for n in range(4, 500):
@@ -235,6 +261,7 @@ def main():
     print("r=2 evaluation identities:", r2_checks)
     print("Carmichael simultaneous-pass checks:", carmichael_checks)
     print("split-modulus simultaneous-pass checks:", split_modulus_checks)
+    print("uniform separating-family checks:", separating_family_checks)
     print("Carmichael prefix checked through 50000:", carmichaels)
     print("repeated-prime saturation witness:", witness)
     print("order-obstruction split: N=65700513721, r=8, a=1, D=4441")
