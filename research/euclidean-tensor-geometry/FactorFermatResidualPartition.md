@@ -199,6 +199,40 @@ criterion).  Allowing nonunit bases removes the collision only by choosing a
 base already sharing a factor with $N$, in which case the ordinary gcd has
 already exposed that factor.
 
+## A classical 2-adic lift that does separate the Korselt block
+
+The preceding collision is specific to the single Fermat exponent and all
+its multiples.  On an odd squarefree Carmichael number there is a standard
+strong-witness refinement.  Write
+
+$$
+ N-1=2^s u,\qquad u\text{ odd},
+$$
+
+and for a unit base put
+$\nu_{p,a}=v_2(\operatorname{ord}_p(a))$.  Then for
+$0\le j\le s$,
+
+$$
+ G_{a,j}=\gcd(N,a^{2^j u}-1)
+ =\prod_{\substack{p\mid N\\\nu_{p,a}\le j}}p.           \tag{10}
+$$
+
+All local orders divide $N-1$ by Korselt's criterion, so removing the
+$2$-part leaves precisely the threshold in (10).  Consequently the chain
+$G_{a,0},\ldots,G_{a,s}$ partitions the prime factors according to their
+$2$-adic order valuations.  It gives a nontrivial split exactly when these
+valuations are not all equal.  This is the classical Miller--Rabin / strong
+pseudoprime criterion, restated as an exact factor partition rather than a
+new witness theorem.
+
+Unlike the Fermat fingerprints, this refinement has no all-base Korselt
+collision.  For distinct odd primes $p,q\mid N$, CRT can choose a unit that
+is $1$ modulo $p$ and a primitive root modulo $q$; its two valuations are
+$0$ and $v_2(q-1)\ge1$.  Again this is only an existence statement using the
+unknown factors.  Finding a small separating base is exactly the strong-
+witness selection problem.
+
 ## What remains open
 
 The theorem does **not** prove that polynomial budgets $A,K$ always suffice.
@@ -223,7 +257,7 @@ $k\ge1$,
 
 $$
  a^{k(N-1)}\equiv1\pmod N,
- \qquad h_{a,k}=D_{a,k}=N.                               \tag{10}
+ \qquad h_{a,k}=D_{a,k}=N.                               \tag{11}
 $$
 
 Hence no fixed finite base bank, even with an unbounded multiplier budget,
@@ -231,6 +265,25 @@ uniformly separates all inputs in this family.  This does **not** disprove a
 base budget growing as a polynomial in $\log N$: the arithmetic-progression
 theorem is being applied with fixed $M$, and no uniform quantitative relation
 between $A$ and the resulting $N$ is asserted here.
+
+There is a narrow input-generated extension that is worth separating from a
+genuinely adaptive rule.  Fix integer polynomials
+$F_1(X),\ldots,F_r(X)$.  There are infinitely many Carmichael numbers $N$
+for which every Fermat splitter (1) using a base $F_i(N)$ is trivial for
+every $k$.  Put $c_i=F_i(0)$ and let $M$ contain every prime dividing a
+nonzero $c_i$.  Choose a Carmichael number $N\equiv1\pmod M$ by Wright's
+theorem.  Since
+
+$$
+ F_i(N)\equiv c_i\pmod N,                                \tag{12}
+$$
+
+a zero constant term gives $D_{F_i(N),k}=1$, while a nonzero constant term
+is coprime to $N$ and gives $D_{F_i(N),k}=N$.  This only defeats a fixed
+finite list of polynomial evaluation rules, which modulo $N$ were fixed
+constants all along.  It says nothing about an arbitrary algorithm that
+computes bases from the full binary representation of $N$, or about a list
+whose length and defining rules grow with $N$.
 
 ## Relation to prior methods
 
@@ -240,7 +293,7 @@ Pomykała and Radziejewski explicitly organize related gcds as
 Fermat--Euclid compositeness witnesses and identify small-base exceptional
 characters as the selection obstruction in their stronger oracle setting
 [*Integer factoring and compositeness witnesses*](https://nutmic2019.imj-prg.fr/confpapers/FactoringWitnesses.pdf).
-The infinite obstruction (10) uses
+The infinite obstruction (11) uses
 [Wright's arithmetic-progression theorem](https://doi.org/10.1112/blms/bdt013),
 together with Korselt's classical criterion.  Equations (2), (3), and (6)
 are elementary order identities; no priority claim is made for them.  The
@@ -248,8 +301,32 @@ specific contribution of this note is the exact saturation and canonical
 primary-component partition formulation, with a transparent sufficient
 bit-complexity condition and its exact Korselt endpoint.
 
+There is a precise quantitative distinction between enumerating small bases
+and generating bases from the particular input.  Put
+
+$$
+ L(x)=(\log x)^{1/(3\log\log\log x)}.
+$$
+
+Alford, Granville and Pomerance proved that infinitely many Carmichael
+numbers $N$ have least strong witness greater than $L(N)$.  For those inputs
+every consecutive base below $L(N)$ is a unit and all the chains (10), as
+well as all Fermat splitters (1), are trivial.  Their stronger bank theorem
+says that, for every sufficiently large $x$ and every predetermined set
+$W$ of at most $L(x)$ integers, more than
+$x^{1/(35\log\log\log x)}$ Carmichael numbers $N\le x$ have no strong
+witness in $W$.  Such a bank yields no nontrivial factor in (10) or (1).
+See [*On the difficulty of finding reliable witnesses*](https://math.dartmouth.edu/~carlp/PDF/reliable.pdf),
+Theorems 1 and 3.
+
+These bounds are $(\log N)^{o(1)}$, not a fixed positive power of
+$\log N$.  They also concern consecutive bases or a bank chosen independently
+of the eventual input.  A family of test bases computed from $N$ itself is
+not covered: proving a comparable lower bound there would require a genuine
+algorithmic lower bound and is not inferred from the Carmichael construction.
+
 The companion `verify_factor_fermat_residual_partition.py` exhaustively checks
-(3)--(9), the refinement theorem, repeated-prime saturation and the
+(3)--(10), the refinement theorem, repeated-prime saturation and the
 semiprime specialization on fixed toy ranges.  The checker is evidence for
 the finite identities only; it is not evidence that the separation condition
 holds at all sizes.

@@ -32,6 +32,15 @@ def divisors(n):
     return [d for d in range(1, n + 1) if n % d == 0]
 
 
+def v2(n):
+    assert n > 0
+    out = 0
+    while n % 2 == 0:
+        n //= 2
+        out += 1
+    return out
+
+
 def order_mod(a, p):
     assert gcd(a, p) == 1
     x = 1
@@ -106,6 +115,13 @@ def check_pairwise_properties(blocks, n):
     assert prod == n
 
 
+def is_carmichael(n):
+    fs = factor(n)
+    if len(fs) < 2 or any(e != 1 for _, e in fs):
+        return False
+    return all((n - 1) % (p - 1) == 0 for p, _ in fs)
+
+
 def main():
     splitter_checks = 0
     partition_checks = 0
@@ -113,6 +129,9 @@ def main():
     sequence_checks = 0
     korselt_endpoint_checks = 0
     korselt_defect_checks = 0
+    strong_chain_checks = 0
+    strong_chain_split_checks = 0
+    strong_signature_checks = 0
 
     # The local formula and whole-primary-component saturation.
     for n in range(2, 4001):
@@ -188,6 +207,40 @@ def main():
             assert got == want, (n, p, got, want)
             korselt_defect_checks += 1
 
+    # On odd squarefree Carmichael numbers, the strong-witness gcd chain is
+    # exactly the threshold partition by v_2 of each local order.  It is
+    # nontrivial at some level iff those valuations are not all equal.
+    carmichaels = [n for n in range(3, 20001, 2) if is_carmichael(n)]
+    assert carmichaels
+    for n in carmichaels:
+        ps = [p for p, _ in factor(n)]
+        s = v2(n - 1)
+        u = (n - 1) >> s
+        units = [a for a in range(1, n) if gcd(a, n) == 1]
+        signatures = {p: [] for p in ps}
+        for a in units:
+            vals = {p: v2(order_mod(a % p, p)) for p in ps}
+            for p in ps:
+                signatures[p].append(vals[p])
+            has_nontrivial = False
+            for j in range(s + 1):
+                got = gcd(n, pow(a, (1 << j) * u, n) - 1)
+                want = 1
+                for p in ps:
+                    if vals[p] <= j:
+                        want *= p
+                assert got == want, (n, a, j, got, want, vals)
+                has_nontrivial |= 1 < got < n
+                strong_chain_checks += 1
+            assert has_nontrivial == (len(set(vals.values())) > 1), (n, a, vals)
+            strong_chain_split_checks += 1
+
+        # Over all unit bases the valuation signatures of distinct local
+        # prime factors are pairwise different (the finite CRT endpoint).
+        sigs = [tuple(signatures[p]) for p in ps]
+        assert len(sigs) == len(set(sigs)), (n, ps)
+        strong_signature_checks += len(ps)
+
     # A mutation witness showing why saturation cannot be dropped.
     n, a, k = 27, 2, 1
     raw = gcd(n, pow(a, k * (n - 1), n) - 1)
@@ -201,6 +254,9 @@ def main():
     print("semiprime identities:", semiprime_checks)
     print("all-unit Korselt endpoint identities:", korselt_endpoint_checks)
     print("Korselt-defect divisor-range identities:", korselt_defect_checks)
+    print("2-adic strong-chain identities:", strong_chain_checks)
+    print("2-adic split-criterion identities:", strong_chain_split_checks)
+    print("all-unit 2-adic signature separations:", strong_signature_checks)
     print("repeated-prime saturation witness: N=27, raw=3, saturated=27")
 
 
