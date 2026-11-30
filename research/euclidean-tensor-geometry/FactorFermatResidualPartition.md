@@ -102,6 +102,36 @@ gcds and deterministic primality testing all have polynomial bit cost.
 This is a genuine many-prime and repeated-prime statement: it neither assumes
 that $N$ is squarefree nor asks for its squarefree core.
 
+## Relation to order smoothness
+
+Define the local Korselt defect
+
+$$
+ \kappa_p(N)=\frac{p-1}{\gcd(p-1,N-1)}.                  \tag{6}
+$$
+
+For every base coprime to $p$, one has
+$t_{p,a}\mid\kappa_p(N)$.  Moreover, as the residue of $a$ ranges over
+$(\mathbb Z/p\mathbb Z)^*$, the values of $t_{p,a}$ are exactly all divisors
+of $\kappa_p(N)$, and a primitive root gives the maximum value
+$\kappa_p(N)$.  Indeed, if $v_\ell(p-1)=\alpha$,
+$v_\ell(N-1)=\beta$, and the local order has exponent
+$\delta\le\alpha$, then the exponent in $t_{p,a}$ is
+$\max(0,\delta-\beta)$.  Every value from $0$ through
+$\max(0,\alpha-\beta)$ occurs as the order ranges through the divisors of
+$p-1$ in the cyclic group.
+
+Thus a small residual order is not the same promise as a smooth $p-1$.
+Large prime powers in $p-1$ can already be absorbed by $N-1$, making
+$t_{p,a}$ small, while a smooth $p-1$ can still leave a numerically large
+residual order.  In Pollard's $p-1$ template one chooses a smooth exponent
+$M$ and tests $\gcd(N,a^M-1)$.  Here $M=k(N-1)$, and the exact local
+condition is $t_{p,a}\mid k$.  Choosing
+$k=\operatorname{lcm}(1,\ldots,B)$ selects exactly the components whose
+residual orders divide that lcm.  The full sweep $1\le k\le K$ instead
+records the truncated divisibility profile and distinguishes different
+residual orders up to $K$.
+
 ## Exact interpretation of the budget $K$
 
 For a fixed base $a$, the bits
@@ -113,7 +143,7 @@ some $k\le K$ at the base $a$ if and only if
 $$
  t_{p,a}\ne t_{q,a}
  \quad\hbox{and}\quad
- \min(t_{p,a},t_{q,a})\le K,                              \tag{6}
+ \min(t_{p,a},t_{q,a})\le K,                              \tag{7}
 $$
 
 with the evident convention for $\infty$.  Thus the theorem's hypothesis is
@@ -126,7 +156,7 @@ $$
  t_{p,a}=\frac{\operatorname{ord}_p(a)}
  {\gcd(\operatorname{ord}_p(a),q-1)},\qquad
  t_{q,a}=\frac{\operatorname{ord}_q(a)}
- {\gcd(\operatorname{ord}_q(a),p-1)},                    \tag{7}
+ {\gcd(\operatorname{ord}_q(a),p-1)},                    \tag{8}
 $$
 
 when $a$ is coprime to $pq$.  This follows from
@@ -135,20 +165,91 @@ At $k=1$, simultaneous local acceptance is exactly the ordinary Fermat
 pseudoprime collision.  The larger-$k$ family resolves the full truncated
 residual order rather than recording only that single bit.
 
+## The infinite-base endpoint and its exact obstruction
+
+There is also a sharp description of what this family could reveal if base
+selection were free.  Call a prime divisor $p\mid N$ a **Korselt-local
+prime** when
+
+$$
+ p-1\mid N-1.                                             \tag{9}
+$$
+
+Consider the acceptance fingerprints at $k=1$ over *all* bases $a$ coprime
+to $N$.  Their equivalence classes are exactly
+
+* one singleton for every prime divisor that is not Korselt-local; and
+* one class containing all Korselt-local prime divisors, if there are any.
+
+For a Korselt-local $p$, every unit satisfies
+$\operatorname{ord}_p(a)\mid p-1\mid N-1$, so its bit is always $1$.
+Conversely, let $q$ be non-Korselt-local and let $p\ne q$ be any other prime
+divisor.  By the Chinese remainder theorem, choose a unit $a$ that is $1$
+modulo $p$, is a primitive root modulo $q$, and is $1$ modulo every other
+distinct prime divisor of $N$.  The local bit at $p$ is $1$, whereas the bit
+at $q$ is $0$, because $q-1\nmid N-1$.  Thus $q$ is separated from every
+other prime.
+
+This endpoint theorem does not give those CRT bases from $N$ without knowing
+its prime divisors.  It instead identifies the precise information-theoretic
+limit of all coprime-base Fermat splitters: the only surviving collision is
+the Korselt-local primary block.  On a squarefree composite input, the whole
+integer is that one block exactly in the Carmichael case (Korselt's
+criterion).  Allowing nonunit bases removes the collision only by choosing a
+base already sharing a factor with $N$, in which case the ordinary gcd has
+already exposed that factor.
+
 ## What remains open
 
 The theorem does **not** prove that polynomial budgets $A,K$ always suffice.
 Primes whose residual orders exceed $K$ at every tested base have identical
 all-zero local fingerprints, and equal small residual orders can also collide.
 No unconditional theorem here supplies a separating polylogarithmic base for
-every pair of prime divisors.  Thus (1)--(7) isolate a concrete deterministic
+every pair of prime divisors.  Thus (1)--(9) isolate a concrete deterministic
 selection condition, but do not close worst-case classical integer
-factorization.  The construction is independent of carry-Fourier completion:
+factorization.  Even unlimited coprime bases retain the exact Korselt-local
+collision in (9).  The construction is independent of carry-Fourier completion:
 it uses no digit-product aggregation, and in particular does not repair the
 integer-equality aliasing in that approach.
 
+## A rigorous infinite fixed-base obstruction
+
+Fix any finite $A$.  Let $M$ be the product of the primes at most $A$.
+Wright proved that every reduced residue class contains infinitely many
+Carmichael numbers; in particular there are infinitely many Carmichael
+numbers $N\equiv1\pmod M$.  Such an $N$ has no prime divisor at most $A$,
+so every $2\le a\le A$ is a unit.  For every one of these bases and every
+$k\ge1$,
+
+$$
+ a^{k(N-1)}\equiv1\pmod N,
+ \qquad h_{a,k}=D_{a,k}=N.                               \tag{10}
+$$
+
+Hence no fixed finite base bank, even with an unbounded multiplier budget,
+uniformly separates all inputs in this family.  This does **not** disprove a
+base budget growing as a polynomial in $\log N$: the arithmetic-progression
+theorem is being applied with fixed $M$, and no uniform quantitative relation
+between $A$ and the resulting $N$ is asserted here.
+
+## Relation to prior methods
+
+The power-gcd mechanism is classical.  Pollard's original $p-1$ method is
+the standard smooth-exponent instance [Pollard 1974](https://doi.org/10.1017/S0305004100049252).
+Pomykała and Radziejewski explicitly organize related gcds as
+Fermat--Euclid compositeness witnesses and identify small-base exceptional
+characters as the selection obstruction in their stronger oracle setting
+[*Integer factoring and compositeness witnesses*](https://nutmic2019.imj-prg.fr/confpapers/FactoringWitnesses.pdf).
+The infinite obstruction (10) uses
+[Wright's arithmetic-progression theorem](https://doi.org/10.1112/blms/bdt013),
+together with Korselt's classical criterion.  Equations (2), (3), and (6)
+are elementary order identities; no priority claim is made for them.  The
+specific contribution of this note is the exact saturation and canonical
+primary-component partition formulation, with a transparent sufficient
+bit-complexity condition and its exact Korselt endpoint.
+
 The companion `verify_factor_fermat_residual_partition.py` exhaustively checks
-(3)--(7), the refinement theorem, repeated-prime saturation and the
+(3)--(9), the refinement theorem, repeated-prime saturation and the
 semiprime specialization on fixed toy ranges.  The checker is evidence for
 the finite identities only; it is not evidence that the separation condition
 holds at all sizes.

@@ -28,6 +28,10 @@ def primes_upto(n):
     return [m for m in range(2, n + 1) if len(factor(m)) == 1 and factor(m)[0][1] == 1]
 
 
+def divisors(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+
 def order_mod(a, p):
     assert gcd(a, p) == 1
     x = 1
@@ -107,6 +111,8 @@ def main():
     partition_checks = 0
     semiprime_checks = 0
     sequence_checks = 0
+    korselt_endpoint_checks = 0
+    korselt_defect_checks = 0
 
     # The local formula and whole-primary-component saturation.
     for n in range(2, 4001):
@@ -153,6 +159,35 @@ def main():
                 assert residual_order(n, q, a) == dq // gcd(dq, p - 1)
                 semiprime_checks += 2
 
+    # Over all unit bases, every non-Korselt-local prime is a singleton and
+    # all Korselt-local primes have the same constant acceptance signature.
+    for n in range(2, 1001):
+        fs = factor(n)
+        units = [a for a in range(2, n) if gcd(a, n) == 1]
+        signatures = {}
+        for p, _ in fs:
+            sig = tuple(pow(a, n - 1, p) == 1 for a in units)
+            signatures.setdefault(sig, []).append(p)
+        observed = sorted(sorted(v) for v in signatures.values())
+        core = sorted(p for p, _ in fs if (n - 1) % (p - 1) == 0)
+        expected = [[p] for p, _ in fs if (n - 1) % (p - 1) != 0]
+        if core:
+            expected.append(core)
+        expected = sorted(sorted(v) for v in expected)
+        assert observed == expected, (n, observed, expected)
+        korselt_endpoint_checks += 1
+
+    # The residual orders over all unit residues are precisely the divisors
+    # of the local Korselt defect (p-1)/gcd(p-1,N-1).
+    for n in range(2, 501):
+        units = [a for a in range(1, n) if gcd(a, n) == 1]
+        for p, _ in factor(n):
+            got = sorted({residual_order(n, p, a) for a in units})
+            defect = (p - 1) // gcd(p - 1, n - 1)
+            want = divisors(defect)
+            assert got == want, (n, p, got, want)
+            korselt_defect_checks += 1
+
     # A mutation witness showing why saturation cannot be dropped.
     n, a, k = 27, 2, 1
     raw = gcd(n, pow(a, k * (n - 1), n) - 1)
@@ -164,6 +199,8 @@ def main():
     print("partition identities:", partition_checks)
     print("truncated-order identities:", sequence_checks)
     print("semiprime identities:", semiprime_checks)
+    print("all-unit Korselt endpoint identities:", korselt_endpoint_checks)
+    print("Korselt-defect divisor-range identities:", korselt_defect_checks)
     print("repeated-prime saturation witness: N=27, raw=3, saturated=27")
 
 
