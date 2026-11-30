@@ -31,7 +31,7 @@ Define the coefficient content and its primary saturation by
 
 $$
  h_{r,a}=\gcd(N,c_0,\ldots,c_{r-1}),\qquad
- D_{r,a}=\gcd(N,h_{r,a}^{,b}).                                  \tag{2}
+ D_{r,a}=\gcd(N,h_{r,a}^{\,b}).                                 \tag{2}
 $$
 
 The power may be evaluated modulo $N$.
@@ -133,14 +133,73 @@ $$
 Smaller toy examples include $D_{4,2}=51$ for $N=561$ and
 $D_{3,2}=65$ for $N=1105$.
 
+## A uniform small-parameter obstruction
+
+At the smallest modulus $r=2$, the apparently polynomial test collapses to
+two ordinary Fermat residuals.  If $p$ is odd, evaluation at $X=1$ and
+$X=-1$ identifies
+
+$$
+ \mathbb F_p[X]/(X^2-1)\simeq\mathbb F_p\times\mathbb F_p.
+$$
+
+Consequently, for every odd prime $p\mid N$,
+
+$$
+ \varepsilon_{p;2,a}(N)=1
+ \iff
+ (a+1)^N\equiv a+1\pmod p
+ \quad\hbox{and}\quad
+ (a-1)^N\equiv a-1\pmod p.                                    \tag{11}
+$$
+
+This gives an infinite family on which *every* prime component passes every
+test with $r=2$.  Namely, let $N$ be an odd Carmichael number.  Korselt's
+criterion gives $p-1\mid N-1$ for every $p\mid N$.  Thus
+$y^N=y$ in $\mathbb F_p$ for every $y$, and both congruences in (11) hold
+for every integer $a$.  Therefore
+
+$$
+                     D_{2,a}=N\qquad(a\in\mathbb Z).             \tag{12}
+$$
+
+By the theorem of Alford, Granville and Pomerance,
+[*There are infinitely many Carmichael
+numbers*](https://annals.math.princeton.edu/1994/193-3/p06), (12) is an
+unconditional infinite simultaneous-pass obstruction, not a finite search
+artifact.  It also shows that enlarging the $a$-bank, even without bound,
+cannot make the fixed parameter $r=2$ separate this family.
+
+There is a useful conditional extension.  If $N$ is Carmichael and a fixed
+$r$ divides $p-1$ for every $p\mid N$, then $X^r-1$ splits into distinct
+linear factors over every $\mathbb F_p$.  At each of its roots $\zeta$,
+
+$$
+             (\zeta+a)^N-\zeta^N-a=(\zeta+a)-\zeta-a=0,
+$$
+
+again because $p-1\mid N-1$.  Hence $D_{r,a}=N$ for every $a$.  No
+infinitude statement for this stronger condition at a prescribed $r>2$ is
+asserted here; $r=2$ is the unconditional case because every prime divisor
+of a Carmichael number is odd.
+
 ## Scope and prior art
 
 The polynomial congruence (1), its efficient evaluation modulo $X^r-1$,
 and the Frobenius step used in (5) are classical AKS ingredients; no
 priority claim is made for them.  See Agrawal, Kayal and Saxena,
 [*PRIMES is in P*](https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p12.pdf).
-The contribution claimed here is only the exact cofactor-local selector,
-primary saturation, and canonical partition statement (4)--(8).
+Nor is taking gcds of coefficients of a quotient-ring residual to expose an
+integer factor new in itself.  Donadze and Vasiu,
+[*On the Factorizations of Integers via Division Algorithms for
+Polynomials*](https://doi.org/10.3390/math14132378), Lemma 8 and Algorithm
+2, explicitly take $\gcd(N,c_j)$ of coefficients of a polynomial remainder
+to obtain a proper divisor under their roots-of-unity/Fermat-equation
+condition.  Their quotient rings and sufficient condition differ from
+(1)--(6), but this directly precedes the general coefficient-gcd idea.
+The narrower content isolated here is the exact cyclic-AKS cofactor-local
+selector, primary saturation, and canonical partition statement (4)--(8);
+no broader priority claim is made.
 
 No theorem here says that polylogarithmic $R,A$ separate every integer.
 The AKS primality theorem proves that a suitable family detects
@@ -149,7 +208,8 @@ components.  A residual can be nonzero modulo every prime divisor, yielding
 $D_{r,a}=1$, or zero modulo all of them, yielding $D_{r,a}=N$.  Establishing
 a uniform cofactor-separation theorem is the remaining gap.
 
-The companion `verify_factor_cofactor_aks_partition.py` checks (4)--(8),
-including repeated-prime saturation and the examples (9)--(10), on fixed
-toy ranges.  It is finite verification of the identities, not evidence for
-uniform separation.
+The companion `verify_factor_cofactor_aks_partition.py` checks (4)--(12),
+including repeated-prime saturation, the examples (9)--(10), and the
+Korselt obstruction on fixed ranges.  It is finite verification of the
+identities and of instances of the proved obstruction, not evidence for
+uniform separation beyond the theorem above.
