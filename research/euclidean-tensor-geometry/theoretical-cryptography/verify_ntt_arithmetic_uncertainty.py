@@ -104,5 +104,35 @@ def inspect(n: int, q: int, max_support: int,
     return summaries
 
 
+def check_halving_interface(n: int, q: int, c: int, d: int) -> dict[str, object]:
+    assert c * c + d * d == q
+    alpha = primitive_2n_root(n, q)
+    roots = [pow(alpha, 2 * j + 1, q) for j in range(n)]
+    inverse_n = pow(n, -1, q)
+    frequencies = [inverse_n * (c + d * pow(root, -n // 2, q)) % q
+                   for root in roots]
+    support = [j for j, value in enumerate(frequencies) if value]
+    assert len(support) == n // 2
+    a = [(3 * k + 1) % q for k in range(n)]
+    s = [(5 * k + 2) % q for k in range(n)]
+    e = [(-1) ** k * (k + 1) for k in range(n)]
+    multiplication = negacyclic_matrix(s)
+    b = [(sum(multiplication[i][j] * a[j] for j in range(n)) + e[i]) % q
+         for i in range(n)]
+
+    def evaluate(coefficients: list[int], root: int) -> int:
+        return sum(value * pow(root, k, q)
+                   for k, value in enumerate(coefficients)) % q
+
+    left = sum(frequencies[j] * evaluate(b, roots[j]) for j in support) % q
+    right = (sum(frequencies[j] * evaluate(a, roots[j]) * evaluate(s, roots[j])
+                 for j in support) + c * e[0] + d * e[n // 2]) % q
+    assert left == right
+    return {"N": n, "q": q, "sum_of_squares": [c, d],
+            "frequency_support": len(support), "identity_verified": True}
+
+
 if __name__ == "__main__":
-    print(json.dumps(inspect(4, 17, 4, 3.0) + inspect(8, 97, 2), indent=2))
+    print(json.dumps({"uncertainty": inspect(4, 17, 4, 3.0) + inspect(8, 97, 2),
+                      "halving": [check_halving_interface(4, 17, 4, 1),
+                                  check_halving_interface(8, 97, 9, 4)]}, indent=2))
