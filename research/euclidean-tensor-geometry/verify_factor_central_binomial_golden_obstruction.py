@@ -6,9 +6,6 @@ finite computation.  This script verifies every elementary local identity
 used around that external asymptotic input.
 """
 
-from math import isqrt
-
-
 def is_prime(n: int) -> bool:
     if n < 2:
         return False
