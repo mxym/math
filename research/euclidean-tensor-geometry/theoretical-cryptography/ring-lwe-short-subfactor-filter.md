@@ -85,7 +85,7 @@ Consequently \(c\ne0\), the output degree is
 r=N/h=\Theta\!\left(\frac{N\log\log N}{\log N}\right), \tag{8}
 \]
 
-and each output coefficient's first additive character has real bias at least \(1-2\pi^2\sigma^2\|g\|_2^2/q^2=1-O(1/(\log N\log\log N))\), by \(\cos x\ge1-x^2/2\). The coefficient error remains nontrivial: its absolute width can approach \(q/\sqrt{\log N\log\log N}\). This construction therefore gives an explicit efficiently computable signal at the same *order* of CRT support where the earlier entropy counting argument said information must reappear. It does **not** give an efficient search over the \(q^r\) possible projected secrets.
+and each output coefficient's first additive character has real bias at least \(1-2\pi^2\sigma^2\|g\|_2^2/q^2=1-O(1/(\log N\log\log N))\), by \(\cos x\ge1-x^2/2\). The coefficient error remains nontrivial: its absolute width can approach \(q/\sqrt{\log N\log\log N}\). This construction therefore gives an explicit high-bias **error** character at the same *order* of CRT support where the earlier entropy counting argument said information must reappear. Its phase becomes observable only after the correct projected secret is canceled; it is not a secret-free distinguisher and does **not** give an efficient search over the \(q^r\) possible projected secrets.
 
 The output error also has an **enumerable typical alphabet**, despite its large numerical width. For any fixed \(D>0\), take \(T=\lceil\sigma\sqrt{2(D+2)\log N}\rceil\) and form
 
@@ -102,6 +102,8 @@ The subgaussian tail puts one output coefficient in this set with probability at
 \]
 
 Thus every proposed projected secret can be checked against a sparse, explicitly known error alphabet in polynomial time. Finding the secret without enumerating \(q^r\) candidates remains the unresolved step; the large alphabet does not meet the constant-degree conditions of small-support algebraic elimination.
+
+The usual normal-form transformation can also be applied **after** this quotient map. A first reduced public multiplier \(a'_0\) is a unit with probability \((1-1/q)^r\), which tends to one here because \(r/q\le1/(2h)\). Conditional on that event and its first response, the new secret is \(e'_0\), with independent coefficients in \(\mathcal E_g\) except for the stated Gaussian tail. The later errors have the same independent law. This yields a precise degree-\(r\) **short-secret, short-error** twisted instance with a polynomial-time enumerable per-coefficient alphabet. It still has \(r\to\infty\) unknown coefficients and no known polynomial-time decoder.
 
 ## 4. What this does and does not reduce
 
