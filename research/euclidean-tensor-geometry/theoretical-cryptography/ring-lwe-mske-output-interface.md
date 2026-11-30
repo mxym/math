@@ -94,7 +94,11 @@ Poisson summation for each coefficient gives a **positive real** first Fourier m
 \Theta_\sigma(0)^{-D}. \tag{4b}
 \]
 
-To see this, the discrete-Gaussian characteristic function at an integer weight \(c\) equals \(\sum_{\ell\in\mathbb Z}e^{-2\pi^2\sigma^2(\ell-c/q)^2}/\Theta_\sigma(0)\); keep only its \(\ell=0\) term, then multiply across independent coordinates. The sign of each weight is immaterial. In particular, for \(m=\operatorname{poly}(N)\), \(\sigma^2=\omega(\log N)\), and
+To see this, the discrete-Gaussian characteristic function at an integer weight \(c\) equals \(\sum_{\ell\in\mathbb Z}e^{-2\pi^2\sigma^2(\ell-c/q)^2}/\Theta_\sigma(0)\); keep only its \(\ell=0\) term, then multiply across independent coordinates. The sign of each weight is immaterial.
+
+For **continuous** spherical Gaussian input in the normalized power-of-two coefficient/canonical convention, interpret \(z\) in \(\mathbb R/q\mathbb Z\). It is Gaussian modulo \(q\) with variance exactly \(\sigma^2Q(u)\), and its Fourier moment is exactly \(\exp(-2\pi^2\sigma^2Q(u)/q^2)\). Uniform torus input likewise maps to uniform \(z\). Thus the criterion below also applies to that continuous torus model, without the theta denominator. It does not automatically cover a differently scaled dual-ideal or discretized-output specification.
+
+In particular, for \(m=\operatorname{poly}(N)\), \(\sigma^2=\omega(\log N)\), and
 
 \[
 0<Q(u)\le\frac{q^2\log N}{2\pi^2\sigma^2}, \tag{4c}
