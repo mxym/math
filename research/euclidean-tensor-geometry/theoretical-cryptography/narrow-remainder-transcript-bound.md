@@ -41,3 +41,23 @@ This proof cannot treat floor by a nonunit, a large returned remainder, arbitrar
 The role of exceptional prime factors of small integer computations is already present in [Brown's straight-line factoring note](https://eprint.iacr.org/2010/047), and counting straight-line computations is classical; no claim of a new result for that narrower setting is intended. The model extension here is arbitrary selection of narrow literals, adaptive branches, unit inversion, and bounded-remainder floor, charged by arithmetic gates. The repository's [earlier exact-division note](./shamir-floor-vs-exact-division.md) considers a different zero-test model and gets a stronger linear gate bound for it.
 
 **Finite check.** In 4,000 toy signed arithmetic transcripts, 45,484 simulated gates preceding any exceptional prime matched independent numerical residues modulo both component primes. Four proper gcd events occurred in the sample, all after a recorded exceptional prime. The check is not an input-distribution experiment for the asymptotic lower bound.
+
+## 3. Complementary version: arbitrary divisors, but record wide modular carries
+
+The same asymptotic bound holds in a different model, using a rational **function** shadow. Keep arbitrary free narrow literals, choices and comparisons, and ordinary integer arithmetic. Replace the modular and floor gates by the following:
+- Floor by any nonzero integer register \(V\), without a unit requirement, when the actual remainder has magnitude \(<2^w\). In particular all **exact** integer divisions, including by \(N\), are permitted.
+- Reduction modulo \(N\) when the actual discarded quotient \(k\) in \(U\mapsto U-kN\) has magnitude \(<2^w\). This may also be fused with \(+,-,\times\) when the corresponding quotient is narrow; e.g. canonical residue addition always has a one-bit carry.
+- Inversion of a unit register \(U\) modulo \(N\) when the integer \(k\) in \(U\operatorname{inv}_N(U)=1+kN\) has magnitude \(<2^w\). This includes the inverse of every unit literal \(U\) with \(|U|<2^w\).
+
+The two models are not nested. In the new model the explicit probability bound above still works with \(8^t\) instead of \(4^t\) and a changed absolute constant. Here is the modification. Record the signed narrow remainder, quotient, or inverse lift as appropriate. Shadow \(N\) by \(X\) in \(\mathbb Q(X)\), and record each trivial gcd as \(1\) or \(X\). Apply the exact rational gate algebra, interpreting floor as \((U-r)/V\), reduction as \(U-kX\), and least nonnegative inverse as \((1+kX)/U\). The resulting rational function takes the exact runtime value at \(X=N\). It is not necessary to choose a valuation-dependent division rule.
+
+For each nonzero numerator and each denominator, mark only the primes dividing its **lowest-degree nonzero coefficient**. If the prime \(\ell\) dividing \(N\) is unmarked and a nonzero function shadow is \(F=P_0/Q_0\), then
+\[
+ v_\ell(F(N))=\bigl(\operatorname{ord}_X P_0-\operatorname{ord}_X Q_0\bigr)v_\ell(N),
+\]
+where \(\operatorname{ord}_X\) is the order of vanishing at zero. Indeed factoring out the lowest power of \(N\) leaves an integer congruent to that lowest coefficient modulo \(\ell\). The numerical value is an integer, so its normalized order at every unmarked prime is the same nonnegative integer. If the order is zero it is a unit at all such primes; if positive it vanishes modulo the full corresponding prime powers. A zero shadow represents the integer zero. Thus if both primes of the input are unmarked no proper divisor can occur.
+
+The same transcript count applies since the additional scalar per modular gate is still narrow. For the polynomial pairs the \(\ell_1\) norm is submultiplicative. Measuring the height by the maximum of \(w+2\) and log norms of the two polynomials, multiplication doubles it, addition at most doubles it plus one, and the displayed formulas (including a fused modular product) increase it by at most a factor of eight. This proves the claimed bound on marked primes and hence the same union bound. No dense symbolic function needs to be computed by a putative algorithm; it is only used in the proof.
+
+Allowing an unrestricted reduction gate **and** arbitrary exact division is not licensed by this argument: combining them can expose the entire discarded quotient, which the symbolic transcript did not retain. There is therefore no extrapolation to a full word machine here. An independent toy test compared 66,621 unmarked prime valuations on 4,000 transcripts, including 1,742 floor gates with a nonunit divisor, 5,280 narrow modular carries, and 2,105 narrow inverse lifts.
+
