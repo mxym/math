@@ -110,7 +110,7 @@ def sq(V):
     z=V.ravel()
     return int(z@z)
 
-def step(V,n,par,ph,lo=None,J=None):
+def step(V,n,par,ph,lo=None,J=None,bits=BITS):
     # Integer unnormalized Walsh before rescaling; accumulated error is rational.
     # The forward Euclidean norm is unchanged before pruning and rounding.
     old=sq(V)
@@ -118,11 +118,11 @@ def step(V,n,par,ph,lo=None,J=None):
         W=fwht(V.copy(),n)*ph
     else:
         W=pruned(V,n,lo,J)*ph.reshape(-1,1<<lo)[J]
-    sn=sq(W); missing=F((old<<n)-sn,1<<(2*BITS+par+n))
+    sn=sq(W); missing=F((old<<n)-sn,1<<(2*bits+par+n))
     assert missing>=0 and (J is not None or not missing)
     new=(par+n)&1; s=(par+n-new)//2
     rounded=(W+(1<<(s-1)))>>s; delta=W-(rounded<<s)
-    err=ceil_sqrt(missing)+ceil_sqrt(F(sq(delta),1<<(2*BITS+par+n)))
+    err=ceil_sqrt(missing)+ceil_sqrt(F(sq(delta),1<<(2*bits+par+n)))
     if J is not None:
         V=np.zeros_like(V);V.reshape(-1,1<<lo)[J]=rounded
     else:V=rounded
