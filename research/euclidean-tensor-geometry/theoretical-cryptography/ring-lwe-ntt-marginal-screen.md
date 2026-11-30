@@ -72,3 +72,31 @@ Run `python ring_lwe_ntt_marginal_screen.py`. The script evaluates (4) using the
 | \(32,257,3.5\) | \(1.07\times10^{-39}\) | \(4.27\times10^{-39}\) | below double precision |
 
 These are finite numerical screens, not estimates of asymptotic constants in (5). The open algorithmic task is to use **cross-coordinate correlations** of the NTT error vector, or an equivalent dense feature of the full \((a,b)\) sample, in polynomial time.
+
+## 5. Exact cross-coordinate cancellation and its scale
+
+Cross-coordinate information is real. For the two roots \(\rho\) and \(-\rho\), the joint character with equal frequency \(t\) satisfies
+
+\[
+t\bigl(e(\rho)+e(-\rho)\bigr)
+=2t\sum_{k\text{ even}} e_k\rho^k. \tag{7}
+\]
+
+This cancels half of the coefficient errors, so its Fourier bias is generally much larger than either one-coordinate bias. More generally, for any power-of-two \(r\mid N\), choose \(\zeta=\rho^{2N/r}\), roots \(\rho_j=\rho\zeta^j\), and frequencies \(t_j=t\zeta^{-jk_0}\), \(0\le j<r\). Orthogonality of the order-\(r\) roots gives the exact identity
+
+\[
+\sum_{j=0}^{r-1}t_j e(\rho_j)
+=rt\sum_{k\equiv k_0\;({\rm mod}\;r)}e_k\rho^k. \tag{8}
+\]
+
+The right side contains \(N/r\) independent error coefficients. Its bias equals the one-coordinate bias of a degree-\(N/r\) cyclotomic NTT error at a rescaled frequency. If \(N/r\ge N^\eta\) for a fixed \(\eta>0\) and \(q\le N^C\), the subgroup argument of Section 3 still gives \(\exp(-\Omega_{C,\eta}(\sigma^2N/r))\) bias for these structured joint characters. Thus this cancellation becomes a potential polynomial-sample signal only when the number of joined NTT coordinates approaches \(N\) closely enough that \(N/r=N^{o(1)}\). This is a statement about the explicit family (8), not about every possible \(r\)-coordinate statistic.
+
+The separate exhaustive script `ring_lwe_ntt_pair_scan.py` searches all nonzero frequency pairs for adjacent roots and for \((\rho,-\rho)\):
+
+| \(N,q,\sigma\) | largest adjacent-root bias | largest opposite-root bias |
+|---|---:|---:|
+| \(8,97,2.0\) | \(1.43\times10^{-1}\) | \(1.86\times10^{-1}\) |
+| \(16,193,3.0\) | \(1.88\times10^{-6}\) | \(2.27\times10^{-5}\) |
+| \(32,257,3.5\) | \(3.97\times10^{-24}\) | \(5.47\times10^{-16}\) |
+
+The pair gain is substantial at these sizes, but the observed bias still decays rapidly. Equation (8) explains how to obtain larger signals by joining more coordinates; a polynomial-time solver would also need to recover the corresponding unknown secret vector without enumerating \(q^r\) possibilities.
