@@ -101,7 +101,16 @@ def main() -> None:
     assert polynomial_power(xi7, 4, 5) != one
     assert all(polynomial_power(xi7, 2**b, 5) != one for b in range(1, 16))
 
-    print(json.dumps({"modules": examples, "xi7_order_mod_5": 52}, indent=2))
+    q_mlkem = 3329
+    root = 2699
+    xi7_at_root = sum(c * pow(root, j, q_mlkem) for j, c in enumerate((1, 1, 1, 1, 0, -1, -1, -1))) % q_mlkem
+    assert pow(root, 8, q_mlkem) == q_mlkem - 1
+    assert xi7_at_root == 183
+    assert pow(xi7_at_root, 104, q_mlkem) == q_mlkem - 1
+    assert pow(xi7_at_root, 208, q_mlkem) == 1
+    assert pow(xi7_at_root, 16, q_mlkem) != 1
+
+    print(json.dumps({"modules": examples, "xi7_order_mod_5": 52, "xi7_order_mod_3329_component": 208}, indent=2))
 
 
 if __name__ == "__main__":

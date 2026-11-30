@@ -94,6 +94,8 @@ In \(R_4/(5)\), exact polynomial multiplication gives
 
 Its order is exactly \(52=4\cdot13\). Hence \(\xi_7^{2^b}\ne1\pmod5\) for **every** \(b\). Taking the valid principal input ideal \(I=(5)\) gives a relative norm ideal \((25)\); failure modulo \((5)\) implies failure modulo \((25)\). Choosing canonical representatives \(0,\ldots,2^{b_L}-1\) still defines a set function, but not the required group homomorphism or hidden-subgroup promise. Its Fourier measurement cannot be asserted to land in \(H_L^\perp\) by the cited HSP argument.
 
+The same defect occurs at the ML-KEM modulus \(q=3329\), not just at the small test modulus. The map \(R_4/(3329)\to\mathbb F_{3329}\) given by \(X\mapsto2699\) is valid because \(2699^8=-1\pmod{3329}\). It sends \(\xi_7\) to \(183\), for which \(183^{104}=-1\), \(183^{208}=1\), and \(183^{16}\ne1\pmod{3329}\). Thus this selected unit has order \(208=16\cdot13\) in that CRT component. No power-of-two exponent gives a period there. Taking \(I=(3329)\) and its norm ideal \((3329^2)\) leaves the defect intact.
+
 Using a group exponent divisible by the actual unit orders might repair this particular periodicity defect, but requires a new order computation and complexity proof. Neither that repair nor the base-case repair supplies the missing module-direction lift.
 
 ## 4. Consequence for the polynomial Ring-LWE objective
