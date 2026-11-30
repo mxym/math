@@ -17,7 +17,7 @@ budgets $A\ge2$ and $K\ge1$.  For $2\le a\le A$ and $1\le k\le K$ compute
 $$
  r_{a,k}=a^{k(N-1)}\bmod N,
  \quad h_{a,k}=\gcd(N,r_{a,k}-1),
- \quad D_{a,k}=\gcd(N,h_{a,k}^{,b}).                    \tag{1}
+ \quad D_{a,k}=\gcd(N,h_{a,k}^{b}).                     \tag{1}
 $$
 
 The power in the last gcd can itself be taken modulo $N$.  Starting from the
