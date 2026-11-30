@@ -59,8 +59,14 @@ def folded_error(n,h):
     return 5*e+gamma(8)*(5+5*e)
 
 def folded_value(A,n,M,d):
-    t,q,r,U,active,order,gates,z=geometry(n,M,d);s=len(U)
+    context=geometry(n,M,d)
+    s=len(context[3]);order=context[5]
     A=A.reshape((2,)*n).transpose([n-1-j for j in order]).reshape(-1,1<<s)
+    return folded_on_layout(A,n,d,context)
+
+def folded_on_layout(A,n,d,context):
+    t,q,r,U,active,order,gates,z=context;s=len(U)
+    assert A.ndim==2 and A.shape[1]==1<<s
     P=np.arange(1<<s,dtype=np.int32)
     # Base term: K conjugates the target flip to Z and the two neighboring
     # controls to an X-basis rank-one projector.
