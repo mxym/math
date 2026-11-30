@@ -113,3 +113,39 @@ A bounded arithmetic audit checked \(3\le k\le12\), \(1\le j\le32\), and every o
 These finite checks test the formulas; they are not evidence needed for the asymptotic proof.
 
 The input-residue reconstruction is the cited classical result. The identity relation \(q\equiv p\) modulo a large power of two is also classical; see [Steinfeld and Zheng, §3](https://doi.org/10.1007/s00200-004-0164-6). For context on prime-count moments at a single large modulus, see [Leung, *Moments of primes in progressions to a large modulus*](https://doi.org/10.1515/forum-2024-0292); no asymptotic moment theorem or uniform prime-tuple conjecture is used here. Direct searches for nonlinear residue correlations of semiprime factors and prime-pair counts along power-of-two residue permutations did not locate the particular statement above. This is a limited prior-art check, not a priority claim. The proof uses one classical sieve upper bound plus an elementary shifted second moment; it makes no claim about individual residue classes beyond that upper bound.
+
+
+## Appendix: coverage limits of the low-residue model
+
+Here a candidate list is said to *cover* a product if it contains the residue of either prime. This is only a model of candidate generation; it is not the unrestricted integer factorization problem.
+
+**A fixed low-residue modulus.** Fix \(0<\theta<1\) and let \(s\asymp X^\theta\) be a power of two. Suppose a rule takes \(N\bmod s\) and returns at most \(B\) candidate prime residues modulo \(s\). The rule can depend on \(X,s\) and can use unbounded computation on that low-residue input. It covers at most
+\[
+O_\theta\!\left(\frac{B X^2}{s(\log X)^2}\right)
+\tag{6}
+\]
+products of distinct primes in \((X,2X]\). Indeed, for each odd product residue \(z\) and each candidate odd residue \(a\), the other prime must lie in the single class \(za^{-1}\bmod s\). There are at most \(\varphi(s)B\) such ordered class pairs. Each class contains \(O_\theta(X/(s\log X))\) primes by Brun–Titchmarsh, so each pair contains at most the square of this bound as ordered prime pairs. An unordered product covered using either factor has at least one such ordered representation. This proves (6).
+
+For the particular choice \(s=S(N)\), there are at most two possible values of \(s\) when \(X^2<N\le4X^2\), both of order \(X^\theta\). Summing (6) for those values proves the same order of bound, even when the rule knows \(s\). If in addition the rule obtains a side datum taking at most \(H\) possible values at that scale, taking the union over those values replaces \(B\) by \(BH\). For a constant-size list from the low residue alone, (2) thus attains the order of the model bound. No bound in (6) holds for an unbounded-range additional datum without the factor \(H\); in particular this is not an obstruction to a selector reading the full integer.
+
+**A growing family and a time/coverage tradeoff.** For this paragraph allow fixed rational \(0<\kappa<\alpha<1/2\), set \(\theta=2\alpha\), and choose \(0<2\gamma<\min(\delta,\theta)\) with \(0<\delta<1-\theta\). Permit the exponent in (1) to range over \(1\le j\le\lfloor N^\kappa\rfloor\). Then, still with all three exclusions in the statement, the number of covered distinct prime products in the same window is
+\[
+\asymp_{\alpha,\kappa,\gamma,\delta}
+\frac{X^{2-\theta+2\kappa}}{(\log X)^2}.
+\tag{7}
+\]
+For the lower bound, set \(K_X=\lfloor X^{2\kappa}\rfloor\) and reuse the classes modulo \(L\) and their weights. Use \(K_X\) terms in the squared sum preceding (5). Since \(C_0\le B_0P^2/m_L\) and \(K_X-j\le K_X\), it gives
+\[
+\sum_{j=1}^{K_X-1}C_j\ \ge\ \frac{K_X-B_0}{2}\frac{P^2}{m_L},
+\]
+which is at least \(K_X P^2/(4m_L)\) for sufficiently large \(X\). The terms represent disjoint ordered-pair sets: on any odd residue the least positive period of \(T\) modulo \(L=2^k\) is \(2^{k-2}\) by (4), and \(K_X=o(L)\). Every counted exponent is allowed at the corresponding \(N\).
+
+Fix an integer \(h\) with \(B_0/2^h<1/16\). Each \(C_j\le MP\le B_0P^2/m_L\), and at most \(K_X/2^h\) positive indices in this sum are divisible by \(2^h\). Removing these indices loses at most \(K_X P^2/(16m_L)\). All remaining indices have \(e_j<h+2\), so the third exclusion has a uniform bound, replacing the old dependence on \(K\) by a dependence on \(h\). The first exclusion loses less than \(K_XP^2/(8m_L)\), and the other two together lose \(o(K_XP^2/m_L)\) by the estimates above, which are now uniform. A fixed positive fraction of the lower order of magnitude survives. Passing from ordered prime pairs to products costs at most a factor of two. For the upper bound, use \(S(N)\) or its common divisor \(L_0\), one \(q\) class per \(p,j\), and \(O(X^{2\kappa})\) possible \(j\) over the window. This proves (7); equivalently, its density within the window is of order \(X^{-2(\alpha-\kappa)}\).
+
+The individual iterates can be evaluated without a loop of length \(j\). Write \(G(z)=z+z^2\); then \(T^j(u)=G^j(4u)/4\) as a polynomial. Its coefficient of \(u^d\) is divisible by \(4^{d-1}\), so modulo \(2^k\) only degrees \(d\le\lceil k/2\rceil\) are needed. These truncated iterates can be composed and squared using ordinary polynomial arithmetic, because they have no constant term and substitution cannot make a discarded degree smaller. Binary powering under truncated composition therefore takes polynomial time in \(k\) and \(\log j\). The argument (3) for a constant root count per iterate still applies.
+
+For the reconstruction cost, [Gao–Feng–Hu–Pan, *On Factoring and Power Divisor Problems via Rank-3 Lattices and the Second Vector*, Theorem 3.1](https://arxiv.org/abs/2512.19076) gives \(\widetilde O(1+N^{1/4}/s)\) bit operations for divisor search in a known residue class modulo \(s\) coprime to \(N\) (the \(r=1\) case). Here \(s=S(N)\) and \(N\) is odd. Applying that bound to the at most four candidates per iterate gives, on this promise,
+\[
+\widetilde O\!\left(N^\kappa(1+N^{1/4-\alpha})\right)
+\]
+with suppressed factors polynomial in \(\log N\). This same reference with a fixed iterate family also permits \(\alpha=1/4\) in the polynomial-time conclusion and extends the fixed-family counting argument to \(0<\alpha<1/2\) with the revised exclusion parameters above. Within this particular tradeoff, writing the density exponent in terms of \(N\) as \(-\rho=-(\alpha-\kappa)\), the time-bound exponent \(\tau=\kappa+\max(0,1/4-\alpha)\) satisfies \(\tau+\rho\ge1/4\). Thus using these bounds to get \(\tau<1/5\) leaves a class of density \(N^{-\rho}\) with \(\rho>1/20\). This compares only to the classical exponent-\(1/5\) benchmark and is not a lower bound for algorithms outside this construction or an assertion about general-input factorization.
