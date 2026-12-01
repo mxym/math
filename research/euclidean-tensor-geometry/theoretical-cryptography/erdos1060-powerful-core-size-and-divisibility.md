@@ -2,6 +2,8 @@
 
 Author-checked research note, 2026-12-01. This improves a fixed exponent constant in a uniform upper bound; it does not prove the conjectured little-o exponent for the actual number of representations.
 
+For the complementary counting question, see the [multiplicity distribution note](https://github.com/mxym/math/blob/dfb6712ec1e6dc654e2f32cfe61a126a8d2ece53/research/erdos1060-multiplicity-distribution/README.md): it gives an effective square-root-scale law for how many outputs have each multiplicity, not a bound for the largest individual fiber.
+
 Let $h(k)=k\sigma(k)$, and let $f(n)=\#\{k\ge1:h(k)=n\}$. An integer is powerful if each of its prime exponents is at least two, with 1 allowed. Set
 $
 A(n)=\#\{P:\ P\text{ powerful},\ P\mid n,\ P\le \sqrt n\},\qquad
