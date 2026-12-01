@@ -1,9 +1,0 @@
-Two finite replays, Python 3, exit 0.
-
-$ python3 check_exact_contacts.py
-jet panels / exact ranks / points used / reflected evaluations / Bernoulli tilts: 6 127 530 360 1722
-
-$ python3 check_saddle_window.py
-Bernoulli order windows / positive atoms / matched rows / positive tilt panels: 9 257 7 510
-
-The first script uses exact rational arithmetic to test square submatrices of the finite jet correction map, symmetry under reflection, and the identities for Bernoulli tilts. The second independently computes normalized binomial Rényi sums in moving windows at three parameters, then constructs a finite positive grid approximation with corrections for a quartic contact. That second check uses floating-point and 82-digit decimal arithmetic; its finite tilt grid and jet residuals are numerical checks, not proofs of global positivity or of the asymptotic limit.

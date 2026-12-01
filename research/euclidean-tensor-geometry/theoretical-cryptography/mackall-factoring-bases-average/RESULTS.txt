@@ -1,9 +1,0 @@
-Expected output, python3 verify_definition.py (SymPy):
-PASS: literal-definition pairs = 8924 quadratics = 6012
-cumulative (nonprimitive, primitive reducible): {100: (45, 191), 300: (280, 843), 600: (842, 2085)}
-
-Expected output, python3 verify_cells.py (standard library):
-PASS: exact initial segments = 100400 quadratic cells = 94900
-rigorous enclosure from 12000 leading digits: 0.08369 < c < 0.08978
-
-The first checker uses the original digit-polynomial definition with SymPy over Z and cross-checks the quadratic discriminant (including repeated roots). The second checks arbitrary initial segments against explicit row congruences, reconstructs admissible positive-constant quadratic discriminants using divisors rather than polynomial factorization, and bounds the entire infinite constant with integer arithmetic and a proved positive tail bound. These are finite consistency tests, not a substitute for the asymptotic proof.

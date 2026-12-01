@@ -1,8 +1,0 @@
-$ python3 -B verify_gcd_template.py
-one-template target q, split patterns, successful exact panels, rejected panels: 12 6 90 2304
-$ python3 -B verify_transport_examples.py
-off-diagonal determinant-preserving transport panels, exact quotient count: 183 9853
-nonfree example wedge checks: 6858
-prime-degree complete samples, degree-one line classes, intermediate group panels: 5832 83 10715
-
-The first script evaluates explicit elementary interpolation formulas in exact fractions, with two primes and all six splits of gcd 12. It checks the primitive wedge after verifying integral entries. The second independently tests a nondiagonal local coefficient lattice, the divisor count for a simple rational template, the nonfree-module example's specialisation wedge, and the explicit formulas of the prime-degree tradeoff. These finite arithmetic panels do not replace the proof of the general theorem.
