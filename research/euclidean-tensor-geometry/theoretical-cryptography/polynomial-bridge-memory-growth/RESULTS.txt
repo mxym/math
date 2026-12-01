@@ -1,8 +1,0 @@
-$ python3 -B verify_bridge_interfaces.py
-exact polynomial-bridge interface panels: 32076 ; developing families: 19008 ; constant cases: 1188
-proper rational remainder and integer-grid checks: 390
-$ python3 -B verify_bridge_automata.py
-exact logarithmic finite-word automata: 48 ; sum/minimal-state peak: 5746 751
-identical constant-solution transition tables: 10 ; constant-state count: 5
-
-The first checker tests exact integer bridge candidates, including a rational remainder that cannot yield integer values on large parameters. The second builds and minimizes exact finite evaluators for the growing pre- and post-bridge shears, then compares the entire transition tables of the constant case. These finite fixtures are not a theorem about the varying-data complexity.

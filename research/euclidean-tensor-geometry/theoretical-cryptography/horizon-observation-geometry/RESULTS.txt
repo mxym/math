@@ -1,8 +1,0 @@
-$ python3 -B verify_integer_flats.py
-exact horizon-flat panels: 23 ; distinct line rows: 822 ; integral crossed flats: 1152
-integer witnesses replayed through digits: 1997 ; greatest prefix length: 9
-$ python3 -B verify_joint_slices.py
-exact near-parallel joint slices: 29 ; integer output tuples: 19363 ; accepting suffix replays: 38726
-rank-two and equal-modulus primitive Pluecker heights: 61 61
-
-The first replay compares actual grouped suffix-output signatures with all feasible affine flats in four fixed panels and reaches each witness by exact digit transitions. The second independently checks joint near-parallel slices with explicit accepting suffixes and the exact maximal-minor normalizations in two height families. The proofs of general bounds are independent of the finite checks.

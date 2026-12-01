@@ -1,9 +1,0 @@
-Python 3 standard-library exact replays.
-
-$ python3 check_base_cumulants.py
-exact rational cumulant identities / algebraic base panels / root bisections / symbolic rank-seven check: 900 51 60 1
-
-$ python3 check_continuation_jets.py
-analytic continuation pairs / exact Laurent jet rows / shifted moment checks: 56 1232 60
-
-The first checker obtains the cumulant polynomials by the differential recurrence and checks the normalized two-factor formulas on rational fixtures. It uses rational arithmetic in the quadratic ring at test T values and certified bisection of the cubic, including a bounded remainder check for the seventh-order difference. The second computes independent Bernoulli cumulant polynomials in p and checks the Laurent scaling and signs of the continuation equations in many orders, as well as the shifted observation via alternating divided differences. These exact checks do not replace the implicit-function or generic-fibre proof.

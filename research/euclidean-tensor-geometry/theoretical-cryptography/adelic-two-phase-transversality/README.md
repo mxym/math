@@ -1,5 +1,0 @@
-# Exact local alignment for two matrix phases
-
-Start at zero, apply any number of steps of one invertible matrix digit recurrence, cross a fixed bridge, then apply steps of another. These matrices may not commute. For all finite alphabets, exact final-zero recognition has finite memory iff each Archimedean phase is hyperbolic and the transported first expanding space misses the second contracting space at every local place. Opposite signs on a common diagonal do not suffice; finite places can obstruct even when all real eigenvalues expand.
-
-Read [PROOF.md](PROOF.md), [UPSTREAM.md](UPSTREAM.md) and [RESULTS.txt](RESULTS.txt). Run `sha256sum -c SHA256SUMS`, `python3 -B verify_transverse_words.py`, and `python3 -B verify_local_strips.py`. The test uses the entire final vector and a known two-phase edge schedule; it is not an arbitrary switched-matrix or partial-output criterion. The last section allows finite graphs with simple cyclic components and no more than two repeated components on a productive path.
