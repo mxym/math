@@ -2,7 +2,7 @@
 
 Mathematical note, 2026-12-01.
 
-**Abstract.** Choose a starting modulus parameter (K) uniformly in ([X,2X]), and then choose one shared integer residue uniformly over the full least-common-multiple period of the (H) consecutive moduli. The probability of a repeated ordinary remainder tends to zero or one according as (H/sqrt{X/log X}) tends to zero or infinity. We obtain concentration for supercritical windows of length at most (sqrt X) and second-moment bounds, but not a distributional limit, at the critical scale. A transfer to uniform sampling from integer intervals of length (Tgg X^4) with (T/X^4	oinfty) is also given.
+**Abstract.** Choose a starting modulus parameter \(K\) uniformly in \([X,2X]\), and then choose one shared integer residue uniformly over the full least-common-multiple period of the \(H\) consecutive moduli. The probability of a repeated ordinary remainder tends to zero or one according as \(H/\sqrt{X/\log X}\) tends to zero or infinity. We obtain concentration for supercritical windows of length at most \(\sqrt X\) and second-moment bounds, but not a distributional limit, at the critical scale. A transfer to uniform sampling from integer intervals of length \(T\) with \(T/X^4\to\infty\) is also given.
 
 ### Statement
 
