@@ -2,6 +2,8 @@
 
 1 December 2026. This is an upper bound on the number of exceptions, not a proof that the exceptions are finite. Natural logarithms throughout.
 
+See also the [larger polylogarithmic windows and stronger exceptional-set bounds](erdos681-polylogarithmic-window-exception-bound.md). The present note retains the shorter witness window.
+
 ## 1. Statement and direct references
 
 For integers \(m\ge2\), write \(P^-(m)\) for the least prime factor. Put
