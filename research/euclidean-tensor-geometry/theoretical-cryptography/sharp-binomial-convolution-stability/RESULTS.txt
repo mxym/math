@@ -1,9 +1,0 @@
-Exact Python 3 finite replays, both exit 0:
-
-$ python3 check_harmonic_unmixing.py
-harmonic panels / mixed moment values / full overlaps / avoided fractional overlap: 18 4500 72 144
-
-$ python3 check_group_moments.py
-physical moment inversions / polarization identities / signed observation coefficients / sharp families: 1872 5328 132 24
-
-The first independently enumerates overlapping exact harmonic labels and reconstructs Gaussian-rational mixed moments by polynomial interpolation and subtraction. Tests include overlaps with strictly longer steps, equal steps with different real parts, and fractional ratios excluded by the harmonic choice. The second tests exact reciprocal reduction in group polynomials, real mixed-moment polarization, and sharp cancellation for two families certified to have real simple roots. It does not try to find approximate zeros to assert analytical convergence.

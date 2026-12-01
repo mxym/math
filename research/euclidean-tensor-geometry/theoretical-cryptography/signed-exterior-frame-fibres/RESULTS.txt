@@ -1,9 +1,0 @@
-Finite regression checks; both Python 3 runs exit 0.
-
-$ python3 check_signed_wedge.py
-panels / frames / signed wedges / planes / sampled fibres / rational candidates / nonintegral matches: 3 475680 2978 1054 90 78500 1604
-
-$ python3 check_arithmetic_height_marks.py
-small subgroup cases / actual subgroups / prime powers / CRT profiles / moments / height sweeps: 11 97 63 540 36 1280
-
-The first check enumerates all signed wedges in three boxes, verifies the sign-weighted moment identity, and separately enumerates determinant-one rational relative coefficient matrices for representative signed fibres. Nonintegral matches demonstrate that a signed wedge does not fix the generated lattice. The second check independently generates small finite subgroups, compares prime-power index counts, verifies the capped prime-component model in shifted complete periods, and integrates the cutoff height slices exactly in rational test panels. These replays do not verify or replace the asymptotic counting inputs.
