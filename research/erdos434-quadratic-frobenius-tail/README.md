@@ -130,4 +130,4 @@ For \(1/3<t<1/2\), the only nonzero-coefficient contribution is \((d,m,n)=(2,1,1
 
 The proof counts unordered triples of generators, not distinct numerical semigroups, and is for each fixed positive \(t\); no uniformity as \(t\downarrow0\) is asserted.
 
-**Separate finite check.** A residue-graph calculation checked 22,375 jointly coprime distinct triples with all entries at most 55, including 8,805 fixed-relation instances for (6)–(7) with (d,m,nle4) and (A>1). The enumeration tests the exact identities, not the asymptotic coefficient.
+**Separate finite check.** A residue-graph calculation checked 22,375 jointly coprime distinct triples with all entries at most 55, including 8,805 fixed-relation instances for (6)–(7) with d, m, n at most 4 and A greater than 1. The enumeration tests the exact identities, not the asymptotic coefficient.
