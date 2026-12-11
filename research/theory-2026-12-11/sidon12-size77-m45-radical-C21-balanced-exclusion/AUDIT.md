@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+The three pinned author files and standard-library verifier were independently checked; stdout matched verification.txt. Averaging is over the full necessary real-variable system, preserving the physical pair roles, signed equations, principal term, and weight condition; no invariant Sidon set is assumed. The two rank-six form types are both covered. The resulting 41-variable, 67-row system has a 20-row exact contradiction for each type, with strict gaps 1,210,368 and 46,465,024. The result is limited to the stated nontrivial ambient radical restriction and does not exclude the cases listed in the proof.
