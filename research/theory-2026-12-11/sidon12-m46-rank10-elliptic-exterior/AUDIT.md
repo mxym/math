@@ -1,0 +1,3 @@
+# Independent short audit
+
+The geometric hypotheses and guards were checked against the pinned upper-77 proof, including existence of A30, the ceiling on true 9-sections, and the K9/K8-low consequences for B16. The quotient and signed pair argument preserve the true 45-side and do not translate the odd-sized set. The 12 admissible (membership, pair) configurations cover the necessary cases. Restricting to one rank-2 tag imposes codimension two and decreases polar rank by at most four, giving the individual 224–288 count bound. The standard-library verifier was replayed independently; all 12 integer certificates passed and output matched verification.txt, with minimum gap 10,320. This checks only the stated restricted exterior-rank theorem.
