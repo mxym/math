@@ -1,5 +1,7 @@
 # Upper bound 124 for ternary projective caps in PG(6,3)
 
+> **Verification notice (2026-12-11): do not rely on the bound 124 in this snapshot pending correction.** A high-section enumeration charges an affine triangle when a double-representation positive hole opens, even when one of the two diagonal points need not be available. This can discard candidates without a justified capacity bound. The affected range is being rechecked. This does not give a counterexample to the bound. The [prior upper bound of 125](https://github.com/mxym/math/blob/4626b4011bb151749c1a270015d4cc267318554d/research/theory-2026-12-11/pg63-cap-upper-125/README.md) does not use this pruning step.
+
 Author: Zhang, Yongxian. The [prior upper-125 proof and artifacts](https://github.com/mxym/math/blob/4626b4011bb151749c1a270015d4cc267318554d/research/theory-2026-12-11/pg63-cap-upper-125/README.md) are unchanged. This fixed author proof excludes a 125-cap, hence every larger cap by taking a 125-subset. It is an upper bound, not an exact maximum or an existence claim. See [reproduction instructions](REPRODUCE.md) and the [audit appendix](2026-12-11-pg63-N125-upper124-audit-details.md). December 11, 2026.
 
 ## Geometric gates and no 9-solid
