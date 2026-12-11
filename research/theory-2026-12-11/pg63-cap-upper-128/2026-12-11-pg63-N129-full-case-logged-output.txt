@@ -1,0 +1,181 @@
+=== bad20 ===
+G4 H48 normalized 2 stats {'C app (10, 9, 9)': 524766, 'C app (10, 10, 8)': 72845, 'D domain (10, 9, 9)': 2, 'D cap (10, 9, 9)': 2}
+BAD20 PAIR G4 raw pair hist {(46, 47): 3} checked hole graphs 20 passing both 0
+N129 potential survivors []
+G4 J 10 solids [(2, 11), (4, 5), (5, 10), (6, 21), (7, 20), (8, 46), (9, 6), (10, 2)] B types [(9, 5220), (10, 1024)]
+G4 H47 normalized 78 stats {'C app (9, 9, 9)': 3769275, 'D domain (9, 9, 9)': 54, 'D cap (9, 9, 9)': 60, 'C app (10, 9, 8)': 524766, 'C app (10, 10, 7)': 72845, 'D domain (10, 9, 8)': 2, 'D cap (10, 9, 8)': 18}
+BAD20 PAIR G4 raw pair hist {(46, 48): 80, (48, 53): 12, (47, 48): 64} checked hole graphs 246 passing both 0
+N129 potential survivors []
+G2 J 9 solids [(0, 1), (2, 10), (6, 60), (8, 30), (9, 20)] B types [(10, 3682), (11, 512)]
+G2 H48 normalized 30 stats {'C app (10, 9, 9)': 965408, 'D domain (10, 9, 9)': 30, 'D cap (10, 9, 9)': 30, 'C app (10, 10, 8)': 64268, 'C app (11, 9, 8)': 27105, 'C app (11, 10, 7)': 168}
+
+BAD20 PAIR G2 raw pair hist {(44, 44): 30, (22, 22): 120, (21, 21): 180, (47, 47): 45, (18, 18): 90} checked hole graphs 600 passing both 0
+N129 potential survivors []
+G2 J 9 solids [(0, 1), (2, 10), (6, 60), (8, 30), (9, 20)] B types [(9, 19968), (10, 3682), (11, 512)]
+
+G2 H47 normalized 1170 stats {'C app (9, 9, 9)': 14946939, 'D domain (9, 9, 9)': 630, 'D cap (9, 9, 9)': 900, 'C app (10, 9, 8)': 965408, 'D domain (10, 9, 8)': 30, 'D cap (10, 9, 8)': 270, 'C app (10, 10, 7)': 64268, 'C app (11, 8, 8)': 192453, 'C app (11, 9, 7)': 27105, 'C app (11, 10, 6)': 168}
+BAD20 PAIR G2 raw pair hist {(21, 21): 6480, (23, 23): 3960, (45, 45): 1170, (47, 47): 3510, (22, 22): 12960, (18, 18): 5220, (20, 20): 1800} checked hole graphs 2988 passing both 0
+N129 potential survivors []
+N129 bad20 trial completed both pointed dirty classes.
+
+
+=== bad20 Gamma2 independently optimized ===
+G2 J 9 solids [(0, 1), (2, 10), (6, 60), (8, 30), (9, 20)] B types [(10, 3682), (11, 512)]
+G2 H48 normalized 30 stats {'C app (10, 9, 9)': 30, 'D domain (10, 9, 9)': 30, 'D cap (10, 9, 9)': 30}
+
+G2 J 9 solids [(0, 1), (2, 10), (6, 60), (8, 30), (9, 20)] B types [(9, 19968), (10, 3682), (11, 512)]
+
+G2 H47 normalized 1170 stats {'C app (9, 9, 9)': 630, 'D domain (9, 9, 9)': 630, 'D cap (9, 9, 9)': 900, 'C app (10, 9, 8)': 30, 'D domain (10, 9, 8)': 30, 'D cap (10, 9, 8)': 270}
+
+BAD20 PAIR G2 raw pair hist {(21, 21): 6480, (23, 23): 3960, (45, 45): 1170, (47, 47): 3510, (22, 22): 12960, (18, 18): 5220, (20, 20): 1800} checked hole graphs 2988 passing both 0
+N129 potential survivors []
+N129 bad20 trial completed both pointed dirty classes.
+
+
+=== no9 glue ===
+Projective 9-cap enumeration: 84240
+J [(0, 1, 0, 0), (1, 1, 1, 1), (1, 1, 1, 2), (1, 1, 2, 1), (1, 1, 2, 2), (1, 2, 0, 1), (1, 2, 0, 2), (1, 2, 1, 0), (1, 2, 2, 0)] calls 188305 translation-normalized 10-sets 3682 complete19 354
+number of linear similitudes 288
+PG(3,3) J9 normal form must cover all 84240.
+complete J-flag orbit reps [((0, 1, 3, 4, 11, 17, 23, 30, 31, 53), 72), ((0, 1, 3, 4, 11, 17, 30, 31, 53, 56), 144), ((0, 1, 3, 4, 11, 23, 30, 31, 54, 55), 18), ((0, 1, 3, 4, 11, 29, 30, 31, 53, 56), 72), ((0, 1, 3, 4, 11, 30, 31, 33, 34, 53), 36), ((0, 1, 11, 14, 21, 22, 38, 50, 56, 68), 12)]
+all pointed K19 orbits 34 complete 6
+N130 J9 H47 tails 0 (0, 1, 3, 4, 11, 14, 15, 16, 26, 53) 18 False 0 Counter({'nodes': 1136335, 'D9 hole': 14})
+N130 J9 H47 tails 1 (0, 1, 3, 4, 11, 14, 15, 16, 26, 62) 36 False 0 Counter({'nodes': 1617128, 'D9 hole': 11})
+N130 J9 H47 tails 2 (0, 1, 3, 4, 11, 14, 15, 16, 53, 62) 36 False 2 Counter({'nodes': 1543330, 'D9 hole': 41, 'D8 hole': 4, 'D9 cap': 2})
+N130 J9 H47 pairs 2 2 raw 3 distinct hole graphs 9 survivors 0
+
+N130 J9 H47 tails 3 (0, 1, 3, 4, 11, 14, 15, 26, 33, 53) 144 False 0 Counter({'nodes': 1013622, 'D9 hole': 2})
+N130 J9 H47 tails 4 (0, 1, 3, 4, 11, 14, 15, 26, 33, 62) 144 False 2 Counter({'nodes': 1440223, 'D9 hole': 2, 'D9 cap': 2})
+N130 J9 H47 pairs 4 2 raw 3 distinct hole graphs 9 survivors 0
+N130 J9 H47 tails 5 (0, 1, 3, 4, 11, 14, 15, 26, 33, 71) 144 False 2 Counter({'nodes': 1519578, 'D9 hole': 3, 'D9 cap': 2})
+N130 J9 H47 pairs 5 2 raw 3 distinct hole graphs 9 survivors 0
+N130 J9 H47 tails 6 (0, 1, 3, 4, 11, 14, 15, 26, 53, 62) 144 False 0 Counter({'nodes': 1134057, 'D9 hole': 1})
+
+N130 J9 H47 tails 7 (0, 1, 3, 4, 11, 14, 15, 26, 53, 71) 144 False 0 Counter({'nodes': 1159933, 'D9 hole': 1})
+N130 J9 H47 tails 8 (0, 1, 3, 4, 11, 14, 15, 33, 53, 62) 144 False 0 Counter({'nodes': 1336024})
+
+N130 J9 H47 tails 9 (0, 1, 3, 4, 11, 14, 15, 33, 53, 71) 144 False 0 Counter({'nodes': 1522816})
+N130 J9 H47 tails 10 (0, 1, 3, 4, 11, 14, 26, 33, 34, 53) 72 False 0 Counter({'nodes': 1032253, 'D9 hole': 1})
+
+N130 J9 H47 tails 11 (0, 1, 3, 4, 11, 14, 26, 33, 34, 62) 72 False 0 Counter({'nodes': 1258356, 'D9 hole': 13})
+
+N130 J9 H47 tails 12 (0, 1, 3, 4, 11, 14, 26, 33, 34, 71) 24 False 0 Counter({'nodes': 1498524})
+N130 J9 H47 tails 13 (0, 1, 3, 4, 11, 14, 26, 33, 53, 62) 144 False 0 Counter({'nodes': 1036277, 'D9 hole': 2})
+N130 J9 H47 tails 14 (0, 1, 3, 4, 11, 14, 26, 33, 53, 71) 144 False 0 Counter({'nodes': 1199798})
+
+N130 J9 H47 tails 15 (0, 1, 3, 4, 11, 14, 33, 34, 53, 62) 72 False 0 Counter({'nodes': 1461651, 'D9 hole': 1})
+N130 J9 H47 tails 16 (0, 1, 3, 4, 11, 14, 33, 34, 53, 71) 24 False 0 Counter({'nodes': 1782390, 'D9 hole': 3})
+N130 J9 H47 tails 17 (0, 1, 3, 4, 11, 15, 26, 29, 53, 62) 288 False 0 Counter({'nodes': 1011899, 'D9 hole': 1})
+N130 J9 H47 tails 18 (0, 1, 3, 4, 11, 15, 26, 29, 53, 71) 288 False 0 Counter({'nodes': 1084961})
+N130 J9 H47 tails 19 (0, 1, 3, 4, 11, 17, 23, 30, 31, 53) 72 True 512 Counter({'nodes': 452763, 'D9 cap': 512, 'D9 hole': 72})
+
+N130 J9 H47 pairs 19 512 raw 52144 distinct hole graphs 55062 survivors 0
+N130 J9 H47 tails 20 (0, 1, 3, 4, 11, 17, 30, 31, 53, 56) 144 True 512 Counter({'nodes': 456549, 'D9 cap': 512, 'D9 hole': 66})
+
+N130 J9 H47 pairs 20 512 raw 52144 distinct hole graphs 55062 survivors 0
+N130 J9 H47 tails 21 (0, 1, 3, 4, 11, 23, 30, 31, 54, 55) 18 True 22 Counter({'nodes': 416023, 'D9 hole': 30, 'D9 cap': 22})
+
+N130 J9 H47 pairs 21 22 raw 253 distinct hole graphs 471 survivors 0
+N130 J9 H47 tails 22 (0, 1, 3, 4, 11, 26, 29, 33, 34, 53) 144 False 0 Counter({'nodes': 928389, 'D9 hole': 5})
+
+N130 J9 H47 tails 23 (0, 1, 3, 4, 11, 26, 29, 33, 34, 62) 36 False 2 Counter({'nodes': 1261012, 'D9 hole': 6, 'D9 cap': 2})
+N130 J9 H47 pairs 23 2 raw 3 distinct hole graphs 9 survivors 0
+N130 J9 H47 tails 24 (0, 1, 3, 4, 11, 29, 30, 31, 53, 56) 72 True 512 Counter({'nodes': 486855, 'D9 cap': 512, 'D9 hole': 66})
+
+N130 J9 H47 pairs 24 512 raw 52144 distinct hole graphs 55062 survivors 0
+N130 J9 H47 tails 25 (0, 1, 3, 4, 11, 30, 31, 33, 34, 53) 36 True 0 Counter({'nodes': 777004})
+N130 J9 H47 tails 26 (0, 1, 3, 4, 17, 35, 56, 59, 60, 61) 4 False 30 Counter({'nodes': 1254284, 'D9 hole': 30, 'D9 cap': 30})
+N130 J9 H47 pairs 26 30 raw 75 distinct hole graphs 225 survivors 0
+N130 J9 H47 tails 27 (0, 1, 3, 4, 17, 35, 56, 59, 60, 71) 18 False 30 Counter({'nodes': 955498, 'D9 hole': 42, 'D9 cap': 30})
+N130 J9 H47 pairs 27 30 raw 75 distinct hole graphs 225 survivors 0
+N130 J9 H47 tails 28 (0, 1, 3, 11, 14, 15, 26, 33, 36, 53) 288 False 0 Counter({'nodes': 1063240, 'D9 hole': 1})
+
+N130 J9 H47 tails 29 (0, 1, 3, 11, 14, 15, 26, 33, 36, 62) 144 False 0 Counter({'nodes': 1442926})
+N130 J9 H47 tails 30 (0, 1, 3, 11, 14, 15, 26, 33, 53, 62) 288 False 0 Counter({'nodes': 1059195, 'D9 hole': 1})
+N130 J9 H47 tails 31 (0, 1, 3, 11, 14, 15, 26, 33, 53, 71) 144 False 0 Counter({'nodes': 1162339})
+N130 J9 H47 tails 32 (0, 1, 3, 11, 16, 26, 34, 36, 53, 71) 36 False 0 Counter({'nodes': 1042737})
+N130 J9 H47 tails 33 (0, 1, 11, 14, 21, 22, 38, 50, 56, 68) 12 True 22 Counter({'nodes': 516926, 'D9 hole': 46, 'D8 hole': 24, 'D9 cap': 22})
+N130 J9 H47 pairs 33 22 raw 253 distinct hole graphs 522 survivors 0
+
+
+=== balanced delta h47 ===
+N132 48no20 D 0 clauses 198 198 sizes Counter({12: 135, 15: 54, 18: 9}) calls 2814102 solutions 137084 sample [24735, 532639, 34359746719, 100663455, 101711903, 369098783, 24919, 41303]
+ordinary H47 D 137084 8 17154
+
+ellipse probe D 3225 5643875 30 0
+
+ellipse probe D 4700 7705407 43 0
+
+ellipse probe D 6450 11886979 84 0
+ellipse probe D 6475 12162864 86 0
+
+ellipse probe D 6650 13575831 97 0
+ellipse probe D 6750 14581984 134 0
+
+ellipse probe D 8950 23339038 227 0
+ellipse probe D 9125 24112537 229 0
+ellipse probe D 9300 25113361 262 0
+
+ellipse probe D 9875 29026035 305 0
+ellipse probe D 10200 30213261 323 0
+
+ellipse probe D 11575 36424372 361 0
+
+ellipse probe D 13300 50361960 491 0
+ellipse probe D 13450 53253297 547 0
+ellipse probe D 13550 54851857 564 0
+ellipse probe D 13750 57037312 599 0
+
+ellipse probe D 15275 72757095 750 0
+ellipse probe D 15325 73556810 771 0
+ellipse probe D 15350 74031757 828 0
+ellipse probe D 15475 75833975 931 0
+ellipse probe D 15550 76548191 962 0
+ellipse probe D 15650 77988328 979 0
+ellipse probe D 15700 78688049 984 0
+ellipse probe D 15850 81049735 1031 0
+ellipse probe D 16000 83750575 1075 0
+ellipse probe D 16375 91899833 1298 0
+ellipse probe D 16650 97085723 1444 0
+ellipse probe D 16725 97874443 1467 0
+ellipse probe D 16825 99120716 1494 0
+ellipse probe D 17125 106005714 1765 0
+N130 ELLIPSE ORDINARY FINISH D 0 17154 106786096 1874 0
+
+
+=== native radical 9-cell ===
+N132 48no20 D 0 clauses 198 198 sizes Counter({12: 135, 15: 54, 18: 9}) calls 490952 solutions 12 sample [4295434273, 30098391553, 2162168072, 3783262232, 4396187666, 2148541586, 4295497348, 2299544068]
+
+starting 9-center profiles 0 14368
+N130 H48 radical K19 0 14368 [14368, 868, 184, 88] survivors 0 first []
+
+starting 9-center profiles 1 14368
+N130 H48 radical K19 1 14368 [14368, 868, 184, 88] survivors 0 first []
+starting 9-center profiles 2 14368
+N130 H48 radical K19 2 14368 [14368, 868, 184, 88] survivors 0 first []
+
+starting 9-center profiles 3 14368
+N130 H48 radical K19 3 14368 [14368, 868, 184, 88] survivors 0 first []
+starting 9-center profiles 4 14368
+N130 H48 radical K19 4 14368 [14368, 864, 220, 56] survivors 0 first []
+
+starting 9-center profiles 5 14368
+N130 H48 radical K19 5 14368 [14368, 864, 220, 56] survivors 0 first []
+
+starting 9-center profiles 6 14368
+N130 H48 radical K19 6 14368 [14368, 864, 220, 56] survivors 0 first []
+
+starting 9-center profiles 7 14368
+N130 H48 radical K19 7 14368 [14368, 864, 220, 56] survivors 0 first []
+starting 9-center profiles 8 14368
+N130 H48 radical K19 8 14368 [14368, 864, 220, 56] survivors 0 first []
+
+starting 9-center profiles 9 14368
+N130 H48 radical K19 9 14368 [14368, 864, 220, 56] survivors 0 first []
+starting 9-center profiles 10 14368
+N130 H48 radical K19 10 14368 [14368, 864, 220, 56] survivors 0 first []
+
+starting 9-center profiles 11 14368
+N130 H48 radical K19 11 14368 [14368, 864, 220, 56] survivors 0 first []
+
+These are concatenated live evidence chunks from author case runs. All five originals actually exited 0. Some auxiliary short runs are summarized in the status manifest rather than repeated here.
