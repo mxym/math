@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+The fixed files and standard-library verifier were checked independently. The replay matched verification.txt byte for byte. The 66 integer certificate leaves cover all four signed profiles, with minimum strict gap 512; the uniform profile has its own certificate. The audit checked both physical mixed-count bounds, principal terms, the exact squeeze to weight 1280, and the direct-sum argument yielding the uniform or split tag profiles. Binary branching only fixes actual point or pair indicators. The conclusion is limited to radical 45-sections in the maximum-45 branch; the conditional rank-six existence statement does not exclude 77-point sets.
