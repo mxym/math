@@ -1,5 +1,7 @@
 # Upper bound 123 for the cap size in PG(6,3)
 
+> **Verification notice (2026-12-11): do not rely on the bound 123 in this snapshot pending correction.** A high-section enumeration charges an affine triangle when a double-representation positive hole opens, even when one of the two diagonal points need not be available. This can discard candidates without a justified capacity bound. The affected range is being rechecked. This does not give a counterexample to the bound. The [prior upper bound of 125](https://github.com/mxym/math/blob/4626b4011bb151749c1a270015d4cc267318554d/research/theory-2026-12-11/pg63-cap-upper-125/README.md) does not use this pruning step.
+
 Author: Zhang, Yongxian. The [earlier upper-124 package](https://github.com/mxym/math/blob/57e8cdaadede3d7f0fb3e88cce1fd08c56025f06/research/theory-2026-12-11/pg63-cap-upper-124/README.md) is unchanged. See [reproduction instructions](REPRODUCE.md) and the [audit appendix](2026-12-11-pg63-N124-audit-notes.md). This fixed author proof excludes a 124-cap, hence all larger caps by taking a 124-subset. These are new domains for N=124 only. Earlier local geometry, e.g. the true K17/J8 and K18 covers, can be reused when its hypotheses have not changed; do not infer the N124 affine targets from their prior 125 values.
 
 ## Low endpoint
