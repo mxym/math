@@ -1,0 +1,15 @@
+# N122 high mixed equality over an intact Delta20
+
+Scope: a 122-cap, after no 9-solid has been established, chooses an intact Delta20 in a maximum H of size at least49. All Hyperplane sections of size at least43 over this Delta are in normalized signed Hill banks by the fixed local classifier. If the least a≤41 and the third largest b≥43, the existing balanced lower bound28 exceeds the actual triple deletion count≤27. If a=42 and b≥43, the actual three large sizes sum140; these are the twelve sorted triples whose last entry at least49 is exactly in the new verifier. All four H≥43 lose42 in four banks, less than the existing lower45. Thus there cannot be at least three H≥43 through this fixed Delta after adding the following equality certificate.
+
+A genuine collinear triple of the full three parent banks gives a three-coordinate subset that the deletions must hit. The three exact upper quotas on deletions are the 56-complements of that sorted size triple, total28. Coordinates are normalized by setting two full banks to the common 36-point A under the two independently chosen transverse bases. The third bank has relative sign 1 or 2 and relative shift in F3^5. The 160 explicit common linear maps preserving Delta/A shrink all243 shifts to9 orbits (the code verifies no overlap and covers all). No excess triangular loss is assigned to raw signed holes.
+
+The certifier computes L=all true triples for the listed phase from the actual sums in F3^5. For 205 of the resulting 216 fixed geometries/quotas, let m_e be the strictly positive sparse integer weights and let w_v=sum_{e∋v} m_e be their vertex loads. For quotas c_b and nonnegative integral lambda_b, any deletion cover T with these upper quotas obeys
+  sum m_e ≤ sum_{v∈T} w_v ≤ sum_b lambda_b*c_b + sum_v max(0,w_v−lambda_(bank(v))).
+Every stored row certifies that the left side is strictly larger than the right, with minimum strict margin 408; inputs are regenerated geometry and exact integer data. The source that produced the certificates used an LP, but the verifier never imports it or trusts any floating claim.
+
+The remaining eleven rows use a fixed weighted 27 packing with per-vertex capacity D (a literal matching for q13 and integral denominator-4 weights for q40). The identity for any total deletion set hitting every edge is
+  D*|T|−sum m_e = sum_{v∈T} (D−w_v) + sum_e m_e*(|e∩T|−1).
+For a partial selection, the debt and extra-hit terms for already hit edges are monotone and nonnegative, so the slack with |T|≤28 safely prunes. Ordinary cursor branching on the members of one not-yet-hit physical edge, unit clauses, per-shore cap and this slack prove absence in each of the eleven cases. All gave zero, with 1089–3949 total nodes. Exactly 216 keys are covered. The observed clean replay includes integer positive marks and all eleven Boolean terminals.
+
+Consequently the only high branch through the chosen Delta20 has both smaller hyperplanes no larger than42; it still needs its own exact two-hole proof at target 30+r+s and true sides bounded by22. This note does not claim a full ambient bound.

@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+Independently checked the projective pencil counts and physical normalization, the no-9-solid coverage (including the distinct roles of complete and arbitrary 19-cuts), the low joint search, the middle Γ exception and exact thresholds, and the high residual coverage, including the H56 exception and the old-pair conditions at targets 41 and 42. The complete archive was verified against all 228 manifest entries. The full receipt checker, the `--exact-light` Fourier and integer checks, and the separate 78-pair H48 scalar run all passed. Targeted native replays reproduced the documented conclusions. This is not an independent rerun of the 89 long commands or of all prior published local classifications.
