@@ -32,11 +32,11 @@ for a,b in [(1,4000),(4001,8000),(8001,11165)]:native("high","Delta20-H43-classi
 run("high","Delta-four-quota13-verify.py")
 for a,b in [(0,7),(1,5),(2,5),(3,5),(4,5)]:native("high","Delta-high-raw-verify.py",a,b,0)
 for a,b,g in [(0,9,41),(1,7,40),(1,9,42),(2,6,41),(2,8,42),(3,7,42),(4,6,43)]:
-    native("high","Delta-high-coupled-footprint-verify.py",a,b,g)
+    native("high","Delta-high-coupled-footprint-P2disabled-v2-verify.py",a,b,g)
 for a,b,g in [(0,12,43),(1,11,44),(2,10,44),(3,9,44)]:
-    native("high","Delta-high-fractional-union-verify.py",a,b,g)
+    native("high","Delta-high-fractional-union-P2disabled-v2-verify.py",a,b,g)
 for z,w in [(0,160),(160,260),(260,350),(350,444)]:
-    native("high","Delta-high-fractional-union-verify.py",4,8,44,z,w)
+    native("high","Delta-high-fractional-union-P2disabled-v2-verify.py",4,8,44,z,w)
 for a,b in [(5,5),(5,6)]:native("high","Delta-high-raw-verify.py",a,b,33+a+b)
 native("high","high-r5r6-negative-exact-verify.py",5,7)
 native("high","high-r5r6-negative-exact-verify.py",6,6,0,1000)

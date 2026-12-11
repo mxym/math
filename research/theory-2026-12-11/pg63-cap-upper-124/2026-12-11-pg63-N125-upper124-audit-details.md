@@ -16,7 +16,7 @@ The balanced triple/four forbidden hyperedges use three different affine section
 
 ## High interval coverage and prune necessity
 
-For exact normalized R,S and physical holes, each position has a required S-index footprint after all its deleted-left representations are removed. Sum has 36 singleton diagonals and 40 multiplicity-two non-diagonals, checked directly; all other positive multiplicities are even and ≥4. Difference has 40 baseline holes partitioned into 20 disjoint direction pairs, checked directly. Each R orbit and its binomial total comes from 160 actual chart linears. Raw excess≥13 is necessary for actual N125. Available positive triangles strengthen the raw inequality using disjoint triples of genuinely free points; under padding outside R, a triangle is either already present or charges a different genuinely new P2 unlock, as proved in the main text.
+For exact normalized R,S and physical holes, each position has a required S-index footprint after all its deleted-left representations are removed. Sum has 36 singleton diagonals and 40 multiplicity-two non-diagonals, checked directly; all other positive multiplicities are even and ≥4. Difference has 40 baseline holes partitioned into 20 disjoint direction pairs, checked directly. Each R orbit and its binomial total comes from 160 actual chart linears. Raw excess≥13 is necessary for actual N125. No capacity is deducted for multiplicity-two centers; padding outside R preserves overlap and can only unlock more holes.
 
 For every actual Z=S∩L, where L is defined by nonempty P2 footprints, the P2 enabling is fixed. Other required masks are discarded only if their L requirements miss Z or their G requirements exceed remaining capacity. A global upper score distributes each constraint weight equally among all its required indices and takes the largest s charges; denominator 27720 is divisible by every possible nonzero mask length. No floating computation is used.
 
@@ -24,6 +24,6 @@ Union-root: for a qualifying extension S, the union U of all unlocked residual G
 
 ## Final r4 author computation
 
-The identical fixed Delta-high-fractional-union-verify.py was run in all four r4,s8@44 ranges and returned zero. Session39481 is the actual fixed-source from-start replay. Terminal (begin,end,orbital weight, leaves, charged hits): (0,160,19805,1689,1689), (160,260,14320,1125,1125), (260,350,12480,2958,2954), (350,444,12300,70513,70461). The corresponding full coverage has 58,905 literal R sets in 444 orbits. Any residual shore is an H of size at most43 *including* the actual common K20; its affine part is therefore at most23 for either sign. The only upper profiles (20,24) once and (24,20) twice are in the last shard and shrink to totals ≤43 upon this mandatory physical clipping. The earlier N126 raw-score≥14 run is not an input to this row.
+The corrected verifier completed all four r4,s8@44 ranges, covering 444 orbits and 58,905 literal R sets, with zero exact successes. The physical cap is ≤23 per affine shore since its H has size at most 43 including the common 20. See [the correction manifest](P2-REPAIR.md) for all exact terminal counters and checksums.
 
 Previous ≤125 files, source and public status were not edited. This is an author proof awaiting independent audit.
