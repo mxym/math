@@ -1,0 +1,137 @@
+# N=126 stage-by-stage complete author run log
+
+Tested: Linux x86_64, Python 3.12.16, GNU g++ 14.2.0, GNU ld 2.44. The whole final driver is not claimed to have run as one process. Exact earlier and finalized jobs preserve the same mathematical search cores; fixed sources add explicit assertions, working subset contracts and harmless caching/iteration-order improvements. The high final-source (4,8) repeat is additional, not a replacement for the already completed native run of the same exact masks. A timed-out or killed attempt is never used as mathematical evidence.
+
+## No bad20 and J10
+All seven named bad20 geometries completed at the true N=126 thresholds with zero independent pairs. All ten actual J10 charts completed, zero for 26/27 and 27/26. Only after this may one assume no10.
+N126 bad20 actual charts finished for G5
+N127 H46 full J10 chart 0 20 10800 Counter({'nodes': 5603801, 'C ready': 11196, 'D leaves': 10800, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 0 3 H46+45 via J10 10800 22 144
+N127 H46 exact join 0 3 H46+45 via J10 22 10800 [14346, 24941, 0, 0, 0, 0, 0, 0]
+N127 H46 full J10 chart 1 180 120 Counter({'nodes': 4839328, 'C ready': 1072, 'D leaves': 120, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 1 3 H46+45 via J10 120 4 16
+N127 H46 exact join 1 3 H46+45 via J10 4 120 [480, 700, 0, 0, 0, 0, 0, 0]
+N127 H46 full J10 chart 2 360 60 Counter({'nodes': 5183164, 'C ready': 234, 'D leaves': 60, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 2 3 H46+45 via J10 60 4 8
+N127 H46 exact join 2 3 H46+45 via J10 4 60 [240, 359, 0, 0, 0, 0, 0, 0]
+N127 H46 full J10 chart 3 720 0 Counter({'nodes': 4700386, 'C ready': 122, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N127 H46 full J10 chart 4 1440 60 Counter({'nodes': 4659990, 'C ready': 98, 'D leaves': 60, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 4 3 H46+45 via J10 60 7 2
+N127 H46 exact join 4 3 H46+45 via J10 7 60 [420, 498, 0, 0, 0, 0, 0, 0]
+N127 H46 full J10 chart 5 1440 60 Counter({'nodes': 4944683, 'C ready': 75, 'D leaves': 60, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 5 3 H46+45 via J10 60 7 2
+N127 H46 exact join 5 3 H46+45 via J10 7 60 [420, 440, 0, 0, 0, 0, 0, 0]
+N127 H46 full J10 chart 6 240 0 Counter({'nodes': 5499221, 'C ready': 255, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N127 H46 full J10 chart 7 60 0 Counter({'nodes': 3825577, 'C ready': 744, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N127 H46 full J10 chart 8 720 0 Counter({'nodes': 4919367, 'C ready': 89, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N127 H46 full J10 chart 9 40 0 Counter({'nodes': 2592712, 'C ready': 54, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N126 bad20 actual charts finished for G4
+N126 bad20 actual charts finished for G8
+N126 bad20 actual charts finished for G2
+## J9 with K19 and J9 with K18
+The exact H47/H47 job and all three H46 mixed/equal shards exited zero after checking all real K19/J9 charts. All 74 true K18 representatives have a recorded complete outcome, including rows from complete stronger unbalanced tests and from the later balanced 9/9/9 tests. A row labelled "zero-catalogue" has no local H45 tail. Other entries below are exact pair test vectors; entry three (index2) is the exact survivor count.
+0: [86760,69682,0,0,0,0,0,0]
+1: [407220,287641,0,0,0,0,0,0]
+2: [240,181,0,0,0,0,0,0]
+3: [1686,933,0,0,0,0,0,0]
+5: [420,256,0,0,0,0,0,0]
+7: [6,6,0,0,0,0,0,0]
+8: [420,256,0,0,0,0,0,0]
+9: [426,231,0,0,0,0,0,0]
+11: [426,230,0,0,0,0,0,0]
+12: zero-catalogue
+13: [6,6,0,0,0,0,0,0]
+14: [420,256,0,0,0,0,0,0]
+16: zero-catalogue
+17: [6,6,0,0,0,0,0,0]
+18: zero-catalogue
+20: [7290,6405,0,0,0,0,0,0]
+22: [6,6,0,0,0,0,0,0]
+23: zero-catalogue
+24: zero-catalogue
+25: [6,6,0,0,0,0,0,0]
+26: [6,6,0,0,0,0,0,0]
+27: [600,311,0,0,0,0,0,0]
+30: [6,6,0,0,0,0,0,0]
+31: zero-catalogue
+32: zero-catalogue
+33: zero-catalogue
+35: [606,354,0,0,0,0,0,0]
+36: [10221240,7330698,0,0,0,0,0,0]
+37: [20442480,13966183,0,0,0,0,0,0]
+38: zero-catalogue
+40: [10221240,7330698,0,0,0,0,0,0]
+41: [10221240,7330698,0,0,0,0,0,0]
+43: zero-catalogue
+44: [90,83,0,0,0,0,0,0]
+46: [20442480,13966183,0,0,0,0,0,0]
+47: [13098,2235,0,0,0,0,0,0]
+50: [420,236,0,0,0,0,0,0]
+51: zero-catalogue
+56: zero-catalogue
+57: zero-catalogue
+63: zero-catalogue
+64: zero-catalogue
+66: zero-catalogue
+67: zero-catalogue
+68: [44856,31232,0,0,0,0,0,0]
+69: zero-catalogue
+70: zero-catalogue
+72: [5160,1816,0,0,0,0,0,0]
+74: zero-catalogue
+76: [20748,16170,0,0,0,0,0,0]
+77: zero-catalogue
+78: zero-catalogue
+79: zero-catalogue
+80: [20442480,11839529,0,0,0,0,0,0]
+81: [10221240,6857446,0,0,0,0,0,0]
+82: zero-catalogue
+83: zero-catalogue
+84: zero-catalogue
+85: zero-catalogue
+86: zero-catalogue
+87: [6,6,0,0,0,0,0,0]
+88: [30,30,0,0,0,0,0,0]
+89: [600,304,0,0,0,0,0,0]
+91: [42,38,0,0,0,0,0,0]
+92: [606,309,0,0,0,0,0,0]
+95: zero-catalogue
+102: zero-catalogue
+103: [53744634,1000000,0,0,0,0,0,0]
+104: [53744634,1000000,0,0,0,0,0,0]
+105: [3120,1246,0,0,0,0,0,0]
+106: [107489268,1000000,0,0,0,0,0,0]
+107: zero-catalogue
+113: [6,24,0,0,0,0,0,0]
+118: [6156,3370,0,0,0,0,0,0]
+
+## Low H
+J8 explicit enumeration: 947,700 literal caps; orbit weights 505,440 / 63,180 / 379,080, disjoint plane spectra, exit0.
+J8 quotient deficit: 190 labelled patterns in exactly six anchored profiles, all permit same-type pairing, exit0.
+K18/J8 literal projective cover: 68 source cuts, 61 exact invertible maps onto [1,2,6,8,11,14,19], exit0.
+True positive H45 controls found known row for widths (7,10,10) and (9,9,9), exit0.
+Final max45 independent jobs {1,2,6,8}, {11,14}, and {19} all exited zero. Representative 19 has exactly 4 H45 tails, C nodes 11,951,936, C complete 420,936, one absolute left representative; 2 raw pairs reach the true (27,27) thresholds, 4 cap-mask questions, zero. All seven effective native search cores exactly match the trial (CPP byte-for-byte); only CLI+coverage reporting was added.
+4H final 513 Counter({39: 982, 40: 702, 41: 299, 42: 60, 43: 7, 38: 2}) 38 2 [((0, 0, 0, 0, 0), (0, 0, 1, 1, 1), 2, 1, 38), ((0, 0, 0, 0, 0), (0, 0, 1, 1, 1), 2, 2, 38)]
+N128 H45 intact Γ20 native FINISH G (1, 98876) 0 Counter({'tail exact': 318838684, 'Hill leaf': 317648784, 'nodes': 34259930, 'near': 1825082, 'whole D domain inside Hill': 892784})
+4H final 7839 Counter({39: 15131, 40: 10609, 41: 4457, 42: 1009, 43: 131, 38: 12, 44: 7}) 38 12 [((0, 0, 0, 0, 0), (0, 0, 0, 0, 0), 1, 2, 38), ((0, 0, 0, 0, 0), (0, 0, 0, 0, 0), 2, 2, 38), ((0, 0, 0, 0, 0), (0, 0, 0, 0, 1), 2, 2, 38), ((0, 0, 0, 0, 0), (0, 0, 1, 0, 0), 2, 2, 38), ((0, 0, 0, 0, 0), (0, 1, 0, 2, 0), 2, 1, 38), ((0, 0, 0, 0, 0), (0, 1, 1, 2, 1), 2, 2, 38), ((0, 0, 0, 0, 0), (1, 1, 2, 1, 2), 2, 1, 38), ((0, 0, 0, 1, 1), (0, 0, 0, 2, 2), 1, 1, 38), ((0, 1, 1, 1, 1), (0, 2, 2, 2, 2), 1, 1, 38), ((1, 1, 0, 0, 2), (2, 2, 0, 0, 1), 1, 1, 38), ((1, 1, 1, 0, 2), (2, 2, 2, 0, 1), 1, 1, 38), ((1, 1, 1, 1, 2), (2, 2, 2, 2, 1), 1, 1, 38)]
+4H final 513 Counter({39: 982, 40: 702, 41: 299, 42: 60, 43: 7, 38: 2}) 38 0 []
+H48 catalog cubic locks 12 pair-orbit count 78 raw surviving 4
+N126 H48/H47 over Delta19 no20 final D 0 12 58740 0 0
+4H final 7839 Counter({39: 15131, 40: 10609, 41: 4457, 42: 1009, 43: 131, 38: 12, 44: 7}) 38 0 []
+N126 true H45 no9/no19 chart 1 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 32 Counter({'C nodes': 8759958, 'C complete': 423272, 'D leaves': 32, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 true H45 no9/no19 chart 2 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 36 Counter({'C nodes': 9184241, 'C complete': 425661, 'D leaves': 36, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 true H45 no9/no19 chart 6 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 32 Counter({'C nodes': 10213310, 'C complete': 429088, 'D leaves': 32, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 true H45 no9/no19 chart 8 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 32 Counter({'C nodes': 9460134, 'C complete': 429546, 'D leaves': 32, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 true H45 no9/no19 chart 14 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 32 Counter({'C nodes': 10262521, 'C complete': 427355, 'D leaves': 32, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 true H45 no9/no19 chart 11 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 4 Counter({'C nodes': 12360139, 'C complete': 440435, 'D leaves': 4, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 max H45 checked all requested true representative cuts [1, 2, 6, 8]
+N126 max H45 checked all requested true representative cuts [11, 14]
+N126 true H45 no9/no19 chart 19 (0, 1, 4, 8, 13, 17, 23, 25) 19902 528 4 Counter({'C nodes': 11951936, 'C complete': 420936, 'D leaves': 4, 'all domain prunes': 0, 'Hill leaves': 0})
+N126 max H45 checked all requested true representative cuts [19]
+## High H
+r0: exact s7,8,9,10,11,12 passed; no score≥14 at s7. r1/r2/r3: all exact scores fail at s5, and padded s11/s10/s9 respectively at true lower half-plane totals41/42/43 passed. r4,s5 exact raw masks have greedy-bound maximum 39 (<42). r4,s8 exact terminal raw trace: 444 left orbits, 2,522,453 tight prefixes, 1,438,657,545 eligible complete right sets, 4,223,459 actual score ties; only raw coloring capacities (20,24) once and (24,20) twice reach44, and true ≤23 on either member yields ≤43 in each. Actual native r4 exited0; later fixed replay is running at log freeze, not claimed finished. Fixed replay asserts exact histogram in addition to the existing geometric bound.
+N126 large negative-first finished 6 6 0 500 500 75440 [300016, 9, 9, 0, 0, 0]
+N126 large negative-first finished 5 6 0 1000000000 2544 376992 [1024182, 118852, 2230561, 0, 0, 0]
+N126 large negative-first finished 5 7 0 1000000000 2544 376992 [3248333, 539, 881, 0, 0, 0]
+N126 large negative-first finished 6 6 500 50000 12153 1872352 [6641658, 615, 964, 0, 0, 0]
+N126 large negative-first finished 5 5 0 1000000000 2544 376992 [276347, 273803, 53272658, 0, 0, 0]
