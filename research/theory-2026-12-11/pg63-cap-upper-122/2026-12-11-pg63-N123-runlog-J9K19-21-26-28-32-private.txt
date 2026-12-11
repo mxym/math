@@ -1,0 +1,45 @@
+J9-K19-mixed-verify.py --memfd 21 26 28 32
+Exit: 0
+Projective 9-cap enumeration: 84240
+J [(0, 1, 0, 0), (1, 1, 1, 1), (1, 1, 1, 2), (1, 1, 2, 1), (1, 1, 2, 2), (1, 2, 0, 1), (1, 2, 0, 2), (1, 2, 1, 0), (1, 2, 2, 0)] calls 188305 translation-normalized 10-sets 3682 complete19 354
+number of linear similitudes 288
+PG(3,3) J9 normal form must cover all 84240.
+complete J-flag orbit reps [((0, 1, 3, 4, 11, 17, 23, 30, 31, 53), 72), ((0, 1, 3, 4, 11, 17, 30, 31, 53, 56), 144), ((0, 1, 3, 4, 11, 23, 30, 31, 54, 55), 18), ((0, 1, 3, 4, 11, 29, 30, 31, 53, 56), 72), ((0, 1, 3, 4, 11, 30, 31, 33, 34, 53), 36), ((0, 1, 11, 14, 21, 22, 38, 50, 56, 68), 12)]
+all pointed K19 orbits 34 complete 6
+N123 true J9 K19 H46 chart 21 552 Counter({'nodes': 5546644, 'C ready': 708, 'D leaves': 552, 'skip0': 0, 'skip1': 0})
+N123 true J9 K19 H45 chart 21 5488 Counter({'nodes': 8203147, 'D leaves': 5488, 'C ready': 3452, 'skip0': 0, 'skip1': 0})
+N126 absolute left orbits 21 N123 H46 H46 physical 552 37 16
+N126 H46 exact join 21 N123 H46 H46 physical 37 552 [20424, 17511, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 21 N123 H47 H46 physical 22 5 16
+N126 H46 exact join 21 N123 H47 H46 physical 5 552 [2760, 4198, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 21 N123 H47 H45 physical 22 5 16
+N126 H46 exact join 21 N123 H47 H45 physical 5 5488 [27068, 7608, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 21 N123 H46 H45 physical 552 37 16
+N126 H46 exact join 21 N123 H46 H45 physical 37 5488 [200323, 27767, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 21 N123 H45 H45 physical 5488 313 16
+N126 H46 exact join 21 N123 H45 H45 physical 313 5488 [1644298, 108998, 0, 0, 0, 0, 0, 0]
+N123 true J9 K19 H46 chart 26 1170 Counter({'nodes': 15039583, 'D leaves': 1170, 'C ready': 708, 'skip0': 0, 'skip1': 0})
+N123 true J9 K19 H45 chart 26 10836 Counter({'nodes': 24069989, 'D leaves': 10836, 'C ready': 3135, 'skip0': 0, 'skip1': 0})
+N126 absolute left orbits 26 N123 H46 H46 physical 1170 18 72
+N126 H46 exact join 26 N123 H46 H46 physical 18 1170 [3704, 5954, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 26 N123 H47 H46 physical 30 4 72
+N126 H46 exact join 26 N123 H47 H46 physical 4 1170 [624, 1224, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 26 N123 H47 H45 physical 30 4 72
+N126 H46 exact join 26 N123 H47 H45 physical 4 10836 [7032, 7356, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 26 N123 H46 H45 physical 1170 18 72
+N126 H46 exact join 26 N123 H46 H45 physical 18 10836 [40764, 37152, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 26 N123 H45 H45 physical 10836 176 72
+N126 H46 exact join 26 N123 H45 H45 physical 176 10836 [519449, 272473, 0, 0, 0, 0, 0, 0]
+N123 true J9 K19 H46 chart 28 10 Counter({'nodes': 8355490, 'C ready': 41, 'D leaves': 10, 'skip0': 0, 'skip1': 0})
+N123 true J9 K19 H45 chart 28 11224 Counter({'nodes': 13058171, 'D leaves': 11224, 'C ready': 1327, 'skip0': 0, 'skip1': 0})
+N126 absolute left orbits 28 N123 H46 H46 physical 10 5 1
+N126 H46 exact join 28 N123 H46 H46 physical 5 10 [50, 185, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 28 N123 H46 H45 physical 10 5 1
+N126 H46 exact join 28 N123 H46 H45 physical 5 11224 [23868, 39974, 0, 0, 0, 0, 0, 0]
+N126 absolute left orbits 28 N123 H45 H45 physical 11224 5627 1
+N126 H46 exact join 28 N123 H45 H45 physical 5627 11224 [39523329, 38805168, 0, 0, 0, 0, 0, 0]
+N123 true J9 K19 H46 chart 32 0 Counter({'nodes': 8299083, 'C ready': 16, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 true J9 K19 H45 chart 32 10944 Counter({'nodes': 13135292, 'D leaves': 10944, 'C ready': 992, 'skip0': 0, 'skip1': 0})
+N126 absolute left orbits 32 N123 H45 H45 physical 10944 697 8
+N126 H46 exact join 32 N123 H45 H45 physical 697 10944 [4824714, 4576349, 0, 0, 0, 0, 0, 0]
+N123 exact J9 K19 mixed done (21, 26, 28, 32)

@@ -1,0 +1,13 @@
+same C++ across all three negative-first wrappers; SHA 1575f8bb2091b4f09c1130661c98b46427914b443518cd3c7c60aabd85faefcb
+--- 
+
++++ 
+
+@@ -111,2 +111 @@
+
+-  int lose=0;U used=0;
+-  for(int i=0;i<40;i++)if(!(edgeends[i]&used) && !(edgereq[i]&~Z)){used|=edgeends[i];lose++;}
++  const int lose=0; /* No capacity loss based on P2 centers. */
+revised Python tail byte-equal True
+
+exit=0

@@ -1,0 +1,66 @@
+Projective 9-cap enumeration: 84240
+J10 [(0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 1), (1, 1, 1, 2), (1, 1, 2, 1), (1, 1, 2, 2), (1, 2, 0, 1), (1, 2, 0, 2), (1, 2, 1, 0), (1, 2, 2, 0)] 9-banks 5220
+number of linear similitudes 2880
+PG(3,3) J10 normal form covers all 8424.
+all pointed K19/J10 orbits 10 [((0, 1, 3, 4, 11, 14, 15, 16, 26), 20), ((0, 1, 3, 4, 11, 14, 15, 16, 53), 180), ((0, 1, 3, 4, 11, 14, 15, 16, 62), 360), ((0, 1, 3, 4, 11, 14, 15, 33, 53), 720), ((0, 1, 3, 4, 11, 14, 15, 33, 62), 1440), ((0, 1, 3, 4, 11, 14, 15, 33, 71), 1440), ((0, 1, 3, 4, 11, 14, 33, 34, 53), 240), ((0, 1, 3, 4, 11, 14, 56, 59, 71), 60), ((0, 1, 3, 4, 11, 15, 29, 53, 62), 720), ((0, 1, 3, 5, 11, 13, 16, 17, 24), 40)]
+N123 H46 J10 exact 0 20 10800 Counter({'nodes': 5603801, 'C ready': 11196, 'D leaves': 10800, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 0 N123 J10 H46H46 10800 22 144
+N127 H46 exact join 0 N123 J10 H46H46 22 10800 [16278, 64193, 0, 0, 0, 0, 0, 0]
+N123 H45 J10 exact 0 20 69888 Counter({'nodes': 7546878, 'D leaves': 69888, 'C ready': 22872, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 0 N123 J10 H46 H45 10800 22 144
+N127 H46 exact join 0 N123 J10 H46 H45 22 69888 [102685, 169911, 0, 0, 0, 0, 0, 0]
+N127 absolute left orbits 0 N123 J10 H45 H45 69888 322 144
+N127 H46 exact join 0 N123 J10 H45 H45 322 69888 [1603900, 1296133, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 1 180 120 Counter({'nodes': 4839328, 'C ready': 1072, 'D leaves': 120, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 1 N123 J10 H46H46 120 4 16
+N127 H46 exact join 1 N123 J10 H46H46 4 120 [480, 1799, 0, 0, 0, 0, 0, 0]
+N123 H45 J10 exact 1 180 988 Counter({'nodes': 6466853, 'C ready': 3640, 'D leaves': 988, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 1 N123 J10 H46 H45 120 4 16
+N127 H46 exact join 1 N123 J10 H46 H45 4 988 [3632, 3627, 0, 0, 0, 0, 0, 0]
+N127 absolute left orbits 1 N123 J10 H45 H45 988 51 16
+N127 H46 exact join 1 N123 J10 H45 H45 51 988 [43614, 17967, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 2 360 60 Counter({'nodes': 5183164, 'C ready': 234, 'D leaves': 60, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 2 N123 J10 H46H46 60 4 8
+N127 H46 exact join 2 N123 J10 H46H46 4 60 [240, 917, 0, 0, 0, 0, 0, 0]
+N123 H45 J10 exact 2 360 522 Counter({'nodes': 6982699, 'C ready': 878, 'D leaves': 522, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 2 N123 J10 H46 H45 60 4 8
+N127 H46 exact join 2 N123 J10 H46 H45 4 522 [1934, 1916, 0, 0, 0, 0, 0, 0]
+N127 absolute left orbits 2 N123 J10 H45 H45 522 60 8
+N127 H46 exact join 2 N123 J10 H45 H45 60 522 [25898, 11239, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 3 720 0 Counter({'nodes': 4700386, 'C ready': 122, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 H45 J10 exact 3 720 40 Counter({'nodes': 6263874, 'C ready': 525, 'D leaves': 40, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 3 N123 J10 H45 H45 40 10 4
+N127 H46 exact join 3 N123 J10 H45 H45 10 40 [400, 294, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 4 1440 60 Counter({'nodes': 4659990, 'C ready': 98, 'D leaves': 60, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 4 N123 J10 H46H46 60 7 2
+N127 H46 exact join 4 N123 J10 H46H46 7 60 [420, 1320, 0, 0, 0, 0, 0, 0]
+N123 H45 J10 exact 4 1440 492 Counter({'nodes': 6247501, 'D leaves': 492, 'C ready': 301, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 4 N123 J10 H46 H45 60 7 2
+N127 H46 exact join 4 N123 J10 H46 H45 7 492 [3316, 2532, 0, 0, 0, 0, 0, 0]
+N127 absolute left orbits 4 N123 J10 H45 H45 492 144 2
+N127 H46 exact join 4 N123 J10 H45 H45 144 492 [66150, 20395, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 5 1440 60 Counter({'nodes': 4944683, 'C ready': 75, 'D leaves': 60, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 5 N123 J10 H46H46 60 7 2
+N127 H46 exact join 5 N123 J10 H46H46 7 60 [420, 1202, 0, 0, 0, 0, 0, 0]
+N123 H45 J10 exact 5 1440 462 Counter({'nodes': 6615328, 'D leaves': 462, 'C ready': 241, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 5 N123 J10 H46 H45 60 7 2
+N127 H46 exact join 5 N123 J10 H46 H45 7 462 [3234, 2276, 0, 0, 0, 0, 0, 0]
+N127 absolute left orbits 5 N123 J10 H45 H45 462 132 2
+N127 H46 exact join 5 N123 J10 H45 H45 132 462 [60984, 16629, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 6 240 0 Counter({'nodes': 5499221, 'C ready': 255, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 H45 J10 exact 6 240 152 Counter({'nodes': 7290507, 'C ready': 802, 'D leaves': 152, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 6 N123 J10 H45 H45 152 17 12
+N127 H46 exact join 6 N123 J10 H45 H45 17 152 [2352, 1893, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 7 60 0 Counter({'nodes': 3825577, 'C ready': 744, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 H45 J10 exact 7 60 0 Counter({'nodes': 5005860, 'C ready': 1876, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 H46 J10 exact 8 720 0 Counter({'nodes': 4919367, 'C ready': 89, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 H45 J10 exact 8 720 81 Counter({'nodes': 6635087, 'C ready': 177, 'D leaves': 81, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 8 N123 J10 H45 H45 81 11 4
+N127 H46 exact join 8 N123 J10 H45 H45 11 81 [753, 556, 0, 0, 0, 0, 0, 0]
+N123 H46 J10 exact 9 40 0 Counter({'nodes': 2592712, 'C ready': 54, 'skip0': 0, 'D leaves': 0, 'skip1': 0})
+N123 H45 J10 exact 9 40 36 Counter({'nodes': 3358926, 'C ready': 54, 'D leaves': 36, 'skip0': 0, 'skip1': 0})
+N127 absolute left orbits 9 N123 J10 H45 H45 36 1 72
+N127 H46 exact join 9 N123 J10 H45 H45 1 36 [4, 4, 0, 0, 0, 0, 0, 0]
+N123 J10 exact finished (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+exit=0
