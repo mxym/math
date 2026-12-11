@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+An independent check verified the pinned bytes, replayed the standard-library verifier, and reproduced the expected output. The signed frequency bounds do not assume pairing. The mixed fourth moment uses physically disjoint pair supports and removes exactly the true principal contribution; the Walsh sign mass bounds leave the shifted rank-four case open. The last section is a separate conditional consequence: it reuses only the two local elimination statements under their actual guards and counts the balanced exterior pairings in the frequency quotient. No global upper bound is claimed.
