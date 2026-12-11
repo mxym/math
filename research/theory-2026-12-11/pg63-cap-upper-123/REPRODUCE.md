@@ -1,8 +1,8 @@
 # Fixed author package: upper123 for #090
 
-The fixed proof and author runs establish the upper bound; independent checks are separate from a full source replay. No N125/upper124 fixed file or previous public snapshot is changed. This is an upper bound for the cap problem, not the exact maximum.
+The corrected v2 proof and author runs establish the upper bound; independent checks are separate from a full source replay. No N125/upper124 fixed file or previous public snapshot is changed. This is an upper bound for the cap problem, not the exact maximum.
 
-Main proof: README.md. Independent audit map: 2026-12-11-pg63-N124-audit-notes.md. Exact author output excerpts: 2026-12-11-pg63-N124-upper123-author-runlog-1.txt, 2026-12-11-pg63-N124-upper123-author-runlog-2.txt. All filenames referenced here take the prefix 2026-12-11-pg63-N124-. Run in this directory preserving the dated UTF-8 filenames and exact script bytes.
+Main proof: README.md. The [repair manifest](P2-REPAIR.md) gives exact checksums and logs for the 20 amended jobs. Earlier logs are retained only for unaffected jobs and historical context. Corrected driver SHA-256: `f74c078b40d347542d14f07a13f4963d1ef762d3587883cb368e5a5fc87f6d82`. Independent audit map: 2026-12-11-pg63-N124-audit-notes.md. Exact author output excerpts: 2026-12-11-pg63-N124-upper123-author-runlog-1.txt, 2026-12-11-pg63-N124-upper123-author-runlog-2.txt. All filenames referenced here take the prefix 2026-12-11-pg63-N124-. Run in this directory preserving the dated UTF-8 filenames and exact script bytes.
 
 ## Mandatory change reminders
 
@@ -44,8 +44,8 @@ Gamma-four-quota13-balance41-verify.py 3d615f06afda432db3e10e8aafa4adcc0dc23360a
 Gamma20-H44-classification-verify.py d64ed4b4b9fbf5660919bbded6c2f97b613a8e347b6640fba9d85649ec313bf6
 H48-double-K19-23-24-verify.py 7ba8da21fe34369bcf921a6df1202233ed7d34bf9fed21286db80f96bf15a459
 H48-H47-K19-24-24-verify.py f68e41621482995bc8a8cbf10bfadb74db080031d40c7a26b3d7333003adeca1
-high-small-fractional-union-verify.py 79e8977a834a74db5b92b65defe14a9ae7e41dfd7f155cd0512b280c998cb7db
-high-small-fractional-colex-verify.py 46d7a41043ced3df0d0694985e388c59a2cd436e9fe13bd4b79e7848548299fb
+
+
 high-large-negative-verify.py 0c7586f3acf8af892fb24d400b03e02eb90ecf93f1e8eab100ba5b680e7ee95d
-verify-all.py a4ef5111b0051d489f2dc1bd5fbadd249594aca23609fb4975346f20169b2c36
+
 ```

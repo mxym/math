@@ -34,10 +34,10 @@ for label in ("Delta","Gamma"):
 native("middle","Gamma20-H44-classification-verify.py",1,16570)
 add("middle","H48-double-K19-23-24-verify.py")
 add("middle","H48-H47-K19-24-24-verify.py","D",0,12)
-for args in [(0,7,0),(0,9,40),(0,12,42),(1,5,0),(1,7,39),(1,9,41),(1,11,43),(2,5,0),(2,6,40),(2,8,41),(2,10,43),(3,5,0),(3,7,41),(3,9,43),(4,5,0),(4,6,42),(4,8,43,0,200),(4,8,43,200,444)]:
- native("high","high-small-fractional-union-verify.py",*args)
+for args in [(0,7,0),(0,9,40),(0,12,42),(1,5,0),(1,7,39),(1,9,41),(1,11,43),(2,5,0),(2,6,40),(2,8,41),(2,10,43),(3,5,38),(3,7,41),(3,9,43),(4,5,0),(4,6,42),(4,8,43,0,200),(4,8,43,200,444)]:
+ native("high","high-small-fractional-union-P2disabled-v2-verify.py",*args)
 for args in [(5,5,42),(5,6,43)]:
- native("high","high-small-fractional-colex-verify.py",*args)
+ native("high","high-small-fractional-colex-P2disabled-v2-verify.py",*args)
 for args in [(5,7),(6,6,0,1000),(6,6,1000,50000)]:
  native("high","high-large-negative-verify.py",*args)
 # Optional earlier local empty cases as a from-scratch cross-check, not new pair cases.

@@ -1,8 +1,8 @@
 # Upper bound 123 for the cap size in PG(6,3)
 
-> **Verification notice (2026-12-11): do not rely on the bound 123 in this snapshot pending correction.** A high-section enumeration charges an affine triangle when a double-representation positive hole opens, even when one of the two diagonal points need not be available. This can discard candidates without a justified capacity bound. The affected range is being rechecked. This does not give a counterexample to the bound. The [prior upper bound of 125](https://github.com/mxym/math/blob/4626b4011bb151749c1a270015d4cc267318554d/research/theory-2026-12-11/pg63-cap-upper-125/README.md) does not use this pruning step.
+> **Corrected certificate (v2).** The [original snapshot](https://github.com/mxym/math/blob/d3ce2125227c83685685d85b620b6a2ff80f086b/research/theory-2026-12-11/pg63-cap-upper-123/README.md) is superseded. The revised verification removes the invalid triangle deduction entirely and replaces one raw-only row with an exact test. All 20 affected verification jobs pass with the revised schedule. See the [repair manifest](P2-REPAIR.md).
 
-Author: Zhang, Yongxian. The [earlier upper-124 package](https://github.com/mxym/math/blob/57e8cdaadede3d7f0fb3e88cce1fd08c56025f06/research/theory-2026-12-11/pg63-cap-upper-124/README.md) is unchanged. See [reproduction instructions](REPRODUCE.md) and the [audit appendix](2026-12-11-pg63-N124-audit-notes.md). This fixed author proof excludes a 124-cap, hence all larger caps by taking a 124-subset. These are new domains for N=124 only. Earlier local geometry, e.g. the true K17/J8 and K18 covers, can be reused when its hypotheses have not changed; do not infer the N124 affine targets from their prior 125 values.
+Author: Zhang, Yongxian. The [earlier upper-124 package](https://github.com/mxym/math/blob/fc7165dffa83000e0f07da0bbee8ac45f175c9d4/research/theory-2026-12-11/pg63-cap-upper-124/README.md) has been independently repaired. See [reproduction instructions](REPRODUCE.md) and the [audit appendix](2026-12-11-pg63-N124-audit-notes.md). This fixed author proof excludes a 124-cap, hence all larger caps by taking a 124-subset. These are new domains for N=124 only. Earlier local geometry, e.g. the true K17/J8 and K18 covers, can be reused when its hypotheses have not changed; do not infer the N124 affine targets from their prior 125 values.
 
 ## Low endpoint
 
@@ -38,18 +38,18 @@ No ambient J9 remains: all J9 with a K19 are excluded by the eight true max-9 un
 
 ## Final high intervals
 
-In the residual a,b≤42 branch each of the two true lower affine shores has at most22 points. Their sum is 32+r+s and the normalized raw excess (non-diagonal positive unlocks + newly unlocked negative holes − |R∩S|) must be ≥12. Padding deletes extra indices outside R. Each selected disjoint genuine P2/diagonal forbidden triangle is either already present before padding or certifies a distinct new P2 hole; the excess increases by at least the number of new marked triangles, and the old ones deduct capacity from the real old pair. Thus the correspondence of budgets and stronger score hold even in the padded tests.
+In the residual a,b≤42 branch each true lower affine shore has at most 22 points. Their sum is 32+r+s. There are exactly |R∪S| free diagonal positions plus p unlocked non-diagonal positions on the positive side. The negative side can use at most 20 of 40 baseline points (20 disjoint incompatible direction pairs), plus n newly unlocked positions. Hence p+n−|R∩S|≥12 is necessary. No extra loss is charged for double-representation sums. Padding S outside R preserves the overlap and enlarges the actual holes, so the raw score cannot decrease; use the smallest original target, not the inflated padded one.
 
 | r | actual s intervals | finite tested s and target |
 |---|---|---|
 | 0 | 0–7 / 8–9 / 10–12 | 7 raw/no hits; 9@40; 12@42 |
 | 1 | 1–5 / 6–7 / 8–9 / 10–11 | 5 raw/no hits; 7@39; 9@41; 11@43 |
 | 2 | 2–5 / 6 / 7–8 / 9–10 | 5 raw/no hits; 6@40; 8@41; 10@43 |
-| 3 | 3–5 / 6–7 / 8–9 | 5 raw/no hits; 7@41; 9@43 |
+| 3 | 3–5 / 6–7 / 8–9 | 5@38; 7@41; 9@43 |
 | 4 | 4–5 / 6 / 7–8 | 5 raw bound≤39 <40; 6@42; 8@43 |
 | 5 | 5 / 6 / 7 | true exact 42,43,44 |
 | 6 | 6 | true exact 44 |
 
-All rows completed zero, by inspecting the physical clipped direction and affine-third constraints. In particular r4 s8@43 has 444 left-orbits covering all 58905 left deletions. Its last shard includes raw upper profiles (21,22) and (22,21), which are **not** dismissed by clipping: they were code-checked as actual affine point sets. The earlier N125 raw triples alone are not a proof of this new threshold. For the large negative-first stages the necessary negative occupancy is target−22, numerically unchanged at 10+r+s, but final clipped thresholds were applied anew.
+These rows exclude their respective targets. The r=3, s=3–5 interval uses target 38 = 32+3+3 on the padded r=3,s=5 chart and was also checked separately at each actual s. The r4 s8@43 row covers 444 left orbits and all 58,905 literal left deletions. In the revised runs, the physical cap thresholds, forbidden directions and affine-third conditions are enforced in the exact tests. For the large negative-first stages, the necessary negative occupancy remains target−22 = 10+r+s.
 
 Combining the verified no9 result and the exhaustive maximal hyperplane cases now excludes every N=124 ambient cap. By taking a 124-subset, none can be larger. Thus the projective cap maximum is at most123, not an exact value.
