@@ -59,5 +59,9 @@ N130-h44-with-delta20-verify.py 0c3a2e5d4410a871df9f2cb5e433c1989f81cbded54f074f
 N131-dep-match25-verify.py 43b09dc7246d7ea623e4283329ae40cf82a6c482316f4eccca31a58fb975bed5
 N130-h45-with-delta20-verify.py 80843d9625f8a36b31f82926121b0d3d68570bcbb8fb8916248796509a02cb64
 N131-h46-47-with-delta20-verify.py 0deeaf12e4a2dfea0a0b438b76ac38934144d9716ee4cb66ca58e9d35f4e1ed0
-N131-h51-intact-delta-negative-verify.py 872a4b7434302f90403866b13be7126ff07ceb3dc53917d15e3e317f47eb1ac8
+N131-h51-intact-delta-negative-verify.py cc1fa69532a692d1bc5b4b6d78373118ae49d4b100c2bca355d6777cb9c63696
 ```
+
+## Optional legacy replay correction
+
+The copy of `2026-12-11-pg63-N131-h51-intact-delta-negative-verify.py` in this bundle drops one unused, syntactically incomplete `CASES` line from the earlier attachment. Actual search statements are unchanged. The corrected `(5, 5, 22)` run exited 0: 2,544 orbits, 420,797 calls, zero survivors. The default replay and mathematical proof are unchanged. The [full J9 replay log](J9-fixed-full-replay.log) is also available.
