@@ -1,0 +1,16 @@
+Joined seven H43 frames, 35 scopes; D/G shifts and 44,466 expanded triples checked.
+EXIT 0 small118 verify.py wall 17.75 CPU 12.88 Fresh size-118 rank and pair checks complete. This does not exclude a K of size 18 or more.
+EXIT 0 pencils118 verify.py --full wall 436.86 CPU 350.06 PASS: fresh 118-point actions, generation and all ordered joins.
+EXIT 0 cut15118 verify.py wall 38.16 CPU 17.78 PASS: at 118 points with J<=8 and K<=18, no H45.
+EXIT 0 smpair118 verify.py --full wall 59.05 CPU 51.94 PASS: fresh native generation and joins.
+EXIT 0 h44118 verify.py wall 113.79 CPU 95.65 PASS H44/K18 Counter({21: 42, 15: 12, 20: 6, 19: 4}) [96, 282, 813, 84, 84]
+EXIT 0 atlas verify.py wall 47.12 CPU 39.60 K18_SEVEN_CERTIFIED 890 68 61 7 7f1c9e0a2e5ac99d824b4f03486e001502b0c1a13ea6e95e857938727f20513f
+EXIT 0 nonparent118 verify.py wall 102.42 CPU 82.05 All seven fixed H43/K18 models covered by signed translates.
+EXIT 0 three118 counterexample.py wall 0.02 CPU 0.02 D shift (0, 0, 1, 1, 0) all 625 pairs avoid the third 25-set.
+EXIT 0 three118 verify.py wall 37.07 CPU 24.40 Every retained triple covers the fourth ray completely.
+Full seven-packet replay OK.
+Total wall 852.26 CPU 674.39
+
+real	14m12.389s
+user	11m4.181s
+sys	0m10.269s
