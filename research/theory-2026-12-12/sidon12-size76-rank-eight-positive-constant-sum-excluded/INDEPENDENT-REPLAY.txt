@@ -1,0 +1,44 @@
+k=1
+anchor 12 n=1,2,4,16,
+anchor 10 n=1,2,4,9,
+anchors with first flat=189
+bases=200787 candidates=3084480 grams=155724
+terminal phase trials=11472 entry=155724 weight-eligible=155724
+m=60 instances=155724 rank=2880 intervals=0 unforced=0
+rank total=2880 origins=391680 exact=0 six-sets=0 compatible=0 survivors=0
+k=2
+anchor 12 n=1,2,4,16,
+anchor 10 n=1,2,4,9,
+terminal phase trials=265403320 entry=27855195 weight-eligible=365013
+m=57 instances=2700 rank=0 intervals=0 unforced=0
+m=58 instances=45468 rank=0 intervals=0 unforced=0
+m=59 instances=34560 rank=0 intervals=0 unforced=0
+m=60 instances=282285 rank=108 intervals=0 unforced=0
+rank total=108 origins=14688 exact=0 six-sets=0 compatible=0 survivors=0
+k=3
+terminal phase trials=4413396 entry=1989068 weight-eligible=32595
+m=54 instances=360 rank=360 intervals=12672 unforced=1440
+m=55 instances=54 rank=0 intervals=0 unforced=0
+m=56 instances=1458 rank=1458 intervals=0 unforced=0
+m=57 instances=861 rank=0 intervals=0 unforced=0
+m=58 instances=5616 rank=0 intervals=0 unforced=0
+m=59 instances=2565 rank=0 intervals=0 unforced=0
+m=60 instances=21681 rank=378 intervals=0 unforced=0
+rank total=2196 origins=298656 exact=1440 six-sets=222048 compatible=7344 survivors=0
+COMPLETE all three cases
+
+real	3m11.794s
+user	0m16.611s
+sys	0m0.005s
+CASES_MULTISET_MATCH
+rank-feasible supports by branch: 2880 108 2196
+origins 705024
+intervals 12672
+unforced 1440
+compatible 7344
+chart inverse survivors: 0
+
+real	1m30.187s
+user	0m7.797s
+sys	0m0.043s
+ROOT_SIDON0_PROCESS_EXIT 0
