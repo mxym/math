@@ -1,0 +1,95 @@
+CONTROL.txt: OK
+INDEX.txt: OK
+README.md: OK
+VERIFICATION.txt: OK
+example-rows.json: OK
+extract-rows.py: OK
+high118.tar.gz: OK
+rectangle118.tar.gz: OK
+sample.py: OK
+sample.txt: OK
+star118.tar.gz: OK
+verify.py: OK
+22 physical row pairs and two local reduced-quota positive controls checked.
+COMPONENT high118 Profiles checked: 39 Physical inputs independently regrouped: False Full search repeated: False
+COMPONENT rectangle118 Independent input audit complete.
+COMPONENT star118 UNRESOLVED 0
+TERMINAL seven SEVEN_COMPLETED ACTUAL_PROCESS_EXIT 0
+TERMINAL 45 H45_COMPLETED ACTUAL_PROCESS_EXIT 0
+TERMINAL 43-47 H43_COMPLETED [47] ACTUAL_PROCESS_EXIT 0
+TERMINAL 43-46 H43_COMPLETED [46] ACTUAL_PROCESS_EXIT 0
+TERMINAL 45/44 END 12024 ACTUAL_PROCESS_EXIT 0
+PHYSICAL 45 44 [64256256, 4991744896, 26047, 2418276, 262553955, 0, 0, 0]
+PHYSICAL 45 45 [9747456, 690188288, 666, 61550, 31316861, 0, 0, 0]
+PHYSICAL 46 43 [27466434, 1663011306, 20688, 1800993, 115518081, 0, 0, 0]
+PHYSICAL 46 44 [3354696, 260609436, 518, 48729, 11005070, 0, 0, 0]
+PHYSICAL 46 45 [508896, 36033408, 3, 265, 1326961, 0, 0, 0]
+PHYSICAL 46 46 [374976, 4928256, 29, 1044, 540668, 0, 0, 0]
+PHYSICAL 47 43 [984460, 59606140, 410, 51919, 3219668, 0, 0, 0]
+PHYSICAL 47 44 [120240, 9340840, 8, 905, 309588, 0, 0, 0]
+PHYSICAL 47 45 [18240, 1291520, 0, 0, 37498, 0, 0, 0]
+PHYSICAL 47 46 [13440, 176640, 1, 36, 18386, 0, 0, 0]
+PHYSICAL 47 47 [640, 5120, 0, 0, 640, 0, 0, 0]
+TOTAL [106845734, 7716935850, 48370, 4383717, 425847376, 0, 0, 0]
+REPRODUCED catalogue.txt
+Every physical group, complete extension list, exact fallback input and sampled row re-read.
+Class19 audit complete: --geometry
+
+real	3m14.913s
+user	2m49.041s
+sys	0m3.897s
+22 physical row pairs and two local reduced-quota positive controls checked.
+COMPONENT high118 Profiles checked: 39 Physical inputs independently regrouped: False Full search repeated: False
+COMPONENT rectangle118 Independent input audit complete.
+COMPONENT star118 UNRESOLVED 0
+TERMINAL seven SEVEN_COMPLETED ACTUAL_PROCESS_EXIT 0
+TERMINAL 45 H45_COMPLETED ACTUAL_PROCESS_EXIT 0
+TERMINAL 43-47 H43_COMPLETED [47] ACTUAL_PROCESS_EXIT 0
+TERMINAL 43-46 H43_COMPLETED [46] ACTUAL_PROCESS_EXIT 0
+TERMINAL 45/44 END 12024 ACTUAL_PROCESS_EXIT 0
+PHYSICAL 45 44 [64256256, 4991744896, 26047, 2418276, 262553955, 0, 0, 0]
+PHYSICAL 45 45 [9747456, 690188288, 666, 61550, 31316861, 0, 0, 0]
+PHYSICAL 46 43 [27466434, 1663011306, 20688, 1800993, 115518081, 0, 0, 0]
+PHYSICAL 46 44 [3354696, 260609436, 518, 48729, 11005070, 0, 0, 0]
+PHYSICAL 46 45 [508896, 36033408, 3, 265, 1326961, 0, 0, 0]
+PHYSICAL 46 46 [374976, 4928256, 29, 1044, 540668, 0, 0, 0]
+PHYSICAL 47 43 [984460, 59606140, 410, 51919, 3219668, 0, 0, 0]
+PHYSICAL 47 44 [120240, 9340840, 8, 905, 309588, 0, 0, 0]
+PHYSICAL 47 45 [18240, 1291520, 0, 0, 37498, 0, 0, 0]
+PHYSICAL 47 46 [13440, 176640, 1, 36, 18386, 0, 0, 0]
+PHYSICAL 47 47 [640, 5120, 0, 0, 640, 0, 0, 0]
+TOTAL [106845734, 7716935850, 48370, 4383717, 425847376, 0, 0, 0]
+Class19 audit complete: --control
+
+real	0m21.210s
+user	0m18.077s
+sys	0m0.735s
+SAMPLE 45 44 left45.bin 3968 right44.bin 71092 286 46 35 no double pass
+SAMPLE 45 44 left45.bin 5276 right44.bin 934043 11997 32 44 no double pass
+SAMPLE 45 45 left45.bin 48 right45.bin 5912 182 42 34 no double pass
+SAMPLE 45 45 left45.bin 5238 right45.bin 124861 1765 46 31 no double pass
+SAMPLE 46 43 left46.bin 27 stripe11.bin 67402 141 47 45 no double pass
+SAMPLE 46 43 left46.bin 151 stripe40.bin 99058 2125 34 44 no double pass
+SAMPLE 46 44 left46.bin 255 right44.bin 126499 1035 41 31 no double pass
+SAMPLE 46 44 left46.bin 274 right44.bin 934051 12002 41 24 no double pass
+SAMPLE 46 45 left46.bin 228 right45.bin 20532 335 42 27 no double pass
+SAMPLE 46 45 left46.bin 250 right45.bin 125734 1752 45 30 no double pass
+SAMPLE 46 46 left46.bin 74 right46.bin 3328 268 44 26 no double pass
+SAMPLE 46 46 left46.bin 278 right46.bin 16751 1231 42 25 no double pass
+SAMPLE 47 43 left47.bin 1 stripe11.bin 86883 1087 44 33 no double pass
+SAMPLE 47 43 left47.bin 6 stripe40.bin 89667 2009 33 45 no double pass
+SAMPLE 47 44 left47.bin 2 right44.bin 87024 527 45 28 no double pass
+SAMPLE 47 44 left47.bin 3 right44.bin 934073 12014 43 22 no double pass
+SAMPLE 47 45 left47.bin 0 right45.bin 0 None 42 31 no double pass
+SAMPLE 47 45 left47.bin 9 right45.bin 129151 None 42 29 no double pass
+SAMPLE 47 46 left47.bin 6 right46.bin 11 195 43 30 no double pass
+SAMPLE 47 46 left47.bin 6 right46.bin 4243 195 43 27 no double pass
+SAMPLE 47 47 left47.bin 0 right47.bin 0 None 37 42 no double pass
+SAMPLE 47 47 left47.bin 9 right47.bin 511 None 26 41 no double pass
+LOCAL 0 82 points, cap checked, reduced quotas 6/6
+LOCAL 1 82 points, cap checked, reduced quotas 6/6
+
+real	0m0.557s
+user	0m0.483s
+sys	0m0.012s
+ROOT_CLASS19_INDEPENDENT_EXIT_0
