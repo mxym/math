@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+Checked the fixed hashes and independently replayed the standard-library verifier. The quadratic test polynomial is nonnegative on all actual Walsh values and its principal correction is exact. The actual exterior radical support lies in the required physical annihilator, so the true pair-count bound holds with the four exterior pair sums excluded from the interior. Counting pairs over several radical normals uses a union bound, not a disjointness assumption. The argument excludes the elliptic ambient rank-ten case and gives the stated necessary conditions for the hyperbolic one; neither rank ten in general nor size 77 is ruled out.
