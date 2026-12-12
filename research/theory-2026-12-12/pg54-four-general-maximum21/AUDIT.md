@@ -1,0 +1,5 @@
+# Verification and independent review
+
+This is the first unresolved quaternary case noted in Lu–Yang–Fu–Song (arXiv:2610.03272). Pavese's 21-point lower construction is prior work. The contribution here is a complete exclusion of size 22, not a search near a known construction or under a symmetry assumption.
+
+A fresh build of the fixed C++ source reproduced all nine full search transcripts, the positive controls and final zero result. An independent literal-point Python checker reconstructed all marked hyperplane sections (39,720, 42,660, 2,160), verified that the nine semilinear image classes are disjoint and exhaustive, and checked all outside-direction class actions and normalizing maps. It independently reran chart 3 from literal affine coordinates and reproduced its complete layer counts. It did not repeat the other eight full extension trees with a separately implemented solver. Run `python3 -B -S audit-independent.py` next to the transcript. This is computational verification, not external peer review.
