@@ -17,3 +17,5 @@ sh replay.sh
 ```
 
 The script checks the supplied integer certificates without an optimizer and replays the finite graph calculations. Assertions must remain enabled. See the [independent full replay transcript](REPLAY.txt). The later specialized cases with exactly five pairs are not needed for this package.
+
+[Coverage addendum and corrected replay script](COVERAGE-ADDENDUM.md): an extra loop case is excluded by the existing full-root condition; the results are unchanged.
