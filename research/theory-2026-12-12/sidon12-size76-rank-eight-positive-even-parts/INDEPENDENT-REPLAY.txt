@@ -1,0 +1,48 @@
+h=4 d=0 s=12
+(0,0) 1 | (0,8) 120 | (0,12) 1782 | (1,8) 120 | (1,12) 2880 | 
+instances=4903 small-support=1
+d=0 fail=4662 pass=0 smaller=0 tables=0 survivors=0
+d=2 fail=240 pass=0 smaller=0 tables=0 survivors=0
+chart origins tested=0
+h=4 d=1 s=16
+(0,0) 1 | (0,8) 45 | (0,12) 1258 | (0,16) 20280 | (1,12) 720 | (1,16) 28440 | 
+instances=50744 small-support=1
+d=0 fail=48720 pass=0 smaller=0 tables=0 survivors=0
+d=2 fail=1978 pass=0 smaller=0 tables=0 survivors=0
+d=4 fail=45 pass=0 smaller=0 tables=0 survivors=0
+chart origins tested=0
+h=4 d=6 s=20
+(0,0) 1 | (0,8) 45 | (0,12) 1335 | (0,16) 25840 | (0,20) 304955 | (1,16) 9720 | (1,20) 268520 | 
+instances=610416 small-support=1
+d=0 fail=564835 pass=8640 smaller=0 tables=8640 survivors=0
+d=2 fail=34120 pass=1440 smaller=0 tables=8640 survivors=0
+d=4 fail=1125 pass=210 smaller=0 tables=3360 survivors=0
+d=6 fail=45 pass=0 smaller=0 tables=0 survivors=0
+chart origins tested=2807040
+h=2 d=0 s=8
+(0,0) 64 | (0,8) 6272 | (3,8) 2688 | 
+instances=9024 small-support=22
+d=0 fail=8960 pass=0 smaller=0 tables=0 survivors=0
+d=4 fail=42 pass=0 smaller=0 tables=0 survivors=0
+chart origins tested=0
+h=2 d=1 s=16
+(0,0) 1 | (0,8) 113 | (0,12) 2272 | (0,16) 28440 | (1,12) 768 | (1,16) 60416 | 
+instances=92010 small-support=1
+d=0 fail=87704 pass=1152 smaller=0 tables=1152 survivors=0
+d=2 fail=3040 pass=0 smaller=0 tables=0 survivors=0
+d=4 fail=113 pass=0 smaller=0 tables=0 survivors=0
+chart origins tested=156672
+COMPLETE tables=21792 origins=2963712 survivors=0
+
+real	0m17.195s
+user	0m7.499s
+sys	0m0.061s
+TABLE_MULTISET_MATCH
+fiber and support checks passed
+680 matrices: symmetric, row sum 8, all 120 x 120 entries of A^2 = 128I-8A
+tables: 21792 distinct (chart,table): 21792 origins: 2963712 survivors: 0
+
+real	0m26.425s
+user	0m11.517s
+sys	0m0.172s
+ROOT_SIDON_PROCESS_EXIT 0
