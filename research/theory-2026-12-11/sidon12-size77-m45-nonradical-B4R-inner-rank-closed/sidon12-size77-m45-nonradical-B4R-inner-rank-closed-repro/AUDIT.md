@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+Verified all 34 pinned source and certificate objects and independently reran the six exact standard-library checks. The double-radical model accounts for all 1,244 canonical types; the three supplements cover exactly the 17 types not eliminated by the initial bound, with no overlap. Verified the physical normalization, actual polar-image intersection cases and integer orbit sums. The rank-six conclusion uses disjoint images as an additional hypothesis, with separate hyperbolic, elliptic and nontrivial radical cases. Neither result is a global upper-bound improvement.
