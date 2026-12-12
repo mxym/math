@@ -1,0 +1,118 @@
+README.md: OK
+finish.cpp: OK
+nonflat.cpp: OK
+reduce.cpp: OK
+check.py: OK
+check.log: OK
+finish.log: OK
+nonflat.log: OK
+reduce.log: OK
+check.exit: OK
+finish.exit: OK
+nonflat.exit: OK
+reduce.exit: OK
+charts.txt: OK
+examples.txt: OK
+maps.txt: OK
+zerowit.txt: OK
+row 1 D 0 T [67, 99, 135, 151, 195, 199, 210, 218, 223, 226, 232, 233]
+row 1 D 2 T [3, 7, 11, 12, 13, 14, 88, 120, 168, 184, 216, 232]
+all 100 K matrices and physical example Grams at all 136 origins [(0, 28), (2, 5)]
+
+real	0m1.950s
+user	0m1.533s
+sys	0m0.008s
+
+real	0m1.908s
+user	0m1.527s
+sys	0m0.000s
+
+real	0m2.864s
+user	0m1.660s
+sys	0m0.653s
+
+real	0m9.264s
+user	0m5.260s
+sys	0m0.012s
+type0 exps35 reps2
+type1 exps168 reps3
+0 0 m54 k0:0 k2:4880 k4:20456 k6:23676 k8:0
+0 0 m56 k0:0 k2:0 k4:13824 k6:46656 k8:47259
+0 0 m58 k0:0 k2:5328 k4:171036 k6:576864 k8:108864
+0 0 m60 k0:0 k2:0 k4:64128 k6:1251456 k8:458988
+0 1 m54 k0:0 k2:0 k4:0 k6:0 k8:0
+0 1 m56 k0:0 k2:0 k4:0 k6:0 k8:0
+0 1 m58 k0:0 k2:0 k4:109176 k6:119520 k8:32256
+0 1 m60 k0:0 k2:0 k4:326592 k6:1490688 k8:775818
+1 1 m54 k0:0 k2:0 k4:0 k6:0 k8:0
+1 1 m56 k0:0 k2:0 k4:0 k6:0 k8:0
+1 1 m58 k0:0 k2:0 k4:0 k6:0 k8:0
+1 1 m60 k0:1024 k2:0 k4:22528 k6:38656 k8:208052
+k0 rows1024 tests1024 survivors1024
+k2 rows4880 tests4128 survivors0
+k4 rows20456 tests25632 survivors0
+second forms 3084480 14676984
+mode 0 charts 4 0 size24
+ h0 1146 h1 512 h2 64 h8 176 h16 176 h24 176 h1040 8 h16384 2944 h16385 296 h16386 512 raw=611057 bound=6010
+ all 6010 retained 37
+ M=36 48  k8=48
+ M=40 282  k8=282
+ M=42 8  k4=8
+ M=44 96  k8=96
+ M=46 24  k4=24
+ M=48 1840  k4=8 k8=1832
+ M=50 744  k4=744
+ M=52 288  k4=288
+ M=54 2680  k4=2680
+mode 0 charts 4 3 size32
+ h0 203 h2 16 h8 8 h16 8 h16384 288 raw=100944 bound=523
+ all 523 retained 12
+ M=48 235  k8=235
+ M=50 16  k4=16
+ M=54 272  k4=272
+mode 1 charts 4 0 size24
+ h0 4620 h16 128 h24 128 h16384 124 raw=410623 bound=5000
+ all 5000 retained 9
+ M=44 240  k8=240
+ M=46 1024  k4=1024
+ M=48 2336  k8=2336
+ M=50 1024  k4=1024
+ M=52 376  k6=376
+mode 1 charts 4 3 size32
+ h0 621 raw=22106 bound=621
+ all 621 retained 5
+ M=48 109  k8=109
+ M=54 512  k4=512
+mode 0 charts 6 0 size28
+ h0 252 h1 1351 h2 22 h36 3 raw=93973 bound=1628
+ all 1628 retained 30
+ M=44 192  k8=192
+ M=46 9  k4=9
+ M=48 82  k8=82
+ M=50 126  k4=123 k6=3
+ M=54 1219  k4=1219
+mode 0 charts 6 3 size36
+ h1 27 raw=14365 bound=27
+ all 27 retained 3
+ M=54 27  k4=27
+mode 1 charts 6 0 size28
+ h0 4032 raw=112388 bound=4032
+ all 4032 retained 4
+ M=48 1008  k8=1008
+ M=50 1008  k4=1008
+ M=54 2016  k4=2016
+mode 1 charts 6 3 size36
+ raw=0 bound=0
+ all 0 retained 0
+row 1 D 0 T [67, 99, 135, 151, 195, 199, 210, 218, 223, 226, 232, 233]
+row 1 D 2 T [3, 7, 11, 12, 13, 14, 88, 120, 168, 184, 216, 232]
+all 100 K matrices and physical example Grams at all 136 origins [(0, 28), (2, 5)]
+full Q and f affine transports [(0, 8106), (1, 9635)]
+All 1024 rows have the incompatible length-7 and length-13 character bounds
+mode0 entries 4 pairs0 row96 m54 k4 T0 valid0 go0 tests0 survivors0
+mode1 entries 0 pairs0 row97 m48 k8 T0 valid0 go0 tests0 survivors0
+mode1 entries 0 pairs0 row98 m48 k8 T0 valid0 go0 tests0 survivors0
+mode1 entries 2 pairs0 row99 m50 k4 T0 valid0 go0 tests0 survivors0
+mode1 entries 0 pairs0 row100 m54 k4 T0 valid0 go0 tests0 survivors0
+END rows100 survivors0
+ROOT_SIDON_RANK8_INDEPENDENT_EXIT_0
