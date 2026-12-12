@@ -1,0 +1,3 @@
+# Independent review
+
+A separate literal Python implementation verified all nine anchor phase patterns, the interchange of the two nonzero phase types, incompatibility with a fourth coplanar orbit, the complete leading-bank populations, and the 56-point witness by its 1,540 pair sums. It reran the extensions from all banks at levels six and seven with no target. The lower levels and feasibility and cardinality pruning were reviewed against the reference C++ and original completed receipts. The review did not rerun all 196 million extension nodes. The prior arc-support theorem combines with this result exactly for affine order-five maps with a unique fixed point.
