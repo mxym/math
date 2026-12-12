@@ -1,0 +1,37 @@
+
+real	0m15.421s
+user	0m8.444s
+sys	0m0.000s
+pairs 7560 configs 22680 origins 3084480 hits 0
+h6 d3 s=36 masks 2016 2016 2016
+pairs 599886 configs 1648458 origins 224190288 hits 0
+
+real	0m21.738s
+user	0m19.070s
+sys	0m0.015s
+r10 63 8568 8568 8568 17136 8568
+r12 63 8568 8568 8568 17136 8568
+transports=28872 retained=84
+
+real	0m6.160s
+user	0m5.420s
+sys	0m0.031s
+row 642 r=4 gram=4699151 valid=2316624 xor=6331 checks=2532050 hit=0
+row 643 r=4 gram=4699151 valid=2316624 xor=6331 checks=2532050 hit=0
+COMPLETE rows=643 survivors=816
+
+real	0m14.463s
+user	0m12.737s
+sys	0m0.021s
+b11 0
+b12 6
+COMPLETE rows=643 survivors=0
+CASES_MATCH_0
+
+real	0m10.842s
+user	0m9.473s
+sys	0m0.021s
+Case counts by (zero labels, budget): [((1, 2), 9), ((1, 4), 115), ((1, 6), 75), ((2, 4), 239), ((2, 6), 127), ((2, 8), 37), ((2, 10), 28), ((2, 12), 13)]
+Counts by row: [(365, 8), (366, 8), (412, 8), (414, 768), (460, 6), (467, 2), (530, 8), (532, 6), (556, 1), (559, 1)]
+PASS: all 643 chart Grams recomputed; all 816 low-budget inverse matches checked; no admissible selector
+ROOT_SIDON_RANK2_PROCESS_EXIT_0
