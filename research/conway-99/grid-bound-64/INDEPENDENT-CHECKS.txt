@@ -1,0 +1,92 @@
+Independent arithmetic and selected finite replays; remaining full intervals are in the author's archive.
+
+fresh.cert.log
+D45-SHA256SUMS: OK
+EXCLUDE-T-SHA256SUMS: OK
+GRID64-DIRECT.md: OK
+HINGE-FIVE-SHA256SUMS: OK
+HINGE-RICH-SHA256SUMS: OK
+PAIRS-SHA256SUMS: OK
+RECT8PLUS-SHA256SUMS: OK
+TR8-SHA256SUMS: OK
+cycle5.cpp: OK
+d45-run.txt: OK
+d45.cpp: OK
+diamond-edge.md: OK
+exclude-T-run.txt: OK
+exclude-T.md: OK
+fold5.cpp: OK
+grid64-direct.sh: OK
+hinge-five-run.txt: OK
+hinge-five.md: OK
+hinge-rich-run.txt: OK
+hinge-rich.md: OK
+isolated-grid-cycle.md: OK
+isolated-rectangle.md: OK
+pairs-certificate.json: OK
+pairs-run.txt: OK
+pairs.md: OK
+pairs.py: OK
+pairs_find.py: OK
+rect8gen.py: OK
+rect8plus-run.txt: OK
+rect8plus.cpp: OK
+text16.cpp: OK
+tpre.cpp: OK
+tr8-run.txt: OK
+tr8.cpp: OK
+pairs-certificate.json: OK
+pairs-run.txt: OK
+pairs.md: OK
+pairs.py: OK
+pairs_find.py: OK
+All checks for cert passed.
+
+real	0m12.806s
+user	0m5.491s
+sys	0m0.204s
+ROOT_GRID64_CERT_EXIT_0
+
+fresh.spot.log
+ROOT_TREE_TABLES_AND_HEAD_MATCH_0
+ROOT_D45_HEAD_MATCH_0
+ROOT_HINGE_HEADS_AND_EMPTY_MATCH_0
+ROOT_GRID64_SPOT_EXIT_0
+
+pairs.out
+counts 27750
+66 1090 99947 -99924
+65 1090 99994 -99952
+
+root.T.out
+8928 5012 5012 87 20 79 0 0 0 0 0 43500
+87 64256 7962624
+87360 68560 68560 11736 0 0 0 0 0 0 0 5492493
+10919 1165728 7962624
+4536 1714 1714 332 11 36 0 0 0 0 0 164131
+327 51872 331776
+59327e29b72158e459c59226e8adca50e8ffcf37054fb52f295294a1e624b670  star1.bits
+6a65412f896f28bbd9ba634b2395d6ad0237ba1cb539e1350a13e8b39f52603d  star2.bits
+702f66d3a13a30cc2d4625026787f995d519131efb85195122c817868088ef64  star3.bits
+3778992 3056261 3056261 1031 0 0 0 0 0 0 0 1009086
+
+root.D45.out
+4536 1714 1714 332 11 36 0 0 0 0 0 164131
+327 51872 331776
+702f66d3a13a30cc2d4625026787f995d519131efb85195122c817868088ef64  star3.bits
+3052680 223035 223035 331 0 0 0 0 0 0 0 26237
+
+root.hinge-heads.out
+1 0 879 4493 1062 14 11 2961 836758 2961 2532 429 3975 16
+1 1 879 4502 1065 14 11 1279 332207 1279 1025 254 1803 5
+3 1 999 394 108 3 2 23 121163 23 21 2 29 4
+3 3 999 394 108 2 2 15238 6061971 15238 13361 1877 19614 10
+
+root.hinge-zero.out
+5 0 0 0 0 0 0 0 0 0 0 0 0 0
+5 1 0 0 0 0 0 0 0 0 0 0 0 0
+5 4 0 0 0 0 0 0 0 0 0 0 0 0
+7 3 0 0 0 0 0 0 0 0 0 0 0 0
+11 1 0 0 0 0 0 0 0 0 0 0 0 0
+11 3 0 0 0 0 0 0 0 0 0 0 0 0
+11 9 0 0 0 0 0 0 0 0 0 0 0 0
