@@ -1,0 +1,3 @@
+# Independent review
+
+A separate implementation rebuilt the affine-permutation orbits of the label multiplicity vectors, yielding the same 14 patterns. The review checked both exhaustive label branches, the original source's physical pair-sum and per-leaf equivalence checks, and the completed receipt. Independently scanning the ambient points for both displayed cores gave exactly their four listed addable points; all four can coexist in each case. An independent Walsh computation distinguished the two types both before and after completion. The dimension-eight bound and the explicit 23-point control were checked. The review did not rerun all 7,488 leaves. See also [the independent check script](audit-small.py).
