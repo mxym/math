@@ -1,0 +1,3 @@
+# Independent review: twelve grids at a root
+
+An independent implementation regenerated the labeled complementary two-regular graphs in all three cases: 1, 132, and 579,408. The review checked the zero-field identity excluding exactly two clean complementary cells, the pair-use margins, all packet and signing filters, and the final third-cell support test. The rational Gram verifier ran independently and reproduced the two surviving tables and their contradictions 28>26 and 56>52. See also [the complete original run log](grid-bound-12-run.txt). This is a local upper bound; graph existence is not determined.
