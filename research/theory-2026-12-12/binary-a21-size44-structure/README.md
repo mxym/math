@@ -3,7 +3,7 @@
 For a code of 44 **even-weight** binary words of length 21 and minimum distance at least 10:
 
 - There are at most five unordered pairs at distance 20.
-- With sign matrix (V), put (W=[\mathbf1,V]) and (W^\top W=44I+2P). The column energy (K=\sum_{a<b}P_{ab}^2) is at least 60.
+- With sign matrix $V$, put $W=[\mathbf{1},V]$ and $W^\top W=44I+2P$. The column energy $K=\sum_{a<b}P_{ab}^2$ is at least 60.
 
 These conditions do not assume linearity or symmetry. Any length-21 binary code of minimum distance at least 10 can be put in the even-weight form by deleting one coordinate and adjoining the parity bit, preserving size and this distance threshold. The energy statement is about that even-weight form. This does not assert the existence or nonexistence of a size-44 code. The global interval remains **42–44**.
 
