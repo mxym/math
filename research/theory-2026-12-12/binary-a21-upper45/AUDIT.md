@@ -1,0 +1,5 @@
+# Independent review
+
+The review checked the Gram identities, the energy lower bound, the bootstrap from 157 to 42, the normalization of the transport inequality, and the direction of both integer certificate inequalities. It identified the extra defect-3 configuration (4,1;0,8) in the initial draft; the final proof handles it exactly, as well as its reversal, using the actual remaining coordinate. The frozen definitive README has SHA-256 `0fbc5e13b00fa40cd4ea571712a797667e60d2d356d7b2d9a9390dd06c323029`.
+
+The final package's two checks reran exactly as recorded. A [separate literal-word checker](audit-physical.py), run with `python3 -B -S audit-physical.py`, constructs actual 21-bit words and uses only their Hamming distances to test the two finite critical cases. It considered 83,592 and 6,336 word pairs before filtering and found no target clique. It separately checked the 900 eligible profiles, 690 weights and 728,880 expanded endpoint comparisons. The independent and original tests do not use a numerical optimizer. The resulting interval 42–45 is not an exact determination.
