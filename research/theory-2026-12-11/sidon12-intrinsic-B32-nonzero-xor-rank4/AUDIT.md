@@ -1,0 +1,3 @@
+# Independent audit
+
+The proof's target count separates genuine four-point sums from the 30 triples using the actual g-pair and their target base point. The nontrivial radical-coupling proof was independently checked through the true support, the full six pair differences, and the parity contradiction on 13 genuine quadruples. In the elliptic case with an actual g-pair, an independent standard-library replay verified all eight canonical integer certificates (minimum gap 147,456). The theorem is intrinsic to the stated 32-point bank and does not presume an ambient size-77 Sidon set or change the upper bound for that separate problem.
