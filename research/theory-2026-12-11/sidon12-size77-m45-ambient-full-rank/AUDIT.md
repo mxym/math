@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+The principal-term constant, the transform of the translated fourth moment, and all signs in its inverse identity were independently recomputed. For ranks eight and ten the origin inequality contradicts the Sidon triple count whether or not the centered origin is a point. Once the rank is twelve, 25 disjoint triples through zero would leave two distinct points with zero XOR, so the origin must occur. The exact counts after deleting the origin were independently verified. The fixed `verify.py` was also independently replayed with the Python standard library; its output confirms the integer identities, while the proof supplies the general deductions. This applies only to candidates of size 77 with maximum eleven-section 45.
