@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+Recomputed the exact Fourier moments, the seven-value indicator polynomial and its true principal correction, and the signed Gaussian count. Independently replayed the pinned standard-library checker. In both nondegenerate sign types the upper bound for the actual unordered positive pair differences is strictly less than the exact count required by the previously audited full-rank/center theorem. The calculation accounts for the diagonal in the hyperbolic orthogonal count and uses the Sidon condition to identify true pair differences with unordered pairs. This excludes maximum section size 45 among hypothetical 77-point sets; the maximum-46 branch is not excluded.
