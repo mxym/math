@@ -1,0 +1,3 @@
+# Scoped independent audit
+
+Verified the four fixed author payload hashes and independently replayed both exact checkers. The standard-library Python check covers the elliptic and nontrivial-radical physical allocation comparisons. The C++ checker exhausts the two stated actual pair-mask counts and obtains the same six residual profiles. Independently checked the low-weight Reed–Muller input, physical affine support alignment, common-direction Sidon pair budgets, combined-sign capacities, and the final exact Parseval bound. The result requires the centered origin to belong to the set and only excludes rank four under that hypothesis.
