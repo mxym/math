@@ -2,7 +2,7 @@
 
 Let P be a Sidon subset of binary twelve-space of size 76, of affine hyperplane width at most 45, with sum g≠0. On H=g⊥ use the quadratic form q obtained by taking half the weight of a character on P, modulo two. Fix a in the polar radical with q(a)=1.
 
-By [G §§1–2](https://github.com/mxym/math/blob/25ebe20c8d29a50b0f1143b1bacb491e7a9fb39a/research/theory-2026-12-12/sidon12-size76-g-side-projected-ranks/README.md) one side sums to zero, the other to g. Translate both into ker a and project to X=ker a/⟨g⟩, retaining multiplicities and denoting the remaining lift coordinate by λ. The two projected lists have sum zero, and both sizes belong to {34,38,42}. In this note the **zero-sum side** comes first. Write N for its size, c for its projected multiplicities and r for the binary rank of A=∑yyᵀ over its projected entries.
+By [G §§1–2](https://github.com/mxym/math/blob/25ebe20c8d29a50b0f1143b1bacb491e7a9fb39a/research/theory-2026-12-12/sidon12-size76-g-side-projected-ranks/PROOF.md) one side sums to zero, the other to g. Translate both into ker a and project to X=ker a/⟨g⟩, retaining multiplicities and denoting the remaining lift coordinate by λ. The two projected lists have sum zero, and both sizes belong to {34,38,42}. In this note the **zero-sum side** comes first. Write N for its size, c for its projected multiplicities and r for the binary rank of A=∑yyᵀ over its projected entries.
 
 **Necessary conditions.**
 
