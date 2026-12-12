@@ -1,0 +1,3 @@
+# Independent review
+
+A separate JavaScript implementation independently generated all projective arc classes through size 13, reproducing the layer counts and every phase-lift search layer. It rebuilt all 260 thirteen-arc classes, found one complete, and tested literal pair sums for the phase lifts after fixing the first phase. The unique 65-point lift maps bijectively onto the elements satisfying x^65=1, with the displayed map checked on all 4,096 ambient vectors. The complement of the triple sums is exactly the center, so only that point can be added. Run the [independent checker](audit.js) with Node.js. This review concerns the equality case with the specified symmetry and does not classify general 65- or 66-point sets.
