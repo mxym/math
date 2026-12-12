@@ -1,0 +1,3 @@
+# Independent review
+
+The reviewer checked the prime list from the binary representation degrees, all order-seven block types and markings, and the finite-search scopes. The complete fixed C++ replay was run from the checked source and reproduced the transcript. A separate literal 4,096-bit pair-sum implementation also rechecked the full order-11, -13, and -23 trees, match by match at the level of depth counts, and independently verified that only zero extends the order-13 moving core. See [the independent script](audit-direct-pairs.py) and [its output](audit-direct-pairs.txt). The order-five entry uses the preceding result. This does not exclude large sets with trivial stabilizer or stabilizer supported on primes two and three.
