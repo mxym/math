@@ -1,0 +1,3 @@
+# Independent replay provenance
+
+A fresh unpack of the original archive was checked separately, using the pinned Four108 dependency and the default `sh replay.sh /path/to/prerequisites`. The wrapper used `set -eu`. The script verifies hashes, regenerates the chart lists, executes all three stages and requires byte equality with the fixed `SHORT.txt`, `TEN.txt` and `NINE.txt`. The independent process returned exit code 0. No separate independent stdout file is supplied: it was on a temporary execution volume that was replaced. The three reference outputs in the archive are the original outputs, not copies claimed to have been recovered from the independent replay.
