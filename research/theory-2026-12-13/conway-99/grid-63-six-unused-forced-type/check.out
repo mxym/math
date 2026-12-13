@@ -1,0 +1,21 @@
+counts 27750
+controls 4 positive, reversed and degree-preserving negative
+marked (2,2) columns 17
+forms [420, 840, 70, 420] [2, 4, 10, 20]
+2 153 1824 505
+3 1671 28396 2177
+4 2225 126390 4403
+subset 4159 Counter({'assign': 3510, 'line': 542, 'p': 67, 'g': 40})
+subset 3026 Counter({'assign': 2607, 'line': 318, 'p': 67, 'g': 34})
+subset 2158 Counter({'assign': 1739, 'line': 318, 'p': 67, 'g': 34})
+extra 4597 2471
+active point columns [(48, 1), (51, 1), (56, 2), (57, 4), (63, 1)]
+n4/stat/sign, upper multipliers, n4 coefficient, min, rhs, strict target 5 F 1 0 0 0 0 0 111111111 2333334333 993 14667175734 15000000000
+n4/stat/sign, upper multipliers, n4 coefficient, min, rhs, strict target 5 H 1 0 0 0 0 0 222222222 9666667667 988 15333842404 16000000000
+n4/stat/sign, upper multipliers, n4 coefficient, min, rhs, strict target 5 A -1 0 222222222 0 0 0 0 14666667667 988 -58666157596 -58000000000
+n4/stat/sign, upper multipliers, n4 coefficient, min, rhs, strict target None F -1 0 0 0 26455037 8818346 35273383 0 942 -2618535699 -2000000000
+at n4=5: A>=59 but A<=2*14+2*15=58; unrestricted: F>=3
+control n4; F H A 6 15 15 60
+control n4; F H A 7 12 15 54
+control n4; F H A 8 9 16 49
+control n4; F H A 9 10 15 46
