@@ -1,0 +1,19 @@
+## Physical orientation and recurrence
+
+The retained lines of full.log are numbered from zero in file order, ignoring non-E lines. Apply each of the sixteen maps in COSET-REPS in liftmaps.log to D and E simultaneously. They are the matrices at indices 0,2,…,30 of the 64 maps in labels.py. The four genuine lifted matrices at indices 16,17,36,37 form a subgroup U, checked by liftmaps.py on H and on all 729 physical vectors. The displayed product partition covers all matrices in the form uA (u in U, A one of the sixteen). Any common translation of Y lifts to an affine translation since R is onto. We do not assume all 64 maps lift, and we do not merge different E for the same D. The 16,220×16 records are not asserted to be distinct. The physical tests require no additional marked moment after these changes of coordinates.
+
+For the real labels y, choose the linear section S with first two coordinates zero. Each possible physical lift is S(y)+ia+jb, shift index 3i+j in 0..8. Codes 0..8 are singleton choices. Codes 9+c and 18+c, for c=0..8, are unordered pairs of shifts centred at c with offsets ±(1,1) and ±(1,2), respectively. These are precisely the permitted same-fibre pairs, since differences along a or b meet H. The code checks the full list against all 36 shift pairs. A single common translation in ker R centres the first double at zero. Thus only its two codes 9,18 need be tried. All other double sites have their own full 18 choices before pruning, and every single site has all nine lifts.
+
+Exactly 66 occupied sites remain: six doubles and 60 singles. A domain records the shifts still allowed in a site. For a double both elements of the chosen pair must remain. When selecting code c at site i, update an unassigned site j as follows:
+
+1. Use the table attack at label difference yⱼ−yᵢ to forbid each shift making a physical difference to either selected point projectively equal to a point of H. This is valid because S and the shift map are linear; the H table contains both signs.
+2. The only other site k that can make a collinear triple with the two distinct labels is at −yᵢ−yⱼ. If already assigned, forbid each shift equal to the negative sum of one selected shift at i and one at k. A triple with two points of just one label must have all three at that label, impossible here. Three distinct affine points over F₃ are collinear precisely when their sum is zero.
+3. A missing single shift or a missing whole pair in any remaining domain prunes that branch. A nonempty domain is never interpreted as joint feasibility.
+
+Every choice is tried at the selected site; the order may depend on domain size. The main run places all doubles first, then all singles. The update checks all remaining sites at every step. In particular any potential triple is tested when the second of its three sites is assigned. Induction on depth shows each true lift follows some path.
+
+## Pilot and independent control
+
+The fixed pilot takes every 307th line from the 16,220 E lines, starting with zero. All sixteen orientations give 848 records. In mode 0 one stops each record at its first assignment of all six doubles for which every remaining single is individually supported. This relaxation leaves 144 records. Modes 1 (doubles first) and 2 (mixed smallest domain after the initial double) both require simultaneous lifting. On this pilot the two modes respectively try 529,268 and 474,605 choices; both exhaust all cases.
+
+The independent direct.py reconstructs row 614, map 16, enumerating the actual six-coordinate pairs by combinations, not by shift masks. With no propagation it tests all legal six-pair assignments. Of 3,174, exactly one admits each remaining single separately; the 12 physical points and all individual supports are in direct.log. Two forced singles, 011210 and 222121, cannot coexist with this seed. A separate fixed-order search on singles also fails. This illustrates why individual supports are not sufficient.
