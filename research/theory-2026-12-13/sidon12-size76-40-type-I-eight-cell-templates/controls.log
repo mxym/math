@@ -1,0 +1,11 @@
+fixed-M splits, avoid T, six-caps 10 6 16 S (0, 1, 2, 7, 11, 15)
+e 1 S0 P,Q,a,r,mark/H (0, 2, 5, 7) (0, 4, 10, 14) 16 32 [(83, [4, 36])]
+e 1 models admitted [('S0', 18), ('repeated', 64)]
+e 0 S1 P,Q,a,r,mark/H (0, 1, 6, 7) (0, 4, 9, 13) 32 16 [(95, [6, 22])]
+e 0 S0 P,Q,a,r,mark/H (0, 2, 5, 7) (0, 4, 10, 14) 16 32 [(95, [5, 37])]
+e 0 models admitted [('S0', 6), ('S1', 3), ('repeated', 64)]
+OK
+rank two shape 1 Y,mask (0, 0, 1, 2, 2, 5, 9, 13) 111
+rank two shape 0 Y,mask (0, 1, 2, 4, 5, 6, 11, 15) 68
+rank two shapes [(0, 21), (1, 56)]
+ALL OK
