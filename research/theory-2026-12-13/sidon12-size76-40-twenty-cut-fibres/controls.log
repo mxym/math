@@ -1,0 +1,10 @@
+accept internal 0 D 2 256J(0) 32 max 8
+offset 0
+cell 8 sizes [1, 1, 3, 3]
+cell 12 sizes [1, 3, 3, 5]
+affine internal 0 D 0 256J(0) 0 max 8
+offset 4
+cell 8 sizes [1, 1, 3, 3]
+cell 12 sizes [3, 3, 3, 3]
+reject internal 2 D 2 256J(0) -32 max 12
+offending extensions 12 4
