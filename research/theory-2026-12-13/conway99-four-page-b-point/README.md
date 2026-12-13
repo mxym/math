@@ -1,0 +1,48 @@
+# A four-page line through a B point
+
+Let a line (triangle) $K=xyz$ in an SRG$(99,14,1,2)$ have **exactly four** grids, its pages $0,1,2,3$. A grid means an induced $3\times3$ rook graph. At a point, its seven incident lines are axes. Two axes are clean neighbours when they occur together in a grid. At a point of $K$ there are four perpendicular axes, one in each page, and two **outside axes**, different from $K$ and those four. Say an outside axis **supports** a page if it is a clean neighbour of its perpendicular there.
+
+**Theorem.** Suppose the outside axes $U,V$ at $x$ support respectively pages $0,1,2$ and page 3 (additional supports are allowed). At $y$ denote the outside axes by $Y,Y'$. If $Y$ supports at least two of $0,1,2$, then:
+
+1. The two nonroot sites of $Y$ match both nonroot sites of $U$ by adjacency.
+2. $Y$ supports exactly two pages in total, and $Y'$ supports none.
+
+The same applies to $z$. Thus at each of $y,z$ at least one of $0,1,2$ has no outside support. This local statement does not impose any global grid bound or clean-graph classification.
+
+**Corollary.** If the graph has 63 grids and three unused lines, each degree-four line is incident with **at most one** B point. Here line degree counts grids containing the line, an unused line has degree zero and type B means the exact seven-axis clean graph with edges $02,03,04,12,13,14,05,56$ up to relabelling. In particular $1\le B\le n_4$ for the number $B$ of B points and the number $n_4$ of degree-four lines. This is not an exclusion of B, of three unused lines, of 63 grids or of the graph.
+
+## 1. Matching two selected outside axes
+
+As usual a point outside a grid has a unique neighbour in it (its projection): the grid accounts for all common neighbours of its internal pairs, and its $9\cdot10$ outgoing edges cover the 90 outside points. Two axes through one root specify at most one grid: each pair of off-root points from the two axes has a unique other common neighbour. Thus distinct pages of $K$ have distinct perpendiculars at every root.
+
+For $p\in K$, the set $D_p=N(p)\setminus K$ consists of twelve sites in six pairs, one pair per axis other than $K$. The sets for the three roots are disjoint by $\lambda=1$. Adjacency gives a perfect matching $D_p\to D_q$ for $p\ne q$: a site of $D_p$ is nonadjacent to $q$, and of its two common neighbours with $q$ one is $p$ and the other is in $D_q$. This applies in both directions. Page sites already match within their respective pages. Thus in each group the four remaining sites, the two outside pairs, match the four remaining sites of the other group. We use axis names also for their outside pairs when counting matches.
+
+For any supported page $i$ write $S(U,i)$ for the grid on $U$ and that page's perpendicular at $x$; use analogous notation at the other roots. The four sites off the two axes are its children, each with one parent on each axis. A child sees no root of $K$, because it projects to its visible parent in page $i$.
+
+Choose the three indicated pages of $U$ and any two of those supported by $Y$. They give three pages, three grids at $x$ and two grids at $y$. We apply the **eight-grid part** of the [direct-match proof, §§2–4](https://github.com/mxym/math/commit/970ce13f5f7f1f5c0ce7c78981b192dc77dd12bc), not its global degree-three counting statement. The registration only uses the three designated pages and the two chosen pairs outside them. The two pairs here are outside even the fourth page. Further grids and sites are allowed: the interior uses the union of those eight grids only, and exterior sites must meet each of the eight once, with actual degree and pair quotas. A site of an omitted page is subject to precisely the same rules, whether or not it has other grid memberships. No exact upper bound on pages is used in that registration.
+
+Concretely, zero direct edges are impossible by the projection count below (six plus four would exceed eight). With **one** direct edge label it $u_0v_0$, the other signs $u_1,v_1$. The three projections of $v_1$ into the three $U$ grids have exactly two children with parent $u_1$: the pair $u_0,v_1$ already has $v_0$ as a common neighbour, while $u_1,v_1$ has room for at most two. The two reverse projections of $u_1$ into the $Y$ grids include at least one child with parent $v_1$, since $u_1,v_0$ already share $u_0$. Each such child is one of those two forward children. This is exactly the registration in §3 there, with the two chosen common pages renamed 0 and 1 and the third renamed 2. All 24 single-match registrations are excluded there by interior completion and exterior quotas. The only remaining possibility is two direct edges. In particular $U$ matches $Y$ as a complete pair, and $V$ matches $Y'$ as its complement.
+
+## 2. The eight common-neighbour slots
+
+Take any pair of outside axes $P$ at $x$ and $Q$ at $y$ with **no** direct edge between their nonroot sites. For each supported page of $P$, both sites of $Q$ project into the corresponding grid at children. They cannot see $x$, the visible perpendicular sites (the matching preserves page), or the sites of $P$. The two children are distinct because the two signs of $Q$ already have $y$ as their unique common neighbour. Different supported pages give disjoint child sets: their grids share the axis $P$, and another common site would give two common axes at its projection on $P$. The reverse projections have the same properties.
+
+A forward and reverse projection cannot coincide. In the same page their visible parents would give two different projections into that page. In different pages the opposite-match rule of the [three-page proof, §2](https://github.com/mxym/math/commit/382b022fe84438ca5c4f629f1bc367090321a2de) forces a direct edge between the opposite outside signs. That rule uses just the two grids and the corresponding two pages: their only possible common site is a child on both sides; the four nonneighbours of that child on each side match, the roots match, and of the opposite visible and outside signs only the outside signs can match across pages.
+
+Each projection occupies a common-neighbour slot for one of the four nonadjacent pairs $(p_i,q_j)$, $i,j\in\{0,1\}$, namely the projecting site and the outside parent of the child. Each pair has exactly two slots. Thus if $P$ supports three selected pages and $Q$ supports one, the $2\cdot3+2\cdot1=8$ distinct children exhaust all $4\cdot2=8$ slots. No site of $D_z$ can supply another since the children see no root. Equivalently the images of the two pairs $P,Q$ in the four outside sites of $D_z$ are disjoint. The same holds with three and one interchanged. If the total selected supports exceeds four, the count is already impossible.
+
+## 3. Why saturation contradicts a fourth-degree line
+
+If $Y'$ supports a page, apply §2 to $U,Y'$, using three and one pages. Their images at $z$ are disjoint, so the images of $U$ and $Y$ are equal as two-element sets (the images of $Y,Y'$ partition the four sites). If instead $Y$ supports at least three pages, apply §2 to $V,Y$ using one and three pages, with the same conclusion. These are independent reasons for the same contradiction.
+
+Label the matched pairs $U=\{u_0,u_1\},Y=\{v_0,v_1\}$ so $u_i\sim v_i$. Write $w_i$ for the mate of $u_i$ in $D_z$. If $w_i$ matched $v_{1-i}$, the nonadjacent $u_i,v_{1-i}$ would have three distinct common neighbours $u_{1-i},v_i,w_i$ from the three different root groups. Hence each $w_i$ matches $v_i$. This gives two triangles $(u_i,v_i,w_i)$.
+
+On the nine sites formed by $K$ and these two triangles there are nine edges inside the three triangles, six root-to-corresponding-site edges, and $u_0u_1,v_0v_1$. The only other possible edge is $w_0w_1$, by disjoint root groups and the cross-group matchings. If absent, there are exactly 17 edges. This contradicts the [nine-site density gap](https://github.com/mxym/math/blob/3eb7fc29c82bbbe87c3dfc37905e38d52e1a58db/research/conway-99-involution/grid-density-gap/README.md): in **any** SRG$(99,14,1,2)$, every induced subgraph on nine vertices with more than sixteen edges is the 18-edge rook grid. If present, the three triangles and corresponding columns give a fifth page of $K$, since $U$ was outside its four pages. Both are impossible.
+
+Therefore $Y$ supports precisely the two selected pages and $Y'$ supports none. If all three indicated pages had support at $y$, one outside axis would support two of them, contradicting this conclusion. The proof at $z$ is the same.
+
+## 4. Application
+
+Under the corollary's assumptions, the [three-page turn proof](https://github.com/mxym/math/commit/0d8d2be1ad51aac27d62c99bd82a8281473c31c8) gives no marked corners, so the clean graphs are triangle-free. At a B point the unique degree-four axis (axis 0) is $K$, and axes 1 and 6 give the roles of $U,V$ of the theorem. Its four page perpendiculars all have degree two. At either other root, a perpendicular without outside support has no clean neighbour other than $K$, since another page perpendicular as a clean neighbour would form a clean triangle with $K$. Consequently each other root has at least one private perpendicular among those first three pages; neither can have the all-two perpendicular word, in particular neither is B. This proof does not rely on a private-line rule for an exceptional grid.
+
+Each B point is therefore assigned to a unique degree-four line and no two are assigned the same line. This proves $B\le n_4$. The lower bound follows from the [three-page obstruction](https://github.com/mxym/math/commit/382b022fe84438ca5c4f629f1bc367090321a2de).
