@@ -1,0 +1,40 @@
+PROOF.md: OK
+catalogue.cpp: OK
+frames.cpp: OK
+match.cpp: OK
+check_controls.py: OK
+check_frames.py: OK
+check_maps.py: OK
+frames.dat: OK
+mult.dat: OK
+maps.bin: OK
+catalogue.log: OK
+controls.log: OK
+exit.log: OK
+frames.log: OK
+maps.log: OK
+match.log: OK
+verify.log: OK
+mixed.txt: OK
+triples.txt: OK
+replay.sh: OK
+last 16 0 0
+plane 3888368 20425 154 2
+tail 1068 2136 16 0
+COMPLETE 67967 16493884 3336851 38074 1068
+0 743
+1 273
+2 36
+3 16
+4 0
+5 0
+6 0
+7 0
+8 0
+9 0
+affine maps 346064 trial splits 939034 top representatives 5944
+frames 67967 triples (plane,over-capacity,over-budget) [((False, False, False), 1066), ((False, False, True), 27131), ((False, True, False), 10), ((False, True, True), 9713), ((True, False, False), 2), ((True, False, True), 24), ((True, True, True), 128)]
+passes (plane,stage) [((False, 'fixed'), 1066), ((False, 'mixed'), 16), ((False, 'shift'), 2132), ((True, 'fixed'), 2), ((True, 'shift'), 4)]
+mixed end records 16 all fail capacity
+COMPLETE
+ROOT_SIDON_R1_EXIT_0
