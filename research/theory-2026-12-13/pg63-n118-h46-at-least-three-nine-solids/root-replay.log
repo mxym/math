@@ -1,0 +1,34 @@
+README.md: OK
+VERIFICATION.txt: OK
+centers.py: OK
+certificate.json: OK
+planes.cpp: OK
+verify.py: OK
+CONTROL centered E,O and uncentered E 111 56 112 T 220111 Q 212110102221201200201
+CHART 0 9196161154 T 001120 V nonzero 90 translation 6, complement 221001000200000001100
+COSET 0 E 100 101 O 56 56 even pairs, doubles, wrong sign 45 45 0
+COSET 1 E 100 101 O 56 57 even pairs, doubles, wrong sign 45 45 0
+COSET 2 E 100 101 O 56 57 even pairs, doubles, wrong sign 45 45 0
+ODD singles pairs triples targets shifts 180 16020 939840 2 32040
+CHART 1 10813063441 T 001200 V nonzero 90 translation 6, complement 202001000000002001010
+COSET 0 E 100 101 O 56 56 even pairs, doubles, wrong sign 45 45 0
+COSET 1 E 100 101 O 56 56 even pairs, doubles, wrong sign 45 45 0
+COSET 2 E 100 101 O 56 56 even pairs, doubles, wrong sign 45 45 0
+ODD singles pairs triples targets shifts 180 16020 939840 1 16020
+CHART 1 17735882888 T 001200 V nonzero 90 translation 6, complement 221001000000100001010
+COSET 0 E 100 101 O 56 56 even pairs, doubles, wrong sign 45 45 0
+COSET 1 E 100 101 O 56 57 even pairs, doubles, wrong sign 45 45 0
+COSET 2 E 100 101 O 56 57 even pairs, doubles, wrong sign 45 45 0
+ODD singles pairs triples targets shifts 180 16020 939840 2 32040
+THREE 47688 c2ba09828852f4fa48f9e58c6116933debe881b6d5310003a8e93cc08af1b8d4
+PLANES 9196161154 [(0, 1855), (1, 2646), (2, 5454), (3, 9390), (4, 8325), (5, 3780), (6, 2034), (7, 396)] 4254112
+PLANES 10813063441 [(0, 1855), (1, 2610), (2, 5670), (3, 8850), (4, 9045), (5, 3240), (6, 2250), (7, 360)] 4247200
+PLANES 17735882888 [(0, 1855), (1, 2646), (2, 5454), (3, 9390), (4, 8325), (5, 3780), (6, 2034), (7, 396)] 4254112
+INPUT 2726263 1504dc8c2ee134b20ac3210611c9a26b28609ade5be028345c0851c7bdd4175b
+HALVES 9196161154 0 3217632 1608816 0
+HALVES 9196161154 1 3217632 3217632 0
+HALVES 10813063441 0 3210720 1605360 0
+HALVES 17735882888 0 3217632 1608816 0
+HALVES 17735882888 1 3217632 3217632 0
+END
+ROOT_PG63_PLANES14_EXIT_0
