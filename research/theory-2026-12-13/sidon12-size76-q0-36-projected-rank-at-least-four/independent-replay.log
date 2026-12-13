@@ -1,0 +1,47 @@
+PROOF.md: OK
+IMPLICATION.md: OK
+frames.cpp: OK
+match.cpp: OK
+check_controls.py: OK
+check_frames.py: OK
+check_maps.py: OK
+frames.dat: OK
+reps.dat: OK
+maps.bin: OK
+controls.log: OK
+exit.log: OK
+frames.log: OK
+maps.log: OK
+match.log: OK
+verify.log: OK
+mixed.txt: OK
+prior.txt: OK
+shifts.txt: OK
+triples.txt: OK
+replay.sh: OK
+k 0 3130570 34340 749 747 747 1494 0 0 0
+k 1 206568 2228 97 97 97 194 0 0 0
+k 2 10669 30 0 0 0 0 0 0 0
+prior 4433829 158297
+last 0 0 0
+plane 10484641 158297
+tail 844 1688 0 0
+COMPLETE 513090 28080713 4392645 36598 844
+0 536
+1 262
+2 40
+3 6
+4 0
+5 0
+6 0
+7 0
+8 0
+9 0
+maps checked 169016 trials 1106780 top representatives 2737
+frames verified in order 513090
+triples (plane count,over-capacity,over-budget) [((0, False, False), 749), ((0, False, True), 22711), ((0, True, False), 18), ((0, True, True), 10862), ((1, False, False), 97), ((1, False, True), 480), ((1, True, False), 2), ((1, True, True), 1649), ((2, False, True), 26), ((2, True, True), 4)]
+passes (plane count,stage) [((0, 'fixed'), 749), ((0, 'pairwise'), 747), ((0, 'shift'), 1494), ((1, 'fixed'), 97), ((1, 'pairwise'), 97), ((1, 'shift'), 194)]
+shifts 1688 mixed ends 0 pilot 1
+negative controls 16
+COMPLETE
+ROOT_SIDON_R0_EXIT_0
