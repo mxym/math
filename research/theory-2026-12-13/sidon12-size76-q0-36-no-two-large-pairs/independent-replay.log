@@ -1,0 +1,68 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+sha256sum -c SHA256SUMS
+src=$(pwd)
+scratch=$(mktemp -d "$src/replay.XXXXXXXX")
+trap 'rm -rf -- "$scratch"' EXIT
+cd "$scratch"
+for name in catalogue frames match; do
+    g++ -O3 -std=c++17 "$src/$name.cpp" -o "$name"
+done
+run() {
+    set +e
+    "$@"
+    x=$?
+    set -e
+    echo "$x" >> exit.log
+    test "$x" = 0
+}
+run ./catalogue > mult.dat 2> catalogue.log
+run ./frames < mult.dat > frames.dat 2> frames.log
+run ./match < frames.dat > match.log
+run python3 -BS "$src/check_maps.py" > maps.log
+run python3 -BS "$src/check_frames.py" > verify.log
+for f in mult.dat maps.bin frames.dat triples.txt catalogue.log frames.log match.log maps.log verify.log exit.log; do
+    cmp "$f" "$src/$f"
+done
+cat match.log maps.log verify.log
+echo "COMPLETE"
+PROOF.md: OK
+catalogue.cpp: OK
+frames.cpp: OK
+match.cpp: OK
+check_frames.py: OK
+check_maps.py: OK
+frames.dat: OK
+mult.dat: OK
+maps.bin: OK
+catalogue.log: OK
+exit.log: OK
+frames.log: OK
+maps.log: OK
+match.log: OK
+verify.log: OK
+triples.txt: OK
+replay.sh: OK
+PROOF.md: OK
+catalogue.cpp: OK
+frames.cpp: OK
+match.cpp: OK
+check_frames.py: OK
+check_maps.py: OK
+frames.dat: OK
+mult.dat: OK
+maps.bin: OK
+catalogue.log: OK
+exit.log: OK
+frames.log: OK
+maps.log: OK
+match.log: OK
+verify.log: OK
+triples.txt: OK
+replay.sh: OK
+COMPLETE 449 243384 63922 124 0
+affine maps 384124 trial splits 732226 top representatives 5338
+frames 449 capacity and budget violations [((False, True), 100), ((True, True), 24)]
+COMPLETE
+ROOT_SIDON_R2_EXIT_0
