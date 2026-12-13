@@ -1,0 +1,169 @@
+README.md: OK
+TERMINALS.txt: OK
+replay.sh: OK
+screen.py: OK
+initial caps coarse H rows 5133 22 17 1576 1825
+h i j k t f e q l A y r x u B R
+by ordered q [(42, 22), (44, 1803)]
+first exclusions [('42 10', 11), ('42 16', 6), ('42 4', 5), ('44 H', 1338), ('44 T', 280)]
+remaining (t,l,e) [((14, 16, 6), 31), ((16, 20, 4), 54), ((18, 18, 6), 16), ((18, 20, 6), 64), ((20, 24, 4), 20)]
+ROOT_K84_MIDDLE_EXIT_0
+#!/bin/sh
+set -eu
+sha256sum -c SHA256SUMS
+short(){
+    python3 -B screen.py >actual-short.txt
+    cmp SHORT.txt actual-short.txt
+    cat actual-short.txt
+}
+charts(){
+    for x in design pointed unpointed; do
+        g++ -std=c++20 -O3 -march=native "$x.cpp" -o "$x"
+    done
+    ./design >design.txt
+    ./pointed <design.txt >nine.txt
+    ./unpointed <nine.txt >ten.txt
+    python3 -B charts.py marked >marked.txt
+    sha256sum -c INTERMEDIATES
+}
+full(){
+    sha256sum -c INTERMEDIATES
+    g++ -std=c++20 -O3 -march=native full84.cpp -o full84
+    ./full84 30 <marked.txt >actual-full.txt
+    cmp FULL.txt actual-full.txt
+    cat actual-full.txt
+}
+ten(){
+    sha256sum -c INTERMEDIATES
+    g++ -std=c++20 -O3 -march=native hn84s.cpp -o hn84s
+    ./hn84s 10 26 <ten.txt >actual-ten.txt
+    cmp TEN.txt actual-ten.txt
+    cat actual-ten.txt
+}
+case "${1:-all}" in
+    all) short;charts;full;ten ;;
+    short) short ;;
+    charts) charts ;;
+    full) full ;;
+    ten) ten ;;
+    *) exit 1 ;;
+esac
+FULL.txt: OK
+INTERMEDIATES: OK
+README.md: OK
+SHORT.txt: OK
+TEN.txt: OK
+charts.py: OK
+design.cpp: OK
+full84.cpp: OK
+hn84s.cpp: OK
+pointed.cpp: OK
+replay.sh: OK
+screen.py: OK
+unpointed.cpp: OK
+before parity [(16, 0, 0, 6, 14, 0, 0, 54, 12, 76, 8)]
+remaining 0
+ROOT_K84_26_SHORT_EXIT_0
+FULL.txt: OK
+INTERMEDIATES: OK
+README.md: OK
+SHORT.txt: OK
+TEN.txt: OK
+charts.py: OK
+design.cpp: OK
+full84.cpp: OK
+hn84s.cpp: OK
+pointed.cpp: OK
+replay.sh: OK
+screen.py: OK
+unpointed.cpp: OK
+start 240 1152 84
+99372 7524 14
+start 23 288 84
+172183 15048 48
+design.txt: OK
+nine.txt: OK
+ten.txt: OK
+marked.txt: OK
+ROOT_K84_26_CHARTS_EXIT_0
+FULL.txt: OK
+INTERMEDIATES: OK
+README.md: OK
+SHORT.txt: OK
+TEN.txt: OK
+charts.py: OK
+design.cpp: OK
+full84.cpp: OK
+hn84s.cpp: OK
+pointed.cpp: OK
+replay.sh: OK
+screen.py: OK
+unpointed.cpp: OK
+design.txt: OK
+nine.txt: OK
+ten.txt: OK
+marked.txt: OK
+1 191 1510 30407516 2691 36 0 0
+2 188 1475 57318766 2955 60 0 0
+3 190 1473 84398577 4783 128 0 0
+4 177 1400 94150921 4793 128 0 0
+5 207 1346 103046142 5055 128 0 0
+6 177 1420 114689140 5121 130 0 0
+7 182 1424 126909508 6537 144 0 0
+8 189 1421 139902006 6815 146 0 0
+9 184 1421 152698402 6944 146 0 0
+10 178 1446 166540039 7132 150 0 0
+11 166 1428 177467586 7132 150 0 0
+12 182 1442 191553928 7494 150 0 0
+13 184 1472 216914507 11102 172 0 0
+14 196 1454 242786575 17018 208 0 0
+15 185 1472 267881916 24270 344 0 0
+16 185 1480 293963175 28272 384 0 0
+charts 16 clean 16 2961 112504 1165807 3768428 4231873 1857531 358403 36271 2538 104 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 calls 293963175 leaves 28272 survive 384 quartets 0 peak 0 completions 0 hits 0
+ROOT_K84_26_FULL_EXIT_0
+FULL.txt: OK
+INTERMEDIATES: OK
+README.md: OK
+SHORT.txt: OK
+TEN.txt: OK
+charts.py: OK
+design.cpp: OK
+full84.cpp: OK
+hn84s.cpp: OK
+pointed.cpp: OK
+replay.sh: OK
+screen.py: OK
+unpointed.cpp: OK
+design.txt: OK
+nine.txt: OK
+ten.txt: OK
+marked.txt: OK
+
+Partial ten progress above did not count; cold restart follows.
+FULL.txt: OK
+INTERMEDIATES: OK
+README.md: OK
+SHORT.txt: OK
+TEN.txt: OK
+charts.py: OK
+design.cpp: OK
+full84.cpp: OK
+hn84s.cpp: OK
+pointed.cpp: OK
+replay.sh: OK
+screen.py: OK
+unpointed.cpp: OK
+design.txt: OK
+nine.txt: OK
+ten.txt: OK
+marked.txt: OK
+1 156 1170 3723791 0 0 0 0
+2 171 1149 7066527 0 0 0 0
+3 108 1356 36747937 3808 0 0 0
+4 165 1161 40467088 3808 0 0 0
+5 150 1182 44363182 3808 0 0 0
+10 165 1209 64464165 3808 0 0 0
+20 147 1269 118765092 3808 0 0 0
+30 90 1302 192485958 3808 0 0 0
+charts 33 clean 33 1492 29298 249261 calls 265621923 leaves 7584 survive 0 quartets 0 peak 0 completions 0 hits 0
+ROOT_K84_26_TEN_EXIT_0
