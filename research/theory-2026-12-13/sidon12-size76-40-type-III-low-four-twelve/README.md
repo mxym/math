@@ -1,5 +1,7 @@
 # Type III: the common direction when the two low sizes are four and twelve
 
+> [Correction and dependency check](../sidon12-marked-magnitude-erratum/README.md): the local test may allow one marked magnitude twelve. The results and numerical checks below are unchanged.
+
 Use the [nonconstant two-partition hypotheses](https://github.com/mxym/math/blob/b12894a26d1865d08642d50b3069dd43a650f4c3/research/theory-2026-12-13/sidon12-size76-40-nonconstant-two-partitions/README.md): size 76 binary Sidon in dimension twelve, affine width at most 45, nonzero sum g, polar rank ten, q(a)=0 at the nonzero radical element, split 36+40, projected 40-side rank two, λ=1/8, Z empty and L nonconstant. Assume **Type III, with the two Aᵢ=0 cells of sizes 4 and 12**. Call these cells low. Both remaining cells, called high, have size twelve by the allowed size profiles.
 
 We prove the following restrictions in explicit coordinates. The low twelve-cell is injective on K. The common direction T of L is forced by the two nontrivial positive W characters. The high cells **together have exactly one projected coincidence** and contribute exactly five internal pairs in a specified other direction. The selected positive count |pL| must be **20**, not 16. These conditions do not exclude the allocation.
@@ -61,7 +63,7 @@ Summing their two squared coefficients on this half and counting the diagonal, t
 
 Only |pL|=16 or 20 is possible. Hence **|pL|=20 and ε=−1**. In fact the coincidence and the direction-1 pair must be in different high cells: each has mean square 16·20/32=10 on this half, requiring a signed correction of −2 to its own diagonal of twelve. Modulo ⟨1⟩ each high cell therefore has one pair with opposite signs and ten other, distinct entries.
 
-For completeness the total number of high-cell marked positions of magnitude eight is four. Over all 64 frequencies the two high cells have combined marked parity weight 32+2·20=72, since on S₀ their first-half parts are complementary. Their full signed Parseval identity gives 72+4h=4·24−8, hence h=4. These positions are all on S₀.
+Let h and j count the positions of marked magnitudes eight and twelve, respectively, across the two high cells. Their combined marked parity weight is 32+2·20=72 since their first-half parts on S₀ are complementary. Their combined sum of squares is 64·(24−2)=1408 by signed Parseval, since the unique high coincidence has negative product. It is also 16·72+64h+128j, so h+2j=4. These positions are all on S₀.
 
 ## 5. Independent local controls
 

@@ -1,5 +1,7 @@
 # The two five-dimensional partitions in the nonconstant positive chart
 
+> [Correction and dependency check](../sidon12-marked-magnitude-erratum/README.md): the local test may allow one marked magnitude twelve. The results and numerical checks below are unchanged.
+
 Keep the hypotheses of the [positive chart parity theorem](https://github.com/mxym/math/blob/46f7eb2c50f0007057efe773e271195080c002cf/research/theory-2026-12-13/sidon12-size76-40-positive-high-parity/README.md): a 76-point Sidon set in binary dimension twelve, width at most 45, nonzero sum g, polar rank ten, q(a)=0 at the nonzero radical element, split 36+40, projected 40-side rank two, λ=1/8 and Z empty. Suppose the common affine function L is **nonconstant**. We classify two coupled partitions of the signed frequencies. This is a necessary condition, not an exclusion of the nonconstant case.
 
 ## 1. The partitions and the high positions
@@ -16,19 +18,33 @@ As in the parity theorem, gᵢ=vᵢ/4 modulo two are the parity functions of the
 
 over the binary field. The one-sets of the Aᵢ partition S₀ and those of the Dᵢ partition S₁, allowing empty parts. Indeed ∑gᵢ=1+2pL as integers; on S₁ adding p modulo two replaces three ones by one whenever p=1. For each i the two polar matrices differ by the same P.
 
-Here is a common location constraint. The only cell magnitudes are 0,4,8 by ∑(vᵢ/4)²=1+2k and the counts of odd cells. The sets Hᵢ={t:|vᵢ(t)|=8} are disjoint. Their union H lies in the positive set, since k=0 at negative positions. When a cell has magnitude eight, gᵢ=0 there; hence Hᵢ is outside Aᵢ on S₀, inside Dᵢ on S₁. We have
+At a fixed t write k for the number of magnitude-twelve extensions. By [the parity theorem](https://github.com/mxym/math/blob/46f7eb2c50f0007057efe773e271195080c002cf/research/theory-2026-12-13/sidon12-size76-40-positive-high-parity/README.md),
 
-    |pL| = 16+4(c+Q(T) mod 2),            XOR H = z.
+    ∑ᵢ (vᵢ/4)² = 1+2k,       ∑ᵢ gᵢ = 1+2pL
 
-In fact the first formula follows by character expansion. For the second sum vᵢ²=16gᵢ+64·1_{Hᵢ} over i and invert on K. For the signed within-cell counts ℓ⁻ this yields
+as integers, with k=0 when p=0. The integer squares alone do not exclude a single magnitude twelve. Such a magnitude forces k=4, all other cells zero, and the unique nonzero cell odd. Thus p=1 and L=0, and Aᵢ=1 at its position. Conversely for k=4 all four full extensions are ±12. Their sign pattern is a label character up to overall sign or has an odd number of negatives. In the latter case the four inverse values have magnitude six, impossible since each vᵢ is divisible by four. In the former case there is exactly one nonzero vᵢ of magnitude twelve. This is a local possibility, not an assertion that such a list exists.
 
-    40δ₀+2ℓ⁻=16δ₀+(1/2)widehat{pL}+widehat{1_H}.
+Let J₁₂={t:k(t)=4}. Away from J₁₂ the cell magnitudes are in {0,4,8}. The sets Hᵢ={t:|vᵢ(t)|=8} are disjoint: two eights would already contribute eight to the squared sum in units of four, forcing k=4, just treated. Their union H lies in the positive set. A cell of magnitude eight has gᵢ=0, so Hᵢ is outside Aᵢ on S₀ and inside Dᵢ on S₁. We still have
+
+    |pL| = 16+4(c+Q(T) mod 2),          XOR H = z.
+
+The first formula follows by character expansion. For the second, the corrected identity is
+
+    ∑ᵢ vᵢ² = 16∑ᵢ gᵢ + 64·1_H + 128·1_{J₁₂}.
+
+Indeed 12²−4²=128. Inverting on K gives, for signed within-cell counts ℓ⁻,
+
+    40δ₀+2ℓ⁻ = 16δ₀ + (1/2)widehat{pL} + widehat{1_H} + 2 widehat{1_{J₁₂}}.
 
 The [occupancy lemma](https://github.com/mxym/math/blob/ffd93177f65da3fcae5755227fe54bcf472d77d5/research/theory-2026-12-13/sidon12-size76-40-positive-repeat-cut-identities/README.md) gives odd ℓ⁻ everywhere, including at zero. Writing ε=(−1)^c gives
 
     widehat{pL}(x)=16(δ₀(x)−εδ_T(x))+2((−1)^Q(x)−ε(−1)^Q(x+T)).
 
-Consequently widehat{1_H}(x) is congruent modulo four to 2(1+c+Q(T)+⟨x,z⟩). Subtraction from the value at zero gives XOR H=z. In particular H has even intersection with each half, since z annihilates T and |H| is even.
+Consequently widehat{1_H}(x) is congruent modulo four to
+
+    2(1+c+Q(T)+⟨x,z⟩−|J₁₂|),
+
+since all Walsh coefficients of an indicator have the parity of its size. Subtraction from the value at zero cancels the new term, and gives XOR H=z. In particular H has even intersection with each half since z annihilates T and |H| is even.
 
 ## 2. Three types of paired partitions
 
