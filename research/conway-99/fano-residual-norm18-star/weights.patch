@@ -1,0 +1,72 @@
+--- a/search.cpp
++++ b/search.cpp
+@@ -312,8 +312,44 @@
+       EACH(v, (poss[i] & poss[j]) & (maskD | maskB)) pmn[v] |= b;
+     }
+   }
++
++  // rho(y) is the C-degree of a remaining vertex y, minus one on T.
++  // tau(i) is the sum of rho over the neighbors outside K of a vertex i in K.
++  // closedC counts the C sites in the closed neighborhood in K.
++  int tau[40], closedC[40];
++  U allowed_weight[7][13];
++  void initweight() {
++    EACH(i, maskK) {
++      closedC[i] = bc(adj[i] & C);
++      tau[i] = bc(poss[i] & C) + bc(two[i] & C) - 2 * h[i];
++      if (bit(i) & C)
++        tau[i] += 14 - bc(x[i] & maskK);
++    }
++    FOR(r, 7) FOR(t, 13) allowed_weight[r][t] = 0;
++    EACH(q, allp) {
++      int p = q / 7, n = 7 + q % 7;
++      int m = min(tau[p], tau[n]), t = closedC[p] + closedC[n];
++      for (int r = 0; r <= min(6, m); r++)
++        allowed_weight[r][t] |= bit(q);
++    }
++    FOR(r, 7) for (int t = 1; t < 13; t++)
++      allowed_weight[r][t] |= allowed_weight[r][t - 1];
++  }
+   U labels(U row) {
+-    U v = allp;
++    int k = bc(row & C), t = (bc(row & maskD) < k), rho = k - t;
++    int left = 12 - (t ? 4 : 2);
++    // Count both signed labels in the lookup, including any already
++    // specified high labels. Only the other old contacts enter here.
++    EACH(j, row & (maskD | maskB)) {
++      if (tau[j] < rho)
++        return 0;
++      left -= closedC[j];
++    }
++    if (left < 0)
++      return 0;
++    U v = allowed_weight[rho][left];
++    if (!v)
++      return 0;
+     EACH(h, H) if ((row >> h) & 1) v &= pclass[h];
+     else v &= ~pclass[h];
+     U z = 0, y = 0;
+@@ -332,6 +368,15 @@
+     return v;
+   }
+   bool commonok(U row) {
++    // An unsigned row is at high Z and has four T neighbors.
++    int rho = bc(row & C), left = 8;
++    EACH(i, row) {
++      if (tau[i] < rho)
++        return false;
++      left -= closedC[i];
++    }
++    if (left < 0)
++      return false;
+     U z = 0, y = 0;
+     EACH(i, row) {
+       U M = adj[i];
+@@ -407,6 +452,7 @@
+       Qt[i] = 2;
+     dev = Eleft;
+     assignlabels();
++    initweight();
+     for (U r = C; r; r = (r - 1) & C) {
+       if (bc(r & maskP) > 1 || bc(r & maskN) > 1)
+         continue;
