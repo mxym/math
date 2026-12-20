@@ -1,0 +1,7 @@
+# Additional necessary conditions on four weight-32 quadruples
+
+When m=4 and a=0, the union Y of size 16 is eight disjoint edges. There are 32 transversals T, four private classes P_i of ten, and 11 untouched U. The T rows form an OA(32,4,4,2): each pair of sites from two distinct Y groups is nonadjacent and has exactly two common neighbors, both among the transversals. Two distinct T rows cannot agree in three coordinates.
+
+Write e=e(U). For any x in U, if t=|N(x)∩T|, then summing two-step paths to each group Y_j gives t+2p_j=8, so the four p_j=|N(x)∩P_j| have a common value p. By degree 14, |N(x)∩U|=6−2p. For x∈P_i the corresponding two-step sums are 6 (group i) and 8 (group j≠i); two neighbors in Y_i, each with exactly one neighbor in Y_i, use two of the six. Thus p_j=p (j≠i), p_i=p−2, t=8−2p and |N(x)∩U|=6−2p. In particular p∈{2,3} there, and the internal degree of P_i is 0 or 1. Double counting U to P_i gives 3·11−e edges. The P_i vertices of internal degree 0 contribute exactly two, the others zero. Consequently e(P_i)=(e−13)/4 must be a nonnegative integer.
+
+For the upper bound apply Q=27I−9A+J ⪰0 to Y∪U. The Y block is positive definite and takes eigenvalue 34 on its constant vector (Y is 1-regular of size 16). No Y–U edges exist, so its Schur complement is 27I−9A_U+(1−16/34)J. Applying this to the constant on U yields 2e≤33+121/17, hence e≤20. Together these constraints leave e∈{13,17}. This does not by itself rule out m=4 at weight 32.
