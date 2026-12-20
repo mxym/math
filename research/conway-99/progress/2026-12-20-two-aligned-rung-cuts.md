@@ -1,0 +1,37 @@
+# An exact two-matching family excluded by the 18-rung contact test
+Research progress, 2026-12-20. Zhang, Yongxian. Companion to the [connected rung-shell exclusion](2026-12-20-connected-rung-shell.md).
+Suppose some triangle has at least two inter-wing perfect matchings that preserve the mate pairs as pairs. Renumber wings and transport all twelve labels on those two transfers, hence P→Q→R are identity, the mate of s is s xor 1 in every wing, and R→P is an arbitrary permutation π of twelve labels. Labels are fixed in this count and the last permutation may split any number of the six mate pairs. No whole-graph symmetry or modular rank is assumed.
+Let M_ab count transfers from rung a in R to rung b in P (a,b=0..5). This is a nonnegative integral 6x6 table with all line sums two. For each outside vertex Y we retain its six rung positions u in {0,1}^18, two per wing, discarding endpoint signs. The total number of far vertices marking a given pair of rungs must be:
+ - 4 for two different rungs in the same wing;
+ - 8−6[x=y]−M_yx for P_x,Q_y and for Q_x,R_y;
+ - 8−3M_yx−2[x=y] for P_x,R_y.
+Proof: sum 2 minus existing common parent (one iff same wing) minus wing adjacency W and two-step paths W² over the four site pairs. For P_x,Q_y the two direct sites plus via either site's mate subtract six if x=y; the via-R paths contribute M_yx. Q-R is analogous. P-R has direct transfers and their two matings, all summing 3M_yx; through Q there are 2[x=y] paths. The same-wing incidence counts follow because every far site in that wing is a unique nonmate pair. These formulas depend only on M, not how its endpoints are joined.
+For each of three canonical M below the supplied signed integral weight function on the 153 unordered rung pairs and an integer constant b has b+Σ_{pairs⊂u}weight ≥0 for ALL 3,375 marks. The forced total from the preceding formula is (−30,−20,−60) respectively; therefore none of these three M, or any simultaneous six-axis relabeling, can occur. The standalone JavaScript checker below includes all 153 coefficients per class, in lexicographic order of pairs of six P, then six Q, then six R rungs. It independently enumerates and validates all three proofs using just integer arithmetic. The two all-cyclic certificates happen to use identical weights. The matrices are specified by the unordered two endpoint target *axis* labels in each of their rows. Repeated targets mean multiplicity two:
+ A: 01,12,23,34,45,05. Orbit 120, 4,096 physical π per M, 64 passing elementary shell common-neighbor caps per M.
+ B: 01,22,33,44,55,01. Orbit 720, 256 per M, 128 passing caps.
+ C: 11,22,33,44,55,00. Orbit 120, 64 per M, all 64 passing caps. This contains the 18-cycle shell.
+Hence 960 distinct M, comprising 683,520 labeled last permutations in this P,Q,R-aligned normalization, are excluded. Against the basic test that no pair of shell sites has used more than its 1/2 common neighbor allowance, 107,520 of these π survive before the new three exact certificates (7,680 A; 92,160 B; 7,680 C). This does NOT say all 107,520 were untouched by every earlier method, or that this entire 12! branch is eliminated. Basic cap equivalence: for P_s,Q_t the remaining far quota is 2−[s=t]−2[t=s xor 1]−[π(t)=s], and similarly Q/R. Any π maps a site to its mate iff a cap here fails. With all mate maps forbidden the P/R quota is nonnegative: only if P and R indices coincide can three different subtractands occur in a nonadjacent pair; the requisite double mate mapping is then forbidden. Same-wing and parent caps are automatic.
+
+Method for discovery: all 202,410 labeled row/column-sum-two tables from exhaustive row recursion, grouped into 397 simultaneous S6 relabeling orbits (orbit sizes sum to 202,410). For each, fractional nonnegative combinations of the 3,375 mark-pair incidence vectors had to reproduce the 153 targets. HiGHS numerically identified 3 infeasible orbits, then the three explicit exact all-integer cuts were obtained and tested as above. For the other 394, solver returned fractional-feasible status; we have NOT certified each rational point, integrality, local endpoint feasibility or completion of a 99-graph. No novelty priority or unrestricted resolution claimed.
+
+## Integer certificate checker
+
+```javascript
+// Exact integer certificate. No dependencies. Node 18+.
+var records=[{"m":[1,7,12,16,19,5],"c":-25,"w":[9,0,-3,0,9,16,3,-4,-5,0,11,11,0,-5,-4,3,16,9,0,-3,0,11,16,3,-4,-5,0,16,11,0,-5,-4,3,9,0,-3,0,11,16,3,-4,-5,3,16,11,0,-5,-4,9,0,-5,0,11,16,3,-4,-4,3,16,11,0,-5,9,-4,-5,0,11,16,3,-5,-4,3,16,11,0,3,-4,-5,0,11,16,0,-5,-4,3,16,11,9,0,-3,0,9,16,3,-4,-5,0,11,9,0,-3,0,11,16,3,-4,-5,0,9,0,-3,0,11,16,3,-4,-5,9,0,-5,0,11,16,3,-4,9,-4,-5,0,11,16,3,3,-4,-5,0,11,16,9,0,-3,0,9,9,0,-3,0,9,0,-3,9,0,9]},{"m":[1,11,15,18,20,1],"c":-20,"w":[22,-4,-4,0,8,32,16,-2,-9,0,22,12,0,-20,-24,0,19,6,0,-2,0,18,24,0,-13,-10,6,19,17,-9,-19,-1,10,16,0,-12,-4,12,26,-1,-12,-10,0,36,20,-4,0,-1,28,0,-8,0,26,35,8,-6,-24,0,24,8,-4,-19,16,-10,-10,0,21,30,0,-20,-8,0,24,20,-9,2,-6,-12,-7,14,20,0,0,-8,0,36,17,16,0,0,0,16,32,2,-10,-8,-4,18,8,0,-8,0,22,20,0,-6,-10,6,24,0,-8,0,14,30,8,-12,-10,24,0,-9,-7,21,35,-1,-13,8,-2,-12,0,26,26,0,16,-6,-10,0,12,24,8,0,-4,-4,22,16,0,-12,0,28,0,-2,16,0,6]},{"m":[6,11,15,18,20,0],"c":-25,"w":[9,0,-3,0,9,16,3,-4,-5,0,11,11,0,-5,-4,3,16,9,0,-3,0,11,16,3,-4,-5,0,16,11,0,-5,-4,3,9,0,-3,0,11,16,3,-4,-5,3,16,11,0,-5,-4,9,0,-5,0,11,16,3,-4,-4,3,16,11,0,-5,9,-4,-5,0,11,16,3,-5,-4,3,16,11,0,3,-4,-5,0,11,16,0,-5,-4,3,16,11,9,0,-3,0,9,16,3,-4,-5,0,11,9,0,-3,0,11,16,3,-4,-5,0,9,0,-3,0,11,16,3,-4,-5,9,0,-5,0,11,16,3,-4,9,-4,-5,0,11,16,3,3,-4,-5,0,11,16,9,0,-3,0,9,9,0,-3,0,9,0,-3,9,0,9]}];
+const ep=[];for(let i=0;i<6;i++)for(let j=i;j<6;j++)ep.push([i,j]);let pp=[];
+for(let i=0;i<18;i++)for(let j=i+1;j<18;j++)pp.push([i,j]);
+const choices=[0,1,2].map(w=>{let a=[];for(let i=w*6;i<w*6+6;i++)for(let j=i+1;j<w*6+6;j++)a.push([i,j]);return a});
+const perm=(xs)=>xs.length===0?[[]]:xs.flatMap((x,j)=>perm(xs.slice(0,j).concat(xs.slice(j+1))).map(a=>[x,...a])),all6=perm([0,1,2,3,4,5]);
+let total=0,passSum=0,rawM=0,allpim=0;
+for(let {m,c,w} of records){
+ let M=m.map(z=>Array.from({length:6},(_,u)=>ep[z].filter(h=>h===u).length)),rowVector=pp.map(([i,j])=>{let a=i/6|0,b=j/6|0,x=i%6,y=j%6;return a===b?4:(a===0&&b===2)?8-3*M[y][x]-2*(x===y):8-6*(x===y)-M[y][x]});
+ let min=Infinity,n=0;for(let a of choices[0])for(let b of choices[1])for(let d of choices[2]){let ss=new Set([...a,...b,...d]);let z=c;pp.forEach(([u,v],i)=>{if(ss.has(u)&&ss.has(v))z+=w[i]});min=Math.min(z,min);n++;}
+ let target=60*c+rowVector.reduce((z,r,i)=>z+r*w[i],0);if(n!==3375||min<0||target>=0)throw Error('invalid separator');
+ let gset=new Set(all6.map(g=>{let out=Array.from({length:6},()=>[]);for(let i=0;i<6;i++)out[g[i]]=ep[m[i]].map(j=>g[j]).sort((a,b)=>a-b);return JSON.stringify(out)}));
+ let all=0,pass=0;function extend(i,pi,used){if(i===6){all++;if(pi.every((x,j)=>x!==(j^1)))pass++;return}let [a,b]=ep[m[i]],o=a===b?[[a,b]]:[[a,b],[b,a]];for(let [u,v] of o)for(let e of [0,1])for(let f of [0,1]){let x=2*u+e,y=2*v+f;if(x===y||used&(1<<x)||used&(1<<y))continue;extend(i+1,[...pi,x,y],used|(1<<x)|(1<<y))}}
+ extend(0,[],0);total+=gset.size*all;passSum+=gset.size*pass;rawM+=gset.size;allpim+=all;
+ console.log(JSON.stringify({rows:m.map(x=>ep[x]),conjugates:gset.size,permsPerMatrix:all,localCapPassPerMatrix:pass,min,target}));
+}
+console.log(JSON.stringify({distinctContingencyTables:rawM,excludedLabeledLastPermutations:total,passingElementaryShellCap:passSum}));
+```
