@@ -30,3 +30,5 @@ In equality let x=B⁻¹1, so sum x=20. The vector w with entries −a on both i
 Thus the t=2 layer has at most 2,102 remaining induced topologies, not claimed to extend. This says nothing about the existence of a rank-38 graph with no weight-14 field, or the other two t values. Run `python3 double14_zcycle.py && python3 double14_zeq.py`; no optimizer, computer algebra package or special inputs are needed.
 
 The [strict-region follow-up](../2026-12-20-rank38-weight14-z-strict-cuts/README.md) excludes 85 more of the 2,094 positive determinant topologies, distinct from the equality cases.
+
+**Update:** [The remaining eight equality topologies are all excluded at rank 38](../2026-12-20-rank38-weight14-z-equality-join/RESULT.md). All 15 cases of zero determinant are now closed under the stated three-double-edge and two-leaf hypotheses. The separate strict-region bound still leaves 2,009 possible topologies.
