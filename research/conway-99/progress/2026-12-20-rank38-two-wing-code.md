@@ -2,7 +2,7 @@
 
 Zhang, Yongxian.
 
-**Update:** The weight-24 alternative below is [ruled out by exact integer arithmetic](2026-12-20-rank38-two-wing-support20.md). The weight-20 pattern is still open.
+**Update:** The weight-24 alternative below is [ruled out by exact integer arithmetic](2026-12-20-rank38-two-wing-support20.md). The weight-20 case has now [also been excluded](2026-12-20-rank38-two-wings-independent.md), so all 24 columns are independent in the full matrix.
 
 This is about **all** graph rows pairing with 24 marks, not the nullity of their 24×24 principal Gram, and not a theorem about a connected 24-site component of a wing graph. Combinatorial consequence for overlapping local rank-38 tests: the two 40-singleton global relation spaces for adjacent positions in a rooted two-axis cell have zero intersection, whether the side is present or not.
 

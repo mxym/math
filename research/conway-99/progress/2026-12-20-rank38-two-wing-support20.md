@@ -2,6 +2,8 @@
 
 Zhang, Yongxian.
 
+**Update:** The weight-20 pattern characterized here is [now also excluded](2026-12-20-rank38-two-wings-independent.md). The text below records the intermediate reduction.
+
 This sharpens the earlier [two-wing coefficient calculation](2026-12-20-rank38-two-wing-code.md). It does not rule out the surviving pattern or rank 38. The hypotheses and definitions are identical; the weight-24 case can be excluded without choosing the third matching or any far adjacency.
 
 For the remaining representative with three eight-cycles and seeds (1,2),(1,4),(2,4), let z_pq count far vertices choosing P-value pair p and Q-value pair q. Each far vertex contributes twice to each wing; more precisely it chooses two distinct nonmate sites in each, with p and q recording the respective unordered pair of field values including multiplicities. The allowed pairs satisfy sum(p)+sum(q)=0 modulo 7. The previous exact row, column and cross-pair counts yield Az=y with 78 fixed counts and 63 nonnegative integer columns. For every column j, define U_j=min_i floor(y_i/A_ij) over positive entries. No guessed capacity or bounded search radius is used.
