@@ -1,0 +1,38 @@
+# No two-corner uncovered roots; at least 1629 crossing triangle pairs
+
+Research progress, 2026-12-20. Zhang, Yongxian.
+
+In a hypothetical SRG(99,14,1,2), let n count unordered pairs of disjoint triangles joined by exactly two edges, g count 3×3 rook grids, U count uncovered squares, and V count nongrid squares covered twice by prisms. No point on exactly two U squares has zero V squares. Combining this with an improved axis charge gives **n≥1629**, at most **843** triangular prisms, and at least **210915** induced hexagons. This is independent of rank and symmetry and does not decide existence.
+
+## No low roots
+
+A low root x has zero incident V and exactly two incident U. The [low-root local lemma](../2026-12-20-endpoint-extra8/README.md) puts those U on a shared heavy side at x, with their other incident sides xa, xb in the triangle xab. Both sides xa and xb have exactly one U, and no side of xab has a V. Indeed a V on ab would switch at a and b to these two U, which share an entire edge instead of meeting at at most one point. For a physical triangle side write q_e=d_e+v_e, the number of U and V using it. Thus at triangle xab, q_xa=q_xb=1. This is impossible by the [moving-wing thin-cut lemma](https://github.com/mxym/math/commit/8d8ecc0c): q_e is congruent to 12 minus the prism-partner count modulo two, and when that count is odd, at most one side has q_e=1. The two uses of U and V here are on actual graph edges, with no wedge-side or multiplicity convention change.
+
+## Axis charge
+
+Use the red/blue marking of the [1626 argument](../2026-12-20-crossing-bound-1626.md). At a vertex with positive V degree, each V is a blue edge between its two axes. A red cell contributes at least two unmatched U corners; blue and red cells are disjoint. A marked axis is a blue-active axis on at least one red cell. With s marked axes and b the maximum matching size of the complement of the blue graph on its active axes, at least s−min(floor(s/2),b) red cells are needed: assigning each mark to one incident red cell, the doubly assigned cells form a matching in that complement. This uses an actual matching bound, not merely a bound on the number of complement edges. Let D_x=u_x−v_x be the number of unmatched U corners. For the potential vector indexed by degree,
+    P=(0,168,112,91,84,76,48),
+the attached integer checker proves
+    sum P(degree)−112s ≥ 336(1−D_x/4)
+for every possible seven-axis blue graph. Isolated axes can be discarded. The script enumerates the labeled graphs on 2 to 7 nonisolated vertices and retains maximum complement matching size for each of the 341 degree profiles. Maximum matching is implemented by splitting on whether a vertex is matched and, if so, to which complement neighbor.
+
+On a line, write v_i,m_i for the V and U side multiplicities opposite corner i, k=sum v, M=sum m and d_i=k−v_i. The mark count s_T is the number of i for which d_i>0 and M−m_i>d_i; it counts exactly the blue-active corner axes with an unmatched red use. The previous lower bounds m_i≥max(v_j,v_l), common parity of m_i+v_i, singleton m_1+m_2≥4 after sorting v=(1,0,0), and the new prohibition on two unit q sides apply simultaneously. For each ordered-by-size v triple with k>0 and largest pair sum≤6, the script checks minimal m choices at each common parity. If after the singleton rule two or more q are one, all but at most one must increase by at least two; branch on which one can be left unchanged. There is no missed singleton choice because the two zero-V sides are interchangeable. Larger m components only increase the right side, via s_T. The exact line certificate is
+    sum P(d_i) ≤ 112(s_T+k).
+Each marked active axis appears in both sums exactly once, and sum k=4V. Thus w−D_V/4≤4V/3, where w counts the V-support sites and D_V sums D_x over them. With no low roots every U-support site outside V has at least four unmatched corners. Since their total is 4δ−D_V, for δ=U−V=n+9g−2079 we obtain
+    y≤δ+floor(4V/3),
+where y is the U-support size (which includes V support).
+
+## Endpoint arithmetic
+
+Apply the [one ledger inequality](../2026-12-20-crossing-bound-1623.md) and the [covered-site mark bounds](../2026-12-20-joint-packing-1623.md):
+    H_cov+12V+2U ≤ 9(2n−2772−8g);
+    H_cov ≥ 13X−6T−5I,  X=99−y;
+    0≤I≤T≤X, 3T+I≤2g, 3I−2 floor(I/2)≤g.
+Checking the full nonnegative outer domain gives zero rows at n=1626, and just two necessary arithmetic tuples at n=1629. These are not graph constructions:
+
+| g | V | y | X | T | I | H_cov minimum | H_cov cap |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 57 | 6 | 71 | 28 | 28 | 28 | 56 | 60 |
+| 58 | 0 | 72 | 27 | 27 | 27 | 54 | 54 |
+
+Use `python3 check.py` in this directory. The replay uses no solver or nonstandard packages. Since n+3P_prism=4158 and n is a multiple of three, exclusion of 1626 proves the lower bound 1629 and P_prism≤843. The [induced hexagon identity](../2026-12-20-crossing-bound/README.md) is 209286+n.
