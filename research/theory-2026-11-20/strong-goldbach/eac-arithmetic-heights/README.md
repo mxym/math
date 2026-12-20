@@ -4,6 +4,14 @@
 
 **任意顶点数已有统一的必要条件。多混合行的一般排除和强哥德巴赫猜想仍然开放。** 以下定理 3 至 5 使用 OpenAI 预印本中的有效 $abc$ 界。定理 6 使用同步比较的张量泛函规则，不依赖 $abc$。行列式整除关系、整数标签构造和三顶点有限枚举可独立核对。
 
+## 四顶点、四行全混合的有限排除
+
+**[计算定理 10](FourAllMixed.md) 在 $4\le N\le10^{27}$ 的全部偶数中心排除了四顶点、四行全混合的素数分量。** 这一有限排除只使用初等算术。任意规模下，若每行至少使用 $r$ 种不同标签，则顶点数 $k\ge1+r(r+1)/2$。四顶点是 $r=2$ 的取等情形。
+
+先允许两个较大标签为合数。[搜索程序](four_mixed.cpp)留下 [18 组整数候选](four_mixed_27.txt)，全都具有小标签 $3,13$。[独立证书检查](check_four_mixed.py)给出了 36 个较大标签的非平凡因子。因此此区间内，满足同样分解条件的两两互素奇整数模型必有合数标签，按定理 6 其得分 $S\ge1$。若两个较小标签为素数，则 $S\ge2$。
+
+这一步使用了行间同余与有限枚举。它没有排除更大中心、四顶点仅有两行或三行混合的情形，或所有更大规模的分量。完整复现命令和不同枚举次序的交叉核对见[计算证明第 5 节](FourAllMixed.md)。
+
 ## 多行耦合能否迫使出现合数
 
 [定理 7 与命题 8](CoupledRows.md)考察两种保留行间信息的构造。在第一种构造中，两行共用的因子直接进入同一个张量的交叉项。若一个 $d$ 阶张量的每条腿维数为 $m$，在代数闭包上经独立换基能化成 $m$ 项对角张量，则任意尺度 $\lambda>0$ 都满足
@@ -78,6 +86,7 @@ python3 -B -O check.py
 python3 -B -O check_mixed.py
 python3 -B -O check_prime_tensor.py
 python3 -B -O check_coupled.py
+python3 -B -O check_four_mixed.py
 python3 -B -O finite.py --stdlib
 python3 -B -O ../check_eac_pure_cycle.py
 python3 -B -O ../check_eac_one_mixed_projector.py
