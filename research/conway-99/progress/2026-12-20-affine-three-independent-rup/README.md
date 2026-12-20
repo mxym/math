@@ -1,0 +1,16 @@
+# Independently checkable terminal-affine contact deductions
+
+Research progress, 2026-12-20. Zhang, Yongxian.
+
+Scope: the 18-site biaffine primitive core of the four-good mask 15 and the orientation charts listed in the separate certificate manifest. This is not an order-99 conclusion. See the [terminal affine description](../2026-12-20-four-good-mask15-affine-terminal/README.md) for why its six named fibers, four good cells, all orientations and the map to nine orbit representatives cover precisely this base. The check here is independent of a SAT solver, not independent evidence that the geometric reductions are complete.
+
+A word fixes the neighbors of one named exterior site among the 30 exposed sites. Exactly one alternative is selected for each of 69 sites; the selected rows must realize every pair/diagonal entry of the core residual Gram and never overlap on 3 sites. A Boolean edge for each optionally adjacent pair of exterior sites is shared by both endpoints. With h indicating that a particular exterior site's chosen word meets a specified cap vertex, exact sums express the degree and each 30-coordinate row of FC=2J−C(I+W). The h equals the OR of precisely the alternatives containing that cap, and an edge/cap product is their Boolean AND. No equation for F² is required. Every graph over the chart satisfies this Boolean system; satisfiability alone would not be a graph extension.
+
+How to verify: run `python3 k33-affine-rup-verifier.py k33-affine-rup-certificates.json` with Python3 and NumPy. No Z3, node, proof search, network or compiled extension beyond NumPy is used. NumPy is only for the finite 30-site chart and contact-word construction. The RUP and contact-site split checker is plain Python.
+
+Translation is equivalence up to uniquely determined auxiliaries. A signed literal denotes a Boolean value or its negation; AND uses every implication from its gate to an input and the converse clause. OR is obtained via De Morgan. An asserted equality is represented by both implication clauses. For sum x_i = k use t_{i,j} ⇔ t_{i−1,j} OR (t_{i−1,j−1} AND x_i), with t_{0,0}=true, larger thresholds false; require t_{n,k} and not t_{n,k+1}. The finite prefix recurrence proves by induction that the gate is the threshold indicator. Counting negated inputs and changing k to n−k when this saves work is equivalent. Zero/full counts are units. The chart geometry is a necessary model of any graph, while this CNF is equivalent to that necessary model, not to existence of a graph.
+
+A certificate lists unit conclusions, checked by asserting their negations and deriving conflict through unit propagation. At a case split the tested exterior site's current surviving alternative list must exactly match all child branches (and none is already true); the prior exact-one constraint makes this exhaustive. At every leaf unit propagation must reach a conflict. No negative solver status is used as a leaf. Discovery method is irrelevant to this verified implication.
+
+
+Verified coverage: chart 10 (9 nodes, 348 unit deductions), chart 21 (61 nodes, 1,363 deductions), chart 22 (1 node, 55 deductions). Every leaf is certified. This supplement does not certify affine charts 3, 4, 8, 9, 11, or 27; their earlier solver replays retain their explicitly stated status.
