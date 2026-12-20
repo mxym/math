@@ -4,6 +4,13 @@ Zhang, Yongxian · 2026-12-20
 
 **Seidel rank 38 for SRG(99,14,1,2) is not excluded.** This index groups exact local and support-family results by what they exclude. The branches are not disjoint, and counts of contact diagrams or labelled transfers are not counts of 99-graphs.
 
+## Global results shared by all remaining ranks
+
+- [At least three distinct selected types in every maximal extension](2026-12-21-every-extension-three-types/README.md), and [at least four when that extension has no eligible 018 or 026](2026-12-21-pure337-four-types/README.md). The latter closes all 36 candidate supports of size three **in that branch**, not all supports or any rank.
+- [Far-zero 337 triangle certificates](2026-12-20-337-far-zero-star.md): at least `max(8,14−θ)` far zero triangles per clean 337; without 026, the oriented unit-040 population is at least four times the 337 population, or fourteen times if all 337 negative shores are triangle-free. [Same-positive-pair concentration](2026-12-20-337-shared-far-triangle.md) forces a common far zero triangle at sufficiently many flags.
+- [Seven-site negative components containing a triangle are excluded without 026](2026-12-20-conway-337-negative-density/SEVEN.md); a triangle-free seven-site negative component is not excluded.
+- [Fano exchange matching](2026-12-21-337-fano-switch-fibres.md) and [fixed-extension counts / distance-eleven transport](2026-12-21-222-fano-slice-and-eleven.md) give further actual-mark constraints without excluding the entire 337 branch.
+
 ## Complete exclusions in their stated domains
 
 | Input domain | Proved result |
