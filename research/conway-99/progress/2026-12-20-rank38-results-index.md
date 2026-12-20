@@ -19,11 +19,12 @@ Zhang, Yongxian · 2026-12-20
 ## Reusable constraints
 
 - [The far-contact matrix of any connected 24-site wing component has rank at least 23 over F7](2026-12-20-rank38-all24-rank23/README.md). Its near-side kernel is either zero or a single centered harmonic line. This concerns a connected component, not two whole color wings.
-- [Any two whole triangle wings carry at most one global mod-7 relation](2026-12-20-rank38-two-wing-code.md). A nonzero relation omits no entire mate pair. This proves the two 40-site relation spaces are independent for adjacent squares in a rooted two-axis cell, whether the side is present or missing; it does not imply simultaneous independence for three squares.
+- [Any two whole triangle wings carry at most one global mod-7 relation](2026-12-20-rank38-two-wing-code.md). A nonzero relation omits no entire mate pair, and the [only remaining pattern has weight 20](2026-12-20-rank38-two-wing-support20.md). This proves the two 40-site relation spaces are independent for adjacent squares in a rooted two-axis cell, whether the side is present or missing; it does not imply simultaneous independence for three squares.
 
 - Every putative graph has at least [1,164 induced four-cycles with at most one opposite-hat edge](2026-12-20-rank38-four-cycle-shared-ten.md); many occur in groups sharing ten known neighbours. They give a [guaranteed 48-site input and a rank-38 Schur test](2026-12-20-rank38-universal-four-cycle-shell.md). Neither of the two anchor types is exhausted by the test.
 
 - A hypothetical six-prism root must contain one of [twelve marked edge types](2026-12-20-rank38-six-prism-necessary-edge-types.md). [Two particular four-word inputs](2026-12-20-rank38-six-prism-free-center-star.md) are impossible, but [Two of the twelve low-score alternatives have been excluded](2026-12-20-rank38-six-prism-low-star-two-classes.md); the twelve are not exhausted.
+- In the exceptional H+B wing with seven independent binary modes, [at least 1,330 far four-subsets must have their binary column sums in the old span](2026-12-20-rank38-H-mixed-two/t7-character/LOW-EXCESS.md). This is a necessary count, not an exclusion.
 - [Mod-49 and rational codimension tests](2026-12-20-rank38-secondary-gates.md) give concrete local rejections not caught by the first finite-rank and real-positivity tests. They do not provide a covering argument.
 
 - A [rank-independent common-seed theorem](2026-12-20-near18-shared-seed-dot9-exclusion/README.md) forbids inner product nine for two near norm-18 fields sharing the positive root and its four negative neighbors. It does not forbid arbitrary norm-18 pairs with that inner product.

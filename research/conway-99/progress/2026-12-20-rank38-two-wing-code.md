@@ -2,6 +2,8 @@
 
 Zhang, Yongxian.
 
+**Update:** The weight-24 alternative below is [ruled out by exact integer arithmetic](2026-12-20-rank38-two-wing-support20.md). The weight-20 pattern is still open.
+
 This is about **all** graph rows pairing with 24 marks, not the nullity of their 24×24 principal Gram, and not a theorem about a connected 24-site component of a wing graph. Combinatorial consequence for overlapping local rank-38 tests: the two 40-singleton global relation spaces for adjacent positions in a rooted two-axis cell have zero intersection, whether the side is present or not.
 
 Let G=3I−A+4J modulo 7 for an SRG(99,14,1,2). The following 24-column result is independent of the mod-7 rank of G. For a triangle of roots, let P,Q,R be their 12-site immediate wings. Each induces six matched pairs; each pair of wings is joined by a perfect matching (the common-neighbour condition with the other root). Each of the 60 remaining vertices sees two nonmates in each wing. Moreover each unordered nonmate pair in a wing is used by exactly one of those 60: the root supplies one common neighbour and no within- or cross-wing matching can supply another. This describes original vertices, not orbit identifications in a hypothetical graph.
