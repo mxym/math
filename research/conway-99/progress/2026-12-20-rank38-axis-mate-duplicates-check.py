@@ -224,7 +224,9 @@ def run(pt,rc):
   if proof:
    assert proof[0]=='B';verify_w(I,proof[1]);ctot['B-cert']+=1;continue
   left.append(id);ctot['open']+=1
-  for pi in pis(True,inp,b,a):raw.append((tuple(map(int,pi)),tuple(sorted((int(a),int(b))))))
+  for pi in pis(True,inp,b,a):
+   assert P[a]!=b and Q[c]!=d and not ({a,b}&{c,d}), (a,b,c,d,P[a],Q[c])
+   raw.append((tuple(map(int,pi)),tuple(sorted((int(a),int(b))))))
  assert ctot==rc['counts'] and left==rc['open'] and not(set(rc['cert'])-used)
  inputs=set(raw);D=defaultdict(set);orbs=set();norb=0
  for pi,edge in sorted(inputs):
