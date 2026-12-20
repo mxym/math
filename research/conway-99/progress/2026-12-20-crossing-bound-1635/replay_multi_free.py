@@ -125,7 +125,7 @@ def rows(n):
 if __name__=='__main__':
  occ=[json.loads(s)for s in Path('cert_multi_free.jsonl').read_text().splitlines()]
  for x in occ:
-  h,s=verify(x);assert x['hmin']>=6;print(x['code'],x['idx'],x['hmin'],h,s,flush=True)
+  h,s=verify(x);assert h>7*s;print(x['code'],x['idx'],x['hmin'],h,s,flush=True)
  universe(occ)
  assert not rows(1632)
  print('n=1632: zero outer profiles. No conclusion about existence of the 99-graph.')
