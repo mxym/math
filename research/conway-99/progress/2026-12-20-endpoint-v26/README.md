@@ -1,0 +1,20 @@
+# Low positive spread stability and elimination of V=25 at the n3=1641 endpoint
+
+Zhang, Yongxian · 2026-12-20
+
+Use the [covered-source stock proof](../2026-12-20-heavy-source-stock/) and the [classification at 3σ=1 or2](../2026-12-20-near-saturated-blue/README.md) (commit 1b594dd0). At those defects all blue points have r=0, J a cycle; apart from ordinary B3 triangles, there is one C4 at 3σ=1 or two C4/one C5 at 3σ=2. The same classification's component-transfer result makes every double side clean with an ordinary Z cap; no bad cap or multiple-choice companion is needed.
+
+Let t_i be the number of split axes at a cycle root of degree d_i. It has exactly t_i split axes, d_i−t_i double edges, and 2t_i single sides, all on physical rim triangles. At any singular root its old 57 margin equals
+    235d_i−1128 +114t_i+57K_i,
+where K_i counts cycle edges with both axes concentrated (its markings vanish on C4 or C5 because no cycle edge meets every cycle edge). Since K_i≥d_i−2t_i, a C4 contributes ≥40 and a C5 ≥332.
+Use the same two-requests-per-healthy-B3 argument as the [zero-spread stability proof](../2026-12-20-strict-sixty-and-stability/zero-spread.md). A singular blue point can receive at most 2t_i rim requests plus 2(d_i−t_i) companion requests, exactly the same edge-end counting with its larger degree. Let J be the sum of d_i over singular points; B3=(4V−J)/3. For D ordinary blue defects the resulting inequality is 2(B3−D)≤6D+2J, i.e. D≥(V−J)/3. Every defect still pays ≥57 from ordinary split margins and private double-good angles as previously. Hence at 3σ=1 we have E≥19V−36; at 3σ=2, E≥19V−72 (two C4) or E≥19V+237 (one C5). These are separate gates in the old 205 excess E, not additions to 60σ.
+
+At V=25 the remaining source rows after the 540-stock test are (g,3σ,y,H,M,E)=(54,1,81,146,0,28), (54,1,81,144,0,364), (54,4,80,148,4,820). The first two fail E≥439. In the third, M−2σ=4/3. The stock proof's only positive contribution to n+t−2s is 1/3 per exceptional (1,4) root with a heavy axis, and each such root has s=1/3. Thus there are exactly four, consuming the entire σ. The remaining support is ordinary (0,4) or pure (3,0). The four special points have exactly calculated 30/25 margin 180 each, leaving at most E−60σ−4·180=20 for all geometric and other point slack.
+
+Each of the four special points has one A/A mixed angle. The surrounding point inventory has no debit for a failed high singleton or a bad split cap (the special axes are thin A and a concentrated pure p2, the others have no such invalid singleton or split-preserve axis). For a selected thin A side, if the third edge of its triangle has V, its 2U whisker is fully unpaired at both ends, and neither endpoint is a regular root; the triangle has no eligible double cap. If two thin ends face each other and their cap has no zero, only the h=2 double-failure alternative remains. Bad split-preserve cannot occur: a (0,4) root with its only two singles preserving on the same axis has two forbidden h=1 partners, and the other allowed root types have no such split axis. Thus whenever one of these angles fails, at least one failed d=2 whisker supplies 228; even paying both possible 25 requests is more than 20 excess. If the angle is good its switched U double-zero diagonal is assigned 57 per witness, again at least 32 above its 25. Neither case fits 20. This rules out the last V=25 row, without a large core enumeration. Higher V and n3=1641 remain open.
+
+Independent full source replay with the 3σ=1,2 gates leaves 83 pairs / 34,546 source rows; the last V=25 elimination gives 82 / 34,545 and new minimum V=26.
+To reproduce incrementally from the 540-stock domain (all its preliminary gates still retained), let z=3σ: if z is 1 or 2 reject E<19V−36z; then reject the one tuple (g,V,z,y,H,j,k,ell,i,s)=(54,25,4,80,148,0,2,0,18,0) by the last argument. These clauses do not assert that all z=2 models are the two-C4 case; they conservatively use its smaller bound for the global run.
+
+
+Run `python3 endpoint.py` for the exact integer comparison. The respective remaining minima at g=50,…,55 are 51,38,33,29,26,30.
