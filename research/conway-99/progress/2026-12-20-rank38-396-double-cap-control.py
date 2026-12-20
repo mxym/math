@@ -251,3 +251,14 @@ for rr in records:
   if any(psd_profile(intmat(a,sc,q,u)) is None for sc,q,u in ((-9,27,1),(11,44,-2))):ok=False;break
  if ok:
   print('exact_pair_control',rr,W[rr].tolist(),'old49rank',gramrank(intmat(aug,-1,3,4)),'full49psd',[psd_profile(intmat(aug,sc,q,u)) is not None for sc,q,u in ((-9,27,1),(11,44,-2))],flush=True);break
+
+# Positive on the real, physical *and* rank-38 local gates, before all eight
+# matching ports are demanded. Four explicit far rows, caps first, then one
+# matched pair. Unlike the full 49-site pre-rank control this 43-site Gram
+# has the correct mod-seven rank and square discriminant.
+F43=[[3,5,17,19,34,36],[4,5,20,21,27,35],[5,9,16,25,30,34],[5,8,23,26,32,33]]
+A43=augment(A,[sum(1<<j for j in t) for t in F43],[0,0,0,0,0,1])
+assert eligible(A43)
+assert gramrank(intmat(A43,-1,3,4))==(38,1)
+assert [len(psd_profile(intmat(A43,sc,q,u))) for sc,q,u in [(-9,27,1),(11,44,-2)]]==[40,40]
+print('43-site genuine partial positive: real (40,40); mod seven (38, square).')
