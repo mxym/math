@@ -132,8 +132,13 @@ def extend(a, piv, d, w, q=2, n=1):
     return tuple(count)
 
 
-def terminal(mask, rows):
+def terminal(mask, rows, use_columns=False):
     a = graph(mask, rows)
+    if use_columns:
+        from columns import shortage
+        out = shortage(a)
+        if out is not None:
+            return out
     if any((a[i] & a[j]).bit_count() + (a[i] >> j & 1) > 2
            for i, j in combinations(range(47), 2)):
         return ("pairs",)
@@ -161,7 +166,7 @@ def check_file(path):
         key = (index, mode, *rows)
         require(key not in seen and multiplicity > 0, "duplicate or empty leaf")
         seen.add(key)
-        out = terminal(mask, rows)
+        out = terminal(mask, rows, fields[12] in ("span", "rank7"))
         require(tuple(map(str, out)) == tuple(fields[12:]), ("terminal mismatch", key, out))
         totals[out[0]] += 1
         totals["lifts"] += multiplicity
