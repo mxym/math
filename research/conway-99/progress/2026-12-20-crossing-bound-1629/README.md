@@ -44,3 +44,9 @@ Checking the full nonnegative outer domain gives zero rows at n=1626, and just t
 | 58 | 0 | 72 | 27 | 27 | 27 | 54 | 54 |
 
 Use `python3 check.py` in this directory. The replay uses no solver or nonstandard packages. Since n+3P_prism=4158 and n is a multiple of three, exclusion of 1626 proves the lower bound 1629 and P_prism≤843. The [induced hexagon identity](../2026-12-20-crossing-bound/README.md) is 209286+n.
+
+## A direct vertex bound and the equality profile
+
+A blue-degree-one axis at x must have an unmatched U use. Otherwise the V corner and its opposite matched U occupy the two signs of that axis exactly once, so the two physical sides through x both have q_e=1, which is forbidden. If v_x=1, its two blue axes must therefore both receive unmatched U; one red cell cannot cover both because their common cell is blue. Thus D_x≥4. If v_x=2, every two-edge simple blue graph has a blue-degree-one axis, so D_x≥2. It follows that 1−D_x/4≤v_x/3 at every vertex of positive v_x: the inequalities for v_x=1 and v_x=2 are strict, and for v_x≥3 the left side is at most one. Equality is possible only for v_x=3 with D_x=0 and a blue triangle (the only three-edge simple blue graph whose positive degrees are all at least two). Summing gives the same charge w−D_V/4≤4V/3 without any root–line comparison. In particular the g=57,V=6 equality row would require eight V sites, each of this triangle type.
+
+The [covered-root transfer argument](../2026-12-20-crossing-bound-1632/README.md) subsequently excludes both n=1629 rows.
