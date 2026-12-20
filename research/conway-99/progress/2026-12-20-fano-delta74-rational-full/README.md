@@ -1,0 +1,32 @@
+# A complete nonaligned Baker matching orbit (74) excluded without a global rank assumption
+
+Zhang, Yongxian · 2026-12-20
+
+Assume the norm-14 Fano split in an SRG(99,14,1,2), and assume binary rank 14 of its triple-incidence design (the Baker 8/56/35 split). Number the 14 Y₀ vertices by their triples in lexicographic order among the set specified by the binary mask 2908840579 on binom([7],3). Set one signed-shore's equal-label matching to δ, which pairs the triples with their unique disjoint mates. This paper excludes the possible physical Y₀ matching
+               
+    M=(0,3)(1,2)(4,7)(5,8)(6,11)(9,13)(10,12)
+               
+and its images under the triple-geometry action (orbit size 42 total, including the displayed representative). It is input row 74 in the existing catalogue; M and δ share zero edges here. The signed labels of the other shore are free. This is one matching orbit in the 612-orbit fixed-δ slice. It excludes no global symmetry group and does not prove nonexistence of the 99-graph. The [earlier second-seven-adic test](https://github.com/mxym/math/commit/151d6d78641e03288b89b0aaa4394d312e27119a) excluded rank 38 alone on this input; below that restriction is removed, using other necessary conditions.
+
+**Full enumeration.** The full 64-bit portable first stage, regenerating the 14 triples with the asserted count of 14, enumerates 17,024 normalized candidate signed label sets. Its portable second stage certifies 13,429 using strictly negative integer quadratic directions, 1,504 by insufficient old-cell capacities and 1,872 by forced-twin/extension tests. Of the 219 singular real cores left, 75 fail a footprint deficit after imposing the real kernel and a nonnegative Schur diagonal. Another 19 fail an old-cell deficit after imposing ternary/real twin constraints. Each of the remaining **125**, not just a representative sample, fails a further exact rational compatibility test. These are disjoint terminal categories in the original seed order.
+
+**What is tested at the 125 terminals?** The projected old Y₀ Gram for the scaled Y-supported negative metric, 147Π, has regular rank 12. A physically possible Y₂ vertex meets one P, one N, one Z₀ and two Y₀. There are 28 edge labels on the eight Z₁ points, with two Y₂ vertices on each label. Each such twin pair is nonadjacent, has two common Z₁ neighbors, and thus has disjoint old footprints (because two vertices have at most two common neighbors). The old-cell deficit is 2−A_ij−(A²)_ij on the 35 sites, and footprints are distinct.
+
+The ternary twin condition and real Schur nonnegativity first bound the allowed twin palette. Adding such a pair to the rank-12 block gives a positive semidefinite partial form in the scaled rational 16-space of determinant square class 21 and Hasse sign −1 at 2 and 3 only. For an independent pair, let D be the determinant of the resulting 14-space, e_p its Hasse sign. Its two-dimensional complement has determinant class 21/D; if −21D is a local square then its Hasse sign must be +1. This tests exactly the elementary binary-form Hilbert constraint against the fixed ambient sign. For a proposed third Y₂ site giving one further nonsingular direction of Schur norm t, the last one-dimensional complement has Hasse sign +1. Consequently the local cross sign gives an explicit Hilbert-symbol requirement on t (computed as a ratio of integer principal determinants). The finite primes in the script alone suffice for every recorded contradiction. If the pair or increment is singular, that case is held rather than being rejected for lack of a determinant. The possible overlap of the third label with the twins is zero or one for both endpoints, and the third vertex cannot be adjacent to both twins (their two common neighbors are already the Z₁ endpoints). All choices consistent with these bounds are allowed. Starting from the relaxed palette, discard a twin option only if it cannot fill an old pair deficit using the third options, or cannot see the required 54 other distinct vertices (at least 24 with one shared Z₁ endpoint in the union of allowable cases, and 30 with none). The latter counts follow because of 12 edge labels meeting the fixed K₈ edge once and 15 disjoint labels, two new vertices per label. Repeat only with proven impossible options removed. In each of 125 cases the remaining footprint union fails a required old cell. For example seed 3933 starts with 2,196 candidate twin pairs, 1,241 pass the codimension-two arithmetic (including singular pairs), and the third-vertex test removes all 1,241. Its old cell (1,19) requires two sites and has none.
+
+**Files and reproduction.** Download [`conway99-fano-delta74-rational-full.tar.gz`](./conway99-fano-delta74-rational-full.tar.gz) (3,101,231 bytes; SHA-256 `4ec376741308bf6d504910c8e0e0250332b2b95ff31a81fee2d7b21ae6289a31`). The package contains the two portable stage sources, combinatorial geometry generator and data, complete clean first- and second-stage output, the raw first-kernel verdicts for 219, all ternary receipts as applicable, complete footprint/twin lists and chain certificates for all 125, and a source replayer. The manifest binds each seed and terminal to the corresponding payload by SHA-256. Basic replay needs only Python; fresh recomputation needs C++17, GMP, NumPy and SymPy, and should be done on a fresh unpack:
+
+    python3 fano35-delta74-verify.py > manifest.tsv
+    cmp fano35-delta74-terminal.tsv manifest.tsv
+    python3 fano35-delta-geometries.py
+    c++ -O3 -std=c++17 fano35-partial-gram-fast.cpp -o stage1
+    c++ -O3 -std=c++17 fano35-bulk-schur-v3.cpp -lgmpxx -lgmp -o stage2
+    ./stage1 fano35-mate-delta-geometry.dat 74 75 > seeds.txt
+    cmp fano35-delta74-clean-seeds.txt seeds.txt
+    ./stage2 fano35-mate-delta-geometry.dat 0 < seeds.txt > terminal.txt
+    cmp fano35-delta74-clean-results.txt terminal.txt
+    OPENBLAS_NUM_THREADS=1 python3 fano35-delta74-verify.py --rebuild > rebuilt.tsv
+    cmp fano35-delta74-terminal.tsv rebuilt.tsv
+
+The fast check authenticates and classifies all payloads. The optional from-scratch computation recalculates all local tables and all 125 full rational chains without treating hashes or floating results as mathematical tests. The original rational terminal calculations and the separate portable stage replay were both run; this is not a claim that a second independent implementation of all Hilbert-symbol gates has already been run.
+
