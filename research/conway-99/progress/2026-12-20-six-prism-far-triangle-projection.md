@@ -31,3 +31,26 @@ for u in (0,1):
   h[min(z,10-z)]+=1+(a//2!=b//2)
  print(h,sum(k*k*n for k,n in h.items()))
 ```
+
+
+## A further m=3 edge case
+Assume three monochromatic prisms and three repeated-color prisms. Balancing each wing color over the three words forces the departures (repeated color -> absent color) to form a directed 3-cycle. Up to relabeling, the three ordered (repeated, singleton) pairs are (0,1),(1,2),(2,0). Orient the singleton sign to plus in each. Put z=60c, where c is as in the previous projection calculation. The constant and the three monochromatic 15s terms cancel mod30. In each other prism, for site (color j,sign s), the contribution is (3+6[j=singleton])s+10([j=repeated]−[j=absent]). For each 3-letter word, let cost be the square of the least absolute representative of their sum modulo30. Then Σ cost ≤ ||60·7P₋₄v||², which must be 420(99−24·3−8·3)=1260. The pair marginal constraints give the contrary lower bound 2340; exact small dual and 216-word replay below. Thus if m=3 the repeated-color count can be only 0 or 2 (one repeated-color departure cannot balance).
+
+```python
+from itertools import product,combinations
+from fractions import Fraction
+import base64,zlib,json
+cert="eJxVTwEOAyEI+1BNgOMU32L8/zdG0WVZ1AK1Ql1rLYVANzIqrKJB9s5qtaHwCS5FU50gcxLVzJ7LzDeJPDFO7uPwjCWMS2gn40/C/HX6A5NxYdCSczbvnjeNntU8EmevpPL8gglCOCFtGTKUwszxdkSkB6qmwSRYq2Ug1YPqxqr5HdCdzYZVWx5BNs19Kr4hIvWNz78iFmqkua8zDpBvw6LVveabCIxW994f7o9Ncw=="
+types,den,u=json.loads(zlib.decompress(base64.b64decode(cert)))[0]
+assert types==[[1,0,1],[1,1,2],[1,2,0]]
+pairs=list(combinations(range(3),2))
+for Y in product(range(6),repeat=3):
+ z=0
+ for l,(_,r,t) in zip(Y,types):
+  j=l//2;s=1-2*(l%2);z+=(3+6*(j==t))*s+10*((j==r)-(j not in (r,t)))
+ cost=min(z%30,(-z)%30)**2
+ assert sum(u[36*k+6*Y[i]+Y[j]] for k,(i,j) in enumerate(pairs))<=den*cost
+lb=Fraction(sum(t*(1+(a//2!=b//2)) for ((i,j),a,b),t in zip(product(pairs,range(6),range(6)),u)),den)
+assert lb==2340
+```
+No optimization library is required for certificate replay. No conclusion that any of the other m=3 types can occur.
