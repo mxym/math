@@ -9,7 +9,7 @@ Zhang, Yongxian · 2026-12-20
 | Input domain | Proved result |
 |---|---|
 | A 36-site triangle wing of type H ⊔ H, with H the special 18-site three-current component | [Entire wing type excluded](2026-12-20-rank38-double-h-two-mode/RESULT.md). Neither possible overlap dimension between the two boundary current spaces remains. |
-| H plus a two-current 18-site partner | [All thirteen nonsquare old determinant types excluded](2026-12-20-rank38-H-mixed-two/README.md). The [fourteenth partner](2026-12-20-rank38-H-mixed-two/TABLE.md), (0,4,2,558), is not included in this theorem. [Two scalar charts and a binary boundary-rank restriction](2026-12-20-rank38-H-mixed-two/scalar-star/RESULT.md) are known within that exceptional branch. |
+| H plus a two-current 18-site partner | [All thirteen nonsquare old determinant types excluded](2026-12-20-rank38-H-mixed-two/README.md). The [fourteenth partner](2026-12-20-rank38-H-mixed-two/TABLE.md), (0,4,2,558), is not included in this theorem. [Three scalar chart exclusions](2026-12-20-rank38-H-mixed-two/scalar-extra/METHOD.md) and [a binary boundary-rank restriction](2026-12-20-rank38-H-mixed-two/binary-three/README.md) are known within that exceptional branch. |
 | H plus a zero-current 18-site partner | [226 partner types excluded by determinant](2026-12-20-rank38-wing18/README.md); 159 are not excluded by this test. |
 | Three 12-site wing components | [A+A+A and five A+A+U types excluded](2026-12-20-rank38-three-a/README.md). [A+A+B has 116 of its 300 current charts excluded](2026-12-20-rank38-aab/README.md), not the full wing type. |
 | Selected native unit support contained in {018,024,127,226,228} | [Entire downward-closed support excluded](2026-12-20-rank38-five-shell-support-excluded/README.md). This concerns actual graph field counts and is not a statement about arbitrary support. |
@@ -17,6 +17,8 @@ Zhang, Yongxian · 2026-12-20
 | Specific connected triangle wings | [Five complete endpoint orbits of #364](2026-12-20-rank38-m364/README.md), [one of #396](2026-12-20-rank38-396-endpoint5.md), and [five saturated roots](2026-12-20-rank38-saturated-first-additional.md) are excluded. [One coherent-shadow odd-shift root](2026-12-20-rank38-odd-cyclic-translate.md) is also excluded; its old graph has no prisms. None asserts that such a root must occur in every graph. |
 
 ## Reusable constraints
+
+- Every putative graph has at least 813 induced four-cycles with at most one opposite-hat edge. They give a [guaranteed 48-site input and a rank-38 Schur test](2026-12-20-rank38-universal-four-cycle-shell.md). Neither of the two anchor types is exhausted by the test.
 
 - A hypothetical six-prism root must contain one of [twelve marked edge types](2026-12-20-rank38-six-prism-necessary-edge-types.md). [Two particular four-word inputs](2026-12-20-rank38-six-prism-free-center-star.md) are impossible, but this does not exhaust those twelve edge types.
 - [Mod-49 and rational codimension tests](2026-12-20-rank38-secondary-gates.md) give concrete local rejections not caught by the first finite-rank and real-positivity tests. They do not provide a covering argument.
