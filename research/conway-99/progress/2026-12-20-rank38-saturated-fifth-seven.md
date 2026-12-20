@@ -14,6 +14,6 @@ Use the [preceding saturated star replay](2026-12-20-rank38-saturated-fourth-sev
 |2421|8|9|410|6789|2625710/201/157579/0/0|
 |3432|18|19|384|7232|2662951/150/113987/0/0|
 
-The first gate counts sum to 18,329,166 representative × matching branches. No row reaches the final existence or undecided gates. Run `python3 2026-12-20-rank38-saturated-batch-check.py 2026-12-20-rank38-saturated-fifth-seven1.json 2026-12-20-rank38-saturated-fifth-seven2.json` to replay the exact compressed receipt accounting; the generic driver uses the listed explicit matchings and the stated sites and ports for full regeneration.
+The first three disjoint gates account for 19,232,685 representative × matching branches in total, including 18,329,166 rejected at the first gate. No row reaches the final existence or undecided gates. Run `python3 2026-12-20-rank38-saturated-batch-check.py 2026-12-20-rank38-saturated-fifth-seven1.json 2026-12-20-rank38-saturated-fifth-seven2.json` to replay the exact compressed receipt accounting; the generic driver uses the listed explicit matchings and the stated sites and ports for full regeneration.
 
 These seven profiles are distinct from the previous 34, taking the specified old-rank-36 stratum to **41 of 79 excluded**. They do not cover all 155 coarse saturated possibilities, and they do not exclude rank 38.
