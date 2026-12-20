@@ -50,3 +50,6 @@ For clarity, after the first elimination and choosing Z=Y⊕Z0 with the radicals
 dim ker_F7(3I−H*) ≥ 6−2d = 2+2k.
 ```
 Indeed restriction of a symmetric form from Z to a codimension-d Z0 raises its nullity by at most d; adding the d×d correction raises it by at most d more. The four group constants cannot contribute to the eigenvalue 3. All statements above are necessary for a real graph, not sufficient. No assertion here excludes an entire four-cycle type or proves that 38 is impossible.
+
+
+The [standard-library replay](2026-12-20-rank38-universal-four-cycle-shell.py) compares the direct 48-site Gram with the reduced form on nine constructed inputs. These inputs control the rank and square-class identities only; they are not claimed to satisfy every physical SRG constraint.
