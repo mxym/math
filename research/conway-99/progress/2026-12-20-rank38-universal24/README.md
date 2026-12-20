@@ -71,3 +71,5 @@ Each required pair of independent invisible rays would force the eight rays in t
 ## Reproduction
 
 Compile each C++ source with C++17 (`-O3 -mpopcnt` on the tested x86-64 machine), run without arguments or on shard ranges `0 22`, `22 44`, `44 66`, `66 86`. Summing TOTALBASE rows reproduces the histogram; all unlabelled-proxy claims use the eleven printed HIGH rows, not the TOTALBASE counts. Run `python3 compare-types.py` (standard library) and `python3 invisible-profiles.py` (NumPy and SymPy; no optimizer). The receipt lists every one of the 86 weighted rows before combining. No cutoff, symmetry assumption on an extension, or downloaded graph database enters.
+
+The alternative Schur/direct-pair program completed all four shards. For each of the 86 ordered-pair bases, its complete labeled histogram and high-nullity representatives agree byte-for-byte with the first scanner. The seven contact-profile checks also completed; they are a separate necessary condition rather than an independently repeated full extension search.
