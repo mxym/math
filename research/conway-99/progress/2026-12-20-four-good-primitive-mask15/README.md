@@ -1,0 +1,20 @@
+# Complete integer contact-cover replay for primitive bases 0 through 38 of the four-good mask 15
+
+Research progress, 2026-12-20. Zhang, Yongxian.
+
+Fix a 3-by-3 table of six mutually disjoint triangles, whose three versus three perfect prism contacts form K3,3; the four good cells of mask 15 in row-major order are (0,0),(0,1),(0,2),(1,0). Use the separately established good-prism extension rule: the three caps in each marked good cell form a triangle, and the cross matches, grid tests and one-contact restrictions of the 30-site chart apply. This certificate is conditional on that geometric reduction; it does not treat all prism rectangles automatically.
+
+Run `OPENBLAS_NUM_THREADS=1 python3 four-good-primitive-mask15.py 15 0 39`. The command covers 39 of the 40 canonical primitive bases. For independent jobs, the last two arguments are half-open bounds: use for instance `15 0 37`, `15 37 38`, and `15 38 39`, adding the three output triples. No cutoff, SMT, LP, randomization or floating arithmetic occurs. NumPy constructs the small integer diagrams and bit masks. Only the base number, not the chart number within it, is zero-based lexicographic after the documented gauges; the last base 39 is genuinely separate and not part of this total.
+
+The six fiber matches are gauged by fixing the entire first row and column to the identity. Try the four remaining permutations independently; discard violation of 12I+2J−W−W²≥0, and take the least gauge under allowed row/column permutations, transposition if it preserves the marked mask, and simultaneous conjugacy in S3. This gives 40 bases. For every base enumerate the matchings among the added cap triples for disjoint cells, require all local two-walk budgets and forced grid equations; precisely 26 marked orientations per base survive this point.
+
+For each orientation list every outside word with its two old contacts, and one additional contact on each required cap triangle. Require one contact across the forced grids. A selected multiset of words must reproduce every diagonal and off-diagonal budget in 12I+2J−W−W². Two distinct words chosen for two actual vertices cannot share three positions; a two-contact row may need two identical copies, permitted only by its exact pair quota. Stage 1 decides these integer equations with complete branching. Stage 2 re-enumerates the allowable covers and requires an undirected neighbor relation on the selected 69 exterior rows. Edges can join only distinct words with at most one common exposed position; potential neighbors cannot use an already zero residual site. Every selected row x needs exterior degree 14−|x| and exactly 2−x_s−Σ_{t~s} x_t exterior neighbors that see each exposed site s. Before the final symmetric 0/1 decision (one bit shared by both endpoints), a separate exact row-cover test and mod-2 dependency check may reject. These are necessary conditions; no full F² assertion is required. All forced/banned updates follow exact column budgets; branching covers every subset of the exact remaining size for a selected coordinate.
+
+| Bases | Orientations | Admitting an integer word cover | Admitting the exterior test |
+|---|---:|---:|---:|
+| 0–36 | 962 | 4 | 0 |
+| 37 | 26 | 1 | 0 |
+| 38 | 26 | 1 | 0 |
+| 0–38 | 1,014 | 6 | 0 |
+
+The two last bases visit 207,840 and 83,198 respectively in the second-stage search (recursive contact-search nodes, not graphs). One aggregate clean run exited 0 at [1014,6,0]. The script prints a three-count row for every base. The remaining base 39 has a different, biaffine structure with 26 orientations represented by nine symmetry classes, addressed by the [separate solver report](../2026-12-20-four-good-mask15-affine-terminal/README.md) and [solver-free certificates](../2026-12-20-affine-three-clausal-rup/README.md). Do **not** infer its independent proof status from the 0–38 integer enumeration or vice versa. Other four-good masks are not claimed by this document.
