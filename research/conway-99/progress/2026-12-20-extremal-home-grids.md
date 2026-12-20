@@ -2,6 +2,8 @@
 
 Research progress, 2026-12-20. Zhang, Yongxian.
 
+**Superseded equality case.** [A later grid-incidence bound](2026-12-20-six-prism-roots-twelve-bound.md) gives h≤12 by combining the saturated-axis restriction and the one-axis theorem. The h=21 scenario here cannot occur. This document records the conditional deductions that led to the improved count, not an open h=21 branch.
+
 Conditional throughout: suppose the count h of lines with a six-prism shell attains the [upper bound 21](2026-12-20-saturated-grid-face-one-axis.md). Mark these 21 lines. They comprise seven parallel triples; call the corresponding 3×3 grids home grids (a priori two triples might give the same grid in opposite directions). Each unmarked line has exactly one marked parallel grid partner. A marked line already has two marked parallel partners in its home direction, and its six grids contain every one of its twelve prism partners. Thus marked lines from different home triples cannot be prism partners: that would put another saturated face on a different axis of the marked root. All unmarked lines have at most six prism partners by the “other axes ≤6” corollary at their marked partner, so their grid degrees are at most three. In particular the only saturated lines are marked.
 
 Let G,H be disjoint home grids. Inside a 3×3 grid all common-neighbor counts of its pairs are exhausted. Each of the other 90 points thus sees at most one grid point; counting 9·(14−4)=90 edges shows exactly one. Between G and H there is therefore a perfect matching f of their nine points. Write the marked lines as rows in each grid.
