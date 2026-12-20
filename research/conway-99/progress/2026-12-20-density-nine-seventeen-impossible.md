@@ -2,6 +2,8 @@
 
 Zhang, Yongxian · 2026-12-20
 
+**Relation to prior work in this repository.** The unconditional nine-point gap was already proved in the [earlier grid-density note](../../conway-99-involution/grid-density-gap/README.md); it is independently rederived below to support the seven- and eight-point consequences.
+
 Let G be any hypothetical SRG(99,14,1,2). No modular rank, no symmetry, and no assumption about the existence of a norm-14 eigenspace vector is made. For any 9-set S with e induced edges define s=1_S and f=(3I−A)s+1. From A²=12I−A+2J we have Af=−4f and
     ||f||² = 14(18−e).
 This gives e≤18. At e=18 one has f=0: every internal degree is four and every outside point sees exactly one S point. Thus all common-neighbor requirements inside S are inherited, producing an SRG(9,4,1,2), the 3×3 rook graph. For instance its six triangles give a connected triangle-intersection graph on six vertices, cubic and triangle-free (one vertex of S per pair of intersecting triangles, and no three pairwise intersecting triangles since λ=1). This six-vertex graph must be K₃,₃ and S its line graph.
