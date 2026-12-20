@@ -2,6 +2,8 @@
 
 Research progress, 2026-12-20. Zhang, Yongxian. This reduces a local existence question to a finite set of tables. It does **not** exclude the rectangle, and a table is not a 99-vertex graph. No graph automorphism is imposed.
 
+**Prior setup.** The contact families and the decomposition into four 3×3×3 binary tables were already given in [Section 2 of the earlier isolation proof](../../grid-isolated-rectangles/isolated-rectangle.md#2-the-75-traces-on-the-chart). The counts below use different normalization and a subsequent orbit quotient; they are a reproducible re-enumeration, not a claim of a new contact decomposition.
+
 Suppose four graph triangles A0,A1,B0,B1 give a 4-cycle of **good** prism pairs: each Ai–Bj prism extends to a grid. Triangles on the same shore are disjoint and anticomplete. (Two partners of the same root are disjoint; with two common good partners they cannot be prism-related, and the standard good-grid mark argument gives anticompleteness.) Adjoin the four third lines Eij of these grids. The resulting eight disjoint fibers have 24 vertices. The mark identity eij=−ai−bj makes E00–E11 and E01–E10 matched, same-row/same-column E pairs anticomplete. Each E is matched just to its named Ai and Bj among the originals, determined by the corresponding common caps. This is the rectangle core in the established [equal-prism rectangle argument](https://github.com/mxym/math/blob/1a9b4bee63e909b91279afdec61204e0c131405b/research/conway-99/rook-array-exclusion/bad-prisms.md).
 
 An outsider hits each of the four nine-point grids once, hence cannot meet any A and any B simultaneously. The only possible words into the core are:
