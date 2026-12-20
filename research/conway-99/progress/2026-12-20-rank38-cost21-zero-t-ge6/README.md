@@ -2,6 +2,8 @@
 
 Zhang, Yongxian.
 
+**Update:** A [complete replay of the t=5 layer](../2026-12-20-rank38-cost21-zero-t5/README.md) strengthens the same rank-at-most-38 conclusion to t≤4.
+
 Let A be the adjacency of SRG(99,14,1,2), and suppose two orthogonal centered charge-one cost-21 reflection directions occur at one actual edge pq. Their two signed six-cycles are disjoint and have no crossing edge, by the preceding [eight-crossing exclusion](https://github.com/mxym/math/commit/3f9fb5c568f1eecee7c1a43963d548c80ac9562c) and the [four-crossing exclusion](../2026-12-20-rank38-cost21-four-crossings/README.md). Write X,Y for the 12 neighbors exclusive to each endpoint. Each vertex in X and Y has a label (i,j) naming its one neighbor in each six-cycle. A label appears at most once in a given wing: two wing sites of the same label would share their endpoint and both far sites. Let t be the number of labels appearing in both wings.
 
 **Result.** If the Seidel matrix has rank **at most 38** over F7, then **t ≤ 5**. Without any rank restriction t ≤ 9 and t ≠ 8. Neither the zero-crossing configuration, the entire selected support, nor the whole rank is eliminated by this calculation.
