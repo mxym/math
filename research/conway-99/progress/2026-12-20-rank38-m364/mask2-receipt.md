@@ -2,7 +2,7 @@
 
 **Result.** The specified doubly aligned triangle-wing permutation (mask 2) cannot occur at rank 38 modulo 7. This excludes one of the 32 endpoint orbits of the indicated coarse table (64 of 2048 fixed-axis labelled transfers). It does not exclude the rest of the table, a root without this transfer, or an arbitrary graph of rank 38. No symmetry of the 99-graph is assumed.
 
-Use the [companion theory](README.md), mask2-data.py and mask2-star.cpp, and the command:
+Use the companion theory, mask2-data.py and mask2-star.cpp, and the command:
 ```sh
 g++ -O3 -std=c++17 mask2-star.cpp -o star
 OPENBLAS_NUM_THREADS=1 python mask2-data.py | ./star 26358 27403 2 5 -1 -1 0 > result.txt
