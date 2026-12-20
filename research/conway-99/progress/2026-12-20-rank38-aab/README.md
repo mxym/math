@@ -4,7 +4,7 @@ Zhang, Yongxian. Research progress, 2026-12-20.
 
 **Scope.** This is a conditional triangle-wing result for a hypothetical SRG(99,14,1,2) at mod-seven Seidel rank 38. The wing has exactly two copies of component A and one of component B below. There are 300 normalized scalar-current charts for this one wing; no realizability is asserted for any other chart, and this is not an exclusion of the whole wing or of rank 38. The labels count relative current identifications, not 99-graphs.
 
-**The 300 charts.** Label physical wing sites inside a component by 4h+i (h=0,1,2 and i=0,1,2,3). Internal mate matchings in the three physical wings are (01)(23), (02)(13), (01)(23). The transfers P→Q→R are identity; the return R→P is [0,2,1,3] for A and [0,3,2,1] for B. Their respective centered mod-seven harmonic bases are
+**The 300 charts.** Label physical wing sites inside a component by 4h+i (h=0,1,2 and i=0,1,2,3). Internal mate matchings in the three physical wings are (01)(23), (02)(13), (01)(23). The transfers P→Q→R are identity; the return R→P is [0,2,1,3] for A and [0,3,2,1] for B. The physical wing order is not a missing choice: first globally place B’s zero-current shore in Q, then independently relabel each A by its automorphisms realizing all permutations of its three shores, as in the [three-A enumeration](../2026-12-20-rank38-three-a/README.md). Their respective centered mod-seven harmonic bases are
 ```
 u=(1,4,3,6, 6,4,3,1, 0,0,0,0),
 v=(1,4,3,6, 0,0,0,0, 6,3,4,1);
