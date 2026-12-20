@@ -1,0 +1,28 @@
+# Seidel rank 38: proved reductions and remaining coverage
+
+Zhang, Yongxian · 2026-12-20
+
+**Seidel rank 38 for SRG(99,14,1,2) is not excluded.** This index groups exact local and support-family results by what they exclude. The branches are not disjoint, and counts of contact diagrams or labelled transfers are not counts of 99-graphs.
+
+## Complete exclusions in their stated domains
+
+| Input domain | Proved result |
+|---|---|
+| A 36-site triangle wing of type H ⊔ H, with H the special 18-site three-current component | [Entire wing type excluded](2026-12-20-rank38-double-h-two-mode/RESULT.md). Neither possible overlap dimension between the two boundary current spaces remains. |
+| H plus a two-current 18-site partner | [All thirteen nonsquare old determinant types excluded](2026-12-20-rank38-H-mixed-two/README.md). The [fourteenth partner](2026-12-20-rank38-H-mixed-two/TABLE.md), (0,4,2,558), is not included in this theorem. |
+| H plus a zero-current 18-site partner | [226 partner types excluded by determinant](2026-12-20-rank38-wing18/README.md); 159 are not excluded by this test. |
+| Three 12-site wing components | [A+A+A and five A+A+U types excluded](2026-12-20-rank38-three-a/README.md). [A+A+B has 96 of its 300 current charts excluded](2026-12-20-rank38-aab/README.md), not the full wing type. |
+| Selected native unit support contained in {018,024,127,226,228} | [Entire downward-closed support excluded](2026-12-20-rank38-five-shell-support-excluded/README.md). This concerns actual graph field counts and is not a statement about arbitrary support. |
+| The specified BD pentagon prefix except for its full E₀–E₁ block | [All 337 eligible fillings excluded](2026-12-20-rank38-pentagon-entire-glue.md). The other edges of the 39-site prefix are fixed; not all BD cores are excluded. The [two fixed-prefix results](2026-12-20-rank38-two-full-pentagon-stars.md) include a separate BB prefix. |
+| Specific connected triangle wings | [One complete endpoint orbit of #364](2026-12-20-rank38-m364/mask2-receipt.md), [one of #396](2026-12-20-rank38-396-endpoint5.md), and [one saturated root, #1737](2026-12-20-rank38-saturated-1737.md), excluded. None asserts that such a root must occur in every graph. |
+
+## Reusable constraints
+
+- A [rank-independent common-seed theorem](2026-12-20-near18-shared-seed-dot9-exclusion/README.md) forbids inner product nine for two near norm-18 fields sharing the positive root and its four negative neighbors. It does not forbid arbitrary norm-18 pairs with that inner product.
+- On selected support {018,024,121}, at least 78 graph edges must carry two cost-21 reflection pairs. Those pairs are [orthogonal with disjoint far cycles](2026-12-20-rank38-cost21-edge-angles.md); [eight cross edges are excluded](2026-12-20-rank38-cost21-eight-crossings/README.md), so the surviving cases have zero or four. This support is not yet excluded.
+- [Cross-root +3 Gram test](2026-12-20-rank38-cross-root-sixteen.md): rank at most 16, and square determinant at saturation. No universally forced violating configuration has been proved.
+- [Four guaranteed clean-pentagon core types](2026-12-20-four-unconditional-clean-pentagon-cores.md) have [far-boundary rank and collision constraints](2026-12-20-rank38-far-boundary-trades.md). The finite extensions are not exhausted for any entire core type.
+- [Saturated triangle catalogue](2026-12-20-rank38-saturated-triangle-reduction.md): 155 candidate shapes survive the necessary component cut test; a 12-dimensional Laplacian computation gives each near rank and determinant class. No hypothesis that every graph contains a saturated triangle is justified.
+- [Two-dimensional collision constraints](2026-12-20-rank38-two-dimensional-collision.md) apply to a connected triangle wing with spanning-tree count prime to seven. Disconnected and seven-singular wings require different treatment.
+
+A global exclusion will require either a covering reduction to verified impossible branches or a contradiction without selecting any special root. The local counts above alone do not provide that covering reduction.
