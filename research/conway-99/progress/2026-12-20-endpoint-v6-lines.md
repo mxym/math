@@ -14,6 +14,8 @@ Finally Hcov>=max(0,99-y-floor(9g/10),ceil(2*(2079-9g-14*99-7y)/3)). The necessa
 (2z+w+b)c0+(w+2a+p)c1+(b+p+2q)c2 + 48V/91 +61L/1170 +2Hcov/13 + 2(1-1/32-c2)E .
 Here w inside the first two coefficients means the one-active histogram count, not the core-support count. Separate E values are explicitly iterated, not minimized before computing the shared-pair cap. Run python3 hist_lines.py 6 with line_budgets.py in the same directory (stdlib). Result: 0 survivors; exact least charge 4541/195 > 300/13 = 4500/195 by 41/195. No claim about V<=5 follows. SHA256 line_budgets.py 64c10320d87ac1d7f597ebe9800446e8202cb87dc27cc3c3c58b6bcaf2cba819; hist_lines.py bc244ac7af3f4729936c6c21fe6bd737f0490ce4c810aa223ecfc9bf662fe496.
 
+**Simpler proof variant.** In the replay, replace `top=comb(V,2)-opp+E` by `top=comb(V,2)`. The resulting strict relaxation again gives zero survivors and exactly the same minimum, 4541/195. Thus neither the classification of pairs with opposite centers nor their core disjointness is needed for the exclusion; it suffices that two distinct V squares share at most one triangle line. The original stronger option is retained for possible use at other V values.
+
 ## `line_budgets.py`
 
 ```python
