@@ -2,6 +2,8 @@
 
 Research progress, 2026-12-20. Zhang, Yongxian.
 
+**Relation to prior work.** The [existing rook-array theorem](../rook-array-exclusion/README.md) already excludes the entire 27-site chart without rank or symmetry assumptions. Therefore the corner tests below are alternative partial checks, not stronger chart exclusions. The further structural implication here is that a three-edge auxiliary path forces that previously excluded chart. The missing-corner, two-edge case is not settled by the old 27-site theorem.
+
 Let the nine disjoint triangles C_ab (0≤a,b≤2) be an **induced** 27-site 3×3 chart in a hypothetical SRG(99,14,1,2): every union of three cells from one row, and every such column, induces a 3×3 rook grid; there are no other intercell edges. The relative permutations used in the two grid directions may be twisted. Mark any corner cell Q=C_00 (after choosing coordinates). Its own row and its own column already give two disjoint prism components of its 36-site first shell. It cannot have four further complete prism components. This result does not assume saturation, prior symmetry exclusions, a global count h, or a particular gluing.
 
 ## Dictionary and finite consequence
