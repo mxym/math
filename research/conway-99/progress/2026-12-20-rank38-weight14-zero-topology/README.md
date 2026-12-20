@@ -28,3 +28,5 @@ In equality let x=B⁻¹1, so sum x=20. The vector w with entries −a on both i
 - The eight remaining equality cases have denominator two, with 2x consisting of nine 2s, four 3s, two 4s, and two 1s. The 12 nonzero sites of 2w mod 2 form an induced 6K₂ (three edges in the islands; the output checks the three edges in Z from the templates). All external points see the 12-set evenly since A(2w)=3(2w)−2. This is a necessary condition only.
 
 Thus the t=2 layer has at most 2,102 remaining induced topologies, not claimed to extend. This says nothing about the existence of a rank-38 graph with no weight-14 field, or the other two t values. Run `python3 double14_zcycle.py && python3 double14_zeq.py`; no optimizer, computer algebra package or special inputs are needed.
+
+The [strict-region follow-up](../2026-12-20-rank38-weight14-z-strict-cuts/README.md) excludes 85 more of the 2,094 positive determinant topologies, distinct from the equality cases.
