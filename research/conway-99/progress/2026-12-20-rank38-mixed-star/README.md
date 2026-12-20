@@ -28,3 +28,5 @@ The two supplied nonnegative rational identities have respectively 16 and 17 non
 The mixed total is at most the number of actual marked incidences, and there are only 99·C(7,4)·16=55,440 seeds. Since 249,228 > 4·55,440 the conclusion follows. The LP used to discover the coefficients is not needed to verify either identity.
 
 Extract the [standard-library replay](rank38-mixed-star-replay.tar.gz) (SHA-256 `9df5c4c1e84a4a208dac054cf5192279c98d6edffc5985c302f39c1be3dfd49d`) into a fresh directory and run `python3 verify.py` for the literal row equalities. To regenerate the table from the earlier two-site package, generate its `pair-01-harm.json.gz`, add the included `unitchart.py`, run `python unitchart.py pair-01-harm.json.gz` and `python elim.py unit-pair-01-harm.json.gz`, then run the verifier. The rank hypothesis applies to the population bound, not the elementary degree counts.
+
+**Update:** The [extended-seed result](../2026-12-20-rank38-mixed-center/README.md) fixes a second positive neighbor and forces at least three fields at a possibly different seed. It also sharpens N24 to at least 53,872.
