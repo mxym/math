@@ -20,3 +20,5 @@ At equality, d=d₀, the ordinary characters all have |s|=12, and exactly 58 of 
 Four-color consequence: after projecting each far mark off the regular old dimension 28, call its value q_i and its mutual polar products R_ij. Choose duals to the seven outgoing modes, and let τ_i be the outgoing label of each site. When τ_i=τ_j the class of the difference in the anisotropic plane C/D is independent of the duals; call the two colors p_i,p_j. We have q_i+q_j+R_ij=q(p_i+p_j), so zero is exactly same-color. There are at most four color classes per τ. For pairs (i,j) and (k,l) within two coarse labels, R_ik+R_il+R_jk+R_jl equals the symplectic product of their two differences in C/D. No candidate is excluded by these global counts alone.
 
 The [low-excess elimination](LOW-EXCESS.md) improves the necessary count to 1,330.
+
+The accompanying [multiplicity bound](MULTIPLICITY.md) forces at least 333 distinct attained old-span images. A repeated image leads to an [eight-point zero-set and its necessary incidence design](EIGHT-SET.md).
