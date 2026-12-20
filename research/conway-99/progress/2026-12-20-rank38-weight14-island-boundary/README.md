@@ -48,3 +48,5 @@ Run `python3 grid_check.py` to check the finite rook-grid facts below.
 None of these facts proves that a signed weight-14 field occurs or that rank 38 is impossible.
 
 **Follow-on exact tests.** A [shared-marginal certificate set](../2026-12-20-rank38-weight14-grouped-moments/README.md) reduces the 2,732 marked candidates to 2,704. With rank 38 and a virtual weight-14 Gram tag, the [complete #124 / high-matching (0,6) subfamily](../2026-12-20-rank38-weight14-paired-high-star/README.md) is excluded: 180 joined partial diagrams over all 12 relative orbits. Neither result closes this weight layer.
+
+For e(D)=3 an additional [exact topology test on the 17 zero sites](../2026-12-20-rank38-weight14-zero-topology/README.md) rules out 66 strict spectral failures and seven equality topologies, without choosing a double alignment.
