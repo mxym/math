@@ -1,0 +1,17 @@
+# No physical site vanishes on the residual space
+
+Research: Zhang, Yongxian.
+
+Continue the notation of the [108 bound](2026-12-20-rank38-weight14-point-projection.md). A shared A1 at x,y contributes ±1 in F7 to their projected physical pairing: the inverse virtual value is −9/2=−1. For a shared A2 component its three seven-point blocks carry the three simplex rows up to the sign at the site. If x and y are in the same block the contribution is ±9·(2/3)=±1, and in different blocks it is ±9/3=±3, since the off-block inverse Cartan product is ±1/3. No common component means zero projected pairing.
+
+If the residual vector of x were zero, all 98 other physical pairings would be ±1 solely from these components. At most 13p+6q other sites share one of its A1 supports or one of its A2 *same blocks*. Any other site cannot give ±1 from a single different-block common A2 (it gives ±3), so would require at least two different-block incidences; there are just 14q available. Thus 98≤13p+6q+7q=13(p+q). Bessel gives p+q≤7. Contradiction. In particular a+2b≤37. In a one-dimensional residual space no physical site can have zero residual self-norm.
+
+### The (a,b)=(3,17) case of 108 cannot occur
+
+The residual is a square line since a+b=20. Write r=p−q∈{1,2,4} in F7. Bessel restricts q as follows when p=0,1,2,3 respectively: {3,5}, {0,4}, {0,1}, {1,2}. If two sites share no component then the product of their r's equals 1, by the one-dimensional Gram property and their physical pairing ±1. Consequently a site of r=1 must share a component with all sites of r≠1. The r=1 sites have p≥1, hence initially N1≤42=Σp. A site (p,q)=(1,0) or (2,1) shares with at most 13 or 46 other sites respectively, not enough to meet the at least 57 non-r1 sites. The only remaining r=1 type is (3,2); it would give N1≤14, and could share with at most 79<85 sites. Hence N1=0.
+
+Let A,B,C,D,E count the remaining types (0,3),(0,5),(1,4),(2,0),(3,1), respectively. Then N4=A+C and N2=B+D+E. For two distinct r4 sites, their mutual residual pairing is ±3 (its square is 4·4=2). To reach physical ±1, one single same-block/A1 contribution (±1) cannot suffice, and no common component cannot suffice. They need at least one different-block A2 contact or at least two same-block/A1 contacts. An A site therefore gives N4−1≤42+18/2=51; a C site gives N4−1≤56+floor(37/2)=74. Distinct r2 sites cannot be disjoint since 2·2≠1. A D site gives N2−1≤26, and an E site gives N2−1≤59.
+
+The full count equations are A+B+C+D+E=99, C+2D+3E=42, and 3A+5B+4C+E=357. Together with the preceding conditional inequalities the only five-tuples are (42,39,6,0,12) and (41,44,0,0,14); see [`2026-12-20-rank38-weight14-point-projection-five-types.py`](2026-12-20-rank38-weight14-point-projection-five-types.py). In either tuple there would be at least twelve E sites, all on the same three A1 supports. But any two such distinct A1 roots are orthogonal. If their supports overlap in t sites, t is even, with exactly t/2 agreements. Their sum is a nonzero original column-space codeword of Hamming weight 28−3t/2 (none of the sums ±2 vanishes mod 7). The established full-space minimum distance ≥14 gives t≤8. Contradiction.
+
+Thus if the upper bound 108 is attained, its only possible component counts are (a,b)=(0,18), with a two-dimensional nonsplit residual (its determinant is square and −1 is nonsquare). No existence or exclusion of this remaining possibility is asserted.
