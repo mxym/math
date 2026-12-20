@@ -4,7 +4,7 @@ Zhang, Yongxian
 
 Let b be a signed-unit 337 on a hypothetical SRG(99,14,1,2). Its two positive vertices p,q are nonadjacent and each sees ten of its 35 negatives N. The other 62 vertices Z are zeros. A negative vertex i sees exactly 2+η_i negatives, where η_i=[i~p]+[i~q]. All statements below hold with no triangle-count or rank assumption.
 
-**Theorem.** Twelve negative vertices span at most sixteen edges. Eleven negatives span at most fifteen, and attaining fifteen forces a union of components of the negative graph and exactly four neighbors of each positive. Five negatives span at most five edges.
+**Theorem.** Twelve negative vertices span at most sixteen edges. Eleven negatives span at most fourteen edges. More generally the negative-edge upper bounds at sizes 17, 18, 23 and 29 are 22, 24, 30 and 38 respectively. Five negatives span at most five edges.
 
 ## One integer moment inequality
 
@@ -22,11 +22,26 @@ Let D=3I−A, d_u=D1_{u}. The field w=b+D1_S+d_p+d_q+2·1 has charge r−13 (i.e
 ```
 This follows by expanding with D²=7D+2J, Db=7b+6·1 and D1=−11·1. At a possible (12,17) tuple, z=10, so 2r+z−2e=0: there is no edge from S to the other negatives. Thus for i∈S, h_i=2+η_i and w_i=4−h_i−η_i=2−2η_i. At least one i has η_i=0, since ∑η_i=10<12. But w is of charge −1 and squared norm 21, so it is signed unit by the [cost-21 classification](../../unpublished-neighbor-sieve/shared-norm-18/cost21-hoffman-edge.md), in contradiction to w_i=2.
 
-## Eleven at fifteen
+## The multiple-mark transform, including eleven at fifteen
 
-For r=11,e=15 put v=b+D1_S+2·1. It has charge −4 and squared norm 58. On a positive p, v_p=3−x. Hence ||v+d_p||²=107−14x and this field has charge −3. If x≥6 the norm falls below its absolute coordinate sum, 33. If x=5 the cost is 37; a ±337 is signed unit by [cost-37 classification](../2026-12-20-unit-26-37-transport.md). There is a site i∈S seeing neither positive because z≤9<11. Its internal S-degree is at most two. Consequently (v+d_p)_i=4−h_i≥2, again a contradiction. Both x and y are at most four. The moment inequality then forces x=y=4; the negative cut 2r+z−2e is again zero.
+For every integer t, f=t(b+1)+D1_S has charge r−6t. Since ||b+1||²=70 and D(b+1)=7b−5·1 takes the value −12 on S, we have the framework
+```
+||f||²=70t²−24tr+21r+2r²−14e.
+```
+This also gives a shorter independent exclusion at (12,17). The following table gives the first forbidden number of edges; higher densities decrease the displayed squared norm by fourteen per edge.
 
-For this last possibility, let c denote the number of S sites seeing both positives. On S the counts at degrees 2,3,4 are 3+c,8−2c,c, respectively. The zeros have total S-contact 116. Substitution into the same square-moment identity gives ∑_{i∈Z}(h_i−1)(h_i−2)/2=2−c; thus all zero contacts are at most three and exactly 2−c of the zeros have zero or three contacts. This is a necessary boundary profile, not existence of a fifteen-edge example.
+|r|e|t|charge|squared norm|
+|---:|---:|---:|---:|---:|
+|11|15|2|−1|15|
+|12|17|2|0|6|
+|17|23|3|−1|19|
+|18|25|3|0|10|
+|23|31|4|−1|19|
+|29|39|5|−1|15|
+
+Nonzero neutral integral fields have norm squared at least 14 ([short shells](../../unpublished-neighbor-sieve/short-shell-moments.md)); neither 6 nor 10 can reach zero by subtracting 14. For completeness, a charge −1 field g of cost at most 19 cannot exist. Its sum is 11, and ∑g_i(g_i−1)/2≤4. Any site with g_i≥2 would require neighbor sum 2−4g_i≤−6, even though the total available negative mass is at most 4. Thus there are no positive doubles. If all negatives are units, let k≤4 count them. Each of the 11+k positive sites needs two distinct negative neighbors, but all pairs of negatives permit at most k(k−1) common neighbors, less than 11+k. If a −2 occurs, at most one other negative site, a −1, is available; there are 13 or 14 positives and each must see that −2. The neighbor sum at the −2 would then be at least 12, not the required 10. More negative entries cost more than four. This proves all six bounds.
+
+There is also an exact transfer, **not an exclusion**: if (r,e)=(15,20) or (21,28), take t=3 or 4 respectively; the charge is −3 and the cost is 35. The output is unit, with 34 positives and one negative. Its sum is 33 and ∑f_i(f_i−1)/2=1, so the only alternative would be one positive double and no negatives, incompatible with neighbor sum −2 at that double. In particular, in the absence of 335 those two edge counts are excluded (the preliminary integer moment bound excludes any greater count). No 335 absence is assumed in the unconditional bounds.
 
 ## Five negative vertices
 
