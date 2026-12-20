@@ -2,7 +2,7 @@
 
 Zhang, Yongxian. Research progress, 2026-12-20.
 
-**Update:** [Two additional symmetry orbits](extension.md) raise the number of excluded charts from 65 to 69. A [further five orbits](five-more.md) raise the exact union to 79.
+**Update:** [Two additional symmetry orbits](extension.md) raise the number of excluded charts from 65 to 69. A [further five orbits](five-more.md) raise the exact union to 79; [nine more checked star representatives](seventeen-more.md) raise it to 96.
 
 **Scope.** This is a conditional triangle-wing result for a hypothetical SRG(99,14,1,2) at mod-seven Seidel rank 38. The wing has exactly two copies of component A and one of component B below. There are 300 normalized scalar-current charts for this one wing; no realizability is asserted for any other chart, and this is not an exclusion of the whole wing or of rank 38. The labels count relative current identifications, not 99-graphs.
 
