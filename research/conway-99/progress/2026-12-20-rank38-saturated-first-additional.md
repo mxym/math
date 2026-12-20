@@ -1,8 +1,8 @@
-# Nineteen further complete saturated triangle-shell exclusions
+# Twenty-six further complete saturated triangle-shell exclusions
 
 Zhang, Yongxian · 2026-12-20
 
-Rank 38 excludes the nineteen specified 39-site shells below, in addition to [#1737](2026-12-20-rank38-saturated-1737.md). All are connected inputs with old finite rank 36 in the [saturated triangle catalogue](2026-12-20-rank38-saturated-triangle-reduction.md). This gives twenty complete exclusions within the catalogue's 79 old-rank-36 types, not an exclusion of all 155 saturated shapes or a proof that a saturated triangle must occur.
+Rank 38 excludes the twenty-six specified 39-site shells below, in addition to [#1737](2026-12-20-rank38-saturated-1737.md). All are connected inputs with old finite rank 36 in the [saturated triangle catalogue](2026-12-20-rank38-saturated-triangle-reduction.md). This gives twenty-seven complete exclusions within the catalogue's 79 old-rank-36 types, not an exclusion of all 155 saturated shapes or a proof that a saturated triangle must occur.
 
 The [first seven cases](2026-12-20-rank38-saturated-first-additional.json) and [next five](2026-12-20-rank38-saturated-next-five.json) give all physical matchings, root sites, and compressed per-word receipts. Use the compulsory-word and adjacent-mate argument in #1737. All old/site common-neighbour bounds, finite residual frames (including isotropic alternatives in split planes), and compatible choices of the other eight stations with a four-edge matching are tested. Orbit reductions are for the partial input, not an assumed symmetry of the putative whole graph.
 
@@ -34,6 +34,20 @@ The [first seven cases](2026-12-20-rank38-saturated-first-additional.json) and [
 | 2093 | 647 / 330 | 7037 | 2225670 | 176 | 96364 |
 | 2170 | 699 / 357 | 6783 | 2322974 | 164 | 98393 |
 | 3190 | 736 / 374 | 6494 | 2291450 | 305 | 137001 |
+
+## Another seven charts
+
+[Part 1](2026-12-20-rank38-saturated-third-seven-1.json) and [part 2](2026-12-20-rank38-saturated-third-seven-2.json) contain the seven new exact inputs and receipts, replayable with the same checker.
+
+| Chart | Compulsory words / reps | Mates per rep | Initial gate | Insufficient sites or ports | No four matching pairs |
+|---|---:|---:|---:|---:|---:|
+| 1736 | 684 / 346 | 7042 | 2305950 | 106 | 130476 |
+| 2172 | 701 / 358 | 6814 | 2337771 | 206 | 101435 |
+| 2060 | 734 / 370 | 6627 | 2342354 | 190 | 109446 |
+| 2259 | 736 / 371 | 6611 | 2338188 | 164 | 114329 |
+| 1741 | 693 / 349 | 7047 | 2327504 | 163 | 131736 |
+| 2244 | 697 / 351 | 7041 | 2348621 | 92 | 122678 |
+| 1740 | 701 / 353 | 7008 | 2370595 | 162 | 103067 |
 
 All rows have zero unresolved or cutoff branches. The [receipt checker](2026-12-20-rank38-saturated-batch-check.py) checks the integer receipts and orbit weight sums with the Python standard library. For a full reproduction, extract the desired case's `input` object and use the [generic bank and search scripts](2026-12-20-rank38-saturated-1737.md), in the half-open range from 0 to the corresponding representative count, with no candidate cutoff. For example:
 
