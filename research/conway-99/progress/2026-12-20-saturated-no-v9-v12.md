@@ -17,3 +17,9 @@ which is exactly 1_SᵀA1_S≤142. This contradiction rules out V=12 entirely un
 For any blue–Z connected U component the same opposite-cap count with b blue, z zero corners and v=3b/4 V faces gives at least max(0,2z−v) edges between Z points: concentrated side incidences are 4z, mixed ones 4(v−z), and each pair of Z caps is used at most twice. A useful uniform integral mixing bound for a set of size s is
   1_Sᵀ A 1_S ≤ 3s+s²/9−(99/7)·{s/9}(1−{s/9}),
 where { } denotes fractional part. Neither fact assumes the full graph has an automorphism. These are conditional structural exclusions, not a new global n bound or a decision on existence.
+
+## The bounds hold per blue–cap component
+
+All V faces on a blue vertex belong to that vertex's capped blue–Z U component: a mixed V side is also a U side, and a concentrated V side links its endpoints via the cap. Let b, z, v, m count the blue vertices, caps, V faces, and mixed triangles in one such component. Its identities are 4v=3b and 3m=4(v−z), so v and z are divisible by three. The all-concentrated cube contradiction applies locally: a cube sits in one U component whose curvature allows at most eight blue vertices; no behavior in another component is used. Thus z≤v−3 in each blue–cap component. The size, weighted mixing, and opposite-cap arguments above likewise count only vertices in that one component. Hence every such component has v≥15, not just the union of the components. In particular V<30 allows at most one.
+
+Each component actually contains at least 26 vertices. For v=15, b=20; if z≤3 the weight f=1 on blue, 1/2 on caps, zero elsewhere forces 120≤fᵀAf≤3(20+3/4)+(20+3/2)²/9=113+11/18, impossible (the bound increases with z). Thus z≥6. For v=18, b=24; z=0 would force 144≤3·24+24²/9=136, so z≥3. For v≥21, b≥28. These are still support-equality conditions only.
