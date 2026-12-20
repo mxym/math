@@ -2,6 +2,8 @@
 
 Zhang, Yongxian. Conditional on an SRG(99,14,1,2) of mod-seven Seidel rank 38, three rooted terminal-permutation orbits in the specified two-aligned wing chart M364 are impossible. The coarse matrix rows give the destination axes of the two old sites in each source axis: (1,1),(2,3),(0,4),(2,5),(3,5),(0,4), numbered 0 to 5. The central triangle therefore has zero transversal triangle partners for each of these three endpoint orbits. Other triangles in the configuration DO have prisms: each of the two aligned bridges produces six known prism pairs. No claim here concerns every root or all globally prism-free graphs. The 2048 oriented endpoint permutations under the chosen normalization split into 32 orbits of 64 by flips of the six mate pairs, not graph automorphisms. This packet closes masks 0, 2 and 6, or 192/2048; the reverse coarse orientation is not counted anew.
 
+**Update:** [Masks 4 and 8](mask4-and8-receipt.md) are now also fully excluded, raising the total to five of 32.
+
 ## Included files and reproducible commands
 
 Use ordinary Linux Python 3.10+ with NumPy, and a C++17 compiler with GCC/Clang-style `__int128`, on a little-endian machine with 64-bit `long long`. No external SAT solver, graph software or downloaded binary. File names below refer to the suffix after the shared publication-directory prefix. Build with assertions enabled (do **not** use `-DNDEBUG`).
