@@ -47,3 +47,10 @@ while rem:
  assert orb<=rem;rem-=orb;print("type",m,len(orb),5040//len(orb),tok)
 
 ```
+
+
+## Neighbor-label templates for the eight-site kernel support
+
+This condition is valid for any independent eight-set (Z_1) in the binary adjacency kernel, and hence for the rank-14 Fano branch above. The 56 sites meeting (Z_1) each meet it in a pair, regarded as an edge label of (K_8); each label occurs twice. The two sites of one label are not adjacent and cannot have a common neighbor off (Z_1), since their two (Z_1) points already exhaust the common-neighbor quota.
+
+Fix a site (y) of label ({s,t}). Its seven neighbors in (Y_2) have **distinct** pair labels. Those labels form a simple graph on (Z_1) with degree one at (s,t) and two everywhere else: the number of such labels containing (z) is the common-neighbor count of (y,z), respectively one or two. It does not contain the edge (st). It consists of an (s)-to-(t) path and disjoint cycles. The only possible path lengths (in edges) are 7, 4, 3, 2, with respective complements empty, a triangle, a 4-cycle or a 5-cycle. The numbers of labeled templates per specified (s,t) are (6!=720), (6cdot5cdot4=120), (6cdot5cdot3=90) and (6cdot12=72), totaling 1,002. This counts label graphs only, not realizations of the duplicate vertices. In particular the (Y_2) adjacency splits into a 2-factor on edges whose labels meet (one edge for each of (s,t) at (y)) and a 5-regular part on edges with disjoint labels. These are additional necessary restrictions, not an exclusion of the rank-14 branch.
