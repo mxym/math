@@ -29,3 +29,5 @@ c++ -O3 -std=c++17 purecheck.cpp -o purecheck
 python3 replay.py
 ```
 The helper needs no independently supplied arrays; it derives the physical adjacency and profiles from that atlas. Assertions must be enabled. In particular, the executable used by this overlay accepts **any** complete four-word selection it reaches. No hidden small-wing gate can make the result stronger. A real completion producing a forbidden row or a missed normalized profile would falsify the argument. The node limit left the 2164 test undecided; do not infer emptiness from a timeout.
+
+**Follow-up on 2164:** An exact [signed-shore test](../2026-12-20-rank38-a4-pure2164-signed/README.md) eliminates the three-internal-edge case. Cases with zero, one or two edges remain, as does the mixed loss branch.
