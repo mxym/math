@@ -53,3 +53,8 @@ Indeed restriction of a symmetric form from Z to a codimension-d Z0 raises its n
 
 
 The [standard-library replay](2026-12-20-rank38-universal-four-cycle-shell.py) compares the direct 48-site Gram with the reduced form on nine constructed inputs. These inputs control the rank and square-class identities only; they are not claimed to satisfy every physical SRG constraint.
+
+
+## Physical comparison inputs
+
+Two [explicit partial 48-site inputs](2026-12-20-rank38-universal-four-cycle-physical-controls.json) (one for k=0, one for k=1) satisfy the known degree and common-neighbour upper bounds, all four corners' exact two-step requirements, and both exact real PSD tests, with ranks 44/44. Their repaired adjacency 3-kernel dimensions modulo seven are respectively 0 and 1, below the required 2 and 4; direct full 48-site finite ranks are 44 in both. Thus these are exact obstructions beyond the listed physical and real checks, not claims of an advantage over direct full mod-seven elimination. The [standard-library checker](2026-12-20-rank38-universal-four-cycle-physical-check.py) verifies the comparison from the stored adjacency. Neither example is a real 99-graph or proves an entire anchor type impossible.
