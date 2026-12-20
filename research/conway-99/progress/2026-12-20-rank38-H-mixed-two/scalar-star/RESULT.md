@@ -2,6 +2,8 @@
 
 Zhang, Yongxian · 2026-12-20
 
+**Later additions:** [Chart 36](../scalar-extra/METHOD.md) and [charts 0 and 29](../signed-ten/METHOD.md) raise the published scalar-chart exclusions to five. The exceptional partner itself is not excluded.
+
 For the labeled H=(0,4,2,477), B=(0,4,2,558) wing pair under Seidel rank 38 and one shared F7 harmonic mode, remove two whole canonical charts, not merely two local roots. Numbering is zero-based in pair-11h1.orbits. These calculations impose no condition on the F2 harmonic annihilator, and do not require a special global theta face, symmetry of the 99-graph, or a bound on unresolved tables. They do not exclude the entire exceptional partner: **207 of 209 canonical scalar charts are not excluded by this result**.
 
 | chart, (a,b) | admissible remote words before/after moment screening | unit-cell domain | full fixed-word star witnesses | total branch nodes |
