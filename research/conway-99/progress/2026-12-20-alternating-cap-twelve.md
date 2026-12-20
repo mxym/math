@@ -68,3 +68,8 @@ print("all 18 nonnegative; canonical exceptional cases:", reps)
 assert len(banks)==18 and len(reps)==5
 
 ```
+
+
+## The same reduction for any induced 12-point 4-regular core
+
+The projection argument uses only 12 core sites and 24 internal edges, not the ring. For any induced 4-regular 12-point core, the outside norm excess is six. An outside vertex with at least five core contacts would by itself exceed it. If an outside vertex has four contacts, its excess is six, so it is the only exceptional vertex. Then s=−2 at that vertex and every neighbor has s≤1, contradicting the required neighbor sum 12−4s=20 at degree 14. Hence the only exceptional degrees are 0 and 3. The same neighbor-sum calculation for a degree-3 exception forces at least two degree-0 exceptions. There are in total three exceptions; thus either all are empty or exactly one has a three-element contact set and two are empty. The first- and second-moment equations uniquely recover all remaining ordinary tallies. Therefore a fixed induced 12-point 4-regular core has at most 1+binom(12,3)=221 complete contact tallies even before symmetry or compatibility pruning. These are necessary tallies, not exterior graphs. The cuboctahedron itself supplies another 4-regular 12-point core when the hypotheses of its separate note hold.
