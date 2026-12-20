@@ -2,7 +2,7 @@
 
 Research progress, 2026-12-20. Zhang, Yongxian.
 
-**Relation to the stronger bound.** The repository's separate [covered-root packing argument](https://github.com/mxym/math/blob/1a9b4bee63e909b91279afdec61204e0c131405b/research/conway-99/progress/2026-12-20-covered-root-packing/README.md) gives (n\ge1614) and (P\le848). The present note records a different endpoint proof, using H147 visibility and a flag-charge allocation; it does not claim a stronger numerical record.
+**Relation to the stronger bound.** The repository's separate [covered-root packing argument](https://github.com/mxym/math/blob/1a9b4bee63e909b91279afdec61204e0c131405b/research/conway-99/progress/2026-12-20-covered-root-packing/README.md) gives n ≥ 1614 and P ≤ 848. The present note records a different endpoint proof, using H147 visibility and a flag-charge allocation; it does not claim a stronger numerical record.
 
 In a putative strongly regular graph with parameters (99,14,1,2), let n count unordered pairs of disjoint triangles joined by exactly two edges, and P the induced triangular prisms. Subject to the preceding cited finite certificates, **n is at least 1608 and P is at most 850**. This is a sharper *conditional subgraph-count bound*, not a graph nonexistence proof. No graph automorphism hypothesis is used.
 
