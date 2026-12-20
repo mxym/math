@@ -22,6 +22,14 @@ Each marked active axis appears in both sums exactly once, and sum k=4V. Thus w�
     y≤δ+floor(4V/3),
 where y is the U-support size (which includes V support).
 
+## Short hand proof of the same axis charge
+
+One can alternatively avoid both finite axis tables. Retain only a mark on an axis of blue degree **one** that supports any unmatched U, and write s_1 for their number at a root. Pay p(d)=1/(d+1) on a positive-degree axis. If there are a≥3 active axes, each pays at least 1/a and every degree-one axis pays 1/2. Hence the total is at least 1+s_1(1/2−1/a). Each red cell covers at most two marks and supplies at least two unmatched U corners, so D_x≥s_1. Consequently
+    sum p(d) − s_1/3 ≥ 1−D_x/4+s_1/12.
+If a=2, the two active axes already form a blue edge, so no red cell covers both; D_x≥2s_1, and the same inequality still holds.
+
+For a line use the same v_i,m_i,k,d_i as above, and now count only its degree-one marked corners. Then sum p(d_i)≤(k+s_1)/3, where zero-degree corners pay zero. For k=1 the two active corners have degree one, and both are marked: an unmarked one would give m_0+m_j≤1 for the nonzero-V side 0 and the other zero-V side j. Since m_j≥1, this yields q_0=q_j=1, already forbidden. For k=2, the doubled-side shape gives two degree-two corners, and in the split shape both degree-one corners are marked since all m_i≥1. For k=3 the only sum exceeding 1 occurs for v=(2,1,0), with charges 1/2+1/3+1/4; its degree-one corner is marked by m_j≥max(v_i,v_l). For k≥4, if a degree-one corner exists the other two degrees are at least k−1, so the total is at most 1/2+2/k≤1; otherwise every active corner pays at most 1/3. These cover all possibilities. Summation cancels the marks. In fact it gives w−D_V/4≤4V/3−(sum s_1)/12; the main endpoint arithmetic uses only the weaker bound without the last term.
+
 ## Endpoint arithmetic
 
 Apply the [one ledger inequality](../2026-12-20-crossing-bound-1623.md) and the [covered-site mark bounds](../2026-12-20-joint-packing-1623.md):
