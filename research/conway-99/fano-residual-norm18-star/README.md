@@ -99,3 +99,5 @@ The generator outputs all 368 screened two-edge signatures. The checker selects 
 Columns of the replay files count signed-label assignments, assignments including $B$, low-$Z$ and degree checks, graphs on $W$, surviving charts, completions of the $C,C$ pair stage before the last checks, charts admitting a cover, and first-stage recursive calls. These intermediate counts refer to branches of the given enumeration. They make no claim that all charts are nonisomorphic.
 
 The default checker stops at this necessary cover. The optional C++ library interface (`C99_STAR_LIBRARY`) records the types of chosen rows and permits a further predicate at a complete cover. It has no effect on the standalone search. The cover stack and demand indices have explicit bounds checks. A failure aborts the check.
+
+The [disjoint-pair extension](matching-five.md) treats signatures 108 through 144. It completes all the missing signed labels before testing the remaining adjacency equations.
