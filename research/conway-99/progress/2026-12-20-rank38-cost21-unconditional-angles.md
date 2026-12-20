@@ -1,0 +1,13 @@
+# Inner products 1 and 5 are impossible at any cost-21 edge
+
+Zhang, Yongxian · 2026-12-20
+
+This strengthens the hypothesis list in the [same-edge angle note](2026-12-20-rank38-cost21-edge-angles.md) and the [eight-crossing result](2026-12-20-rank38-cost21-eight-crossings/README.md). No modular-rank assumption is used.
+
+For any two distinct reflected cost-21 pairs with the same physical positive edge, orient their centered directions z,w such that d = z·w ≥ 0, and let k be the Hamming distance on the six wing pairs. The neutral field z−w has squared norm 24−2d ≤ 24 and is nonzero, so it is unit; in particular any overlap of the two far six-cycles has equal signs. If h counts the overlapping far sites, then d = 6−2k+h. The neutral minimum 14 gives d ≤ 5.
+
+**If d = 1, h is odd without any shell assumption.** In particular there is at least one double in the norm-26 field t = z+w. Each sign occurs at most once among its doubles: a +2 at v makes d_v−t a unit charge-one field of cost 21, so another +2 at any other site is impossible; apply this also to −t. Thus h ≤ 2, and parity alone implies h = 1 and k = 3. The omitted-wing-pair contradiction of the same-edge angle note now applies verbatim. It uses only the resulting unit cost-21 field and the single shared far site. There was never a need to assume that *all* neutral norm-26 fields were nonunit: the particular field t is seen directly to be nonunit.
+
+**If d = 5**, z−w is a norm-14 Fano. Its exterior root p sees k sites in either sign, hence k ≤ 1 by the same-shore common-neighbor saturation of the Fano; k=0 would give d ≥ 6, so k=1 and h=1. Orient the one overlap positive. That exterior overlap then sees two far negatives of z in the Fano, forbidden by the same saturation. This too uses no shell assumption.
+
+Consequently **any** two distinct same-edge cost-21 reflection pairs have |z·w| in {0,2,3,4}. If selected types 016, 020, and 125 are absent, 4 and 2 are forbidden by the unit costs of z−w, while at d=3 a double in the norm-30 field z+w would produce a raw charge-one cost-25 field; that population vanishes when selected 125 and neutral 16 vanish. At d=3 no far overlap would imply 3=6−2k, also impossible. Thus under those three absences one still has d=0, k=3 and disjoint cycles; the previous crossing-geometry proof also applies directly whenever d=0, with **no short-shell absence assumption**. On {018,024,121}, the original lower bound of 78 doubled edges is unchanged. Neither the four- nor zero-crossing cases are resolved by this manuscript.

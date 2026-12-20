@@ -2,6 +2,8 @@
 
 Zhang, Yongxian · 2026-12-20
 
+**Strengthening:** [The two nonzero angle exclusions are unconditional](2026-12-20-rank38-cost21-unconditional-angles.md). In the orthogonality conclusion, absence of 026 is unnecessary.
+
 Assume selected unit types 016,020,026,125 vanish. (Raw neutral norm 26
 is **not** assumed absent.) At any graph edge carrying two distinct
 cost-21 reflection pairs, their centered directions z,w are orthogonal.
