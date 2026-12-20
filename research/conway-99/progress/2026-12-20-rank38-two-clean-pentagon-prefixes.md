@@ -1,0 +1,19 @@
+# Two specified clean-pentagon prefixes rejected specifically by Seidel rank 38
+Research progress, 2026-12-20. Zhang, Yongxian.
+
+These are two conditional, fixed-input exclusions, **not** two excluded pentagon types and not known subgraphs of a Conway graph. Neither the existence of a Fano field nor any symmetry is assumed. Each marked prefix passes exact two-walk budgets and rational spectral projections. Its three specified contact types occur in a complete integer solution of the **15-site** first/second contact totals, including the 24 rows already used in the prefix. The 84-row marginal solution does not claim a joint completion of the 39-site prefix. Only three new types are imposed for each exclusion.
+
+Number an induced pentagon 0,…,4 in order. Number its ten double contacts 5,…,14 by the ten pairs in lexicographic order; adjacent pairs give edge caps B, the other pairs give D. The known Q edges are exactly (5,12) for BB, (5,13) for BD, and no others. In each example the next 24 sites complete the three single-contact groups at vertices 0,1,2, eight in each group. These three pentagon vertices now have all 14 neighbors in the prefix. The actual symmetric adjacency matrices are the 39 unsigned integer row masks in the companion checker; least significant bit means vertex zero. The three additional sites are specified **only** by their 15-site masks: the checker freely chooses their contacts to the 24 other known sites and every edge among the three.
+
+|39-site prefix|mandatory three 15-site masks|individual possible rows|three-row adjacencies passing pair budgets after individual cones|also both joint rational PSD tests|compatible with rank 38|
+|---|---|---|---:|---:|---:|
+|BB|1600, 2096, 104|1, 2, 4|56|2|0|
+|BD|2568, 2368, 1096|3, 5, 6|263|2|0|
+
+For a new site with 15-bit contact word v, the count in the group of eight at i=0,1,2 is forced to be 2−v_i−|N_old(i)∩v|. This uses all common neighbors of the new site and i; the old contacts in the formula are just those on the marked 15 sites. Independently select any subset of that cardinality from each of the disjoint groups, a complete enumeration. Every distinct old/new pair s,t in the completed 42-site chart must have A_st+(A²)_st≤2; no vertex can have more than 14 known neighbors.
+
+The positive semidefinite conditions are 27I−9A+J and 44I+11A−2J, positive scalings of the two nontrivial real spectral projectors in the complete strongly regular graph. The checker verifies a positive definite 36-site principal block for each form in each prefix by exact fraction-free elimination. It checks all three omitted closed-center columns lie in that block’s span (also checks the candidate contact columns against them), then applies exact 1×1 and 3×3 Schur tests. No eigenvalue tolerance or external solver enters the replay.
+
+At rank 38 the regular quotient of 3I−A+4J mod 7 has dimension 38, so every principal matrix must have rank at most 38; if rank exactly 38 its discriminant must be a square. **All four surviving physical/rational matrices already have rank 39.** Their computed rank and one basis determinant residue are (39,2),(39,1) for BB and (39,6),(39,2) for BD. Thus no completion of either marked prefix with its designated three contact types can have rank 38. The determinant character at rank 38 is not needed for the final four contradictions.
+
+Run the [sibling checker](2026-12-20-rank38-two-clean-pentagon-prefixes.py) with Python 3.10+ (standard library, no files required as inputs). The old 39-site data, three masks, and integral 84-row marginal witnesses are embedded. It prints the row masks and internal-edge bits of each of the four survivors so they can be checked without reproducing the discovery process. The argument neither excludes the entire BB/BD types nor the 39-site prefix without its three specified footprints.
