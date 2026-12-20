@@ -8,6 +8,8 @@ in the native marked-lattice chart, at least one must lie outside
 downward-closed family of supports. It does not exclude all of rank 38,
 does not require a Fano field, and does not settle existence of a 99-graph.
 
+**Later strengthening.** The [shared-seed near-field theorem](../2026-12-20-near18-shared-seed-dot9-exclusion/README.md) excludes the final two diagrams without a rank or support assumption. The five-type proof below did not require that strengthening.
+
 ## Two opposing incidence bounds
 
 Use the previous [dot-nine population argument](https://github.com/mxym/math/commit/4f1696302844ef244914bd0cd91e85664616346c)
