@@ -1,0 +1,26 @@
+# Two parallel six-grid roots have stripe parity rank at least four
+
+Research progress, 2026-12-20. Zhang, Yongxian.
+
+Use the notation of the separate [two-parallel exact-spectrum](../2026-12-20-two-parallel-exact-spectrum.md) and [rank-two](../2026-12-20-two-parallel-no-rank-two/README.md) papers: F is the induced graph on the two 30-site high exterior groups, and N is their 15×15 color count matrix. Rank 0, 1 and 2 of N mod 2 are already excluded. Here rank 3 is excluded using the spectral gaps on F and finite integer matrices; no condition of a third six-grid root is used.
+
+## Generating every rank-three binary chart
+
+Represent the stripe parity table as a dot product of two sets of 15 three-bit vectors. All three vectors at one prism sum to zero, as do five vectors of one physical hue across all prisms. For each binary coordinate the five triples of bits therefore live in an eight-dimensional code: keep the first two hues of each of the first four prisms; the missing hue and the fifth prism are forced by parity. A target group of rank three is an arbitrary 3-dimensional subspace of this 8-space. Enumerating its reduced row echelon bases gives 97,155 such subspaces. Relabeling the five prisms and simultaneously permuting the three physical hues gives 242 representatives. The simultaneous hue permutation is allowed only because the same permutation is also applied on the source side. The full list of actions on the opposite three-bit words is recovered by expressing each of the transformed target basis vectors in the original basis; a source vector specifies the coefficients of their linear combination.
+
+For each target, generate the opposite ordered-by-size multiset of five triples (a,b,a+b). Demand that these triples span all three bits, sum to zero, and obey the partial hue quotas from the fixed target. The meet-in-the-middle code sorts each word as the integer a+8b; it splits a sorted five-tuple into its first two and last three, whose XOR is equal. Taking the least image under the target stabilizer leaves 5,802 binary inputs. Each parity block uniquely determines its integral counts unless it is zero, when it can be twice any of the six permutations. An exact fill imposes the twice-physical 2/4/4 totals along each row or column of five prisms. This produces 4,321 unsigned completed matrices in these normalized charts. These are not realized graph counts.
+
+## Integer spectral test retaining the physical stripes
+
+The ten per-prism hue contrasts on either side see compression [[0,N/2],[Nᵀ/2,0]], as in the rank-two paper. The upper bound 3 from the 99-graph on nonconstant vectors leaves 14 unsigned matrices. In what follows restrict to the eight contrasts per side also perpendicular to the collective hue indicators. Use any integral 15×8 basis R there: in the script it is the Kronecker product of the four five-prism differences and the two three-hue differences. Set G=RᵀR and K=2RᵀNR.
+
+For each target stripe, its possible odd difference d on the other group has nonzero entries within a source prism only if the stripe splits two local hues h,j, when that prism contributes ±(e_h−e_j). Choose each possible local sign, impose all three global hue sums zero, and identify simultaneous negation. When there are no split prisms this stripe has a forced zero. Set z=Rᵀd. If one z per stripe is chosen, let A and B be the sums of zzᵀ on the source and target sides respectively. These are precisely the odd-coordinate contributions to four times the compression of F², since the normalized even-odd crossing coefficient is d/2. Signs are independent in this outer relaxation; no genuine physical completion is lost.
+
+For each of (l,h,s)=(1,3,+1),(−2,−1,+1),(−4,3,−1), the full spectral identity gives s(F−lI)(F−hI) positive semidefinite on the nonconstant subspace. Restriction to the chosen 8+8 even contrasts requires positive semidefiniteness of the integral matrix
+```
+s [ (NᵀR)ᵀ(NᵀR) + A + 4lhG          −(l+h)K
+              −(l+h)Kᵀ             (NR)ᵀ(NR) + B + 4lhG ].
+```
+There is a fast sound relaxation: for s=+1 replace each unknown dyad by the sum of all candidate dyads of that stripe (an upper bound in PSD order); for s=−1 keep only the stripes with a unique dyad and drop the other ones before negating. If any resulting upper bound fails positivity, the actual matrix does also. This leaves one chart, with source words (9,12,22,34,49) and target words (9,17,52,34,14), where w=a+8b. Its full unsigned matrix is printed by the script.
+
+For that chart each side has 36 possible selections of dyads. Testing all 1,296 joint selections exactly, 690 already contradict the (1,3) positive gap; the other 606 contradict the extremal [−4,3] interval. None survives. Thus the rank of N mod 2 must be at least **four** for any two parallel six-grid roots. Higher ranks are not tested here. Run `python3 replay.py` with Python 3 and NumPy. The replay has no external data and uses integer products and arbitrary-precision rational congruences for all spectral rejections; no floating eigensolver or tolerances are needed.
