@@ -19,7 +19,7 @@ Zhang, Yongxian · 2026-12-20
 ## Reusable constraints
 
 - [The far-contact matrix of any connected 24-site wing component has rank at least 23 over F7](2026-12-20-rank38-all24-rank23/README.md). Its near-side kernel is either zero or a single centered harmonic line. This concerns a connected component, not two whole color wings.
-- [Any two whole triangle wings carry at most one global mod-7 relation](2026-12-20-rank38-two-wing-code.md). A nonzero relation omits no entire mate pair. This proves the two 40-site relation spaces are independent for the squares on a **present** side of a rooted two-axis cell; it does not imply simultaneous independence for three squares.
+- [Any two whole triangle wings carry at most one global mod-7 relation](2026-12-20-rank38-two-wing-code.md). A nonzero relation omits no entire mate pair. This proves the two 40-site relation spaces are independent for adjacent squares in a rooted two-axis cell, whether the side is present or missing; it does not imply simultaneous independence for three squares.
 
 - Every putative graph has at least [1,164 induced four-cycles with at most one opposite-hat edge](2026-12-20-rank38-four-cycle-shared-ten.md); many occur in groups sharing ten known neighbours. They give a [guaranteed 48-site input and a rank-38 Schur test](2026-12-20-rank38-universal-four-cycle-shell.md). Neither of the two anchor types is exhausted by the test.
 
