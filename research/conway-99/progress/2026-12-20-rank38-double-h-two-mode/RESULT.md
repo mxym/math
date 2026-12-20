@@ -20,4 +20,6 @@ Expected SHA-256 values:
 
 The single-example independent reference path gave 385,912 visited nodes and no leaves; the incremental Gram step agreed with fresh nullspace elimination on 65,860 test states, the full-link solver passed 40 planted-positive and 20 deliberately impossible tests, and a second fixed-root execution of the first 512 required certificates again obtained emptiness. These tests supplement the complete certificate coverage, rather than replacing it.
 
+**Completed fixed-root replay.** The independent replay route using the stored root certificates has now revisited all 17,187 exact link searches at their specified vertices: 2,581,191,568 total search nodes, no survivor and no cutoff. All 59,642 strict price rejections are also accounted for in the [full replay receipt](fixed-root-replay.log). The first production run selected roots dynamically; the completed fixed-root run uses the published hints.
+
 Scope: this excludes one entire ordinary high-nullity wing shape and all of its possible boundary identifications. It does not exclude every 18+18 wing, other partners of H, other triangle-wing shapes, rank 38 as a whole, or the Conway graph. The separate mixed-partner determinant tests are necessary conditions and must not be added as if they excluded all of their rows.
