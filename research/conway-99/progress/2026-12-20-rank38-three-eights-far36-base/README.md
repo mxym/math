@@ -25,4 +25,6 @@ The standard and divided norm tests from the cited native-field result give `h·
 |2826|2|
 |2842|1|
 
+There is a dimension bound even when the single-vector filter does not return an empty set. For each shore, retain, on that shore within each component, the differences of coordinates relative to one fixed site of that component. The map from the entire native deficit space to these differences is injective by the component-contrast argument above. Compute the rank of that map on the larger component-neutral harmonic space. The minimum of the three ranks bounds the deficit from above. This gives the following mutually exclusive groups of *certified lower bounds*: t≥36 for 35 charts, t≥35 for 38 further charts, t≥34 for 13, and t≥33 for the last 3. The last three bounds need not be attained.
+
 A nonzero direction passing this computation has only met necessary finite tests. The computation neither certifies a native word on that line nor supplies any missing contact word or far adjacency.

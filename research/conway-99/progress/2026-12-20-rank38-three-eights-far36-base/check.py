@@ -38,7 +38,7 @@ def run(z):
  E=np.kron(np.eye(3,dtype=int),np.ones((1,12),int));co=np.zeros((len(C),36),int)
  for j,c in enumerate(C):co[j,c]=1
  L=3*np.eye(36,dtype=int)-W;h=kin(np.r_[L,E,co]).T;d=len(h)
- if d==0:return [d,0,0,0]
+ if d==0:return [d,0,0,0],36
  ax=(h@h.T)%7
  t=(h@L@h.T);assert not (t%7).any(); bx=(t//7)%7
  v=np.array([x for u in range(d) for xx in product(range(7),repeat=d-1-u) for x in [[0]*u+[1]+list(xx)]],dtype=np.int16)
@@ -48,7 +48,15 @@ def run(z):
   auto=any(all(len(set(int(w[i])for i in c if i//12==k))==1 for c in C) for k in range(3))
   if auto:continue
   keep.append(1)
- return [d,len(v),nq,len(keep)]
+ # A native deficit subspace injects into each shore modulo its component constants.
+ rr=[]
+ for k in range(3):
+  rows=[]
+  for c in C:
+   ii=[i for i in c if i//12==k]
+   rows.extend((h[:,ii[1:]]-h[:,[ii[0]]]).T.tolist())
+  rr.append(len(mat_rank(np.array(rows,dtype=int))[1]))
+ return [d,len(v),nq,len(keep)],36-(min(rr) if keep else 0)
 
 def mates(rem,p=()):
  if not rem:
@@ -62,11 +70,12 @@ def mates(rem,p=()):
 def main(data):
  match=list(mates(tuple(range(12))))
  assert len(match)==10395
- out=Counter(); groups=Counter(); zero=[]
+ out=Counter(); groups=Counter(); zero=[]; lower=Counter()
  for k,j,c,r,disc,expected in data['charts']:
   pi=data['pi'][str(k)]
   assert sorted(pi)==list(range(12))
-  row=run(dict(k=k,j=j,cc=c,r=r,pi=pi,h=match[j]))
+  row,lb=run(dict(k=k,j=j,cc=c,r=r,pi=pi,h=match[j]))
+  lower[lb]+=1
   assert row==expected,(k,j,row,expected)
   out[row[-1]]+=1
   if not row[-1]:zero.append((k,j));groups[(r,c)]+=1
@@ -74,6 +83,8 @@ def main(data):
  assert dict(sorted(out.items()))=={0:35,42:36,56:4,392:11,2826:2,2842:1}
  print("residual ray counts and chart multiplicities:",sorted(out.items()))
  print("certified t=36:",len(zero),"; ranks and component counts:",sorted(groups.items()))
+ assert dict(lower)=={36:35,35:38,34:13,33:3}
+ print("lower bounds for t:",sorted(lower.items()))
  print("old chart IDs with t=36:",zero)
 if __name__=='__main__':
  from pathlib import Path
