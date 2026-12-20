@@ -46,6 +46,6 @@ python3 run_d1.py            # all seven types and all three small orientations
 
 Run times and node-cap visits can depend on implementation details; an unknown subsearch is retained, never used as a contradiction. Receipts give the actual chart totals. This is the full two-loss exclusion in this specified atlas stratum, not a rank-38 nonexistence proof.
 
-**Update on A4.** [Six of the seven purely large-side profiles](../2026-12-20-rank38-a4-pure-six/README.md) are excluded. Pure profile 2164,0 and the mixed single-loss branch are not excluded by that result.
+**Update on A4.** [Six of the seven purely large-side profiles](../2026-12-20-rank38-a4-pure-six/README.md) are excluded. The subsequent [complete exclusion of pure profile 2164](../2026-12-20-rank38-a4-pure2164-final/README.md) closes the pure single-loss branch for all three small orientations. The mixed single-loss branch remains separate.
 
 For the mixed single-loss branch, [121 of 612 relation orbits](../2026-12-20-rank38-a4-mixed121/README.md) are excluded; the 491 others are not known to extend.
