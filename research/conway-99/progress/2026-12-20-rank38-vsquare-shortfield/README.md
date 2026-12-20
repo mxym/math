@@ -14,6 +14,14 @@ The recovered integer field u=−1−(3I−A)1_H has charge 1 (−1 has charge 9
 
 None of these counts asserts the existence of a graph, a grid, a marked square of a prescribed type, or even a native non-site cost-23 field.
 
+## Equivalent count of all eight-site 14-edge subgraphs
+
+The identification needs no rank assumption. The seven-point edge bound (at most 11) forces minimum induced degree at least 3. If a vertex has induced degree k≥5, its k neighbors induce a matching and each induced nonneighbor has at most two of those neighbors. Hence the total induced edges are at most k+floor(k/2)+2(7−k)+binom(7−k,2)≤12, impossible. Thus degrees are 4,4,4,4,3,3,3,3. Let H and L denote the high and low four, and a=e(H), b=e(L). Degree sums give a=b+2; a≥5 would include a four-vertex graph missing at most one edge, contrary to the adjacent-pair common-neighbor cap. So b≤2.
+
+Counting common-neighbor incidences of the six pairs in H gives
+`sum_{v in L} binom(3-deg_L(v),2)+sum_{v in H} binom(deg_H(v),2) <= 12-a`.
+For b=0 or 1, the left side is at least 12 or 10, exceeding 10 or 9 respectively. For b=2 with incident edges in L, the left side is at least 5+4>8. Therefore L is a matching of two edges. In that case the left term from L is 4, and the H degree sum is eight; equality forces all four H-degrees equal two. Thus H is a square, and each L point is the unique cap of one of its edges: opposite corners already have their two common neighbors inside H, and the four L pairs of neighbors must account for the four adjacent H pairs at most once. Adjacent caps cannot be adjacent (their shared corner already has its neighborhood pairs), so the L matching joins the opposite caps. Conversely every doubly prism-covered square produces this induced 8-set, and its degree-four vertices recover the square. The number of such 8-sets is exactly 9G+V.
+
 ## A quantitative necessary condition on one rank-38 support
 
 Suppose the selected *unit* field support is contained in {018,024,121}; this does not assert that all nonunit raw fields of other costs vanish. There are at most **28** native, non-site, positive-charge-one unit fields of cost 23. In particular V≤28 and 3P≤2107+9G. Neither V≤28 nor this latter numerical prism-grid inequality is asserted on all other supports. Even V=0 does not by itself exclude a graph.
