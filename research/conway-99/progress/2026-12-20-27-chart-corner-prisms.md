@@ -350,3 +350,199 @@ def main(nopair=False,which=None):
 if __name__=='__main__':
  import sys;main('--loose' in sys.argv)
 ```
+
+## Cross-prism compatibility strengthens the generic corner bound from five grids to three
+
+Keep each feasible single-prism six-way disjoint cover, not just whether one exists. Write H_x⊂V for the eight sites assigned to a prism site x. If x and y lie in disjoint complete candidate prism components, they are nonadjacent and share no U neighbor. Hence the compulsory identity is
+    |H_x∩H_y| = 2 − |s_x∩s_y|.
+Apply this identity to all 36 cross pairs of the two six-site components, allowing all four orientations and all their six-row exact covers. Exactly 395 of the 1,380 banks had a disjoint pair of independently admissible six-site sets at the preceding stage (394 with packing two and one with packing three). Not one has a cross-compatible pair of covers. The 55 banks with no single admissible extra component remain; 1,325 have an independently admissible single component (not a full graph). Therefore, **each cell triangle of every induced twisted 27-site chart in a 99-graph is in at most THREE complete grids**, its row and column and at most one other. No global h or saturation assumption. The chart row and column contribute two separate components to the first shell; every other complete grid through the cell contributes one further component. The script ending in cross-prisms.py runs exact integer membership tests, and its final histogram is {0:55,1:1325}. A control dropping six-row partitions but keeping all individual integer rows permits four independently admissible extras in 310 marked banks; it does not prove these fulfill the required partitions. Separately, both the sector exact-cover replay and a bitset backtracking replay agreed on the complete pre-cross histogram 55/930/394/1/0 and every one of the 16 representative-level histograms.
+
+### `cross_prisms.py`
+
+```python
+from itertools import permutations,product,combinations
+from collections import Counter
+P=list(permutations(range(3)));I=P.index((0,1,2));cp=[[P.index(tuple(p[q[k]] for k in range(3))) for q in P] for p in P];inv=[r.index(0) for r in cp]
+def mult(*a):
+ z=0
+ for t in a:z=cp[z][t]
+ return z
+def orbit(pp,root=False):
+ g=[[0,0,0],[0,pp[0],pp[1]],[0,pp[2],pp[3]]];gs=[g,[[inv[g[j][i]] for j in range(3)] for i in range(3)]];o=set()
+ for a,b,h,t in product(P,P,range(6),gs):
+  if root and (a[0] or b[0]):continue
+  o.add(tuple(mult(h,inv[t[a[0]][b[j]]],t[a[i]][b[j]],inv[t[a[i]][b[0]]],t[a[0]][b[0]],inv[h]) for i in (1,2) for j in (1,2)))
+ return o
+def reps(root=False):
+ seen=set();out=[]
+ for pp in product(range(6),repeat=4):
+  if pp in seen:continue
+  o=orbit(pp,root);seen|=o;out.append((pp,len(o)))
+ return out
+def Wg(pp):
+ g=[[0,0,0],[0,pp[0],pp[1]],[0,pp[2],pp[3]]];W=[set() for _ in range(27)];key=lambda i,j,t:9*i+3*j+t
+ for i,j,t in product(range(3),repeat=3):
+  a=key(i,j,t)
+  for l in range(3):
+   if l!=t:W[a].add(key(i,j,l))
+   if l!=j:W[a].add(key(i,l,t))
+   if l!=i:W[a].add(key(l,j,P[g[l][j]].index(P[g[i][j]][t])))
+ return W
+def subs(W,cols):
+ F=[[9*i+3*j+t for t in range(3)] for i,j in enumerate(cols)]
+ L=[[[2-len(W[x]&W[y]) for y in b] for x in a] for a,b in combinations(F,2)]
+ t12,t13,t23=L;third=sum(t23,[]);out=[]
+ def dfs(i,rem,old):
+  if i==3:
+   if not any(rem):out.append(tuple(old))
+   return
+  rr=[[p for p in combinations(range(3),t12[i][j]) if all(rem[3*j+k] for k in p)] for j in range(3)]
+  for s in product(*rr):
+   if any(sum(k in t for t in s)!=t13[i][k] for k in range(3)):continue
+   v=rem[:];n=[]
+   for j,ss in enumerate(s):
+    for k in ss:v[3*j+k]-=1;n.append((F[0][i],F[1][j],F[2][k]))
+   dfs(i+1,v,old+n)
+ dfs(0,third,[]);return out
+def recs(root=False):
+ out=[]
+ for pp,n in reps(root):
+  W=Wg(pp);arr=[subs(W,c) for c in P]
+  if all(arr):out.append((pp,n,arr))
+ return out
+
+from functools import lru_cache
+from time import monotonic
+def vertex(p):return divmod(p,3) # cell index and label
+def groupV(v):
+ j=next(x for x in v if x//9==0)
+ k=next(x for x in v if x%9<3)
+ t=next(x for x in v if x!=j and x!=k)
+ return j//3-1,k//9-1,(j%3,k%3,t%3)
+def potential(U):
+ G=[]
+ for a in combinations(range(12),3):
+  if any(len({U[v][d] for v in a})<3 for d in (1,2)):continue
+  for b in combinations(range(12,24),3):
+   if any(len({U[v][d] for v in b})<3 for d in (1,2)):continue
+   six=a+b;matches=[tuple(x for x in six if U[x][0]==c) for c in range(3)]
+   if any(len(z)!=2 for z in matches):continue
+   vv=sum(1<<x for x in six)
+   for side in product([matches[0][0]],matches[1],matches[2]):
+    s=set(side);rs=[]
+    for x in six:
+     ns=tuple(sorted(y for y in six if x!=y and ((x in s)==(y in s) or U[x][0]==U[y][0])))
+     rs.append((x,ns))
+    G.append((vv,tuple(rs)))
+ return G
+def basis(W,U,V,nopair=False):
+ groups={(a,b):[] for a in (0,1) for b in (0,1)}; IDs={}
+ for idx,v in enumerate(V):
+  a,b,w=groupV(v);groups[a,b].append(w); IDs[a,b,w]=1<<idx
+ assert all(len(group)==12 for group in groups.values())
+ for group in groups.values():
+  assert all(sum(w[2]==c for w in group)==4 for c in range(3))
+ def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+ @lru_cache(None)
+ def sectors(a,b,r):
+  g=groups[a,b]; options=[tuple(combinations([w for w in g if w[2]==c],r[c])) for c in range(3)]
+  out={}
+  for z in product(*options):
+   val=sum(z,())
+   if not nopair and any(sum(a==b for a,b in zip(s,t))>=2 for s,t in combinations(val,2)):continue
+   signature=(tuple(sum(v[0]==j for v in val) for j in range(3)),tuple(sum(v[1]==j for v in val) for j in range(3)))
+   out.setdefault(signature,[]).append(sum(IDs[a,b,w] for w in val))
+  return out
+ @lru_cache(None)
+ def rows(x,ns):
+  word=U[x]
+  t=tuple(2-int(i in word)-len(W[i].intersection(word))-sum(i in U[y] for y in ns) for i in range(27))
+  if min(t)<0 or t[:3]!=(0,0,0) or sum(t)!=24:return False
+  j=[t[3:6],t[6:9]];k=[t[9:12],t[18:21]];d={}
+  for a,b in groups:
+   c=(2-b)*9+(2-a)*3
+   d[a,b]=sectors(a,b,t[c:c+3])
+   if not d[a,b]:return False
+  found=[]
+  for u,v in d[0,0]:
+   for u1,v1 in d[0,1]:
+    if sub(j[0],u)!=u1:continue
+    for u2,v2 in d[1,0]:
+     if sub(k[0],v)!=v2:continue
+     fs=(sub(j[1],u2),sub(k[1],v1))
+     if fs in d[1,1]:found.extend(x|y|z|w for x,y,z,w in product(d[0,0][u,v],d[0,1][u1,v1],d[1,0][u2,v2],d[1,1][fs]))
+  return tuple(found)
+ return rows
+def assign(R,pairs):
+ choices=[]
+ for x,ns in pairs:
+  mm=R(x,ns)
+  if not mm:return False
+  choices.append(mm)
+ def search(choices):
+  if not choices:return True
+  choices.sort(key=len)
+  for m in choices[0]:
+   t=[tuple(v for v in r if not v&m) for r in choices[1:]]
+   if all(t) and search(t):return True
+  return False
+ return search(choices)
+def pack(s):
+ best=0
+ def rec(t,n):
+  nonlocal best
+  best=max(best,n)
+  if len(t)+n<=best:return
+  for i,k in enumerate(t):rec([l for l in t[i+1:] if not k&l],n+1)
+ rec(list(s),0);return best
+
+def assignments(R,pairs):
+ choices=[]
+ for x,p in pairs:
+  mm=R(x,p)
+  if not mm:return
+  choices.append((x,mm))
+ def rec(li,o):
+  if not li:
+   yield tuple(sorted(o));return
+  li.sort(key=lambda p:len(p[1]));x,ms=li[0]
+  for m in ms:
+   others=[(v,tuple(a for a in et if not a&m)) for v,et in li[1:]]
+   if all(f for _,f in others):yield from rec(others,o+[(x,m)])
+ yield from rec(choices,[])
+def extended(which=None,minimum=2):
+ T=Counter();tm=monotonic()
+ for ip,(pp,sz,ar) in enumerate(recs(True)):
+  if which is not None and ip not in which:continue
+  hist=Counter();W=Wg(pp)
+  for ij,(A,B) in enumerate(product(*ar[:2])):
+   U=A+B; pr=potential(U);Uset=[frozenset(q) for q in U]
+   for iz,rem in enumerate(product(*ar[2:])):
+    V=sum(rem,());R=basis(W,U,V,False); good={};maybe={}
+    for gr,pa in pr:
+     if gr not in good:
+      if assign(R,pa):good[gr]=1
+    v=pack(good)
+    if v<minimum:
+     hist[v]+=1;continue
+    blockpairs=[(x,y) for x,y in combinations(good,2) if not x&y];need={z for t in blockpairs for z in t};al={}
+    for gr,pa in pr:
+     if gr in need:al.setdefault(gr,[]).extend(assignments(R,pa))
+    def compatible(x,y):
+     return all((m&n).bit_count()==2-len(Uset[i]&Uset[j]) for i,m in x for j,n in y)
+    links={}
+    for x,y in blockpairs:
+     ed=[(i,j) for i,q in enumerate(al[x]) for j,r in enumerate(al[y]) if compatible(q,r)]
+     if ed:links[x,y]=set(ed)
+    q=1+bool(links)
+    if v>=3 and links:
+     for x,y,z in combinations(good,3):
+      if (x,y) not in links or (y,z) not in links or (x,z) not in links:continue
+      if any((i,j) in links[x,y] and (i,k) in links[x,z] and (j,k) in links[y,z] for i in range(len(al[x])) for j in range(len(al[y])) for k in range(len(al[z]))):q=3;break
+    hist[q]+=1
+    if v>=3 or q>=2:print('S',pp,ij,iz,v,q,len(links),[(m,len(rr)) for m,rr in al.items()],flush=True)
+  T.update(hist);print('case',pp,hist,round(monotonic()-tm,2),flush=True)
+ print('TOTAL',T,flush=True)
+
+if __name__=="__main__":extended()
+```
