@@ -1,6 +1,8 @@
-# Five good prisms in a triangular-fiber K₂,₃ are impossible
+# Direct integer replay of the five-good-prism obstruction in K₂,₃
 
 Research progress, 2026-12-20. Zhang, Yongxian. No graph automorphism, Seidel rank, or additional sixth fiber is assumed. In a putative SRG(99,14,1,2), if two triangles have two common prism partners that are good at both ends (all four prisms extend to rook grids), any third common prism partner is bad at **both** ends. Equivalently every triangular-fiber K₂,₃ has at least two bad prisms. This is not exclusion of the third partner by itself, nor of the original good rectangle.
+
+**Prior result and scope.** This restriction also follows immediately from the [earlier rectangle isolation theorem](../../grid-isolated-rectangles/isolated-rectangle.md): each original line is already in exactly the two rectangle grids. We give an independent exact contact-table proof of that consequence, not a new geometric restriction.
 
 **Setup and finite search.** Refer to [the good-rectangle contact tables](../2026-12-20-good-rectangle-contact-tables/README.md) for the eight-fiber 24-point core W of a good rectangle, its 24 pure bridges (12 on each shore, counted with multiplicity), its three four-contact common caps D of the diagonal prisms, the four twelve-site triple-word families, and the complete 6,083 contact tables modulo 268 representatives. Write F for the pure bridges. Our verifier includes that full table generator and tries all four original rectangles' lines X as the end of the additional good prism.
 
