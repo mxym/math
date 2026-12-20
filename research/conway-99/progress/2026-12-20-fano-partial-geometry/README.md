@@ -115,7 +115,7 @@ using U=uint64_t;using V=array<int,7>;using Mat=array<V,7>;int md(int a){a%=3;re
 int rr(vector<vector<int>>&a,int n,vector<int>&piv){int r=0,m=a.size();for(int j=0;j<n;j++){int t=r;while(t<m&&!a[t][j])t++;if(t==m)continue;swap(a[r],a[t]);int v=a[r][j];for(int k=j;k<(int)a[r].size();k++)a[r][k]=a[r][k]*v%3;for(int i=0;i<m;i++)if(i!=r&&a[i][j]){v=3-a[i][j];for(int k=j;k<(int)a[i].size();k++)a[i][k]=(a[i][k]+v*a[r][k])%3;}piv.push_back(j);r++;}return r;}
 struct Cou{int m,a,b;array<U,7>add;};
 int main(int ac,char**av){if(ac<4)return 2;ifstream fin(av[1]);assert(fin);int lo=atoi(av[2]),hi=atoi(av[3]),geo=-1,weight,pp[7][2],M[14],tr[14]{},c=0,jj=0,p[14]{},n[14]{},label[7]={1,2,3,4,5,6,7};
-unsigned msk=2908840579u;for(int i=0;i<7;i++)for(int j=i+1;j<7;j++)for(int k=j+1;k<7;k++,c++)if(msk>>c&1)tr[jj++]=(1<<i)|(1<<j)|(1<<k);
+std::uint64_t msk=2908840579ULL;for(int i=0;i<7;i++)for(int j=i+1;j<7;j++)for(int k=j+1;k<7;k++,c++)if(msk>>c&1){assert(jj<14);tr[jj++]=(1<<i)|(1<<j)|(1<<k);}assert(jj==14);
 vector<vector<int>> T(7,vector<int>(14));for(int i=0;i<7;i++)for(int j=0;j<14;j++)T[i][j]=(tr[j]>>i)&1;vector<int>I,J;assert(rr(T,14,I)==6);for(int j=0;j<14;j++)if(find(I.begin(),I.end(),j)==I.end())J.push_back(j);assert(J.size()==8);int X[14][7]{};
 for(int j=0;j<7;j++){X[J[j]][j]=1;for(int a=0;a<6;a++)X[I[a]][j]=md(-T[a][J[j]]);} // omitted eighth free column is replaced by the everywhere-one radical
 long long totalvis[8]{},failr[8]{},faild[8]{},complete=0,pass=0;int disc2=0;
@@ -214,3 +214,5 @@ int main(int argc,char**argv){int start=argc>1?atoi(argv[1]):0;int end=argc>2?at
  cout<<"FINAL 2-aligned physical "<<phys<<" ranks";for(auto v:allH)cout<<" "<<v;cout<<" disc3 "<<discs[1]<<" "<<discs[2]<<" pass "<<pass<<endl;
 }
 ```
+
+**Portable replay.** The inline C++ decoder now uses a 64-bit mask for all 35 candidate positions and asserts the 14 output slots. The 342 PASS records and 38,429 final-pair unfilled-node count were replayed unchanged; all 344 output lines match byte-for-byte (SHA-256 `4baa4bd532c90f6180d5fcf766be7f41bb40914d89da00fbdf2bd81ebc248677`). The separate Python certificates are unaffected.
