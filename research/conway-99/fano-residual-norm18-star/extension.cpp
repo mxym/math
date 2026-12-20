@@ -68,6 +68,19 @@ struct Extended : Search {
     EACH(j, maskD & (bit(i) - 1)) lowchoices[i][j] =
         labels(bit(i) | bit(j)) | ((bit(i) | bit(j)) & maskZ1 ? 0 : none);
   }
+  // Only called on a row-count mismatch. A negative demand was
+  // omitted from the positive masks and rules out the full chart.
+  bool invalid_chart() {
+    EACH(i, maskK) EACH(j, maskK & (bit(i) - 1)) {
+      int q = Q(i, j);
+      if ((bit(i) & maskB) && (bit(j) & maskB))
+        q += c;
+      if (q < 0)
+        return true;
+    }
+    return false;
+  }
+
   // Append one row for each remaining pair in D. Each rule lists
   // rows whose labels can contribute to its prescribed count.
   bool lowsetup() {
@@ -78,8 +91,11 @@ struct Extended : Search {
         return false;
       int n = 1 + ((two[i] >> j) & 1);
       FOR(z, n) {
-        if (N >= 71)
+        if (N >= 71) {
+          if (invalid_chart())
+            return false;
           throw logic_error("Exterior row overflow");
+        }
         al[N] = v;
         rawrow[N] = bit(i) | bit(j);
         ty[N] = 0;
@@ -87,8 +103,11 @@ struct Extended : Search {
         N++;
       }
     }
-    if (N != 71)
+    if (N != 71) {
+      if (invalid_chart())
+        return false;
       throw logic_error("Unexpected number of exterior rows");
+    }
     ln = N;
     totals = 0;
     FOR(i, N) {

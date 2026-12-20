@@ -1,0 +1,205 @@
+--- a/search.cpp
++++ b/search.cpp
+@@ -280,7 +280,7 @@
+   // dev costs d(d-1)/2. The extra signed labels are tested for existence
+   // on each row and then forgotten.
+   struct Profile {
+-    U mask;
++    U mask, label;
+     int type, dev;
+   };
+   struct List {
+@@ -289,7 +289,7 @@
+
+   List Ls[17], Trip[40];
+   U C, adj[40], poss[40], two[40], pmn[40], sig1[40], sig2[40], pclass[40];
+-  U xx[40];
++  U xx[40], rowlabels[40], touched[40]{};
+   int Qt[40], Qo[40], Qz[40], Z, dev, mul, xxn, multot;
+   int mu[17], mv[17], mi[40][40];
+   int ec[40];
+@@ -347,7 +347,7 @@
+     if (!v)
+       return;
+     U r = row & C;
+-    Profile p{row, kind, delta};
++    Profile p{row, v, kind, delta};
+     if (bc(r) == 1) {
+       if (kind != 1)
+         Trip[lo(r)].a.push_back(p);
+@@ -452,8 +452,17 @@
+       return false;
+     int *u = (p.type == 0 ? Qo : p.type == 1 ? Qt : Qz);
+     EACH(i, (p.type == 1 ? row : r)) if (!u[i]) return false;
+-    EACH(i, row) if ((row & poss[i]) != (row ^ bit(i))) return false;
+-    FOR(i, xxn) if (bc(xx[i] & row) >= 3) return false;
++    // A third hit on an earlier row is forbidden.
++    U one = 0, twice = 0;
++    EACH(i, row) {
++      if ((row & poss[i]) != (row ^ bit(i)))
++        return false;
++      U z = touched[i];
++      if (z & twice)
++        return false;
++      twice |= one & z;
++      one |= z;
++    }
+     return true;
+   }
+   // A selected row reduces every pair capacity on its support by one.
+@@ -464,6 +473,7 @@
+     int *u = (p.type == 0 ? Qo : p.type == 1 ? Qt : Qz);
+     EACH(i, (p.type == 1 ? row : r))-- u[i];
+     EACH(i, row) {
++      touched[i] |= bit(xxn);
+       U mask = row ^ bit(i);
+       poss[i] &= two[i] | ~mask;
+       two[i] &= ~mask;
+@@ -472,6 +482,7 @@
+       Z--;
+     dev -= p.dev;
+     if (xxn >= 40) throw logic_error("cover capacity exceeded");
++    rowlabels[xxn] = p.label;
+     rowType[xxn] = p.type;
+     xx[xxn++] = row;
+   }
+@@ -480,6 +491,7 @@
+     int *u = (p.type == 0 ? Qo : p.type == 1 ? Qt : Qz);
+     EACH(i, (p.type == 1 ? row : r))++ u[i];
+     EACH(i, row) {
++      touched[i] ^= bit(xxn - 1);
+       U mask = row ^ bit(i);
+       two[i] |= mask & poss[i];
+       poss[i] |= mask;
+--- a/extension.cpp
++++ b/extension.cpp
+@@ -21,33 +21,45 @@
+     }
+   }
+   // Hall inequalities for the low signed labels required at one c.
++  U hsets[40][2][32];
++  int ndemanded[40][2], hcount[40][2][32];
++  void initmatch() {
++    EACH(i, C) FOR(l, 2) {
++      U d = req[i] & (l ? maskN : maskP), t = d & req2[i];
++      int n = 0;
++      for (U s = d; s; s = (s - 1) & d) {
++        U a = 0;
++        EACH(k, s) a |= pclass[k];
++        hsets[i][l][n] = a;
++        hcount[i][l][n] = bc(s) + bc(s & t);
++        n++;
++      }
++      ndemanded[i][l] = n;
++    }
++  }
+   bool match(int i) {
+     U ass[2][72];
+-    int cnt[2] = {0, 0};
++    int cnt[2] = {};
+     FOR(j, nxt) if ((rawrow[j] & bit(i)) && ty[j] != 2) {
+-      int u = ty[j];
+-
+-      if (u && !(rawrow[j] & maskP))
++      if (!(rawrow[j] & maskP))
+         ass[0][cnt[0]++] = al[j];
+-      if (u && !(rawrow[j] & maskN))
++      if (!(rawrow[j] & maskN))
+         ass[1][cnt[1]++] = al[j];
+     }
+     FOR(l, 2) {
+-      U d = req[i] & (l == 0 ? maskP : maskN), t = d & req2[i];
+-      if (cnt[l] != bc(d) + bc(t))
+-        return false;
+-      for (U S = d; S; S = (S - 1) & d) {
+-        U all = 0;
+-        EACH(k, S) all |= pclass[k];
+-        int avail = 0;
+-        FOR(j, cnt[l]) avail += bool(ass[l][j] & all);
+-        if (avail < bc(S) + bc(S & t))
+-          return false;
+-      }
++      U d = req[i] & (l ? maskN : maskP);
++      if (cnt[l] != bc(d) + bc(d & req2[i]))
++        return false;
++    }
++    FOR(l, 2) FOR(z, ndemanded[i][l]) {
++      int a = 0;
++      U set = hsets[i][l][z];
++      FOR(j, cnt[l]) a += bool(ass[l][j] & set);
++      if (a < hcount[i][l][z] || (!z && a != cnt[l]))
++        return false;
+     }
+     return true;
+   }
+-
+   // Bits 0..48 index ordered signed pairs. A row at high Z instead
+   // takes the special value none, which has no signed labels.
+   static constexpr U none = 1ULL << 50;
+@@ -110,15 +122,16 @@
+     }
+     ln = N;
+     totals = 0;
++    // Equal rows are consecutive. Each large row is unique, and repeated
++    // singleton or two-site masks are appended as a block.
++    using WideMask = __uint128_t;
++    WideMask cover[40] = {};
+     FOR(i, N) {
+       if (ty[i] == 2)
+         al[i] = none;
+-      prv[i] = -1;
+-      for (int j = i - 1; j >= 0; j--)
+-        if (rawrow[i] == rawrow[j] && ty[i] == ty[j]) {
+-          prv[i] = j;
+-          break;
+-        }
++      prv[i] = i > 0 && rawrow[i - 1] == rawrow[i] && ty[i] == ty[i - 1] ? i - 1 : -1;
++      if (ty[i] != 2)
++        EACH(k, rawrow[i]) cover[k] |= WideMask(1) << i;
+     }
+     EACH(i, C | maskD | bit(16)) {
+       int n = 0, z[72];
+@@ -162,15 +175,17 @@
+         return false;
+     }
+     FOR(i, N) {
+-      mutual[i][0] = mutual[i][1] = share2[i][0] = share2[i][1] = 0;
+-      FOR(j, N) if (i != j && ty[i] != 2 && ty[j] != 2) {
+-        int m = bc(rawrow[i] & rawrow[j]);
+-        if (m == 0)
+-          continue;
+-        mutual[i][j / 64] |= bit(j % 64);
+-        if (m == 2)
+-          share2[i][j / 64] |= bit(j % 64);
+-      }
++      WideMask any = 0, both = 0;
++      EACH(k, rawrow[i]) {
++        both |= any & cover[k];
++        any |= cover[k];
++      }
++      any &= ~(WideMask(1) << i);
++      both &= any;
++      mutual[i][0] = U(any);
++      mutual[i][1] = U(any >> 64);
++      share2[i][0] = U(both);
++      share2[i][1] = U(both >> 64);
+     }
+     return true;
+   }
+@@ -419,6 +434,7 @@
+     if (cache_chart != stats[8]) {
+       cache_chart = stats[8];
+       initHall();
++      initmatch();
+       makelow();
+       EACH(i, C) ss[i] = labels(bit(i));
+     }
+@@ -426,7 +442,7 @@
+       rawrow[i] = xx[i];
+       tmode[i] = rowType[i] == 1;
+       ty[i] = rowType[i] == 2 ? 2 : 1;
+-      al[i] = ty[i] == 2 ? none : labels(xx[i]);
++      al[i] = ty[i] == 2 ? none : rowlabels[i];
+     }
+     nxt = xxn;
+     EACH(i, C) {
