@@ -6,6 +6,8 @@ Zhang, Yongxian · 20 December 2026
 
 This is a computer-assisted local exclusion for a hypothetical SRG$(99,14,1,2)$. It uses no symmetry assumption on the graph and no finite-field rank. It does not exclude a residual norm-18 vector in general.
 
+**Further consequences in both two-edge orbits.** The exceptional sites share [at most one low contact](star-five.md) and in fact [at most one contact in the entire zero set](shared-mixed.md). In the common-endpoint case that one contact is forced and is low. Also both exceptional sites [avoid all four distinguished signed labels](high-labels.md).
+
 ## Notation and counts
 
 The two signed Fano shores are $P,N$. Their incidence is $F(p,n)$, the binary dot product in three coordinates with the zero label omitted. Write $Z=Z_1\sqcup Z_2$ for the 15 sites with no signed neighbors, of exterior heights one and two respectively. They have sizes 3 and 12. Let $H=P_2\cup N_2$ be the four height-two sites of the signed shores. Write $T$ for the union of the two nine-sets of the residual field. The other members of $Y$ split into $B,O,W$ of exterior heights $2,1,0$ and sizes $2,41,9$, respectively.
