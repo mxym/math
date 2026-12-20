@@ -1,8 +1,8 @@
-# Three more A₂ support cores are impossible
+# Four more A₂ support cores are impossible
 
 Research: Zhang, Yongxian.
 
-Use the 19 signed 21-site A₂ representatives of [471fa642](https://github.com/mxym/math/commit/471fa642352db6c8db1956ea5f60eb87b80247ad). The optional old marginal test there excludes IDs 7,28,29,30,31,43. We additionally exclude **4, 6, 11** using all shared double sites but without prescribing the unknown edges between new sites. Thus at most ten of the 19 coarse A₂ support patterns remain; an unexcluded pattern is not a graph.
+Use the 19 signed 21-site A₂ representatives of [471fa642](https://github.com/mxym/math/commit/471fa642352db6c8db1956ea5f60eb87b80247ad). The optional old marginal test there excludes IDs 7,28,29,30,31,43. We additionally exclude **2, 4, 6, 11** using all shared double sites but without prescribing the unknown edges between new sites. Thus at most nine of the 19 coarse A₂ support patterns remain (IDs 0, 1, 3, 10, 13, 19, 38, 39, 40); an unexcluded pattern is not a graph.
 
 ### The original single-root bound
 
@@ -14,6 +14,7 @@ Every outside site double for at least one of the three 14-root supports must fi
 
 |ID|required pairs|exact covers before last supply test|left|exact certificates|
 |--:|--:|--:|--:|--:|
+|2|24|692|198|198|
 |4|24|464|7|7|
 |6|24|1,196|30|30|
 |11|24|116|56|56|
@@ -28,7 +29,7 @@ For an old pair (a,b) write q⁰_ab=2−A⁰_ab−(A⁰²)_ab, or 14−deg⁰(a)
 
 The exterior word counts sum to 99−n. For each current vertex i, its incident exterior count plus unknown incident edges is q⁰_ii. For each distinct pair i,j, its exterior common-neighbor count plus its unknown adjacency, plus all additional interior common neighbors, is q⁰_ij. A common neighbor through one known and one unknown edge contributes e, and through two unknown edges contributes t. The e≤3 bound for each root is imposed on the *total* of already known and variable edges between its seven double sites.
 
-In matrix form let A x=b be the counts above, B x≤c the product and double-edge bounds, and 0≤x≤U the simple variable boxes. For each integer vector y and integer z≥0 any feasible assignment satisfies b·y−c·z≤ΣUᵢ max(0,(Aᵀy−Bᵀz)ᵢ). The 93 sparse integer certificates all violate this, with positive integer slack at least one. The independent pure-Python verifier reconstructs individual row coefficients, does not import a numerical library, and does not trust optimizer status.
+In matrix form let A x=b be the counts above, B x≤c the product and double-edge bounds, and 0≤x≤U the simple variable boxes. For each integer vector y and integer z≥0 any feasible assignment satisfies b·y−c·z≤ΣUᵢ max(0,(Aᵀy−Bᵀz)ᵢ). The 291 sparse integer certificates all violate this, with positive integer slack at least one. The independent pure-Python verifier reconstructs individual row coefficients, does not import a numerical library, and does not trust optimizer status.
 
 ### Replay
 
@@ -38,8 +39,8 @@ Work in a directory with the regenerated double14-A2forms.tsv and double14_A2poo
 c++ -O3 -std=c++17 double14_A2pool.cpp -o pool && ./pool
 c++ -O3 -std=c++17 double14_A2cover.cpp -o cover
 c++ -O3 -std=c++17 double14_A2Dwide.cpp -o wide
-for i in 4 6 11; do ./cover "$i" "$((i+1))" 3000000; ./wide "$i" "$((i+1))"; done
-python3 -c 'from double14_A2wide_verify import run; targets={4:7,6:30,11:56}; assert all(run(i)==(s,s,1) for i,s in targets.items()); print("93/93 certified")'
+for i in 2 4 6 11; do ./cover "$i" "$((i+1))" 3000000; ./wide "$i" "$((i+1))"; done
+python3 -c 'from double14_A2wide_verify import run; targets={2:198,4:7,6:30,11:56}; assert all(run(i)==(s,s,1) for i,s in targets.items()); print("291/291 certified")'
 ```
 
 These results do not exclude every A₂ or settle existence of SRG(99,14,1,2). The joint rational proof does not need the separate optional searches of individual fully specified graphs.
