@@ -1,0 +1,30 @@
+# A rank-38 exclusion for a connected 24+12 triangle-wing family
+
+Zhang, Yongxian.
+
+In a hypothetical SRG(99,14,1,2) of Seidel rank 38 over F7, no chosen root triangle has the following wing: there are two connected components of orders 24 and 12, the 24-component is the colour-unlabelled atlas type A6 described below, and the 12-component is three-edge-connected and has one nonconstant harmonic direction modulo 7. This is an exclusion of one 24-component type with all three relative orientations of this 12-type. It does not exclude other 24+12 wings, arbitrary root triangles, or rank 38 itself.
+
+The parent reduction is the [24+12 full-rank and discriminant note](../2026-12-20-rank38-24-12-joint.md). The A6 type has atlas row `HIGH 83 4 05063dd 0de54c1 07af08c`; order the 24 old sites by three colours of size eight. With native first-colour mate i xor 1, decode each hex as an eight-digit vector in base 8 (big endian), defining the mates in colours two and three and the closing matching, respectively. The other two cross-colour matchings are identities. The admissible connected, three-edge-connected 12-site charts with nullity one, when relative colours are retained, are 13,26,27 in the preceding small-component atlas. The three physical inputs are included in small-inputs.json. They contain the two ordinary 0/1 adjacency matrices, the four big harmonic basis rows, the little nonconstant harmonic row followed by a dummy zero row, and the projected line IDs remaining after the first gate. The previous atlas/rank proof is necessary here, not experimental data.
+
+## Why the integer system is necessary
+
+Each of the 60 far vertices contacts four distinct big sites and two distinct small sites, six altogether, with two per colour. Two far vertices cannot have three old sites in common. For old distinct sites i,j in one component W, the far pair count is Qij=2−Wij−(W²)ij−[same colour]; between components it is 2−[same colour]. There are ten far vertices through every old site. A big footprint w cannot have three contacts in the two-step neighbourhood of an old point (formally (I+W)1_w≤2). These give positive upper capacities; all pair multiplicities here are at most two.
+
+The preceding determinant result forces two independent invisible directions: h on the big side, and (f,g) where g is the fixed nonzero small harmonic generator. Thus every actual row (w,e) obeys sum_w h = 0 and sum_w f+sum_e g=0 modulo 7. Scale h to make its first nonzero coefficient 1; modulo h make f zero at that pivot. f is not a multiple of h because the transpose of the small contact matrix is injective. This gives 7³−1=342 values per remaining h. The big component permits permutations of all three colours in computing h-orbits: this is valid for the **union** of the three subsequent small charts, all of which are checked. It need not give the same per-colour unweighted orbit frequencies.
+
+1. The 30 possible sorted residue quadruples for a four-site word sum to 0 mod 7. If p_t counts the number of actual words of type t, its 28 two-residue multiplicities are fixed by Q. Enumerate all 30 nonnegative integer counts with these supplies by exact rational elimination (rank25, five freely enumerated counts). The per-type caps from available physical footprints are safe because a four-site footprint cannot repeat (two far vertices would share four neighbours). Of the 400 projective h lines, 42 pass up to 5 colour-unlabelled orbits, furnishing six different orbit/profile combinations. Four of the six already have no complete local big incidence configuration. The remaining two profiles have h coefficient IDs 764 and 1331. The helper coh24dump.cpp performs only simultaneous necessary station tests; it returns possible / required four-site footprints, never asserting graph existence.
+2. For a big site i, its ten occurrences use the residues of each other big site j exactly Qij times (three residues per word). For a small site of colour a they use the residues at each big site j exactly 2−[colour j=a] times (four residues per word). Their ten residue quadruple types must be a multiset from the corresponding full integer bank. Generate banks for all 24 big and three small colour classes, which avoids making any assumption on the finite map f.
+3. For each h,p chart and mixed f attach a compatible small pair e to every remaining big footprint w, with colour and both modular equations as above. Count all old-site pair supplies and all global and per-site residue-type quotas. Rows sharing at least three sites conflict. For each single old site find a family of ten eligible physical six-rows satisfying every one of its 35 pair quotas and its residue bank. A failed complete search rejects its chart. A row for which no such star exists is deleted; the tests are repeated for at most five passes. **All node or array-cap cutoffs return possible, not infeasible.** The procedure need not enumerate actual global 60-row systems to prove a zero result. It does not assume that distinct small pairs appear at most once: their prescribed multiplicities are one or two. It does not enumerate or identify full graph isomorphism classes.
+
+## Reproduce
+
+C++17 (GCC/Clang), Python 3, NumPy and SymPy; no optimisation solver, network, or graph-specific third-party library. Do not compile with -DNDEBUG: checked input uses assert. In one directory place files under the short names below:
+
+```sh
+c++ -O3 -std=c++17 coh24dump.cpp -o coh24dump
+c++ -O3 -std=c++17 joinpfcheck.cpp -o joinpfcheck
+python3 mmeta.py 6
+python3 run.py
+```
+
+The fast path uses the included three explicit adjacency/basis inputs (JSON). The per-type meta file is regenerated from the 24-component hex seed; the run driver checks the big and small adjacency/harmonic shape before launching the three tests. Each orientation checks 684 normalized candidates across the two remaining profiles; 484 pass the initial scalar two-site count screen, 292 reach the full star testing, none survive. A node-cap counter is diagnostic only; no finite cut is recorded as an exclusion. See receipts.txt for all final counts.
