@@ -16,3 +16,5 @@ Each A1 block has nonsquare determinant −2/9=−1 mod 7; each A2 block has non
 All root counts are even, so 108 is an upper bound. The determinant and projection formulas only concern the original rank-38 space, not a claim about the number of such fields in another rank.
 
 [Residual nonvanishing and the last line case](2026-12-20-rank38-weight14-point-projection-residual.md) show that attaining 108 would require exactly eighteen A₂ components and a nonsplit two-dimensional residual.
+
+[The remaining plane case](2026-12-20-rank38-weight14-point-projection-plane.md) is excluded by a spectral remainder row budget. The improved bound is 53 projective directions (106 signed roots).

@@ -44,3 +44,5 @@ python3 -c 'from double14_A2wide_verify import run; targets={2:198,4:7,6:30,11:5
 ```
 
 These results do not exclude every A₂ or settle existence of SRG(99,14,1,2). The joint rational proof does not need the separate optional searches of individual fully specified graphs.
+
+[Class 1](TYPE1.md) is additionally excluded by 223 wide certificates and two complete branch trees. Together with the first six exclusions, the surviving coarse IDs are at most 0, 3, 10, 13, 19, 38, 39, 40.
