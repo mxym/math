@@ -1,0 +1,46 @@
+# No A3 in the weight-14 +3 shell at original Seidel rank 38
+
+Zhang, Yongxian.
+
+Let G be a hypothetical SRG(99,14,1,2), of original Seidel rank 38 over F7. A “root” below is an integer +3 field of squared norm 14 whose reduction is in the original column space. Negatives count separately. This does not rule out any graph without such roots.
+
+**Result.** The signed roots divided by sqrt(7) form an orthogonal union of A1 and A2 components, with at most **112 signed roots**, equivalently at most **56 projective F7 directions of weight 14**. This tightens the 750 signed-root bound at [the original virtual Gram calculation](https://github.com/mxym/math/commit/9ec43886fc915f10641bbcf1177186967a850a2d). No example attaining 112 is claimed. The proof below excludes A3 entirely, not A2. The [direct all-19 replay](ALL19.md) strengthens the main finite check and does not require the six optional A2 marginal exclusions.
+
+### Input and the 19 three-label cores
+
+Use the original-column-space small-weight theorem [d7450fe](https://github.com/mxym/math/commit/d7450fe19233e54159c320d515c654b435a03fe5) and the signed support description used in the [exact double boundary](https://github.com/mxym/math/commit/79aaa21348dbb58b38f708a1f0d014240f513e29): each root is unit-valued on 7 positive and 7 negative sites. Within each sign the edges in labels 0 through 6 are 01,02,03,04,12,34,56,15,35,26,46; the only cross edge is 0–0'. A point outside the root has 0, 1 or 2 neighbors in each sign, with equal numbers in the two signs. In particular the support and its labels already fix an *induced* graph.
+
+The column space is isotropic mod 7. Two nonparallel roots thus have inner product 0 or ±7. Orient a nonorthogonal pair u,v with inner product +7: w=u−v is again an integral +3 column-space root of norm 14. Each of u,v,w is unit-valued, so u,v have no opposite overlap, and have exactly seven common sites with equal sign. There are disjoint seven-point blocks B0,B1,B2 and signed indicators H_i (one sign ±1 at every site of its block) with u=H0−H1, v=H0−H2, w=H2−H1. This is the three-label convention throughout.
+
+To generate all 21-point graphs, split a fixed signed 14-point template on a marked seven-subset. Quotient only by actual sign-preserving automorphisms of that 14-template (four in each shore). The 436 split representatives have 166 signed seven-block types; retain *all* cross matrices on canonically ordered blocks (352 ordered type pairs; 9,022 distinct matrices). Glue the other two 14-templates using the B–C sign flip. Among 1,403,330 combinations, 10,882 pass the physical pair bound common(i,j)+edge(i,j)≤2 and all three exact +3 equations, including those at sites outside each root, plus the outside four-contact bound. Quotient first by stabilizers of the *actual* first root and reorderings of the third block (92), then by permutations of the three label names and simultaneous global sign reversal (19). The second quotient writes an explicit 21-site isomorphism witness for each of the 92 rows. These are necessary local graphs, not known extensions. The representative IDs are 0,1,2,3,4,6,7,10,11,13,19,28,29,30,31,38,39,40,43.
+
+**Optional independent pruning for individual A2 cores.** Enumerate all old-neighbor masks of an outside point, with equal signed block sums, at most four contacts in each root, old pair residual capacities, and valid old/new pair bounds. Each word with at least three contacts occurs at most once. With fewer contacts use the minimum old degree/common-neighbor capacity bound. Each root has seven outside double sites (four contacts), with at most three edges between them as in the double-boundary lemma. Count only already known old-double/old-double edges and old-double/exterior-double contacts; ignoring other edges relaxes the system. The 78 exterior word counts must fill every old degree/pair and these three upper ledgers. Two distinct exterior words sharing at least three old neighbors cannot both occur. The integer interval DFS excludes 7,28,29,30,31,43 in respectively 1,049,1,1,1,1,17 nodes. For the 13-row four-label replay these are the only deletions; the stronger all-19 four-label test needs none of them.
+
+### Four labels: a complete finite gluing
+
+If an A3 occurs, choose four height functions whose six pairwise differences are its roots (up to signs). Fix its first three labels in one of the 21-point cores above. On old site x in Bi, the first three heights can be taken as h(x),0,0 in their corresponding positions. The fourth height must be 0 or h(x), since all pair differences lie in {−1,0,1}. Let Ti be the sites of Bi where the fourth height copies the exceptional value h(x). Outside these 21 sites, give the fourth height ±1 on a set D and 0 elsewhere. Equivalently each relevant coordinate defines a singleton cut or a two-plus-two cut of the four labels. Each of the six label pairs has Hamming distance 14. Comparing opposite edge equations shows the four singleton cut sizes are equal a, and the three two-plus-two sizes are equal 7−a. Hence |D|=a, |Ti|=7−a for each i, and the union has 21+a sites. This includes a=0,7; no sunflower assumption is made.
+
+For each fixed base and pair i,j<3, enumerate an independent copy of a three-label template on labels i,j,3. Enumerate every assignment of its label names and both simultaneous signs. Identify its entire signed i−j root with the fixed 14-site core on Bi∪Bj by all signed graph isomorphisms. At a site originally in Bi, the exceptional sign resides on j in this new triple exactly when it lies in Ti, and vice versa. Thus each identification determines Ti and Tj without guessing a graph automorphism. Keep only triples of such masks consistent in the three pairs 01,02,12. For each pair, the seven sites outside its i−j root must accommodate the chosen Tk, k different from i,j. Enumerate every injection matching signs, all edges/nonedges to the shared 14 sites, and all edges inside Tk. The remaining a sites are D. Glue the three D copies over their common old vertices, matching signs, known contacts and all mutual adjacencies under every feasible permutation. Do not fix a relative orientation between the templates. Every pair of physical sites occurs in at least one (in fact at least two) of the four triples, because a site is omitted from at most one triple. The resulting 21+a point graph is fully specified, not an arbitrary zero completion. Test all physical old-pair common-neighbor bounds and the exact +3 equations for its height differences; the latter are computable on the union since all roots vanish off it.
+
+With the six optional exclusions the only compatible four-triple gluing comes from base 0, at a=7. It has four disjoint identical seven-islands with their high sites forming a K4. Two adjacent high sites therefore have at least two common neighbors, impossible since lambda=1. The other 12 bases give no four-way gluing. See the per-base row table; “embed” counts selections passing the three separate injections, “join” the selections passing simultaneous gluing, and “pass” the number of physical compatible cores. Counts of selections are not counts of global graphs.
+
+### Counting consequences without a classification assumption
+
+Scale inner products by 1/7. A pair with dot −1 has the six A2 roots ±r, ±s, ±(r+s). No additional length-2 root lies in their plane: its scalar products a,b with r,s are integral and norm two forces a²+ab+b²=3, with exactly the six solutions. If an outside root z were nonorthogonal to this plane, its products with r,s,r+s would lie in {−1,0,1}. By changing sign and using another ordered adjacent pair from the six, arrange one product −1 and the other zero. This gives the simple root chain A3, which is now impossible. All other roots hence split into orthogonal singletons up to sign and isolated A2 components. The original virtual pairing on their simple roots is a fixed nonzero scalar times the scaled root Gram. Both A1 (determinant 2) and A2 (determinant 3) are nonsingular mod seven. For a A1 and b A2 components, a+2b≤38 and there are 2a+6b roots. The only possibility above 112 is 19 copies of A2, using all 38 dimensions. Its determinant class is 3^19, a nonsquare over F7; changing the overall scalar in even dimension cannot change this class. The ambient rank-38 form has square determinant class. This excludes 114. Each weight-14 projective direction supplies exactly a pair of signed unit lifts, so there are at most 56 such lines.
+
+### Reproduction (C++17 / Python stdlib only)
+
+```sh
+c++ -O3 -std=c++17 double14_A2reduce.cpp -o core
+./core 0 436 > double14-A2reduce.log
+python3 double14_A2iso.py
+# Regenerated double14-A2forms.tsv SHA-256:
+# e4e3323ad4aeb2c0ebaf18c69e44365fa02c0a0cfd56283f0df0b551a5e46b30
+c++ -O3 -std=c++17 double14_A2pool.cpp -o pool && ./pool
+c++ -O3 -std=c++17 double14_A2counts.cpp -o counts
+for i in 7 28 29 30 31 43; do ./counts "$i" 1 10000; done
+python3 double14_A3join.py > replay13.log
+diff -u double14-A3join.log replay13.log
+```
+
+The 13-row evidence is a completed search. The optional separate all-19 replay removes even the need for the six old-marginal exclusions. No random ordering, graph database, numerical SDP, solver or outside code is required.
