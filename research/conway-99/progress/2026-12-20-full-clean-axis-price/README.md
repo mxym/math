@@ -27,3 +27,5 @@ Reproduction: g++ -O2 -std=c++17 clean57_domain.cpp -o clean57_domain && python3
 ## Endpoint arithmetic
 
 Use `python3 endpoint.py` to impose this price on the same integer source-account domain as the earlier endpoint check, with V≥6 already proved at n=1641. This leaves 118 (g,V) pairs and 68,558 source-account rows. The minima of V at g=50,…,58 are 51,37,32,28,24,19,15,10,6. At g=58 there are two rows with V=6 and two with V=7; all other V are excluded in that g class. The unconditional lower bound on n is still 1641.
+
+**Further reduction.** The [separate six-face proof](../2026-12-20-endpoint-six-v/README.md) removes the V=6 pair and its two rows, leaving 117 parameter pairs and 68,556 source-account rows before other subsequent constraints. Thus the least remaining V is 7, not a claim that V=7 occurs.
