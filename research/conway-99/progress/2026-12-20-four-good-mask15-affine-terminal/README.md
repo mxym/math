@@ -1,0 +1,25 @@
+# The affine terminal component of the four-good six-fiber calculation
+
+Research progress, 2026-12-20. Zhang, Yongxian.
+
+This file covers **only** the final 18-vertex orientation underlying mask 15. Its conclusion is a reproducible UNSAT result for that finite component, not an independently checked DRAT proof. The three other four-good masks and the 39 other mask-15 base representatives belong to separate searches.
+
+Write the original 18 sites as nine points (i,x) of F₃² and nine nonvertical lines indexed by (j,y), where incidence means y=x+ij. The three point fibers induce triangles, as do the three line fibers, and the only cross edges are incidences. The marked good cells are (0,0),(0,1),(0,2),(1,0). On the old six-fiber chart this is the normalized four-permutation tuple (3,4,4,3) (indices of lexicographically ordered S₃). There are 81 exterior sites. Each can be **named uniquely** by its two original contacts. The original eighteen form a five-regular core; as in the six-fiber note the sum of contacts and two-walk quotas in the 81 remaining sites force precisely two contacts at every outsider. More explicitly the numbers of admissible pairs are 27 pairs of points from distinct parallel fibers (their unique line supplies their other common neighbor), 27 analogous pairs of lines of different slopes, and the 27 incident flags (their common edge cap outside). All 81 have multiplicity exactly one. Within-fiber adjacent pairs have their third vertex and nonincident point/line pairs already have two common neighbors, so no other label occurs.
+
+The twelve sites completing the four grids are named original incidence flags. Adjoining them fixes 30 sites, except for their residual three-by-three matchings enumerated as in the mask table. Nonnegative core capacities leave 26 internally admissible orientations. Fix the a priori original matching table and test all six fiber name changes and all within-fiber permutations extending its ordered first fiber (the other five maps are determined along the perfect matchings). Six relabelings preserve the original 18-site incidence graph with the designated good edges. Their orbits on these 26 matrices are printed by `python3 k33-affine-terminal.py --orbits`:
+```
+3 : 3,24                  4 : 4,18                   8 : 8,17,31
+9 : 9,15,25,26,29,33     10 : 10,16,19,20,23,34    11 : 11,13,32
+21: 21,28                22 : 22                    27 : 27
+```
+Only vertex names were identified; no symmetry of an extension is assumed.
+
+For each chart let W be its symmetric 30-site adjacency and let K=12I+2J−W−W². Each of the 69 remaining two-contact names chooses exactly one extended 30-site row c from the menu consistent with its two contacts, its one hit in every designated grid, the core K quotas and (I+W)c≤2. One binary variable per menu choice; the marginal equations are CᵗC=K and two rows may not share three old sites. A Boolean edge variable is available between two *different* two-contact names if at least one pair of their menu choices can be adjacent (no two old common neighbors; no neighbor in a zero two-walk coordinate). That preliminary test only enlarges the variable domain. Put F on these unordered pairs, symmetric with zero diagonal, and impose **simultaneously**, on the finally selected rows,
+```
+ FC + C(I+W) = 2J,        F 1 + C 1 = 14·1 .
+```
+Membership in any of the twelve added core columns is defined as the disjunction of the selected rows carrying its coordinate, so products F_xy C_yt genuinely use the same physical vertex and the same symmetric edge. The 18 original columns are constants. No equation involving F² is needed in the reported stage. Thus any 99-site completion would give a model.
+
+The 8 representatives except 27 all returned UNSAT directly. The unsplit 27 produced UNKNOWN at a 180-second discovery cutoff; this was **not** counted as rejection. In chart 27 split on the named outsider with old contacts (3,6) under zero-based core numbering. Its mutually exclusive and exhaustive rows are numbered 33,…,46; **all 14** separate formulas returned UNSAT. CPython with NumPy generated the formulas, and the installed libZ3 4.13.3.0 returned these statuses. The final exporter and replay script contains no cutoff and rejects any answer other than UNSAT. A SHA256 digest identifies each emitted solver input; it is *not* a proof certificate. No DRAT/LRAT proof has been independently checked for these 22 formulas. The companion exact-cover program is an alternative route; do not substitute its first SAT contact witness or a timeout for a full exterior rejection.
+
+Reproduce: `OPENBLAS_NUM_THREADS=1 python3 k33-affine-terminal.py` (using system libz3.so.4); a single chart via `--chart 9`, or e.g. `--chart 27 --split 36`. `--emit` with an individual chart and, for chart 27, a split, outputs its SMT-LIB text including (check-sat) for external replay. See the small JSON results file for the input digests. This is a symmetry-free finite necessary-condition calculation, not a solution of the Conway problem.
