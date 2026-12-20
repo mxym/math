@@ -1,0 +1,5 @@
+# Two distinct genuine A2 components share at most nine sites
+
+Research: Zhang, Yongxian.
+
+Run precisely the same full procedure and source as [ELEVEN.md](ELEVEN.md) with intersection size 10 rather than 11 (`python3 double14_graph_overlap_shapes.py 10`; for each row run `./cross $row 10`). The defect sum is now 7; there are 20 canonical shapes. All 20×64=1280 actual ordered signed-form tests return zero existence bit, without a depth/node limit: 4,763,891,225 total recursion nodes; 289,808 maps preserve all induced adjacencies on the ten shared sites, but every such map exceeds a physical common-neighbor cap in the union of the two known graphs. TEN.tsv gives the thirteen integers per shape in the same order as [ELEVEN.tsv](ELEVEN.tsv) (shape index, nine d entries, number of sign profiles, number of nodes, number of completed induced maps). Together with the eleven, twelve, and thirteen-or-more exclusions, any two distinct genuine rank-38 A2 components share **at most nine** sites. No assumption of distinct graph isomorphism types, graph symmetry or applicability of the station-reflection lemma is made. No realization at nine is asserted.
