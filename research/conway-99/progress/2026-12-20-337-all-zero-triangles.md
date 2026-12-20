@@ -25,3 +25,13 @@ The rows sum to 231. Each positive has t_p≤2; the [negative-triangle bound](20
 ## Coupled populations
 
 Sum over all 337 fields, or just those eligible in one fixed maximal extension. Let B count these fields, Θ their NNN incidences, and Z₃ their ZZZ incidences. The unit transfers identify the total of t exactly with the number E₀ of incidences of a zero-capped negative edge on an oriented unit 026. Thus Z₃+Θ+E₀=31B. In particular, if U counts the oriented unit 026 fields, E₀≤4U because either sign has at most four edges. The published bound 2Θ≤14B+3H, with H the number of marked positives supporting a PZZ triangle, gives the stronger joint inequality 2Z₃≥48B−2E₀−3H≥48B−5E₀≥48B−20U; here H≤E₀ since each counted positive supports at least one of those triangles. These are incidence counts, not counts of distinct triangles in the unmarked graph. No family is ruled out by these identities alone.
+
+## A root triangle missed even by the positive neighborhoods
+
+Suppose unit 026 is absent. Every 337 has at least
+```
+max(7−θ, 2θ−8) ≥ 2
+```
+all-zero triangles anticomplete to both positives. To see this, the eight zeros adjacent to a positive are distinct (there are no common zeros). For each such site, its unique positive neighbor is paired with a negative in its neighborhood matching, since PZZ is absent. The remaining pairs use six zeros and six negatives. The number of all-zero triangles through this site therefore equals the number of negative-negative edges capped there, and is at most three. The total number of all-zero triangles meeting the eight sites is at most their total count with multiplicity, at most min(24,39−3θ). Subtract from 31−θ. The displayed bound has minimum two over the integers 0≤θ≤7. In the case θ=0 it gives at least seven such triangles.
+
+Thus one may always choose a root triangle consisting of zeros, with both positives among its sixty far vertices. Each of its three twelve-site wings contains exactly six negatives and six zeros: a zero root site misses both positives and must see six negatives. The far vertices consequently consist of two positives, seventeen negatives and forty-one zeros. This is a compulsory marked-root reduction, not an elimination of these remaining labelings.
