@@ -97,7 +97,7 @@ def summarize(m, cat, folder):
     leaves = "# index mask mode multiplicity I J U V s2 s3 s6 s7 test details\n"
     labels = Counter()
     for (i, mode, rows), count in sorted(cases.items()):
-        result = terminal(cat[i], rows)
+        result = terminal(cat[i], rows, use_columns=(m != 7))
         labels[result[0]] += 1
         leaves += line([i, cat[i], mode, count, *rows, *result])
     print(len(cat), "diagrams,", len(cases), "terminal records,", dict(labels))

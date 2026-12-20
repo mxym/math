@@ -2,6 +2,8 @@
 
 Research progress, 2026-12-20. Zhang, Yongxian.
 
+**Update.** [The $m=6$ exclusion](m6.md) strengthens the upper bound below to five.
+
 **Theorem for $m=7$.** Suppose $\Gamma$ is strongly regular with parameters $(99,14,1,2)$ and $\operatorname{rank}_{\mathbb F_7}(I+2A-J)=38$. For every norm-14 integral $(-4)$-eigenfield and every signed center, the cubic diagram has at most **six** edges on the six double positions. Equivalently the cut to the four singleton positions has at least six edges. This applies also to fields without the divisibility hypothesis of the [original-field exclusion](../2026-12-20-rank38-original-fano/README.md).
 
 The [unconditional $m\le7$ bound](../2026-12-20-rank-free-m7-bound.md) leaves 242 diagrams at $m=7$. Two individual diagrams were previously closed at rank 38, [33279](../2026-12-20-rank38-m7-33279-closed.md) and [33287](../2026-12-20-rank38-m7-33287-closed.md). Those two are inputs to the conclusion and are explicitly skipped by the new enumeration. Here we exclude the other 240. No graph symmetry is used. The remaining $m$ values and Seidel rank 38 itself are not excluded by this theorem.
