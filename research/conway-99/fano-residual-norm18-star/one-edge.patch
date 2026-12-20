@@ -1,0 +1,37 @@
+--- a/search.cpp
++++ b/search.cpp
+@@ -151,7 +151,7 @@
+     if (t < low) {
+       int z = 26 + t0 - 1 - t;
+       for (int j = start; j < 40; j++)
+-        if (Q(j, 29) > 0 && Q(j, 30) > 0) {
++        if (Q(j, 29) > 0 && Q(j, 30) > 0 && Q(j, z) > 0) {
+           flip(z, j);
+           ell[j]++;
+           lowZ(t + 1, j);
+--- a/extension.cpp
++++ b/extension.cpp
+@@ -453,7 +453,7 @@
+     cerr << "Run signatures.py first.\n";
+     return 2;
+   }
+-  int first = 108, last = 144;
++  int first = 0, last = 1050;
+   for (int j = 1; j < argc; j++) {
+     string arg = argv[j];
+     if (arg == "--reverse")
+@@ -464,12 +464,12 @@
+     } else
+       return 2;
+   }
+-  if (first < 0 || last >= 368 || first > last)
++  if (first < 0 || last >= 1051 || first > last)
+     return 2;
+   cout << "id charts projected Hall domains assignments survivors nodes\n";
+   int count = 0;
+   ll total[24]{};
+-  for (int id = 0; id < 368; id++) {
++  for (int id = 0; id < 1051; id++) {
+     Extended A;
+     if (!A.read(f) || A.id != id || !f)
+       throw runtime_error("Bad signature file");
