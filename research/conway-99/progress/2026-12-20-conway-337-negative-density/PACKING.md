@@ -23,12 +23,25 @@ Thus an intersection of size two is exactly an edge of each tight set. Moreover,
 
 More precisely let k count shared edges central in one set and terminal in the other, and l those central in both. Each of the k has its terminal pole of D-degree at least 3+2−1=4. These poles are distinct: each 2,2,3 theta has just one terminal length-three path edge at any one pole, and two tight sets never have the same pole. Therefore k≤2. Since k+2l≤b', the number of repeated edges k+l is at most (b'+2)/2. The stated second inequality follows from 7(a+b')−(k+l)≤45.
 
-## Refinement when negative triangles do occur
+## Charging against negative triangles; the seven-triangle endpoint
 
-Let θ be the number of negative triangles and s the number on which the two positives touch the same vertex. The triangles are pairwise anticomplete when unit 026 is absent; each has two negative external incidences. No negative triangle edge can belong to a tight set: the tight set itself is triangle-free and an exterior negative point cannot touch it twice. On the θ−s triangles where the two positives touch distinct vertices, each vertex has negative degree at most three. Once its two triangle edges are unusable, it cannot belong to any tight set of minimum internal degree two. Thus neither outgoing edge of such a triangle can be spent on a tight set. This leaves at most 45−5θ+2s available edges.
+Let θ be the number of negative triangles of the original marking, and let s be the number for which the two original positives meet the same corner. Negative triangles are disjoint and anticomplete under our hypothesis ([negative-triangle packing](../2026-12-20-337-negative-triangles.md)); each has exactly two exterior negative neighbors, nonadjacent, with one incidence each to the triangle. Each of the s common corners is a distinct common neighbor of p,q, hence s≤2.
 
-There are at most two degree-four sites in the negative graph. Each of the s triangles uses one of them at its common contact with the positives. It has at most two available incident edges outside its own triangle and therefore cannot serve as a pole of a tight set. In the earlier central/terminal count this strengthens k≤2 to k≤2−s. Consequently
+No edge in a tight set can lie in a negative triangle, since its internal graph is triangle-free and an external negative cannot contact two of its sites. Thus any covered site in a tight set would have at least four distinct negative neighbors (two on the triangle, at least two in the tight set). It must be one of the s common corners; it has exactly two neighbors in the tight set, namely its triangle's two exterior negatives. In particular it cannot be a pole. Therefore the three triangle edges are unavailable for every covered triangle, and also the two outgoing edges of each triangle with distinct corners. These charged edges are all distinct by anticompleteness. Also the s common corners cannot be used as poles of central/terminal repeated edges. The preceding edge calculation improves to
 ```
-7a+6b'+5θ−2s ≤45,        14a+13b'+10θ−3s ≤92.
+7a+6b' + 5θ−2s ≤45,
+14a+13b' +10θ−3s ≤92.
 ```
-For example, since s≤2, at θ=7 there are at most two tight sets. At θ=0 the original bounds apply unchanged.
+
+There is a further restriction that is strongest when θ=7. Let U denote the negative sites not belonging to any negative triangle. At each original positive, its seven neighborhood-matching pairs hold exactly θ covered neighbors, in distinct pairs: each negative triangle meets the positive once, and two covered neighbors paired with each other there could be in neither the same triangle (unique completion of their edge) nor different triangles (anticompleteness). Consider a site x in U meeting an original positive p. If its mate at p is covered, this identifies a negative neighbor of x outside U. Matches charged for the two positives at the same x are different, since an edge could not have two common positive neighbors. Thus, in summing (deg_U(x)−2)_+ over U, an incident original positive need only be counted when x lies in a pair at that positive with neither endpoint covered: deg_D(x)=2+number of incident positives, and all other incidences have been charged to distinct neighbors outside U. There are 7−θ empty pairs per positive and at most two uncovered negative endpoints per empty pair. Consequently
+```
+sum_(x∈U) max(0,deg_U(x)−2) ≤ 4(7−θ).
+```
+
+A covered site c that belongs to a tight set cannot lie on a four-cycle of that tight set. Its two neighbors x,y there are the exits of its negative triangle S₀. No other negative outside S₀ can be their common neighbor: it would miss S₀ since these are the only two exits, and reflect to a zero common neighbor of the new positives x,y, transferring to a forbidden unit 026. A four-cycle through c in the tight set would supply exactly such a common neighbor (no triangle edge can lie in a tight set). Hence every vertex of a 1,3,3 tight set is uncovered. In a 2,2,3 tight set only the two internal sites of its long path could be covered, and at most one of the two is covered: they are adjacent and cannot be in the same negative triangle or in two anticomplete ones. Such a single covered site borders just one pole. It also belongs to at most one tight set since it has only two available neighbors there, and two distinct tight sets cannot share three sites.
+
+All poles are uncovered and globally distinct. Thus of their 2(a+b') occurrences, at least 2(a+b')−min(b',s) have three incident tight-set edges entirely in U and count at least one in the preceding degree-excess sum. This gives
+```
+2(a+b')−min(b',s) ≤4(7−θ).
+```
+In particular, if θ=7 then **no six negative sites span seven edges**. At this endpoint U has 14 vertices and ten edges (the seven anticomplete triangles have 35 negative edges internal or outgoing in total), maximum degree two, and four path components counting isolates; cycle components have not been excluded.
