@@ -1,0 +1,11 @@
+# After the 18-component plane: the 106 level also fails
+
+Research: Zhang, Yongxian.
+
+Keep the preceding [spectral remainder lemma](2026-12-20-rank38-weight14-point-projection-plane.md), including the single-site Bessel, nonzero residual, and signed-vector conventions. If a site has p=0 then its entire row of A1 projectors is zero; the row of K=231(P−Σ P_i), now subtracting all A1 and A2 components, therefore stays integral and identical in congruences, square-norm and row sum to the earlier calculation, irrespective of p at the other sites. In particular for p=0 and q=3,4,5 the budgets are 30,18,2. The residual self-norm is r=p−q.
+
+106 signed roots requires a+3b=53 and a+2b≤37, hence only (5,16) or (2,17).
+* (5,16). The residual line is nonsquare; no site has zero residual vector. The allowed nonzero self-norms are 3,5,6. If p=0 the only possibilities are q=1,2,4. For p=1, q≤3 (q=4 gives r=4, and q=5 violates Bessel). For p≥2, q≤p+2 by Bessel. Each of the at most two signed residual vectors of norm 3 accommodates at most four p=0,q=4 sites as before. Thus Σq≤2·99+Σp+2·8=284, less than the required 336.
+* (2,17). The residual plane has nonsquare determinant so it is hyperbolic; give it quadratic form u v and bilinear form (u v′+u′ v)/2. On a fixed nonzero norm r parametrize all six signed vectors by (t,r/t), t∈F7*. The pairing of two distinct parameters in the same coset of H={1,2,4} is r(2+4)/2=3r. Only p=0 sites can have q=5 (Bessel). For these r=2. Their within-coset distinct vector pairing is 6, so the center row must pay at least 3 (K_xy=27 mod 77) out of a budget of 2. Hence each of the two cosets has at most one occupied signed vector and each has at most three q=5 sites: N5≤6. Now restrict to p=0,q=4; r=3. Same signed type costs at least six, and a different parameter in the same H-coset pairs to 2, costing at least one. If some type has four sites its three identical companions use the full budget 18 and its coset contains no other such type. Otherwise the coset has at most 3·3=9 sites. Both cosets together account for at most 18. Finally at most Σp=28 sites have p>0. Therefore Σq≤3·99+(18+28)+2·6=355, less than 357.
+
+Thus at most 104 signed roots, 52 projective directions. This statement neither excludes the whole weight-14 shell nor claims this bound is attained.
