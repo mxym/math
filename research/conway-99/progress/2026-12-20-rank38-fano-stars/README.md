@@ -2,7 +2,7 @@
 
 Research progress, 2026-12-20. Zhang, Yongxian.
 
-**Update.** [The $m=6$ exclusion](m6.md) strengthens the upper bound below to five.
+**Update.** The [$m=6$ exclusion](m6.md) and [$m=3$ exclusion](m3.md) together give $4\le m\le5$. The four singleton positions must span one or two edges.
 
 **Theorem for $m=7$.** Suppose $\Gamma$ is strongly regular with parameters $(99,14,1,2)$ and $\operatorname{rank}_{\mathbb F_7}(I+2A-J)=38$. For every norm-14 integral $(-4)$-eigenfield and every signed center, the cubic diagram has at most **six** edges on the six double positions. Equivalently the cut to the four singleton positions has at least six edges. This applies also to fields without the divisibility hypothesis of the [original-field exclusion](../2026-12-20-rank38-original-fano/README.md).
 
