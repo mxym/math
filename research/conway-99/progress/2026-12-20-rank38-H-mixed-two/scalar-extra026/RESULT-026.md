@@ -1,0 +1,5 @@
+# Exceptional H+B, h=1: scalar chart 26 is impossible
+
+Research: Zhang, Yongxian.
+
+On chart 26 of the fixed 209 scalar orbits, (8,16), site (15,10), required pair (0,1), the observation header gives 123 Boolean and four half-Gram tests. Running the existing public scalar-extra pipeline with this chart retained 7,846/8,484 outside words. The mandated anchor cell has fifty possible words; all fifty complete forced-star searches return status zero, totaling 30,855,176 nodes (one original run, not an independent reproduction). Check the first entries in the observations file and the fifty 'end 26 i word 0 root nodes' entries in star.log. No open, timed out or suppressed node. Specific h=1 chart is excluded; not the entire H+B component or all rank38 graphs. Use same prepare_strict.py → capadj2 26 → forcedstar4 26 4000000 recipe as for charts 13 and 18 with these anchor-observations-026.tsv and anchor-026.txt replacing their analogues. In a clean working directory input anchor should first be copied to original-026.txt. See prep.log.
