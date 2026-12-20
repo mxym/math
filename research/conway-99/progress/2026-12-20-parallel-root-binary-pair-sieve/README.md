@@ -45,3 +45,11 @@ Finally enumerate the ordered triples of admitted forms. The concatenation at ea
 | (4,4,4) | 8000 | 0 |
 
 So in the three-nondegenerate case **two full rank patterns are excluded**, with 10,200 remaining marked binary form triples. They are not graphs, and no claim is made for zero or repeated rows or the remaining sign-level equations. Replay `python3 binary-twin-pair-sieve.py` with the Python standard library.
+
+## No pair of groups can have a zero form
+
+In fact J_AB is never identically zero, without any nondegeneracy premise. If it were zero then every physical matching between a prism of A and a prism of B would preserve vertical twin pairs. The adjacency F on the two groups would then preserve the real 30-dimensional space of functions constant on each of those pairs. On the three pairs of each prism its quotient acts by J_3: one neighbor per hue. Between groups the quotient has a 15×15 matrix V built from twenty-five 3×3 permutation blocks, so ∥V∥_F²=75. On the subspace of constants within each prism it acts by J_5, contributing 25 to that norm. The orthogonal within-prism-contrast spaces have dimension 10 on each side and the quotient adjacency on them is
+    [0  V_0; V_0^T  0].
+Its eigenvalues come in pairs of opposite signs. The full two-group spectrum is 8,3,1,−1,−2,−4 with the multiplicities in the [exact spectral filter](../2026-12-20-parallel-six-grid-roots-block-model.md). It contains no zero, and its only pair of opposite signs is ±1, so all ten singular values of V_0 are one. This instead gives ∥V∥_F²=25+10=35, contradiction.
+
+Accordingly the entire rank pattern (0,4,4) in the nondegenerate table is impossible; this hand test leaves 9,000 marked triples of types (2,2,4) and (2,4,4) before further physical-neighbor constraints. It also proves q≥1 directly, independent of the previously excluded global involutions.
