@@ -1,0 +1,11 @@
+# Distinct norm-14 Fano supports through a four-cycle meet only on the four-cycle
+
+Zhang, Yongxian · 2026-12-20
+
+In any hypothetical SRG(99,14,1,2), take two distinct norm-14 lines, oriented alike on a common four-cycle C. Use the Fano root model: besides C the support of root i consists of four positive single-C-neighbor vertices X_i, four negative single-C-neighbor vertices Y_i, and its C-disjoint extra sites p_i (positive), n_i (negative). Every Y_i vertex is adjacent to p_i, every X_i vertex to n_i, and p_i,n_i are not adjacent. The previous [pair-closure](../../../conway99/2026-12-20-norm14-fano-overlap-four.md) and [reciprocal-extra](./2026-12-20-norm14-no-five-per-square.md) lemmas show that the only possible intersections outside C are a reciprocal interchange of extras: z=p₁=n₂, w=n₁=p₂. We rule it out.
+
+The neighbors of z inside the union of the two supports are precisely the four Y₁ vertices and the four X₂ vertices: these are its opposite-shore neighbors in the respective Fano roots; same-shore adjacency is absent. Thus six of its fourteen neighbors v lie outside both supports. Such v sees no vertex of C: a positive C neighbor, together with z, would give it two positive neighbors of root 1; a negative C neighbor would give it two negative neighbors of root 2. Recall that at an external vertex of a Fano root the positive and negative neighbor counts agree and are at most one.
+
+If v were not adjacent to w, its positive neighbor z in root 1 would force a negative neighbor in Y₁, and its negative neighbor z in root 2 would force a positive neighbor in X₂. Both these distinct vertices are adjacent to z. The adjacent pair v,z would have at least two common neighbors, contrary to λ=1. Hence all six external neighbors of z are adjacent to w. But z,w are not adjacent and have only μ=2 common neighbors. Contradiction.
+
+Therefore the two supports meet exactly on C, and their aligned inner product is exactly 4. Conversely, by the pair-closure lemma an absolute correlation of 4 forces such a common C. There are no swapped pairs, at any mod-7 rank. The norm-16 residual case of the [at-most-three-per-square proof](./2026-12-20-norm14-at-most-three-per-square.md) now disappears without a separate four-root argument. This lemma does not exclude two or three roots meeting exactly on a cycle or the existence of a 99-graph.
