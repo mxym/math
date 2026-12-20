@@ -1,0 +1,7 @@
+# Seventh excluded minimum pair: CHLPR
+
+Zhang, Yongxian.
+
+This is the same restricted rank-38 six-prism centre test as the BLLPP report, not a general nonexistence claim. All 54 marked third-port representatives of CHLPR were enumerated. The rank-7 and rank-6 cases (23,050 and 174) all lack a required remaining common-neighbour pair. The only two exceptions both have residual rank 5 (individual global principal rank 36) and both leave a split two-dimensional residual plane (Witt index one) with nonsquare old determinant. In the first (third 24, item 0) the regular pivot determinant is 3; in the second (third 39, item 0) it is 6. In both, the distinct zero-pairing contact bank has only one item; after accounting for the unresolved isotropic old direction its orthogonal bank has zero items. Examining the zero front and all 400 physically attained rays by the independent word/covariance fallback leaves no live front in either. Hence this necessary minimum-edge type is excluded in full; seven of twelve such types are now excluded. No other six-prism hypothesis is settled here.
+
+Run `python3 2026-12-20-rank38-six-prism-low-star-driver.py 0 1 CHLPR`, and compare counts/checksums with CHLPR.json (walltimes do not matter). For the two nonempty unresolved arrays, pass the JSON object with rows=array[1] and match=array[2] to `python3 2026-12-20-rank38-six-prism-low-rank-star-fallback.py`. The expected outputs are the two indexed records in CHLPR-fallback.json; Node, Python and NumPy are the same dependencies as the BLLPP replay.
