@@ -15,3 +15,5 @@ The inequalities are necessary, not sufficient. At level 0, 55 strict integer du
 ## Replay
 Requires Node and Python 3 with NumPy. No LP solver is used in verification. Run `node orbits.js && python3 verify.py`. The three small inputs match the labelled old matrices/bases of the [published seven-type atlas/coverage](https://github.com/mxym/math/commit/50a3c4d42c8bccd60476b549a69707bdf83394d0). Orbits are reconstructed; verify.py rebuilds the variable ordering, every coefficient and RHS, then checks every exact integer signed certificate:
 `b*l + d*v > sum(max(0,E^T*l + U^T*v)*upper)`, with v<=0. It separately verifies the absent positive-demand rows. No solver failure or unverified infeasibility flag contributes to the count.
+
+**Follow-on:** The [exact five-site-per-shore search](../2026-12-20-rank38-a4-mixed-five/README.md) excludes five further orbits. The cumulative count is 126/612; 486 remain.

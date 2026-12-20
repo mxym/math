@@ -48,4 +48,4 @@ Run times and node-cap visits can depend on implementation details; an unknown s
 
 **Update on A4.** [Six of the seven purely large-side profiles](../2026-12-20-rank38-a4-pure-six/README.md) are excluded. The subsequent [complete exclusion of pure profile 2164](../2026-12-20-rank38-a4-pure2164-final/README.md) closes the pure single-loss branch for all three small orientations. The mixed single-loss branch remains separate.
 
-For the mixed single-loss branch, [121 of 612 relation orbits](../2026-12-20-rank38-a4-mixed121/README.md) are excluded; the 491 others are not known to extend.
+For the mixed single-loss branch, [121 of 612 relation orbits](../2026-12-20-rank38-a4-mixed121/README.md) are excluded by edge marginals, and [five more](../2026-12-20-rank38-a4-mixed-five/README.md) by exact signed-field completions. The remaining 486 are not known to extend.
