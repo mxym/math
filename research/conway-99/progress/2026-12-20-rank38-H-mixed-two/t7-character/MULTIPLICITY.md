@@ -17,3 +17,6 @@ For unrestricted Y this implies m≤5, with m=5 requiring a=2 or4. Now suppose a
 If two equal-image groups Y,Z both consist of two disjoint edges (a=0), the field f=(3I−A)(1_Y−1_Z)/2 is integral and is in the 7-locally primitive neutral class: 1_Y−1_Z has sum zero, the numerator even, and 2 is invertible at 7. Its entries are units or zero, with fourteen +1 and fourteen −1, so its norm is 28. In general the same field has norm 7(4+a) because (3I−A)² agrees with 7(3I−A) on neutral vectors and (1_Y−1_Z)^T A(1_Y−1_Z)=8−4a. This does not assume that a primitive norm-28 shell is empty.
 
 **Update:** A [follow-on exclusion](../quadruply-repeated/README.md) shows that a fourfold image must have weight 32. Weights 34 and 36 admit at most three quadruples each.
+
+
+**Subsequent stronger bound:** [All three fourfold cases are excluded](../quadruply-repeated/README.md). Every image over the full vertex set occurs for at most three four-subsets. Therefore (N≥1330) requires at least 444 different old-span images; no upper bound of 443 has been proved.

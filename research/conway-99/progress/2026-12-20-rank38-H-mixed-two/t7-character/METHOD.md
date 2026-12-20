@@ -21,4 +21,4 @@ Four-color consequence: after projecting each far mark off the regular old dimen
 
 The [low-excess elimination](LOW-EXCESS.md) improves the necessary count to 1,330.
 
-The accompanying [multiplicity bound](MULTIPLICITY.md) forces at least 333 distinct attained old-span images. A repeated image leads to an [eight-point zero-set and its necessary incidence design](EIGHT-SET.md).
+The accompanying [multiplicity bound](MULTIPLICITY.md) and the [complete fourfold exclusion](../quadruply-repeated/README.md) force at least 444 distinct attained old-span images. A repeated image leads to an [eight-point zero-set and its necessary incidence design](EIGHT-SET.md).

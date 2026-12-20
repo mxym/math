@@ -1,6 +1,8 @@
-# Four far quadruples with one binary image must have weight 32
+# No binary image has four distinct quadruple preimages
 
 Zhang, Yongxian.
+
+**Complete bound.** The weight-34 and weight-36 arguments below, together with the [weight-32 hand proof](WEIGHT32-CLOSED.md), show that every image of the four-subset map has at most three preimages. The argument applies to any four-subsets of the 99 vertices, not only far subsets of a triangle. The paragraph below records the earlier weight-34/36 step.
 
 Assume four distinct quadruples Y_i of the sixty far sites of a triangle in a hypothetical SRG(99,14,1,2) have the same image under Q=27I−9A+J modulo 2. The [earlier multiplicity lemma](../t7-character/MULTIPLICITY.md) shows that the Y_i are disjoint. Each has a free part of the same even size a∈{0,2,4}; its other sites are internally matched. Each pair of groups has a perfect matching between its free parts, with no other edges between groups. Outside the 16 sites, a point is a transversal (exactly one neighbor per group), private to one group (exactly two there and none elsewhere), or untouched. The common binary weight is 32+a, with at most four such far quadruples per image. The following argument disproves four repetitions at weights 34 and 36. Neither symmetry nor mod-7 rank 38 is needed for these local exclusions. It does not rule out three repetitions or the whole H+B chart. At weight 32, [WEIGHT32-CORE.md](WEIGHT32-CORE.md) shows the additional necessary condition e(U)∈{13,17}.
 
