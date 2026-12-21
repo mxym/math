@@ -1,6 +1,8 @@
-# On the rank-38 last six-type face, at least 66 genuine native 339s have three independent positives
+# Genuine native 339 inventories on the rank-38 last-six face
 
 Zhang, Yongxian
+
+**Latest bound:** at least 80 actual extra native unit 339s, including 71 with three independent positives. The baseline counts and the stronger integer split are documented below.
 
 Without assuming anything about 337 negative triangles, any native Hoffman block, or absence of nonstation native 123s, on the terminal rank-38 support {016,020,125,127,226,337} we obtain
 \[
@@ -37,3 +39,17 @@ Adding the now-proved \(L\ge66+T+E\) to the [two physical 042 prices](../2026-12
  \qquad L\ge80 .
 \]
 This is a separate 51-row nonnegative and five-row signed 138-coordinate certificate with the branch row \(-H\ge0\). It does not assert that this \(H=0\) branch is impossible. Run \(\texttt{python3 verify-H0.py /path/to/rank38-135040-transfer-reduced.json.gz}\) with [the certificate](H0-certificate.json) adjacent to the verifier and \(\texttt{atom-index.json.gz}\) next to the atlas or supplied as a second path. The identity was replayed exactly with standard-library Python.
+
+
+## Integral Hoffman split strengthens the genuine bounds to 80 and 71
+
+The physical \(H=C222\) is an integer, so the two branches \(H\le2\) and \(H\ge3\) cover every actual graph. They give the following exact lower certificates, from the same atlas and disjoint stock as above.
+
+| Branch | \(J\), actual extra unit 339s | \(J_0\), independent positive triple |
+|---|---:|---:|
+| \(H\le2\) | \(23012389811/290422986>79\) | \(4863710044/68746489>70\) |
+| \(H\ge3\) | \(6964927007/79971332>87\) | \(101156684/1287769>78\) |
+
+Hence **\(J\ge80\), \(J_0\ge71\), \(L\ge71+T+E\)**, without any restriction on negative triangles. In particular \(L\ge80\), since every actual extra unit field counts in \(L\). These are constraints on the last-six rank-38 face, not on all rank-38 cases. The proved cap \(H\le3\) makes the second branch exactly \(H=3\).
+
+The [standard-library replay archive](replay-Hsplit.tar.gz) has SHA-256 \(\texttt{6e63f2537774e22c0ba5d477baf0ffe4df42e2e0575f0641f54184101b8de4b8}\). Unpack and run \(\texttt{python3 verify-Hsplit.py /path/to/rank38-135040-transfer-reduced.json.gz /path/to/station-atlas.tar.gz}\). The verifier uses the same pinned inputs and physical rows as the first replay and adds the branch row, \(T-E\ge0\) (each native true123 contributes at most one positive edge), and the [published \(G337\ge97150\) floor](../2026-12-21-rank38-last-six-337-high-joint/README.md). All four 138-coordinate identities were replayed independently.
