@@ -16,7 +16,7 @@ Assume rank 38 and no signed-unit 018, 026, or 121 graph-wide. Among supports wi
 | 020 / 125 / 127 / 226 |
 | 020 / 125 / 127 / 230 |
 
-They are unexcluded by this chart, not realized. Combined with the [55/56 result with 121](../2026-12-21-rank38-five-support-55.md), the total is **116/126** exactly-five supports excluded at rank 38 without 018 and 026. All ten unexcluded supports contain 127. Larger supports and other branches of rank 38 are not resolved.
+They are unexcluded by this chart, not realized. **Subsequent result:** the [modular Fano packing theorem](../2026-12-21-rank38-fano-upper-support/README.md) excludes 020/024/127/226/337, leaving eight with no 121 and nine in the full exactly-five branch. Its row below records a necessary bound in the older relaxation, not a remaining candidate. Combined with the [55/56 result with 121](../2026-12-21-rank38-five-support-55.md), the total is **116/126** exactly-five supports excluded at rank 38 without 018 and 026. All ten unexcluded supports contain 127. Larger supports and other branches of rank 38 are not resolved.
 
 ## Exact arithmetic
 
