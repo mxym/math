@@ -5,10 +5,10 @@ Zhang, Yongxian
 Assume a hypothetical SRG(99,14,1,2) has no signed-unit 026. Let \(b\) be any true337 and \(N\) its 35 negatives. No \(\theta\) assumption or rank hypothesis is needed for these conclusions:
 
 * With two negative connected components, the negative girth is at most seven.
-* With three components, there are at least **three distinct** negative cycles of length at most six.
+* With three components, there are at least **four distinct** negative cycles of length at most six (strengthened in the last section).
 * With one negative component, the negative girth is at most ten.
 
-Thus in the all-triangle-free branch a three-component field contains at least three actual negative quadrilaterals, pentagons, or hexagons, counted without a disjointness assumption.
+Thus in the all-triangle-free branch a three-component field contains at least four actual negative quadrilaterals, pentagons, or hexagons, counted without a disjointness assumption.
 
 ## Setup and exact walk bounds
 
@@ -77,3 +77,24 @@ With a single component the average degree is \(18/7\). Girth at least eleven wo
 by the odd bound, a contradiction.
 
 The accompanying standard-library checker evaluates the few finite numerical comparisons from the proof as rational numbers or integers. No graph or program-generated adjacency has been assumed. Run `python3 verify.py`; the exact replay was independently reproduced.
+
+## Stronger core consequence: at least four short cycles in a three-component shore
+
+The [component-height theorem](../2026-12-20-conway-337-negative-density/COMPONENT-HEIGHTS.md) in fact says **each positive root has at least two neighbors in every negative component**. Thus every original component has \(\rho\ge2\), not merely the distinct-contact bound \(\rho\ge1\). In the two-component girth-eight proof above this already rules out the \(11/1+24/9\) option, though the numerical edge-root proof of that option also remains valid.
+
+For girth at least seven, the same exact vertex-root inequality \(L+S_1+S_2\le n(n-1)\) further eliminates these coarse Moore endpoints (columns correspond to 0,1,2 degree-four vertices if realizable):
+ 
+| \(n,\rho\) | lower bounds on \(L+S_1+S_2\) | \(n(n-1)\) |
+|---|---|---|
+| \(11,2\) | \(114,120,126\) |110|
+| \(14,4\) | \(192,194,196\) |182|
+| \(17,6\) | \(272,274,276\) |272|
+
+The remaining equality in \(17,6\) has maximum degree three and a degree-two vertex (five degree-two, twelve degree-three). Its radius-three ball rooted at a degree-two site has at most \(1+2+4+8=15<17\) vertices. The exact vertex-root inequality came from summing this bound over all roots; if a single ball is smaller than 17, the inequality is strict. The apparent equality is therefore impossible too.
+
+Suppose now a three-component shore had at most three distinct cycles of length at most six. Delete an edge from each surviving short cycle until none remain (at most three deletions, always from a cycle), preserving the original components and residual total excess at least seven. At most one component can become nonpositive in excess, since making any original component nonpositive uses at least two deletions. As in the preceding proof, pass positive-excess components to their 2-cores.
+
+If all three cores have positive excess, the old five splits of total 35 suffice to bound all possibilities by monotonicity in total size. The only two coarse cap-seven splits were \(10+11+14\) and \(11+11+13\); these are reduced by the new \(11,2\) and \(14,4\) exclusions. Hence positive excess sums to at most six. If exactly two cores have positive excess, their total size is at most 27. The refined upper caps for sizes \(10,\ldots,17\) are \(1,1,2,3,3,4,5,5\), a nondecreasing list, so test only the splits of total 27. The caps on \(10+17,11+16,12+15,13+14\) are \(1+5,1+5,2+4,3+3\), respectively, all six. A nonpositive third component cannot increase the total excess. Both cases contradict residual total excess at least seven.
+
+Therefore a three-component 337 negative shore contains **at least four distinct cycles of length at most six**. In the all-\(\theta=0\) case these are actual squares, pentagons or hexagons; in girth at least six all four are induced hexagons. No rank or absence of any extra marking beyond 026 is needed.
+

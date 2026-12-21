@@ -36,3 +36,13 @@ assert [sum(walk(19,8,f)[:3]) for f in range(3)]==[348,350,352]
 assert min(sum(walk(19,8,f)[:3]) for f in range(3))>19*18
 assert moore(35,10,11)>35
 print('all negative-component girth and short-cycle budgets verified')
+
+assert [sum(walk(11,2,f)[:3]) for f in range(3)] == [114,120,126]
+assert [sum(walk(14,4,f)[:3]) for f in range(3)] == [192,194,196]
+assert [sum(walk(17,6,f)[:3]) for f in range(3)] == [272,274,276]
+assert 110<114 and 182<192 and 17*16==272 and 1+2+4+8<17
+refined={n:cap(n,7)-(n in (11,14,17)) for n in range(10,18)}
+assert list(refined.values())==[1,1,2,3,3,4,5,5]
+assert max(sum(refined[n] for n in S) for S in splits)==6
+assert [refined[n]+refined[27-n] for n in range(10,14)]==[6,6,6,6]
+print('four short cycles in three components: all refined budgets verified')
