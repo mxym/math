@@ -1,8 +1,8 @@
-# An exchange-25 pair has at most four equilateral completions
+# An exchange-25 pair has at most three equilateral completions
 
 Zhang, Yongxian
 
-In any candidate SRG(99,14,1,2), fix genuine 337s b1,b2 on one positive pair P={p,q}, whose exchange is 25. At most **four** other genuine 337s on P have exchange 25 from both. If there are four completions, their six mutual exchanges are exactly five 11s and one 12. Thus absence of unit024 lowers the cap to three. At rank 38 there are also at most three pairwise non-coeligible completions without any marking absence, since the single r12 pair is coeligible. No common extension of the inputs is presumed. This does not exclude an individual equilateral r25 triangle.
+In any candidate SRG(99,14,1,2), fix genuine 337s b1,b2 on one positive pair P={p,q}, whose exchange is 25. At most **three** other genuine 337s on P have exchange 25 from both. This is unconditional, with no rank, marking absence, or common-extension hypothesis. It does not exclude an individual equilateral r25 triangle.
 
 ## Literal root geometry and the cocliques
 
@@ -16,43 +16,37 @@ is charge two, norm 172−2·75=22, hence exactly minus the indicator of a Hoffm
 
 Two thirds have the same private selections, and their mutual exchange, all on the far sites, equals the associated Hoffman coclique exchange. The general coclique [gap is seven or at least eleven](2026-12-21-337-fano-switch-fibres.md#global-coclique-consequences). Exchange seven cannot occur for these 337s: both p,q have height zero to any far-only difference, while the physical Fano same-pair midpoint requires both at height one. Thus all completion exchanges are at least eleven.
 
-For m chosen completions, total membership of their old negative R-sets is 17m. If L is the sum of their exchange increments above 11, its squared norm is 6m²+11m−2L. The balanced integer minimum for 102 memberships on 37 sites is 288, exceeding the m=6 upper bound 282. For m=5 the minimum for 85 is 203 against upper bound 205, so L≤1. Removing one endpoint of the possible unique r12 pair leaves four pairwise exchange-eleven completions. We now rule this out directly.
+## Suppose there are four completions
 
-## Four pairwise exchange-eleven completions are impossible
+Write r_jk for their six mutual exchanges and L=Σ(r_jk−11)≥0. Write l(y) for the number of their four cocliques containing y∈R. Its total is 80 and its squared sum is 188−2L: each pair's far intersection has size 20−r_jk. The unconstrained balanced square minimum for 80 memberships in 37 slots is178, so L≤5. In particular at least one distance is eleven. For a given site in any of the following counts, integer occurrence sums are balanced by putting in any two coordinates values differing by at most one, which minimizes the squared sum.
 
-Suppose there are four such thirds with all six exchanges equal to eleven. Use the rank-free [distance-eleven 22-coclique theorem](2026-12-21-222-fano-slice-and-eleven.md): each exterior point sees equal height one or two to the two exclusive shores, and each point of the intersection has exactly six neighbors of height one. Every exterior point of a Hoffman coclique sees four of its points. For a site x outside all I_j let `lambda(x)` count the six unordered pairs of cocliques for which x is exterior height one. In particular this applies to every private site and both C sites. The near-neighbor budget at p and at q gives
+For private x let d_R(x) be its number of neighbors in R, h_x its number of neighbors among the eight common-private sites, and S_x the sum of the six pairwise intersection sizes of its four far coclique neighbor sets (each a triple). For c∈C let its analogous four sets be the far neighbor pairs; let C0 be the sum of their pairwise intersection counts over both c. These neighbor set sizes follow from the Hoffman exterior four-contact property.
+
+The counts d_R are 3+h_x for ordinary singles, 4+h_x for special singles, 7+h_x for ordinary commons, and 8+h_x for special commons. Indeed singly negative private x has 3+7=10 old negative incidences, common-negative x has 3+3=6, and in each case the near contact weight is 3+h_x (at a special, its C mate counts twice). The remaining incidences are disjoint far-shore contacts, subtracted from the far degree 10 or11. If s of the four specials are single, the number E of singly-to-common edges within Y is at most 16+2s, charging each common ordinary degree three and each common special degree one.
+
+At least one pair of completions has exchange eleven; the exterior height-one-or-two result for 22-cocliques at that distance ([distance-eleven theorem](2026-12-21-222-fano-slice-and-eleven.md)) ensures that private x has at least two distinct neighbor triples and hence d_R(x)≥4. At a singly negative site d_R is 4,5 or6; its four triples have 12 memberships, so S_x is at least 12,9 or6 respectively. Thus
 ```
-Σ_(x∈Y) lambda(x) + 2Σ_(c∈C) lambda(c) = 72 .
+Σ_singles S_x ≥ 240−3E−3s.
 ```
-A private x sees one root in P, so its four neighbor sets in I_j\P are triples. Every pair of these triples intersects in one or two vertices, the latter exactly when x has height one. For a site c∈C the four analogous sets are pairs and their pairwise intersection sizes are zero or one, the latter exactly when c has height one.
-
-For a private x write h_x for its number of common-private neighbors in Y, and d_R(x) for the number of its far neighbors in R. A singly negative private site has three negative neighbors in one old 337, seven in the other; a common negative private site has three in each. For singly negative ordinary and special sites the resulting exact d_R values are 3+h_x and 4+h_x, respectively. For common negative ordinary and special sites they are 7+h_x and 8+h_x. To see these, subtract from each total old negative degree the near contact weight (ordinary: 3+h_x; special: 3+h_x including its C contact counted twice), which leaves the number of neighbors in the disjoint old far shores; subtract this from its far degree, 10 or11.
-
-Let s be the number of singly negative specials, and E the number of Y edges between singly and common negative sites. Then E≤16+2s: among the eight common negative private sites there are 4−s specials of Y-degree one and 4+s ordinary sites of Y-degree three. For a singly negative x, distinct contact triples imply 4≤d_R(x)≤6. The four triples have total membership 12 in d_R(x) slots. Their sum of six intersection sizes is at least 12, 9, or 6 as d_R(x)=4,5,6, respectively, by balancing the integral occurrence counts. Thus
+At the eight common-private sites the total residual degree is 76+s−E: a common contributes baseline seven, one extra for each of the 4−s special commons, and two per edge among common privates. Balancing 12 memberships in 7..10 slots gives intersection sum at least 12−d_R, hence
 ```
-lambda(x) ≥ 6−3(d_R(x)−4),
-Σ_singles lambda(x) ≥ 144−3E−3s ≥ 96−9s .
+Σ_common S_x ≥ 20−s+E.
 ```
-At equality at any singly negative site, all its R neighbors have occurrence two or three among I_1,…,I_4, by equality in the corresponding balanced integer calculation.
 
-We need the exact occurrence counts at C. Put R_i=R∩N(c_i), n_i=|R_i|. Each c_i had four total old negative neighbors in each 337, of which at most two are its private mates. Hence n_i≤6 by removing its at least two old far negatives in each of the two original disjoint far shores. Each completion I_j uses exactly two sites of R_i, so each third selects n_i−2 far negatives adjacent c_i; the four-negative-neighbor rule gives n_i≥4. The sets R_1,R_2 are disjoint. Define l(y)=#{j:y∈I_j} on R. It totals eight over each R_i and 64 on the remainder. Its total squared sum is 188: each I_j uses 20 of R and each pair uses nine common, since the full coclique intersection has 11 sites, two in P. The balanced square lower bounds over these three groups for unordered sizes (4,4),(4,5),(4,6),(5,5),(5,6),(6,6) are respectively 178,182,186,186,190,194. Thus the last two sizes are impossible. For (4,4),(4,5),(4,6),(5,5), the common-neighbor height count at C is at least 8,7,6,6 respectively (a group with 4,5,6 slots and sum8 has at least 4,3,2 pair contacts). In every case Σ_C lambda(c)≥6.
-
-The equation at the roots now forces s=4, E=24 and equality throughout. All eight common private sites are ordinary, have h_x=0 (all three Y neighbors are single), hence d_R(x)=7, and they have lambda(x)=0. All singly negative sites have only l=2 or3 neighbors on R. The group sizes at C are (4,6) or (5,5) with balanced occupancies there: every site has l=1 or2, and exactly four sites altogether have l=1. The remaining 27 remote sites have sum l=64 and square sum 160, so Σ(l−2)(l−3)=2. Hence precisely one remote site has l=1 or4 and all others l=2 or3; there is no l=0 anywhere in R.
-
-A remote l=4 site could meet no singly negative private site, and it could not meet a common private site x either: the four triples there pairwise intersect in exactly one vertex (lambda(x)=0), so a common vertex would require eight other distinct neighbors, impossible at d_R(x)=7. But every remote site has two neighbors in each private deck, a contradiction. Thus the exceptional remote site has l=1.
-
-Every common-private site has seven R neighbors, four contact triples, and six pair intersections in total. With occurrence values in {1,2,3}, its local counts must be (3,3,1): the counts sum to seven, their weighted sum is 12, and the sum of binomial pair multiplicities is six. It therefore demands three l=1 neighbors. The eight sites demand 24 incidences. But the four l=1 sites in R_1∪R_2 have only two private neighbors each, and the one remote l=1 has four, for 12 total. This contradiction rules out four pairwise exchange-eleven equilateral completions. In particular the preceding five-completion reduction gives total cap four, requiring no rank or marking absence.
-
-## If four exist, there is exactly one exchange 12
-
-For four arbitrary completions write L=Σ(r_jk−11) as above. The physical squared sum of their complementary I_j far occupancies is 188−2L. Its plain balanced lower bound is 178, giving L≤5, and L=0 was just excluded. As before write R_i=N(c_i)∩R and n_i=|R_i| between four and six. The same grouped square table applies to these four I_j. For L≥2 it limits the unordered sizes to (4,4) or (4,5), so the sum C0 of the two common-root sites' six pair contact intersection sizes is at least seven. This uses their four two-element contact sets, irrespective of exchange geometry.
-
-For a private x, let S_x be the sum of the six pair intersection sizes of its four far neighbor triples. At least one of the six exchanges is eleven because L≤5; for that pair the triple sets are distinct. Thus d_R≥4 at every private x even though others may repeat. The same integer balancing on singly negative private sites gives Σ_singles S_x≥240−3E−3s. At the eight common-private sites the residual degrees total 76+s−E: they contribute baseline 7 each, one extra for each of the 4−s common specials, and 2e_common=16+2s−E more from adjacent common-private vertices. Balancing each total of 12 contacts (in 7..10 slots here) gives Σ_common S_x≥96−(76+s−E)=20−s+E.
-
-On the other hand, at a root p and for any pair I_j,I_k, the sum over its neighbors of the exterior heights to that pair is 2r_jk: each exclusive far vertex contributes both of its two common neighbors with p. The total far-neighbor triple sizes over the twelve private and two common root neighbors are 12·3+2·2=40. Consequently their intersection count is 40−2r_jk. Adding both roots and six pairs gives exactly Σ_Y S_x+2C0=216−4L. Combining all bounds,
+Let R_i=R∩N(c_i), n_i=|R_i|. These are disjoint. Each c_i has four negatives in any 337 on P, so at least two of these are far, and each completion coclique uses precisely two sites of R_i. It follows that 4≤n_i≤6. More exactly n_i is 2 plus the total number of old negatives (multiplicities in b1,b2) on the two private mates of c_i: subtract from its ten far sites the two original disjoint far negative quotas, each four minus the selected mates. Therefore
 ```
-216−4L ≥ 260−2E−4s+2C0 ≥ 196+2C0.
+n1+n2 = 12−s.
 ```
-For L≥2 this is at least 210 on the right and at most 208 on the left, impossible. Thus L=1, so the four completion exchanges are five 11s and a single 12, with no rank or marking absence assumed. The r12 difference is a genuine signed-unit neutral norm24. At rank38 its native product is 26−12≡0, so this one pair is jointly eligible. This gives the stated pairwise noncoeligibility cap and the rank-free cap under no024.
+There are eight memberships over each R_i and 64 on the remainder of R. For unordered sizes (4,4),(4,5),(4,6),(5,5),(5,6),(6,6), balanced squared minima over the three groups are 178,182,186,186,190,194 respectively. The last two sizes cannot occur, and C0 is at least 6 (a group with 4,5,6 slots and sum8 has at least 4,3,2 pair-contact counts).
 
-The proof is entirely on actual graph-coordinate fields and no negative-triangle restriction is used.
+At each root p, and for any pair of I_j,I_k, the sum of exterior heights over N(p) is 2r_jk: each exclusive far site has two common neighbors with p. The sum over N(p) of a coclique's far contact counts is 12·3+2·2=40, so the pair's intersection count summed on N(p) equals 40−2r_jk. Adding both roots and six pairs gives
+```
+216−4L = Σ_(x∈Y) S_x + 2C0 ≥ 260−2E−4s+2C0 ≥196+2C0.
+```
+If L≥2, the group-square table allows only (4,4),(4,5), so C0≥7 gives 210 on the right but at most 208 on the left. Thus L=0 or1.
+
+**Case L=0.** All coclique pairs have distance eleven. For each private x their four triples have pair intersections one or two; the count of pairs with exterior height one is S_x−6. At each root p or q, every pair of distance-eleven cocliques has exactly six of its neighbors at height one ([distance-eleven theorem](2026-12-21-222-fano-slice-and-eleven.md)), giving total 72 over both roots and six pairs. Singly negative privates alone require at least 144−3E−3s≥96−9s of this budget, and C requires 2C0 since its contact sets are pairs. If s≤3 this is at least 69+12=81. If s=4, then n1=n2=4, so C0≥8 and the total is at least 60+16=76. Both exceed 72.
+
+**Case L=1.** There is one distance-twelve coclique pair and the other five have distance eleven. If s≤3 the fuller lower bound 260−2E−4s+2C0≥228−8s+2C0 is at least216, exceeding the now required 212. Hence s=4, n1=n2=4, C0≥8 and E≤24, so the displayed bound is tight and E=24. All eight common-private vertices are ordinary and have no common-private neighbor: all their three Y-neighbors were used in the 24 single-to-common incidences. They each have d_R=7 and, by equality in the common-site lower bound, total contact intersection S_x=5. The five good distance-eleven pairs each have at least one common far neighbor at such x, so the exceptional distance-twelve pair has zero in its intersection of far neighbor triples at x. Thus each of these eight private vertices has exterior height three for the distance-twelve pair.
+
+For two Hoffman 22-cocliques at distance r, the basic exterior [height moments](2026-12-21-337-fano-switch-fibres.md#global-coclique-consequences) give Σ(h−1)(h−2)=2(r−7)(r−11) over all exterior vertices. At r=12 it is 10. Every height-three vertex contributes two, all other contributions are nonnegative, and there can be at most five height-three vertices. Our eight yield a contradiction. This completes the unconditional cap three.
