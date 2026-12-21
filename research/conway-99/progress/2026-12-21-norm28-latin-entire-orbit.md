@@ -2,7 +2,7 @@
 
 Zhang, Yongxian
 
-There is no rank assumption, no shell exclusion and no symmetry assumption. Use the [published binary-nine reduction](2026-12-21-neutral-shore-norm28-binary-nine-reduction.md) and its [22-orbit H-factor catalog](2026-12-21-neutral-shore-norm28-H-factor-filter/README.md). The conclusion excludes the unique three-fully-doubled-factor orbit of the two-triangle H deck, for **every** wing population. It does not exclude all exceptional norm-28 outputs.
+There is no rank assumption, no shell exclusion and no symmetry assumption. Use the [published binary-nine reduction](2026-12-21-neutral-shore-norm28-binary-nine-reduction.md) and its [22-orbit H-factor catalog](2026-12-21-neutral-shore-norm28-H-factor-filter/README.md). The conclusion excludes the unique three-fully-doubled-factor orbit of the two-triangle H deck (catalog key `000020020200000-000200200002000-002000002020000`), for **every** wing population. It does not exclude all exceptional norm-28 outputs.
 
 ## Setup and an upper bound on the wing population
 
