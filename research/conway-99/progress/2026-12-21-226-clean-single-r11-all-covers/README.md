@@ -63,3 +63,5 @@ There is an equivalent marked-wedge separation. A negative-double raw 127 positi
 
 
 The [executable verifier](verify.py), [coverage ledger](cover-ledger.json), and [ledger checker](check-ledger.py) are provided separately. An independent replay recomputed the ledger and the two projections in J-core 711, including the exact W rejection of the former residual. This was a targeted independent replay, not a second complete search of all covers.
+
+A subsequent independent run also replayed the full \([1361,1680]\) interval and confirmed the exact terminal counters `(320,15680,15680,76529,594,594)`. Thus the latter interval's published prefix count has a separate complete replay; this does not assert a second full search of all five covers.
