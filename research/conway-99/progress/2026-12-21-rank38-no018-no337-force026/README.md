@@ -1,0 +1,13 @@
+# A large actual 026 shell when 018 and 337 are both absent
+
+Zhang, Yongxian
+
+At rank38, suppose no signed-unit 018 and no signed-unit 337 occur. There is no restriction on the other marking families. Then the actual number U of oriented signed-unit neutral fields 026, with 13 positives and 13 negatives, is at least **138160**. This treats a distinct sector from the no018/no026 branch with many 337s. This does not prove existence of either sector, or a graph exclusion.
+
+Run `python3 verify.py rank38-135040-transfer-reduced.json.gz public-unrestricted-colored-cover/replay.tar.gz` (the second also accepts its certificates.json.gz). The two hash-pinned public sources are the standard rank38 native 138-coordinate atlas and the unrestricted colored certificates from the same sources used for the chart in the preceding rank38 Fano-root package. In graph-wide orientations U=344 times the normalized native coordinate U026. The certificate uses ordinary original nonnegative rows, 44 unrestricted color equalities, the two stated absences, and only the two extra inequalities N121≤2772 (all ranks, global same-edge cap) and 52N016+84N014≤83160+9N020 (rank38, no018, dropping nonnegative 12H2 from the charged bad-root collision theorem). 42 positive coefficients and 46 equality coefficients give U≥532737937/3856. Since U is even, the asserted bound follows.
+
+Here is a simple geometric consequence, independent of the LP once U is known. In absence of 337, each sign shore of a true026 is a matching with the same e≤4 edges. Every internal edge has opposite cap, by the unconditional 026/337 transfers. Let E=Σ e over oriented fields. Each field gives 13−2e isolated positive roots. For an isolated positive root x, the full closed-star word is determined by the four negative sites in its link (all other 10 neighbors are zero); there are C(14,4)=1001 choices per root. Thus some identical literal closed-star word occurs for at least ceil(5·138160/(99·1001))=7 different fields. A clean word is one whose four negative neighbors include no matched pair in the link. There are C(7,4)2^4=560 per root. Ignoring the 2e nonisolated positives and removing at most e triangle caps of negative edges leaves at least 13−3e clean roots. Every negative edge has a positive cap, and there are 693 choices of a marked triangle with one designated positive site (the cap). Thus if M_clean and M_tri are the maximum occupancies per clean star and per such signed triangle, respectively, then
+```
+13 U ≤55440 M_clean+3E ≤55440 M_clean+2079 M_tri.
+```
+In particular either M_clean≥14, or M_tri≥518. These statements allow both e=0 and e=4, do not assume all charges correspond to one extension, and do not assert that coincident triangle words are coincident full stars.
