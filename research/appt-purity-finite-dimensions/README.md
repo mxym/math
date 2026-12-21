@@ -4,6 +4,8 @@
 
 ## 结果
 
+- [绝对可分态最大超额纯度的一致渐近式](as-asymptotic.md)以任意块正算符为检验对象，给出 $m\to\infty$ 时对所有 $n\ge m$ 一致的 $(mn)^2(P_{\rm AS}-1/(mn))\sim\max\{8,4+n/m\}$。因此总维数增大时，两类态的最大超额纯度之比一致趋于 1。该推导沿用仓库的 APPT 多层构造和上界，另证绝对可分下界。
+
 - [首次失效的总维数](first-failure/README.md)为 **380**。所有总维数更小的系统都满足 AKW 最大纯度公式。总维数为 380 时，只有 $10\times38$ 超过该公式。见[附加验证](first-failure/first.py)。
 
 - [十维全部尺寸及取等谱](ten/README.md) 给出 APPT 和 AS 的精确解。在 $10\times38$、$10\times39$、$10\times40$ 中唯一有序最优谱有三个不同特征值，分别对应秩 $148,154,161$。在 $n\le37$ 时为单峰，在 $n\ge41$ 时为双层谱。见[整数与有理数计算](ten/check.py)及[记录](ten/verification.txt)。
