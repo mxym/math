@@ -6,9 +6,9 @@ Consider a hypothetical SRG(99,14,1,2). Let f be an oriented signed-unit neutral
 
 **The main unconditional numerical instance.** Fix a unit 230 (m=4). Write A for its number of 016 flags (t=4, overlap −18), B for its 018 flags (t=5, overlap −17). Then
 ```
-                          A≤1,     2A+B≤3 .
+                          A≤1,     A+B≤2 .
 ```
-Two distinct 018 flags on this g force a true 228 or a true 226, and a mixed 016/018 pair forces 226. In particular where both 226 and 228 are absent, at most one flag of either kind combined is possible on each 230. Globally, the number of (oriented unit 016, I) pairs with four positives and no negatives in I is at most the actual 230 count. The weighted 016 and 018 flag census is at most three times the 230 count. No rank, triangle count or absence hypothesis enters the basic bounds.
+Two distinct 018 flags on this g force a true 228 or a true 226, and a mixed 016/018 pair forces 226. In particular where both 226 and 228 are absent, at most one flag of either kind combined is possible on each 230. Globally, the number of (oriented unit 016, I) pairs with four positives and no negatives in I is at most the actual 230 count. The combined 016 and 018 flag census is at most twice the 230 count. No rank, triangle count or absence hypothesis enters the basic bounds.
 
 ## Geometry of two flags
 
@@ -38,3 +38,18 @@ At m=4 and (t₁,t₂)=(4,4),(4,5),(5,5), the distance-seven condition fails in 
 * For (5,5) only h=11 or 12 survives. They give unit 228 or 226 and |T₀|=3 or 2, respectively.
 
 The vector η on the 26 negatives has squared norm at most 56: its total is 32 and each of the six positive pairs has at most two common neighbors, so Σ_N binom(η,2)≤12. Take the sum x of the indicators of any four T-sets of 018 flags. By the preceding three-site overlap bound, x²≤4·9+2·6·3=72, whereas Cauchy gives x²≥(64)²/56>72. This excludes four 018 flags. For one 016 and two 018 flags the overlaps are at most 2,2,3, yielding x²≤8+9+9+2(2+2+3)=40. But η·x=48 implies x²≥48²/56>40. This proves 2A+B≤3.
+
+**No three 018 flags.** Suppose T₁,T₂,T₃ come from three 018 flags and set U=T₁∩T₂∩T₃, t=|U|, α=Σ_Uη. At each negative edge in g the endpoints have complementary memberships in the three bipartition sides. Exactly one endpoint is in the majority set M of sites in at least two T_i, whence Σ_Mη=16 and
+```
+   Σ_{i<j} Σ_{T_i∩T_j}η=16+2α,
+   |M|=Σ_{i<j}|T_i∩T_j|−2t .
+```
+Moreover |M|≥7. On six sites with total η=16 the minimum of the sum of binomial pair counts is 4·binom(3,2)+2·binom(2,2)=14, more than the twelve available positive-pair slots; smaller sets can be padded by zeros.
+
+For three such 9-sets, the same Cauchy estimate gives x²≥48²/56>41, so their pairwise overlaps total at least eight. Thus at least two of their three pairs are at h=11, with overlaps three. For a pair put H(z)=|N(z)∩(I_i∖I_j)| on the common exterior. Each P-site sees only negative points of this difference shore, since it misses E_i. Its summed height over P is the edge count in the switched union S_i∪S_j (notation as for the Fano case; the two bipartitions give the same identity at any h). All other negative edges go between T_i∩T_j and Y_i∩Y_j. Hence
+```
+             Σ_{T_i∩T_j}η=16−Σ_PH.
+```
+At h=11, by the coclique-contact identity Σ(H−1)(H−2)/2=(h−7)(h−11), all exterior heights are 1 or 2. The right side is therefore at least eight. At h=12 the same right side is positive: a zero value would require all four roots to have height four and use twelve anomaly units, above the total five. Thus the three pair weights total strictly more than sixteen, and α>0 implies t≥1. If any pair has overlap two, |M|≤8−2=6, impossible. If all pairs overlap in three, |M|≥7 forces t=1; their weights total at least 24, so α≥4. But the lone vertex in U is exterior to each h=11 coclique pair, and within N its neighbors all lie in Y_i∩Y_j, the full common J (E_i and E_j disjoint). It sees exactly 4−H≤3 of J, so η≤3, a contradiction. Together with the mixed exclusion above this yields **A+B≤2**, and the indicated graph-wide combined flag bound.
+
+The flags counted here are genuinely cross-extension: literal input f and coclique I with f·1_I=4 or 5 cannot both be eligible in one terminal extension with anisotropic residue over F7, since the centered class of a 22-coclique would be zero there. No within-one-extension lower count is used.
