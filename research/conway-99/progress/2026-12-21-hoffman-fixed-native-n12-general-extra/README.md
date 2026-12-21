@@ -20,3 +20,14 @@ The 231 literal native339 triangle fields and the \(22H\) distinct native339 fie
 Run \(\texttt{python3 verify.py PATH/TO/station-atlas.tar.gz}\) with the archived atlas from 2026-12-21-rank38-five-support-54 (SHA256 106053d67cff76f826801be417bd8bd93917487cdc6b2d6438704e87d94995d5). It requires only the Python standard library, reconstructs 179 columns, 192 equalities and 476 inequalities and reads dual320.json.gz and dual400.json.gz next to the script. For each target separately the 147 nonzero rational multipliers consist of 136 exact equality weights and 11 nonpositive weights on the \(\le\) rows. Every individual residual is checked nonnegative; the remaining scalar entries can lie only on genuine nonnegative count coordinates. The script verifies both rational constants exactly, rather than accepting a solver status or comparing decimal objectives.
 
 The [standalone replay package](hoffman-n12-general-replay.tar.gz) has SHA-256 `9ec093dc240e12655a1916366d503443def1af8a178d35e4a0f7fbf9168284c2`. Both certificates have also been replayed against the [published station atlas](../2026-12-21-rank38-five-support-54/station-atlas.tar.gz) as packaged.
+
+## A lower bound relative to the entire 337 population
+
+For the same fixed \(K\) and the same hypotheses, a third exact certificate gives
+\[
+ M+400L-\frac{G337}{10}\ \ge\ \frac{2663832}{17275},
+ \qquad 10M+4000L\ \ge\ G337+1543 .
+\]
+Here \(G337\) counts actual positive-charge true337s over the whole graph, not a count divided by 344 or averaged over maximal extensions. For \(L=0\) this forces strictly more than a tenth of all true337s to make the marked transfer at **each** actual native Hoffman block. Combine it with the previous absolute lower bound of 12,602 rather than discarding that bound. It still has no implication if there is no native Hoffman block.
+
+To check the third certificate, extract the original replay archive, put [verify_tenth.py](verify_tenth.py) and [dual-tenth.json.gz](dual-tenth.json.gz) beside its verifier, and run \(\texttt{python3 verify\_tenth.py PATH/TO/station-atlas.tar.gz}\). This rebuilds the same 179 columns, checks both earlier certificates, and applies a third 136-equality, 11-inequality rational dual to the indicated population-relative objective.
