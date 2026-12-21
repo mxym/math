@@ -20,5 +20,5 @@ This follows by solving the projection pairing equation with B on its constant d
 
 Before projection, v_C.v_D=|C intersect D|−44/9. Hence after projection a vector has squared norm 14 and the off-diagonal products are 0 or −7, according as C,D meet in eight or one. Overlap 15 cannot occur in this family as it would give a third eligible Fano line. Dividing the Gram by seven gives 2I−B_1, where B_1 is the adjacency of the overlap-one graph. It is positive semidefinite. In each connected component its nullity is at most one, because eigenvalue 2, if present, is the spectral radius and simple by Perron–Frobenius; a one- or two-vertex component has no nullity. Thus on m nonendpoint cocliques the rank is at least 2m/3. Since it is at most fourteen, m≤21, and adding back four endpoints gives M≤25.
 
-The eigenprojection and constants above require no computational atlas. The numerical lower bound of 48 used in the rank-42 corollary is from [the physical middle-incidence certificate](../2026-12-22-rank42-middle-incidences/README.md).
+The eigenprojection and constants above require no computational atlas. The numerical lower bound of 48 used in the rank-42 corollary is from [the physical middle-incidence certificate](../2026-12-22-rank42-28-middle-cocliques/README.md).
 
