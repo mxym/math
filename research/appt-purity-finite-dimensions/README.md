@@ -4,6 +4,9 @@
 
 ## 结果
 
+- [较小局部维数至 9 的完整分类](through-nine/README.md) 和[整数验证](through-nine/verify.py)给出 $2\le m\le9,\ n\ge m,\ n>2$ 的所有最大值及取等谱。特别地，$7,8,9$ 维的切换点依次为 $27,31,35$。对 $m\ge9,\ mn\le314$ 也给出单峰最优谱。
+- 结合 [Tran 的反例](https://arxiv.org/abs/2611.01492)，[AKW 猜想 6.7](https://arxiv.org/abs/2608.03390) 对固定 $m$ 的全部允许 $n$ 成立当且仅当 $m\le9$。该推论只分类哪些 $m$ 具有这个全称性质。
+
 - [六维定理和推导](six/README.md) 给出 $6\times n$ 的全部尺寸，以及 $6\le m\le n$ 且 $mn\le134$ 的结论。后一个范围的唯一有序最优谱是 $(3,1,\ldots,1)/(mn+2)$。适用于 APPT 和绝对可分态。
 - [整数验证程序](six/verify.py) 和[运行记录](six/verification.txt) 覆盖极射线枚举、有限比较及无穷尾段的系数符号。运行命令为 `python3 -B six/verify.py`，仅需 Python 3.10 或更高版本的标准库。
 
