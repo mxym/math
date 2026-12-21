@@ -27,3 +27,13 @@ Run:
 python3 verify.py /path/to/rank38-135040-transfer-reduced.json.gz /path/to/station-atlas.tar.gz
 ```
 Use the canonical [rank38-five-support-54 station-atlas package](../2026-12-21-rank38-five-support-54/README.md#rebuilding-the-station-chart). Its archive includes stable38.json and the scripts for rebuilding the 138-axis reduced transfer chart. The smaller transfer atlas can instead be obtained from the published recalculation/relocation of that same canonical chart (JSON hash pinned in verify.py; gzip compression metadata is immaterial). The physical-rows.json.gz here is unchanged from rank38-final-six-stock-bounds/sixstock-public; its uncompressed SHA-256 is checked. No numerical LP software, optimizer basis, network access, or arbitrary unspecified choice of plane is needed. The verifier recomputes C236 by single-station orbit summation in the exact canonical 21-axis source, embeds into the 138 physical axes, reconstructs raw/true and geometry rows, enforces nonnegative inequality multipliers and checks the exact identity in every coordinate for all four bounds.
+
+
+## Joint consequence if there is no native Hoffman block
+
+Adding the now-proved \(L\ge66+T+E\) to the [two physical 042 prices](../2026-12-21-last-six-native339-Hoffman-prices/README.md) gives the stronger conditional bound
+\[
+ H=0\quad\Longrightarrow\quad L\ge\frac{223415341}{2813574}>79,
+ \qquad L\ge80 .
+\]
+This is a separate 51-row nonnegative and five-row signed 138-coordinate certificate with the branch row \(-H\ge0\). It does not assert that this \(H=0\) branch is impossible. Run \(\texttt{python3 verify-H0.py /path/to/rank38-135040-transfer-reduced.json.gz}\) with [the certificate](H0-certificate.json) adjacent to the verifier and \(\texttt{atom-index.json.gz}\) next to the atlas or supplied as a second path. The identity was replayed exactly with standard-library Python.
