@@ -4,7 +4,7 @@ Zhang, Yongxian
 
 In a hypothetical graph of rank 38, write $N_j$ for each graph-wide oriented unit marking count. The exact station chart and the [rank-free bound $N_{121}\le6802$](../2026-12-21-all-rank-five-direction-cap/README.md) give
 $$N_{018}+N_{026}+N_{127}\ \ge\ \frac{1203}{7}.$$
-Thus if neither 018 nor 026 occurs, **there are at least 172 distinct 127 markings**, with no assumption on the number of other families present or on negative triangles. If 121 is also absent, a second exact certificate gives $N_{127}\ge6974$ in that branch. This is a new necessary transfer from a branch of the [three-family cover](../2026-12-20-three-family-cover/README.md), not an exclusion of 127 or of the graph.
+Thus if neither 018 nor 026 occurs, **there are at least 172 distinct 127 markings**, with no assumption on the number of other families present or on negative triangles. If 121 is also absent, a second exact certificate gives $N_{127}\ge6974$ in that branch. By the [rank-free two-per-positive-set bound](../2026-12-21-u127-positive-fiber-two.md), these markings use at least 86 distinct positive eight-sets, or at least 3,487 without 121. This is a necessary transfer from a branch of the [three-family cover](../2026-12-20-three-family-cover/README.md), not an exclusion of 127 or of the graph.
 
 The first certificate has 46 positive multipliers: 45 ordinary chart rows and the $N_{121}$ cap with multiplier $38/35$. It uses no Fano upper bound. Three further optional inequalities are reproduced by the same checker, with added terms $N_{020}$, $N_{125}$, or $N_{230}$ on the left.
 
