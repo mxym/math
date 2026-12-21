@@ -1,0 +1,17 @@
+# A signed-shore transform is injective through norm 22
+
+Zhang, Yongxian
+
+In a hypothetical SRG(99,14,1,2), let f=1_S−1_R be any actual neutral bottom eigenvector with independent sign shores of common size r. Define the oriented transform
+
+    L(f)=A1_S−3·1_R−1 = 3f−D1_S−1,   D=3I−A.
+
+For fixed r≤11 the transform is injective on this domain, regardless of Seidel rank, automorphisms, or other fields. The radius-eight case is the [existing oriented norm-16 injection](../unpublished-neighbor-sieve/shared-norm-18/exclusion.md#every-oriented-norm-16-vector-gives-a-different-unit-labeling-of-type-127); at radius nine the earlier [norm-36 injection](../unpublished-neighbor-sieve/shared-norm-18/height-three.md) also applies. In particular each oriented independent norm-20 marking gives a different actual raw (1,49) field −L(f); each oriented independent norm-22 marking gives a different actual raw (2,66) field −L(f). The only positive entries of either output are literal +1, and occupy precisely S together with every exterior site blind to the input. The counts restrict to eligibility in any one chosen maximal seven-extension since the centered station terms are eligible and the constant has zero centered vector. These are inequalities of actual inventories, not a graph exclusion.
+
+Every marked vertex has four opposite-sign neighbors. Thus L is −1 on S, zero on R, and h−1 outside, where h counts neighbors on either shore. Its charge is 9−r. Expanding with A²=12I−A+2J, the independent S satisfies ||A1_S||²=12r+2r² and 〈A1_S,1_R〉=4r, so ||L||²=2r²−25r+99. The field equation follows from the formula using D and the constant (center the translate if desired).
+
+Suppose L(f_1)=L(f_2), with f_i=1_{S_i}−1_{R_i}. Necessarily S_i∩R_j is empty for every i,j, by the two distinct transform values −1,0 on the marked signs. Put x=1_{S_1}−1_{S_2},y=1_{R_1}−1_{R_2}, s=|S_1 minus S_2|,t=|R_1 minus R_2|. Equality gives Ax=3y and, because x−y is a bottom eigenvector, Ay=4x−y. The disjoint supports and symmetry of A give 3t=4s. Write s=3k,t=4k. If k=1, each of the four y-positive sites would see all three x-positive sites, giving two vertices three common neighbors. Thus a collision has k≥2, and t≤r gives injectivity for r≤7 even at this stage.
+
+For 9≤r≤11 the only remaining possibility is k=2. Each x-positive vertex in S_1 has four neighbors in R_1 and Ay=4 there. Therefore all four lie in R_1 minus R_2 and none in R_0=R_1∩R_2. Every point of R_0 thus has its four S_1-neighbors entirely in S_0=S_1∩S_2. At r=9, |R_0|=1 and |S_0|=3, impossible. At r=10 or 11 at least two points of R_0 have four neighbors each on four or five S_0 sites, again violating the common-neighbor cap two. At r=12 the same k=2 would give four four-subsets of a six-set with pairwise intersections ≤2, forcing four disjoint two-subset complements in six. Hence a collision at r=12, if one exists, must have k=3. The proof through r=11 is complete on inserting the cited r=8 result, which concerns exactly the same transform.
+
+For a true 337 b and a co-positive exchange b'=b+f oriented with b negative on S, the full symmetric midpoint is c=b−L(f). Therefore for these radii b together with c determines b' whenever the exchanged shores are independent, even when neither positive root is blind. It does not assert uniqueness from c alone. On any palette excluding unit 228, respectively unit 230, independence is automatic at norm 20, respectively 22 by the usual edge switch.
