@@ -37,4 +37,12 @@ $2e(K_B)+e(K_B,K_V)=12,\qquad e(K_V)=1+a+e(K_B).$
 
 For clarity, each V vertex has *one* V neighbor in each of the three physical E wings: in its own wing this is its mate inside the neighborhood of its E root, and for another E root the two common neighbors are its old E contact and one site in that other wing. Every site missing E has two neighbors in every E wing. These restrictions may be used jointly with, not independently instead of, the three Y--Y matches.
 
+## The exterior defect budget for all wing populations
+
+Write \(t=s/3\), and let \(D_{\rm ord}\) be the number of sites in \((V\cup B)\setminus Y\) with \(b=0\) or \(3\). Each such ordinary exterior site has three neighbors in \(X\) and \(3b\) in \(Y\), so \(0\le b\le3\). Since \(\binom b2=b-1+[b\in\{0,3\}]\) in that range, the two ordinary cell first moments give \(\sum_{\rm ord}(b-1)=24-2t\). The total second-moment budget is \(20\), giving
+\[
+ D_{\rm ord}+\sum_{w\in E\cup H}\binom{b(w)}2 = 2t-4.
+\]
+This is rank-free in both \(H\) decks. Since \(Y\) has size 24, the only value above \(s=21\) to check is \(t=8\). The \(B\setminus Y\) sites use at least 12 pair witnesses; the three \(E\) sites at sum eight use at least seven; and the six \(H\) sites at sum eight use at least two. This exceeds 20. Therefore \(s\in\{6,9,12,15,18,21\}\). At \(s=21\) the same convexity bounds on \(E\) and \(H\) give \(D_{\rm ord}\le4\). The 15 sites in \(V\setminus Y\) have total \(b=13\), so at least two are at height zero and at most two other ordinary exceptions are possible.
+
 These are necessary occupation and placement constraints on the norm-28 collision case, not a physical completion or an exclusion of the incidence catalog.
