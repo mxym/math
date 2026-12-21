@@ -32,12 +32,10 @@ At each clean h label the perpendicular pairs A,B and C,D. Necessary occupancy (
 
 Combined witnesses: 132353 bytes, SHA-256 d8d028eea172e11073af7294141c04214e930b90a3da03a084ebc7d638232342. The underlying published station chart need not be copied. The singleton-line obstructions themselves do not rule out a nonsquare line carrying all required labels.
 
-## A stronger global count using intersections of perpendiculars
+## Stronger rank-38 consequences
 
-In rank 38 any two distinct nonsingular normals have at least 50 singular points in their common perpendicular (50, 57, or 64 by the quadratic type). If J>0, fix a joint direction. At each of the 400 singular points in its perpendicular the selected direction alone contributes weight 2. Every other weight unit, of which there are D+J−2, contributes there at least 50 times. Comparing this with the total excess above the requirement of weight 2 per singular point gives
-[
-400(D+J)-5504\ge50(D+J-2).
-]
-Thus **D+J≥16** when J>0. In particular any hypothetical 12-direction example must have at least four joint directions, as shown by the J=0 case below.
+In fact **D+J≥16** without qualification. If D≥16 there is nothing to check. Otherwise, the D covering hyperplanes together contain at most 15·400 of the 17,200 singular lines. Choose a singular line contained in none of them. Each covering hyperplane meets that line once, and each of the eight points needs weight at least two by the local result. Summing on the line gives D+J≥16. In particular **D≥16** if 024 is absent or if both 026 and 121 are absent.
 
-If J=0, every singular point has multiplicity d_p≥2, so initially D≥14. For D=14, the excess incidence above two is 400·14−5504=96. Counting pairs of directions at all singular points, the lower bound is 50·binom(14,2)=4550. But for 2≤d_p≤14, binom(d_p,2)−1=(d_p−2)(d_p+1)/2≤15(d_p−2)/2; hence the upper bound is 2752+15·96/2=3472, a contradiction. Therefore **D≥15 if J=0**, in particular if 024 is absent or both 026 and 121 are absent. These joint-direction consequences impose no new unconditional lower bound on D alone beyond twelve.
+Moreover, **if D=12, every one of the twelve directions is joint**. A nonjoint direction is redundant for the unweighted cover: any point it covers has at least one other direction, by the two local singleton exclusions. Deleting it would leave an eleven-hyperplane cover, which by the [eleven-hyperplane geometry theorem](../2026-12-22-rank38-twelve-directions/README.md) contains a full pencil. The same proof rules out a full pencil in the original physical cover with fewer than fifteen directions. This contradiction proves the assertion. In particular actual 125 is absent at D=12, because its square direction cannot be joint, and the presence of any actual 125 forces D≥13. Each of the twelve directions at equality has a private singular point; otherwise that direction could itself be removed by the same argument.
+
+More generally, at D=13 any two nonjoint directions have at least one common singular point covered by no other direction. If the pair had no such point, deleting it would still leave a cover with eleven directions, again an impossible pencil. At D=14 the analogous statement for a triple of nonjoint directions is that some singular point has its entire set of covering directions in the triple (and at least two of them). The unrestricted lower bound on D remains **twelve**.
