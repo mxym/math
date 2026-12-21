@@ -122,3 +122,7 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Grouped 337 price for raw 135 positive edges](2026-12-21-135-grouped-337-positive-edge-budget.md): replaces the coefficient +5 by −13 and an extra nonnegative cross-wing debit, in the absence of unit026; this does not give a contradiction.
 
 - [The A8 all-charge lift](2026-12-21-rank52-a8-whole-charge-fricke/README.md) gives two independently replayed scalar derivations, both already implied by the old station atlas on the six-type face. The [pointwise angular identity](2026-12-21-rank52-a8-angular-companion/README.md) eliminates the dual stock directly and retains physical charge-one and charge-two angular moments. Its independence from the full station atlas and any exclusion are not claimed.
+
+- [Exact Hoffman inventory on an empty nonliteral native 339 branch](2026-12-21-native339-empty-Hoffman-four-six/README.md): forces 4, 5 or 6 without assuming triangle-free negative shores; no such integer case is excluded here.
+- [A joint productive-fork and productive-leaf bound](2026-12-21-337-productive-fork-and-leaf-joint.md): a genuine 337 can have at most one of the two flags when no unit026 exists, with no Seidel-rank or triangle hypothesis.
+- [Charge-sensitive one-site A8 Fricke identities](2026-12-21-rank52-a8-one-site/README.md): recover physical first moments at a fixed site rather than averaging them over the graph.
