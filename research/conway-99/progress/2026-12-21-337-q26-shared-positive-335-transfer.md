@@ -24,3 +24,25 @@ The two inverse cases are distinguished by the number of negative H_0 entries of
 
 
 The inverse also obeys a physical contact identity: if z is the unique positive vertex of w, then \(\sum_{w(y)=-1}\mathrm{height}_F(y)=66+\mathrm{height}_F(z)\). Indeed at each of the 22 support vertices of F, w vanishes and its adjacency row sums to −6; summing these rows counts two contacts per exterior height unit. This is a compatibility constraint, not a bound on how many F may accompany one w.
+
+## At most 24 double-blind pairs per physical difference
+
+The following bound needs only that the two common neighbors of the original positive roots are negative (in particular, graph-wide absence of 026 suffices). There is no rank, common-extension, or no230 hypothesis. Assume the original shared positive pair {p,u} is blind to its genuine neutral unit022 difference F. If its shores each have e edges, the same midpoint computation gives charge three and squared norm 35−14e after both station subtractions, forcing e=0 by the charge-three floor 33. Thus F really has independent shores and the resulting w is the same genuine oriented335, with support disjoint from F.
+
+Write H for F-height on its exterior and r(v)=1_{v∼p}+1_{v∼u}. At every exterior site other than the two roots,
+```
+             w_v=b_v+1-H(v)+r(v).
+```
+The roots are both negative in w and are its only height-zero negatives. As the two common neighbors were negative in b, there is no height-four site (a height-four site with r≤1 or with r=2 gives w≤−2). Every height-three site is near p or u and negative in w; one with r=1 uses b_v=0 and one with r=2 uses b_v=−1. Likewise each height-two site missing both roots is necessarily negative in w, since b_v−1≤−1. Let s be the unique positive in w, H_s=H(s), and t=r(s). Then H_s≤1 (for t≤1 use b_s≤0, and for t=2 use b_s=−1); in particular t−H_s≤1.
+
+Summing the w-row of value −6 over the eleven sites in either independent shore of F gives Σ_{w_v=−1} H(v) = 66+H_s. Thus, writing K for the total number of height-three sites, the negative height-one set of w has exactly K−2−H_s sites. These sites all miss both roots, by the coordinate formula and the old common-negative assumption, and in particular K≥2. At each of the two old roots the w-row gives exactly 2+[s adjacent] negative neighbors. If j is the number of common neighbors of p,u that are negative in w, the size of the near negative set is therefore 4+t−j. It includes all K height-three sites. So given fixed (F,{p,u}), outside the fixed negative set formed by the two roots, the K height-three sites and all far height-two sites, at most
+```
+        (K-2-H_s)+(4+t-j-K)=2+t-j-H_s≤ 3
+```
+negative sites can vary. The positive of w can also vary. If there were two w candidates, their difference would have support at most eight and would in fact be unit, because comparison with one orientation of F and the same two station shifts gives exactly the difference of two true337s with the same positive pair. The minimum norm14 of a nonzero neutral field excludes this. Consequently each unordered blind pair gives at most one physical unrooted source for a fixed unoriented F.
+
+Finally choose any two distinct height-three sites (K≥2). For an independent F of norm22 the exterior identity is (n_0+n_3+3n_4=11), so there are at most nine blind vertices. The roots must collectively meet the blind-neighbor sets A,B of the two chosen height-three sites. Each such site has eight exterior neighbors, whose height total is seven, by the exterior identity AH=22−5H, with H extended by zero on the signed support. With no height four there must be at least three of positive height, so |A|,|B|≤5, and codegree gives |A∩B|≤2. In a blind pool of size n≤9, unordered pairs meeting both sets count
+```
+ (|A|-d)(|B|-d)+d(n-d)+C(d,2),qquad d=|A∩B|.
+```
+At d=0, disjointness gives product at most20; at d=1,2 the direct bounds are respectively 16+8=24 and 9+14+1=24. This proves the stated graph-wide cap of **24 double-blind physical pairs per unoriented F**. This does not bound the single-blind branch or count jointly eligible inputs. 
