@@ -21,3 +21,26 @@ Set f=b+1+D_T. Its charge is zero and its squared norm is 70−3·6+2·6²−14�
 Since q misses every x∈T, each pair q,x has exactly two common neighbors. Every such common neighbor lies outside T. It is either one of the four old zero neighbors of q or an old negative neighbor of q, because p and q are nonadjacent. Thus the total number of edges in question is precisely twelve minus the contacts from q's four zero neighbors, and is at least two. A site x∈T has negative degree 2+d_{\{p,q\}}(x)≤3 since it misses q, and already uses two negative edges on T. Hence two counted edges cannot leave the same site x, regardless of the negative girth. Both such sites must see p.
 
 Under the additional hypothesis that the negative shore has girth at least six, the exterior endpoints are distinct as well: a negative exterior endpoint adjacent to two cycle vertices would make a shorter cycle using a shortest arc of T, which has length at most three. If T has exactly two p-neighbors, its total negative exit stock is two, both exits are accounted for, and they both end in the negative neighborhood of q. If unit121 is absent (globally or within the chosen extension), the four q-near zero contact counts in this equality case are exactly (3,3,2,2), since a count four would produce the unit121 in the first part. Without that absence one may also have (4,2,2,2). Neither equality profile is asserted to occur.
+
+
+## A unique positive hexagon on every neutral norm-40 field
+
+Let W040 be the entire oriented neutral norm-40 population, including all nonunit fields and counting both signs. Then **each such field f has at most one induced cycle of length six on its positive single sites**, and the same holds for its negative single sites. If H6(b) counts the induced negative six-cycles of an oriented true337 b, then
+```
+   Σ_(true337 b) H6(b)
+      = # oriented raw040 fields containing a positive-single induced C6
+      ≤ W040.
+```
+All assertions in this section are unconditional and remain valid in one maximal extension. By sign reversal the count of negative-single six-cycle flags in raw040 is the same; the combined two-sign count is twice the left side, bounded by 2 W040. No bound on the number of raw040s carrying *both* signs of six-cycle is asserted here.
+
+**The exact involution on flags.** For an induced cycle T of six sites, put D_T=(3I−A)1_T. On T it has value one, and ||D_T||²=114. If f is neutral norm40 and is +1 on T, then b=f−1−D_T has charge three and squared norm 139+114−2(42+66)=37, so is a true337. It is negative on T. The inverse is f=b+1+D_T, already checked. In particular an exterior positive single of f takes value d_T in b, must hit T at most once, and there are at most two distinct exterior positive singles that hit T.
+
+**Ruling out two cycles.** Suppose T and Q are distinct induced six-cycles on positive singles of f, and let b_T,b_Q denote their 337 images. Since b_T·b_Q≥−4 (only the two positive sites of either field can contribute negative products), their squared difference is at most 82. On the other hand, putting X=T∖Q and Y=Q∖T, the difference is D_Y−D_X, so
+```
+   ||b_T−b_Q||²=7[3(|X|+|Y|)−2e(X)−2e(Y)+2e(X,Y)].
+```
+Here the two moving sets have equal size, and we used D²=7D+2J.
+
+If T,Q are disjoint, the right side is at least 84. Otherwise, each consecutive block of Q outside T has length at least two: an exterior singleton would touch two T sites. Each such block's two ends are distinct positives of b_T, so there can be only one block. Moreover the block cannot have length two, since then these two positives would be adjacent. Thus at most three vertices of Q lie in T; when the intersection has two vertices they are consecutive in Q and hence adjacent in T, and when it has three vertices they form a shared consecutive path. (In particular a nonadjacent two-vertex overlap would have at least two exterior blocks.) For intersection size one the moving shores are both five-site paths, giving squared difference at least 98. For intersection size two they are both four-site paths, giving squared difference at least 84. These cases are all impossible.
+
+The only remaining pattern is a shared path a−b−c and one other three-site path on each cycle. Denote the outside block of Q by x−y−z, attached at a,c. The b_T values on x,y,z are +1,0,+1 respectively. By the [unit 026−337 transport](2026-12-20-unit-26-37-transport.md) this gives a genuine unit026 g=b_T−D_{\{x,y,z\}}, whose negative subgraph contains the three-site path x−y−z. But each of the three vertices of T outside the common path misses x,y,z: each of x,z has only its specified contact to T, and y has none. Hence these three vertices, already negative in b_T, stay negative in g, where they make a second, disjoint three-site path. This contradicts the unit026 negative-shore classification (all components are isolated sites, edges, or at most one three-site path; see the same transport and the source facts in the [double-profile census](2026-12-20-conway-135-double-profile/README.md)). Thus Q does not exist.
