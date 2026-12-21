@@ -4,6 +4,13 @@ Zhang, Yongxian · 2026-12-20
 
 **Seidel rank 38 for SRG(99,14,1,2) is not excluded.** This index groups exact local and support-family results by what they exclude. The branches are not disjoint, and counts of contact diagrams or labelled transfers are not counts of 99-graphs.
 
+## December 21: latest verified global reductions
+
+- [Root-edge direction cap](2026-12-21-all-rank-five-direction-cap/README.md): at most five cost-21 reflection directions on any physical edge, and at most **6,802** true oriented 121 fields in the whole graph, without a rank assumption. This supersedes 7,220, 8,060 and older population caps; it does not exclude a rank.
+- [Five-type support sweep](2026-12-21-rank38-five-support-51/README.md): at rank 38 with neither 018 nor 026, 51 of 56 exactly-five supports that contain 121 and 337 are excluded. The five open triples are listed there, and each includes 127. Other supports (including five-type supports without 121) are not covered by this sweep.
+- [Graph-wide counts](2026-12-21-rank38-six-mono-chart/README.md) force at least **46,785** type 337 fields with at least twelve sharing positives at rank 38 with neither 018 nor 026. If 016 is absent as well, the [stronger cap plugged into the exact dual](2026-12-21-all-rank-five-direction-cap/README.md) raises the count to **71,471** and forces eighteen sharing positives. Neither count contradicts existence on its own.
+- [Unconditional short-exchange matching](2026-12-21-337-global-extreme-cocliques.md) restricts every same-positive-pair 337 family, including fully triangle-free negative shores. [The clean triangle-free exchange-12 exclusion](2026-12-21-theta0-r12-A0/README.md) closes the disjoint private zero-set case, not the other overlaps.
+
 ## Global results shared by all remaining ranks
 
 - [At least three distinct selected types in every maximal extension](2026-12-21-every-extension-three-types/README.md), and [at least four when that extension has no eligible 018 or 026](2026-12-21-pure337-four-types/README.md). The latter closes all 36 candidate supports of size three **in that branch**, not all supports or any rank.
