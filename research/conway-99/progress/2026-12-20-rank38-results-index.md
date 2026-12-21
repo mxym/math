@@ -134,3 +134,5 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Exact doubled-pivot angle costs](2026-12-21-native028-doubled-pivot-angular-price/README.md): prices actual charged lifts of a signed-unit neutral field without replacing the whole raw shell by the restricted inventory.
 
 - [The PNZ-to-040 inventory proof](2026-12-21-337-040-pnz-halo-inventory.md) adds eight times the genuine 337 count plus the productive-leaf count to the previous raw inventory lower bound under no unit026. When every such 337 has a triangle-free negative shore, the revised lower bound is 109/2 times their count. This is a supply condition, not a contradiction.
+
+- Under no026 and no121 with all negative 337 shores triangle-free, [the PNZ prism arrows](2026-12-21-337-pnz-prism-arrow-matching.md) give raw 040 at least \(115B/2\). Under no026 and the different extra-native-339 absence, [a disjoint two-sign count](2026-12-21-empty-native339-theta0-040-both-signs.md) gives raw 040 at least \(72B\) when all negative 337 shores are triangle-free. The hypotheses differ; the lower bounds are not additive and neither is yet a stock contradiction.
