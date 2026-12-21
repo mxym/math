@@ -1,0 +1,31 @@
+# Each 226 has at most two compatible extreme 018 transfers
+
+Zhang, Yongxian
+
+Fix any actual unit 226 field g in a hypothetical SRG(99,14,1,2). Let the 22-cocliques I considered here have pairwise intersection sizes congruent to one modulo seven; in particular this is valid for all cocliques eligible in one maximal seven-extension H. Then at most two satisfy g·(−1_I)=15. Equivalently, among them at most two produce an oriented neutral unit 018 by f=g+1_I. No 026 absence or rank hypothesis is needed. This concerns the genuine compatible angle seven of the neutral input, not the different graph-wide angle-five 018→230 transfer.
+
+For clarity, the incidence bound in any fixed H (for eligible g) is
+```
+          Σ_I K018,I(−7) = Σ_I K226,I(15) ≤ 2 W226,
+```
+in the usual folded factors, summing over the literal eligible cocliques, not sampling only the ones meeting a chosen vertex. The two seven-nonzero shell normalizations coincide, since addition of the eligible coclique preserves the terminal residue. The displayed inequality does not control components in different H by summing their multiplicities without further weights. At the raw graph level it applies to an arbitrary family with the stated intersection restriction. No claim of a complete rank exclusion is made.
+
+## Two cocliques must intersect in eight sites
+
+Write P,N for g's two positives and 24 negatives. At this angle f has charge zero and norm 26+22−30=18. The [short-support theorem](../../short-support-packing/README.md) gives two independent nine-shores, each site having four opposite-shore neighbors. Thus I avoids P, contains fifteen old negatives, and seven old zeros E. Write Y=N∩I, T=N∖Y. The f-positive shore is P∪E, the f-negative shore is T, and Y,T form a bipartition of the old negative graph. With η(x) the number of P-neighbors, every negative vertex has negative degree η(x); the negative graph has eight edges since the independent roots each see eight negatives.
+
+The distance h=|I₁∖I₂| between two distinct cocliques is a positive multiple of seven, hence 7,14, or 21. The fold w=−g−1_{I₁}−1_{I₂}, charge two and norm 54−2h, excludes h=21. At h=14 it is a true 226, by the charge-two short-shell classification. In particular the seven-element extra sets E₁ and E₂ are disjoint or w would have a −2. All eight points of I₁∩I₂ are therefore g-negatives.
+
+To exclude h=7, use the [independent neutral flag analysis](../2026-12-21-independent-neutral-coclique-230.md) or the short count here. The two difference shores X₁,X₂ realize the Fano-complement graph; the common J has fifteen sites missing both shores; each outside site sees one of each shore, and three J sites (four neighbors in each full coclique). Both roots miss all E_i and thus see one switched negative on either difference shore. Let k count the switched negatives on one shore, equal on both since both I contain fifteen negatives. The union of the two switched k-sets is anticomplete inside N to every other negative by the two bipartitions. Its two shores have just two edges between them: their total η on each side is two. The remaining six negative edges join J∩N to the 9−k exterior common T-sites. The number of J sites outside N is k. Each is a positive of both 018s and has four neighbors in their common T part. Hence 3(9−k)=6+4k, or k=3. But three Fano points and three opposite blocks have at least three incidences in the complementary Fano design. If there were at most two, one block would miss all three points. They would be the three points of its original Fano line, and each of the other two four-blocks would meet that line in two points, a contradiction. Thus overlap fifteen cannot arise, and the cocliques all meet pairwise in eight.
+
+## Unique triple deck, then an exact incidence certificate
+
+Suppose I₁,I₂,I₃ all realize the angle. The overlaps of their three T-sets each have size two: the positive sites of the reflected 226 w are exactly T_i∩T_j. Write x for their triple intersection size. Their full union has 27−6+x=21+x old negative sites, so exactly 3−x old negatives occur in all three cocliques. Pairwise coclique intersections are entirely old negative. Yet the [three-coclique eight-overlap theorem](../../unpublished-neighbor-sieve/shared-norm-18/hoffman-triple-eight.md) shows that the triple coclique intersection must have size 3 or 4. Thus x=0 and the triple coclique intersection has size three. Outside all three cocliques lie both original positives and no old negative. Each singleton-coclique cell contains its seven old zeros; every other site in the union is an old negative. This gives exactly the twelve cells C in verify.py.
+
+For the [standard-library checker](verify.py), a root in cell i is assigned an integer vector h of neighbor counts by cell. It has total 14, each coordinate bounded by the cell size less the root; the sum on each coclique is zero or four according to membership, and g contributes the signed row sum −4g_i−4. No adjacent pair can occupy one coclique or either sign shore of any of the three independent-support 018s. Also a root's neighbors themselves must admit a perfect matching respecting all those prohibitions, since the actual 14-neighborhood is seven disjoint edges. These necessary restrictions give 726 literal types, with no graph automorphism assumption. A root multiplicity is nonnegative. Use the following 156 equality rows: cell mass; undirected edge balance between each pair of distinct cells; and the symmetric two-step condition for roots u and cells i≤j with size n_i,n_j:
+```
+ Σ_u [2h_i h_j + [u∈i]h_j + [u∈j]h_i]
+       = 4 n_i n_j + 24 n_i [i=j].
+```
+The sum here is over all actual vertices, equivalently types with multiplicities. This is A²+A=12I+2J and includes the diagonal. The fixed integer weights in the verifier have weighted target −3644 but give a column coefficient between 0 and 16806 on every allowed star type. This is impossible. The proof does not rely on an optimizer verdict. The same star framework alone did not rule out two flags, or three independent-shore 020 transfers into 228.
+Run `python3 verify.py` using only the standard library. Expected: 156 rows, 726 stars, weighted column minimum 0 and maximum 16806, target −3644.
