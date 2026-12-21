@@ -1,0 +1,14 @@
+# A 226 necessity at rank 38, and the no230 split
+
+Zhang, Yongxian
+
+All eight inequalities below concern the entire graph at rank38 without genuine 018 or 026. Neither a bound on the number of types nor the subsequent global bound N121≤2772 is used. The negative inequalities in each dual record the only extra absence assumptions; one applies the previously established Fano cap 274 when 020 or 230 is absent. Under no020, the rooted signed norm16 argument [reproduced previously](https://github.com/mxym/math/commit/2851682451cbccbe8d876ce99a901b1498f58b26) and included as `no020-016-budget.md` also bounds oriented N016≤1598 (additional historical discussion at its end is not used).
+
+* No020 forces **N226≥400**, hence excludes the exact six support {016,024,121,127,230,337}. With 121 earlier exclusions this gives 122/126 of the six-type cases. This argument does not require no228. Further, no020 alone gives N016≥850, N230≥20506, N127≥44640, N337≥66778.
+* Under no230, N020≥7544 and N337≥78387. With no228 in addition, N127≥10581. When no228, the positive and negative shores of any genuine 020 are independent: a positive edge x,y in f folds to D_x+D_y−f, charge 2, norm 28 (all such fields are unit). Apply the same argument to −f. Thus the no228/no230 six-type cases require at least 75,440 directed positive-root flags on independent 020s, but 99*C(7,4)*2^4=55,440 seeded flags: the total of excess occupancies in seeded buckets is at least 20,000. Neither this count nor the 226 lower bound rules out every six-type support.
+
+All counts in the bullets are rounded upward (to an even integer for neutral orientations); verified.txt lists the exact fractions. The physical sparse certificate representation and its 138-coordinate atlas sources are the same as the [121/126 quadratic inventory proof](../2026-12-21-rank38-six-type-convex/README.md). Run python geometry.py; python verify.py; optional python verify.py CANONICAL_REGENERATED_ATLAS.json.gz and python verify-shell-meta.py RAW_ATLAS_DIR. No floating point cuts are accepted. In a file name the omitted label is the *objective*, not the scope; verify.py prints the absence premise reconstructed from actually used dual terms. The rank-38 source convention is 344 U for each listed population.
+
+## Independent replay and coverage
+
+Recomputed the 513 profiles, all 124 prior geometric rows and 51 used quadratic occurrences. All eight rational identities were checked against the independently regenerated atlas, including its 60 value sets and canonical raw atom index. Intersecting the new no-020 implication with the independently recovered prior five survivors removes only `{016,024,121,127,230,337}`. The four remaining six-type supports (all in the rank-38, no-018/no-026 branch) are `{016,020,024,121,127,337}`, `{016,020,125,127,226,337}`, `{016,024,127,226,230,337}`, and `{016,125,127,226,230,337}`. Archive SHA-256: `e958fc4afb133cbbd3b769ae5d45d600102c705b23becfe783aca166583a5764`.
