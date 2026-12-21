@@ -128,3 +128,7 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Charge-sensitive one-site A8 Fricke identities](2026-12-21-rank52-a8-one-site/README.md): recover physical first moments at a fixed site rather than averaging them over the graph.
 
 - [Complementary 337 forks transport exactly to true 234](2026-12-21-337-unproductive-fork-234.md). When 121 also vanishes, each target supports at most six such flags minus its negative-triangle count, giving a further strict three-station edge bound for raw 135. This does not force a fork or exclude a support.
+
+- [Positive-root transfer on a native Hoffman spread](2026-12-21-native-Hoffman-spread-positive-040-135.md): each positive-root 337 gives three distinct unit040s and a new unit135 flag; on the triangle-free branch the necessary combined stock increases, without a contradiction.
+- [Mixed 020–337 star angles](2026-12-21-common-star-mixed-low020-and-nine-price.md): on an actual common low-quartet star the sum is between −21 and −7, and same-sum equal-six triples have at most nine preimages at one seed; co-occurrence is not forced.
+- [Exact doubled-pivot angle costs](2026-12-21-native028-doubled-pivot-angular-price/README.md): prices actual charged lifts of a signed-unit neutral field without replacing the whole raw shell by the restricted inventory.
