@@ -44,3 +44,46 @@ Now fix any actual charge-three 337 \(b\) and one actual native completing quart
 \]
 It follows that \(n_{12}-n_{\rm ext}=1-b(p)\). Moreover \(n_{12}\le2\): for three such members \(S_1,S_2,S_3\), the field \(v=-b-\sum_i1_{S_i}\) has charge \(3\) and squared norm \(37+66+6-72=37\), yet \(v(p)=-3-b(p)\le-2\), impossible for a raw337, which is always unit. Thus the quartet supplies at least two (exactly two) \(N=12\) flags when \(b(p)=-1\), at least one when \(b(p)=0\), and none is forced when \(b(p)=1\). Each is the genuine unit135 transfer \(b+1_C\). This is a per-mark physical forcing condition, not a uniform-cover assumption and not a graph exclusion.
 
+## Three exact consequences of an actual native Hoffman four-spread
+
+Let \(C_1,\ldots,C_4\) be four **actual original-native-zero** Hoffman cocliques through \(p\), meeting only there, so their far 21-sets partition the 84 sites outside \(N[p]\) and \(\sum_i1_{C_i}=1+d_p\). These conclusions are conditional on the four-spread, not on \(C222=4\) alone. The empty-extra-native339 hypothesis is only one way to reduce the one-intersection graph to seeking such a spread. Once the spread exists, none of the consequences below requires the raw nonliteral339 inventory to vanish.
+
+### Genuine 135 in all three site layers
+
+Write \(B_s\) for the actual genuine337 count with \(b(p)=s\), and \(U_s\) for the actual true unit135 count with \(f(p)=s\). The already proved five-type intersections give \(n_{12}-n_{\rm ext}=1-b(p)\) for the four \(C_i\)'s, with \(n_{12}\) counting intersections \((0,12)\) and \(n_{\rm ext}\) counting \((2,0)\). The former flag maps to the unit135 \(f=b+1_C\).
+
+This map, counting just the fixed quartet, is injective across all input flags: any inverse \(C\) contains 10 of the 12 positive sites of the output, so two distinct inverse \(C\)'s would intersect in at least eight instead of one. It follows that \(U_0\ge2B_{-1}\) and \(U_{+1}\ge B_0\).
+
+There is a second map for \(b(p)=-1\). Its \(n_{12}=2\), since \(n_{12}\ge2\) and the earlier raw337 argument forbids three. Write \(C,D\) for these two. The field \(g=-b-1_C-1_D\) has charge one and cost \(37+44+2-48=35\). On \(C\cup D\) both original positive sites are absent, so all coordinates except possibly \(p\) are unit, and \(g(p)=-1\) as well. It obeys \(g(C)=g(D)=12-22-1=-11\). No third member \(E\) can give the same value: \(g+1_C+1_D+1_E\) would have charge \(-5\) and cost \(35+66+6-66=41<55\). Thus \(g\) uniquely recovers the unordered pair \(\{C,D\}\) inside the fixed quartet and then \(b\). This proves \(U_{-1}\ge B_{-1}\), giving the total \(U_{135}\ge3B_{-1}+B_0\). It is not assumed that the positive or negative site population is uniform.
+
+For \(b(p)=1\), no \(N12\) can occur because all four \(C\)'s contain \(p\), hence \(n_{\rm ext}=0\). For \(b(p)=0\), two \(N12\)'s really remain possible at this level: they require one extreme \(C_0\), which holds both positive roots and misses all negatives. In that case the same \(g\) is **raw135 with unique negative double at \(p\)**, not a unit135. Its positive ordinary sites follow from the previous formula; it has no negative-single neighbor of \(p\), since both original positive roots lie in \(C_0\) and miss \(p\). Thus \(g+d_p\) is a true unit234 with \(+1\) at \(p\) (and no positive neighbor of \(p\)).
+
+### Exact 444 intersections and the exceptional 234 transport
+
+Let \(R\) be the 44-negative shore of any genuine pure \(444=-1_R\). For each native \(C_i\), the seven-pairing of centered fields gives
+\[
+ |R\cap C_i|-88/9\equiv0\pmod7.
+\]
+Because \(|R\cap C_i|\le22\), write \(k_i=|R\cap C_i|\in\{2,9,16\}\). Also
+\[
+ \sum_i k_i = 36+7\,\mathbf1_{p\in R}
+\]
+by \(1+d_p\) and the charge-four row. If \(k_i=2\), then \(b=1_R+1_{C_i}-1\) is charge three, squared cost \(|R\cap C_i|+|V\setminus(R\cup C_i)|=33+2k_i=37\), hence a true337. Its two positives are \(R\cap C_i\) and it misses \(C_i\) on its negative side, so it is an extreme flag. If \(p\in R\), this would give \(b(p)=+1\), excluded for an extreme above. There cannot be two \(k_i=2\) in any case: forming \(b\) from one gives \(b(C_j)=2+1-22=-19\) on the other, contrary to the five-type list.
+
+It follows that the complete possible overlap signatures are:
+* if \(p\in R\), \((16,9,9,9)\);
+* if \(p\notin R\), either \((9,9,9,9)\) or \((2,9,9,16)\).
+
+In the second \(p\)-outside signature the unique two-intersection \(C_0\) gives \(b(p)=0\) with its one extreme and its two \(N12\)'s at precisely the two nine-intersections, since their \(b(C)=9+1-22=-12\). Conversely any \(b(p)=0\) with two \(N12\)'s gives the pure444 \(R\) by \(1_R=b+1-1_{C_0}\); indeed this is binary, has size 44, and is an affine field with the required type. Thus the exceptional 337 flags and the \(444\)'s of the \((2,9,9,16)\) profile correspond exactly.
+
+In either profile that has a 16-intersection, let \(C_3\) be that unique member. The map \(R\mapsto -1_R+1_{C_3}\) is the genuine unit234 of norm \(44+22-32=34\), with six positive sites in \(C_3\). This is injective among all \(R\) in these profiles: two quartet members containing all six positives would intersect in more than one. The output has \(p=0\) for \(p\in R\) and \(p=+1\) for exceptional \(p\notin R\). In the exceptional case it is exactly the earlier \(g+d_p\), because \(b=1_R+1_{C_0}-1\) and \(\sum_i1_{C_i}=1+d_p\).
+
+### No true Fano 014 anywhere if the native four-spread exists (rank 38)
+
+A physical true014 belongs to at least one maximal seven-extension \(H\). Every native \(C_i\) is eligible in that same \(H\). The [exact Fano–coclique intersection table](../2026-12-21-222-fano-gram-populations.md) says that the only two endpoint cocliques have seven-classes \(3F,-3F\), while every other eligible coclique meets each Fano shore in one point. In rank 38 native true014 is absent, so none of the original-native \(C_i\) is an endpoint. Therefore for the positive shore \(S\) of seven points,
+\[
+ 4=\sum_i |C_i\cap S|=\langle1+d_p,1_S\rangle
+   =7+3\,\mathbf1_{p\in S}-d_S(p).
+\]
+The same table gives \(d_S(p)=0\) on \(S\) and on its 15 zero-height points, \(4\) on the negative Fano shore, and \(1\) on the other 70 sites. These leave \(10,7,3,6\), not 4. This exclusion uses only the actual native four-spread and rank 38, not \(L=0\) nor \(\theta=0\). The scalar 138 model with both \(L=0,G014=0\) still admits continuous controls at each \(C222=4,5,6\) even with \(\theta=0\); no exact feasible graph or whole H branch is claimed.
+
