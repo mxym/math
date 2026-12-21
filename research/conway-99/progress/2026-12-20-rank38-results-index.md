@@ -11,6 +11,13 @@ Zhang, Yongxian · 2026-12-20
 - Without 026, every negative component of a 337 has [at least eight sites and two neighbors of each positive](2026-12-20-conway-337-negative-density/COMPONENT-HEIGHTS.md); this supersedes the earlier triangular seven-site check and covers triangle-free shores. At the seven-negative-triangle endpoint, [three components can split the triangles in only three ways](2026-12-20-conway-337-negative-density/SEVEN-PARTITION.md).
 - [Fano exchange matching](2026-12-21-337-fano-switch-fibres.md) and [fixed-extension counts / distance-eleven transport](2026-12-21-222-fano-slice-and-eleven.md) give further actual-mark constraints without excluding the entire 337 branch. [Joint Fano projections](2026-12-21-222-fano-gram-populations.md) bound the 222 population inside a fixed extension. A [shared clean prism](2026-12-20-337-zero-prism-switch.md) restricts the exchange of same-positive-pair 337s to at most 22 negative sites.
 
+### Additional December 21 reductions
+
+- [Four-type supports](2026-12-21-337-four-type-supports/README.md): for one extension without eligible 018 or 026, 70 of 84 supports are excluded. With both absences **graph-wide** at rank 38, [nine further](2026-12-21-rank38-337-four-type-supports/README.md) and [two more](2026-12-21-rank38-four-type-positive-edge/README.md) are excluded, leaving three four-type supports. This says nothing about supports of size five or more.
+- [Nine marked shapes for size-eight negative components](2026-12-20-conway-337-negative-density/COMPONENTS-EIGHT-NINE.md); size nine has further exact restrictions, but neither size is fully excluded.
+- [Two-Fano coclique cap of sixteen](2026-12-21-two-fano-bound-sixteen/README.md) in a single extension, and [forced two-Fano corner reflections](2026-12-21-two-fano-corner-reflection.md).
+- [All-zero prisms automatically miss the positive pair](2026-12-21-337-zero-prisms-clean.md); [the aligned–aligned four-link pattern is excluded in the triangle-free-negative case](2026-12-21-337-zero-prisms-four-links.md). [Uneven ten-link patterns on four disjoint zero triangles](2026-12-21-337-tight-triple-fourth-face.md) are excluded without 026 at any rank.
+
 ## Complete exclusions in their stated domains
 
 | Input domain | Proved result |
