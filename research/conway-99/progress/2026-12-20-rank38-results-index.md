@@ -120,3 +120,5 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Five native Hoffman intersection types](2026-12-21-native-hoffman-337-to-135-fives.md): the twelve-negative case gives true 135 with at most five inverse flags.
 - [Pairwise compatibility of native 339 directions used by one true 337](2026-12-21-native339-337-angle-compatibility.md): gives only products 7 or 14 and overlap-safe discounts on the usable stock.
 - [Grouped 337 price for raw 135 positive edges](2026-12-21-135-grouped-337-positive-edge-budget.md): replaces the coefficient +5 by −13 and an extra nonnegative cross-wing debit, in the absence of unit026; this does not give a contradiction.
+
+- [The A8 all-charge lift](2026-12-21-rank52-a8-whole-charge-fricke/README.md) gives two independently replayed scalar derivations, both already implied by the old station atlas on the six-type face. The [pointwise angular identity](2026-12-21-rank52-a8-angular-companion/README.md) eliminates the dual stock directly and retains physical charge-one and charge-two angular moments. Its independence from the full station atlas and any exclusion are not claimed.
