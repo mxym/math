@@ -1,0 +1,31 @@
+# Three-to-one price for the 337 common-star endpoint when 228 is also absent
+
+Zhang, Yongxian
+
+Assume a putative SRG(99,14,1,2) has no true 018, 024, 026, 121, 228 or 230. For the [common-star endpoint transport](2026-12-21-337-common-star-exchange-endpoint.md), each physical genuine 452 field has at most **three** unordered preimages. The price concerns only pairs of 337 fields with a common positive pair, a common closed positive star, and exchange 21. No rank or negative-triangle condition is used.
+
+The endpoint inversion recovers the positive pair \(P\), the two-field sum, and the 42 positions \(D\) on which the fields differ. A decomposition gives an unordered \(\pm\delta\), where \(\delta=b-b'\) is a neutral \(-4\) eigenvector taking values \(\pm1\) on \(D\) and zero elsewhere. For distinct unordered decompositions, both \((\delta-\delta')/2\) and \((\delta+\delta')/2\) are true neutral 020 or 022. Indeed the two shorter one-sided exchanges are \(s\) and \(21-s\); both are at least seven; exchanges 7, 8 are forbidden by the same-positive 121, 230 midpoint transfers, and 9, 12, 13 directly give forbidden neutral shells. Thus they are 10 and 11.
+
+Both short fields have independent shores. To see the roles of 228 and 230 directly, orient such a neutral field \(f\) to have \(+1\) on a putative same-shore edge \(xy\). Then \(g=D_{\{x,y\}}-f\) has charge two and norm \(\|f\|^2+8\), i.e. 28 or 30, with \(g(x)=g(y)=1\). It has no positive double since the station increment is nonpositive off the marked edge. A negative value at most \(-3\) is impossible from \(\sum_v g(v)(g(v)+1)\le8\): the two positives already cost four and such a site costs at least six. A negative double at \(v\) would make \(g+D_v\) have charge three and norm \(\|g\|^2+3\le33\), impossible since the signed sum is \(-33\) and its pivot becomes \(+1\). Thus \(g\) would be a true 228 or 230, as excluded.
+
+
+## Four decompositions are impossible
+
+We can exclude four chosen decompositions as well, under exactly the same six absent shells. Encode their signs as four bits, and color an edge by the unique coordinate in which its ends agree, if any. Agreement in two coordinates would give a same-shore edge in one of the two short half-differences just described. Edges with all bits opposite are uncolored. At a vertex with same-shore degree \(s\) in each decomposition there are \(4s\) colored edges and \(4-2s\) uncolored edges, so \(s\in\{0,1,2\}\). For each code \(x\) write \((a_x,b_x,c_x)\) for the respective populations of vertices of induced degrees \(4,6,8\), and \(n_x=a_x+b_x+c_x\). Then \(u_x=b_x+2c_x\) is the total number of edges of each color incident with code \(x\). The increments \(g_i=\mathbf1+e_i\) form a basis of \(\mathbb F_2^4\): a sum over a subset \(I\) is \(\mathbf1_I+(|I|\bmod2)\mathbf1\), which vanishes only for \(I=\varnothing\). Hence \(u_x=u\) is constant on all 16 codes. Uncolored edges balance \(4n_x-2u\) against \(4n_{\bar x}-2u\), so opposite codes have equal sizes. There are eight opposite-code pairs, with sizes summing to 21.
+
+If \(u=0\), \(A_G[D]\) is 4-regular and by [connectedness of signed-unit support](2026-12-21-all-signed-unit-four-cuts/README.md) it is connected. All decompositions then give the very same unordered bipartition, a contradiction. Otherwise \(u\ge1\), all \(n_x\ge \lceil u/2\rceil\), and the budget 21 implies \(u\le4\).
+
+For a code \(x\), count the common-neighbor occurrences for its pairs of vertices. In neighboring code \(x+g_i\) the vertices of degree eight each give one such occurrence through color \(i\). In opposite code \(\bar x\) the degree-four and degree-six vertices contribute respectively six and one. Thus the codegree bound gives
+\[
+ \sum_i c_{x+g_i}+6a_{\bar x}+b_{\bar x}
+ =\sum_i c_{x+g_i}+6n_x-5u+4c_{\bar x}\le n_x(n_x-1).
+\]
+Also \(c_x\ge\max(0,u-n_x)\). The four neighboring opposite-code pairs of any code pair are distinct and exhaust the four pairs of the other basis parity: the quotient of the four-cube by complementation is the complete bipartite graph on two classes of four. Indeed the antipodal difference is \(\mathbf1=\sum_i g_i\), of basis weight four, and the four neighbors of a fixed representative lie in distinct opposite-code pairs.
+
+* \(u=1\): the inequality implies \(6n-5\le n(n-1)\), which fails for \(1\le n\le6\); eight pairs of size at least seven are impossible.
+* \(u=2\): the inequality excludes \(n=3,4\). A size-one code must have its sole vertex of degree eight, requiring two different neighbors in each colored neighboring code; so its neighboring codes cannot have size one. They cannot have size two either: for a size-two code the inequality gives \(\sum_i c_{x+g_i}+4c_{\bar x}\le0\), but the size-one neighbor has \(c=1\). Thus all four neighboring pairs would have size at least five, which together with the four remaining positive pair sizes exceeds 21. All pair sizes are therefore two or at least five. Starting at two each leaves an excess of five, so precisely one pair has size seven. It follows that the inner product of any two of the chosen sign vectors has absolute value ten: the uniform baseline two on each code contributes zero; only the two opposite codes with an excess of five each contribute, and their two-bit products agree. But these inner products must have absolute value two, because the one-sided exchanges are 10 and 11 and the support size is 42.
+* \(u=3\): some code has size two; its opposite code is also of size two. Each consists of a degree-six point and a degree-eight point, since \(b+2c=3\). The degree-six point has two uncolored neighbors, but only the single opposite-code degree-six point can receive an uncolored edge. This is impossible.
+* \(u=4\): some code pair has size two. For its representative the inequality gives \(\sum_i c_{x+g_i}\le2\), because \(c_{\bar x}=2\). The neighboring \(c_y\ge4-n_y\) therefore force their four sizes to sum to at least 14. The four pairs in the other half of the quotient each have size at least two. The total would be at least 22, above 21.
+
+All four cases are impossible, so the map has at most three preimages in this stronger scope. The earlier bound of ten, which does not require absence of 228, is unaffected.
+
