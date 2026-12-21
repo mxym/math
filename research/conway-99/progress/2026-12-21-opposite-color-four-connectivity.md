@@ -28,3 +28,20 @@ Also p≥6: if p≤5, every negative chooses four neighbors on at most p+1≤6 p
 contradicting ||B||≤3.
 
 **Three negative roots.** Every negative vertex of C has at least four positive neighbors inside C. Hence 9p≥16n. The number of opposite-color edges inside C is at most 3√(pn)≤9p/4, by ||B||≤3. The positive vertices therefore send at least 7p/4 edges to K. They send at most p+6: a positive vertex meeting k roots contributes at most 1+binom(k,2), and the three pairs of roots have at most six common-neighbor slots in total. Thus p≤8 and n≤4. We also have p≥4 since C contains a negative vertex. If n≤3, the p positive vertices choose four neighbors on at most n+3≤6 negative sites, giving p≤3, impossible. If n=4, we get p≥ceil(64/9)=8, while their four-sets lie on seven negative sites and hence p≤7. This is the last contradiction. Color reversal covers the other sign choices for K.
+
+## Nontrivial edge cuts
+
+In the same two-colored H, every edge cut whose two sides have at least three vertices has at least seven edges. If all degrees of H are even, it has at least eight. This latter case includes every signed-unit neutral −4 field, whether its shores are independent or not.
+
+Suppose the two sides U,V have sizes m,n and the cut has τ≤6 edges. In either side let k≤l be the two color counts and e its internal opposite-color edge count. Summing the four required opposite neighbors over this side gives e≥2(k+l)−3. We cannot have k=0, and k=1,l≥2 gives e≤l<2l−1. Count pairs of the k vertices over the l opposite vertices. Their internal opposite-color degrees d give
+```
+       k(k−1) ≥ Σ binom(d,2) ≥ 3e−6l ≥ 6k−9 .
+```
+Here pairs have at most two common neighbors, and binom(d,2)≥3d−6 for every nonnegative integer d. This fails for k=2,3,4,5. Thus m,n≥12.
+
+The zero-sum vector x=n·1_U−m·1_V has squared norm mn(m+n). Since every H-degree is at least four,
+```
+ xᵀ A x = Σ_{i∈H} deg_H(i) x_i² − τ(m+n)²
+        ≥ 4||x||² − τ(m+n)² .
+```
+Its Rayleigh quotient is at most 3, hence τ≥mn/(m+n)≥6. Equality requires m=n=12 and every H-degree equal to four. The vector must attain the upper zero-sum Rayleigh bound, so it is a +3 eigenvector of A. But at a vertex of U the signed neighbor contribution divided by 12 is 4−2 deg_V(i), which cannot equal 3. This proves τ≥7. If the H-degrees are even then τ is even by the degree sum on U, giving τ≥8.
