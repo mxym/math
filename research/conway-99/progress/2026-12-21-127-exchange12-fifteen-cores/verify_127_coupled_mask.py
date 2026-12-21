@@ -5,7 +5,10 @@ from u127_same_positive_matching import G
 from verify_127_outer_mask import system
 
 EXPECT = {4:(174,13577,12427,-1490),5:(176,13896,12566,-2309),
-          8:(198,17468,14902,-8948),14:(203,18273,15257,-4450)}
+          8:(198,17468,14902,-8948),14:(203,18273,15257,-4450),
+          20:(191,16259,14171,-3445),21:(190,16060,14094,-9014),
+          25:(189,15919,14037,-8235),26:(189,15838,14019,-7681),
+          28:(185,15046,13352,-6093)}
 
 def verify_one(i, blob):
     (E,cores),=[(E,B) for E,_,B in G if B]
@@ -69,4 +72,7 @@ def verify_one(i, blob):
 
 if __name__=='__main__':
     from q127_coupled_cert import CERT_GZIP_B64
-    for i,blob in CERT_GZIP_B64.items():verify_one(i,blob)
+    from q127_coupled_next import CERT_GZIP_B64 as NEXT
+    assert set(CERT_GZIP_B64).isdisjoint(NEXT)
+    assert set(CERT_GZIP_B64) | set(NEXT) == set(EXPECT)
+    for i,blob in {**CERT_GZIP_B64, **NEXT}.items():verify_one(i,blob)

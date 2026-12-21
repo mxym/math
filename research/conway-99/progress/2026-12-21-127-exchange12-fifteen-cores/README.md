@@ -1,6 +1,8 @@
-# Fifteen of 32 exchange-twelve 127 cores excluded
+# Twenty of 32 exchange-twelve 127 cores excluded
 
 Zhang, Yongxian
+
+**Update:** five more coupled-mask certificates passed the independent replay. [Second tranche and remaining IDs](second-tranche.md): the exact total is now 20/32. The first fifteen are described below.
 
 Use the identical rank-free setting, zero-based public core IDs, and original 19-cell generator of the [first-stage construction](outer-mask-rows.md). The first projection closed the 11 IDs 0,1,2,3,6,7,9,13,15,19,24. The following stronger proper relaxation closes four more: 4,5,8,14. Thus the total is **15/32**, with **17** cores not excluded here: 10,11,12,16,17,18,20,21,22,23,25,26,27,28,29,30,31. In particular 10,11,12 are feasible in the strengthened *fractional system*, not known to be realizable. This does not rule out all same-positive unit127 difference norm24 and does not quantify the graph-wide 127 population by itself.
 
