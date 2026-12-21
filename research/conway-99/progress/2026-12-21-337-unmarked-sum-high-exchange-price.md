@@ -1,4 +1,4 @@
-# Raw sums of same-positive 337s: unmarked inverse at exchanges through twenty-one
+# Raw sums of same-positive 337s: unmarked inverse at exchanges through twenty-three
 
 Zhang, Yongxian
 
@@ -11,3 +11,17 @@ If 121, 230 and 018 are absent, the common-positive midpoint transfers forbid ex
 These statements concern actual physical unmarked raw charge-six fields, of costs 108 and 106 at exchanges twenty and twenty-one. They do not assert that these high-shell populations are known or small, or impose any rank or negative-triangle assumption.
 
 Equivalently, the invertible fold \(-\mathbf1-g\) gives charge-three raw fields of cost \(115-2r\), with exactly two negative triples, \(35-r\) positive singles, \(62-r\) negative singles and no doubles. Thus the same price is available in a narrower coordinate subtype of cost 75 or 73, respectively; no small bound on either inventory is assumed.
+
+## Exchange twenty-two and twenty-three
+
+Now assume true 018, 024, 026, 121 and 230 absent; absence of 228 is not needed in this part. At exchange 22 the only complementary one-sided differences between distinct decompositions are \(11+11\); at exchange 23 there are no allowed complementary differences. Thus the sum is **injective at 23**, and at 22 any four supposed sign vectors would have support 44 and pairwise inner product zero, with both half-fields independent 022. The local four-code inequality is unchanged,
+\[
+ \sum_i c_{x+g_i}+6n_x-5u+4c_{\bar x}\le n_x(n_x-1).
+\]
+The opposite-code pair sizes now sum to 22. The \(u=0,1,3\) cases of the cited four-code proof are unchanged. If \(u=2\), \(n=3,4\) are forbidden and a size-one code would require four distinct neighboring pairs of size at least five, violating the total 22. Thus all sizes are two or at least five. The excess six over the baseline of two each gives either one pair of size eight or two of size five. The first case gives nonzero pairwise inner products. In the second, two excess antipodal pairs have to contribute opposite signs to all six two-bit products in order to be orthogonal. The ratio of the two code sign tuples would have its pairwise products all \(-1\), impossible already on three coordinates.
+
+If \(u=4\), there is a size-two code. Its four neighboring pairs must have total size at least 14 by the same inequality and \(c_y\ge4-n_y\), while its own parity has four pairs of total size at least eight. Equality forces all four pairs on its side of the antipodal quotient to have size two, hence \(c=2\) on their eight codes. Each code of size \(n\) on the other side now has neighboring \(c\)-sum eight, so
+\[
+ 4+2n=8+6n-20+4(4-n)\le n(n-1).
+\]
+Therefore each neighboring pair has size at least four and their total is at least 16, a contradiction. This proves inverse price at most three at exchange 22. The two prices apply to physical raw sums of charge six and costs 104 and 102 respectively, or to their invertible charge-three folds of costs 71 and 69. The argument through 23 does not identify those stocks with native markings or give a graph rank assumption.
