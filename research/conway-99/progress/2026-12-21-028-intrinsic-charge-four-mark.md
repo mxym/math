@@ -16,3 +16,11 @@ There is an additional precise realization statement which does not even require
 
 Consequently no121 rules out a same-positive-pair r14 carrier on any e=5 true 028, even if nonoriginal. An e=5 carrier with one moving positive or e=4 with no moving positives gives a genuine raw 135 (unit status NOT claimed); e=5 with two movers or e=4 with one or e=3 with none produces raw149. These conclusions refine the symmetric common-pair midpoint from [the common-pair midpoint proof](2026-12-20-conway-337-common-pair-midpoint/README.md). They do not say all ≥47 native high-edge 028 lines support a 337 exchange.
 
+## Other charges in the same signed-support table
+
+With any integral charge-a, cost-t field b, X,Y,q,T as above give L·b=−7X−6a+3q. The cheaper of its two translated outputs L−b,L+d−b has charge 4−a and squared norm 130−14e+t+12a−7T−|q|. Whenever q∈7ℤ, this integer is congruent to 4+t+12a modulo 14, since T≡q modulo two. Apply the charge lower bound |11(4−a)| and the stated congruence; the following constants are exact consequences without a sign-slot fit assumption:
+
+* Neutral actual b of even cost t in [14,24]: the output has charge 4 and the first allowed cost in its congruence class at or above 44 is t+32. Apply also to −b, yielding |T|+|q|/7≤14−2e.
+* Charge one, odd t in [21,29]: charge three, minimum congruent cost t+16 (at or above 33). Hence T+|q|/7≤18−2e.
+* Charge two, even t in [22,34]: charge two, minimum congruent cost t (at or above 22). Hence T+|q|/7≤22−2e. In particular for a 226 pair linked by a true unit d (orientation b·d=−14), the same direct two-shore mark gives cost 68−14(e−j). At e=5 both old positives must move, at e=4 one or two must move. No higher-charge shell absence is needed for these last two conclusions.
+* Charge three, t=33,35: the charge-one costs 17 and 19 are excluded by the charge-one minimum 21, not by the absolute-sum bound alone. The first remaining congruent costs are 31 and 33 respectively. Thus T+|q|/7≤24−2e. At t=37 the congruent cost 21 must additionally be absent, as in the main theorem, to get the same constant. For nonzero charge one cannot quietly replace T by |T|.
