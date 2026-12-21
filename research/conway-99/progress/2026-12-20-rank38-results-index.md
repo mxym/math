@@ -126,3 +126,5 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Exact Hoffman inventory on an empty nonliteral native 339 branch](2026-12-21-native339-empty-Hoffman-four-six/README.md): forces 4, 5 or 6 without assuming triangle-free negative shores; no such integer case is excluded here.
 - [A joint productive-fork and productive-leaf bound](2026-12-21-337-productive-fork-and-leaf-joint.md): a genuine 337 can have at most one of the two flags when no unit026 exists, with no Seidel-rank or triangle hypothesis.
 - [Charge-sensitive one-site A8 Fricke identities](2026-12-21-rank52-a8-one-site/README.md): recover physical first moments at a fixed site rather than averaging them over the graph.
+
+- [Complementary 337 forks transport exactly to true 234](2026-12-21-337-unproductive-fork-234.md). When 121 also vanishes, each target supports at most six such flags minus its negative-triangle count, giving a further strict three-station edge bound for raw 135. This does not force a fork or exclude a support.
