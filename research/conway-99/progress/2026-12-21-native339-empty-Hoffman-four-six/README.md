@@ -90,3 +90,19 @@ The same table gives \(d_S(p)=0\) on \(S\) and on its 15 zero-height points, \(4
 ## A three-coclique constraint without a four-spread
 
 Assume the extra native stock \(L\) is zero. Suppose three distinct native cocliques \(A,B,C\) have \(|A\cap B|=1\), \(|A\cap C|=|B\cap C|=8\), and let \(p\) be the point in \(A\cap B\). Then \(p\in C\). To prove this, put \(d=1_B-1_C\), a genuine native neutral norm-28 field with independent signed shores, and \(h=d_p-1_A\), a native raw339 with a positive double at \(p\). If \(p\notin C\), then \(h\cdot d=7(1)-(1-8)=14\), and \(h-d\) is another native raw339 of squared norm 39 with value \(+1\) at \(p\). Under \(L=0\) it must be a literal triangle station \(D_T\), since the only other class has a single positive double and no positive singles. But \(D_T\cdot d=(h-d)\cdot d=-14\) is impossible: the independent shores give \(|D_T\cdot d|=7|\sum_{v\in T}d(v)|\le7\) for any triangle \(T\). This constrains the one-intersection graph even when it has no triangle, without asserting that this entire branch is empty.
+
+## All three spread transfers preserve absence of negative triangles
+
+Work under no unit026 with an actual native four-spread and its root \(p\), as in the Hoffman spread theorem. Count \(B_s^{(0)}\) true337s with \(b(p)=s\) and triangle-free negative shore. Let \(U_s^{(0)}\) count true unit135s of the corresponding root value and with triangle-free negative shore. The three earlier physical injections in fact give
+\[
+ U_0^{(0)}\ge2B_{-1}^{(0)},\qquad
+ U_1^{(0)}\ge B_0^{(0)},\qquad
+ U_{-1}^{(0)}\ge B_{-1}^{(0)}.
+\]
+The two direct images \(f=b+1_C\) have negative shore \(N_b\setminus C\). For the second image \(g=-b-1_C-1_D\) at \(b(p)=-1\), the negative sites are exactly \(p\), the ten old zero sites in each of \(C,D\), and the two old positive sites. A negative triangle through \(p\) cannot occur: \(p\) misses the other sites in both cocliques, and the two old positives are nonadjacent. Elsewhere the zero sites in \(C\) and in \(D\) are each independent and the two old positives are nonadjacent, so any such triangle would use one site of each of these three groups. It would be a PZZ triangle in \(b\), forbidden by no unit026. Thus the second image also has no negative triangle. All injections remain the physical inverse maps from the earlier theorem. The three populations on the left are disjoint as their \(p\)-values differ.
+
+For \(T_{135}=\sum_f t_3(f)\) over all true unit135s, each \(t_3(f)\le6\), and it vanishes on the three used populations. Indeed \(e(P_f)\le6\) by the positive pair budget and \(e(N_f)=13+e(P_f)\le19\); the unique cap of each edge then allows at most six negative triangles. This is the earlier 135 edge-budget argument in the [earlier 135 edge-budget argument](../2026-12-21-337-negative-pentagon-135-flags.md). Hence the union price is
+\[
+ 3B_{-1}^{(0)}+B_0^{(0)}+\tfrac16 T_{135}\le U_{135}.
+\]
+Under global \(\theta=0\), \(B_s^{(0)}=B_s\). No claim that the quartet exists or that the sum violates already known global stocks.
