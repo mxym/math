@@ -18,6 +18,14 @@ Fix a direction with \(r_d>0\), and consider its 400 eligible planes, ignoring t
 \]
 If \(b=0\), either \(R=0\) or \(R\ge51\), regardless of the number of 333s. If \(R=0\) and \(b\le25\), an individual exceptional 335 direction has an eligible plane avoiding all other exceptions by \(24\cdot16<400\). The combined 125/333 term vanishes there. The single surviving 335 column is nonzero modulo seven, a contradiction. Hence all original 335 imbalances vanish modulo seven in that situation. If there are fewer than seven actual 335s, this is literal equality at opposite original residues. No scalar bound on the total 337 population is asserted.
 
+## A separate two-source requirement for each exceptional 335
+
+The first two rows of the coefficients also suffice to distinguish the families: the four 125 columns have projective slopes \(4,3,2,5\) over \(\mathbb F_7\), while the four 335 columns have slopes \(0,\infty,1,6\). In a plane that sees just one exceptional 335, one effective 125/333 direction alone cannot cancel its column. (This remains true when two original effective directions project to the same sector.) Use \(a\) for the number of original directions with \(r_d>0\). For an exceptional 335 direction, there are at least \(400-16(b-1)\) such planes; each demands at least two different effective 125/333 directions and any one of those directions is visible in at most 16 of the planes. Hence if \(b>0\),
+\[
+ a+2b\ge52 .
+\]
+For example, under the explicit hypotheses \(G_{333},G_{335}\le2\) and graph-wide 125 edge defect at most 88, the count of 125 signed-imbalanced original directions is at most 44 by the marked-edge reflection. Thus \(a\le46\), \(b\le2\), contradicting the new requirement unless \(b=0\). Then \(R\le44+3\cdot2=50\) makes \(R=0\). Under these hypotheses 335 balances literally, and \(k_{125}(d)\equiv-3k_{333}(d/3)\) on every original direction. This is conditional and makes no new assertion about an interval of \(G_{337}\).
+
 ### Exact replay
 
 Run `python3 verify.py` in a checkout with the sibling signed-sector package. It regenerates the original harmonic matrix over the rationals, checks the four column identifications, and enumerates the Lee kernel over \(\mathbb F_7\).
