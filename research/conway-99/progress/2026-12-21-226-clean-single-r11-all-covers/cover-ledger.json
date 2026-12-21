@@ -1,0 +1,161 @@
+{
+  "hypothesis": "G mod 7 rank at most 38; genuine copositive nonadjacent C/S, exchange exactly 11",
+  "covers": [
+    {
+      "part": 0,
+      "cover": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "totals": [
+        126,
+        3288,
+        3146,
+        5624,
+        9,
+        9
+      ]
+    },
+    {
+      "part": 1,
+      "cover": [
+        2,
+        1,
+        1
+      ],
+      "totals": [
+        1140,
+        38736,
+        38348,
+        94436,
+        534,
+        534
+      ]
+    },
+    {
+      "part": 2,
+      "cover": [
+        2,
+        2
+      ],
+      "totals": [
+        864,
+        42528,
+        42416,
+        128276,
+        794,
+        794
+      ]
+    },
+    {
+      "part": 3,
+      "cover": [
+        3,
+        1
+      ],
+      "totals": [
+        1872,
+        75360,
+        75256,
+        219484,
+        1459,
+        1459
+      ]
+    }
+  ],
+  "part4": {
+    "Jtotal": 1728,
+    "intervals": [
+      {
+        "J": [
+          1,
+          710
+        ],
+        "projectionCount": 578,
+        "source": "baseline prefix: global residual index 580 is J=711/local index 2"
+      },
+      {
+        "J": [
+          711,
+          1000
+        ],
+        "totals": [
+          290,
+          14608,
+          14608,
+          38088,
+          356,
+          356
+        ]
+      },
+      {
+        "J": [
+          1001,
+          1360
+        ],
+        "totals": [
+          360,
+          17744,
+          17744,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "J": [
+          1361,
+          1680
+        ],
+        "projectionCount": 594,
+        "source": "partition source, prefix of J 1361..1728; index 594 ended false on J=1679 and next index 595 is J=1686"
+      },
+      {
+        "J": [
+          1681,
+          1705
+        ],
+        "totals": [
+          25,
+          1456,
+          1456,
+          13407,
+          30,
+          30
+        ]
+      },
+      {
+        "J": [
+          1706,
+          1728
+        ],
+        "totals": [
+          23,
+          1328,
+          1328,
+          12050,
+          155,
+          155
+        ]
+      }
+    ],
+    "projectionTotal": 1713
+  },
+  "hashes": {
+    "baseline": "c1ec315e8ff091c77fd2998687df847291ee841f53f8d9856190a0766bc9bc3e",
+    "W": "0ce0f1e6c82ffddf6ce31ba48d68cd3119533ce12655fd60e6800a88307e7afb",
+    "partition": "5970fc186f2dbb995a1fea6ae382ead46360348d83be2e578cd76dee70a2b9b7",
+    "minimal": "eafc3ec962770a8edfa5f8442ed5f525bbee27f449223f8ebfaa3bdc82716624"
+  },
+  "projectionTotal": 4509,
+  "terminalResiduals": 0,
+  "formalBaselineResidual": {
+    "part": 4,
+    "globalIndex": 580,
+    "JCore": 711,
+    "localIndex": 2,
+    "WDarkLeavesRejected": 1
+  }
+}
