@@ -1,0 +1,42 @@
+# Every native Hoffman block supplies at least 12,602 genuine 337-to-135 flags when the extra native 339 stock is empty
+
+Zhang, Yongxian
+
+Fix any actual original-native-zero 22-coclique \(K\) on the rank-38 final six-family face \(\{016,020,125,127,226,337\}\). Put \(H=C222\), \(L=C339-231-22H\). Assuming \(L=0\), among all physical genuine (positive-charge) 337s, at least **12,602** meet \(K\) in twelve negative sites and neither of the two positive sites. No triangle assumption on their negative shores, no four-spread, and no triangle assumption on the one-intersection graph is needed. For this fixed \(K\), adding \(1_K\) sends each such source injectively to a genuine unit 135: it has charge 1 and squared cost \(37+22-24=35\), and the changed entries of the source are only \(-1,0\). This counts input marks for each actual \(K\), not necessarily different target marks across different \(K\)'s.
+
+## Angular conventions and normalization
+
+For a charge-\(a\), squared evaluation cost-\(t\) field \(b\), use \(x=b+(a/9)1\), \(y=-1_K+(2/9)1\), and integer \(s=(-b(K)-4a)/7\). Integrality follows from the seven-pairing with the native \(K\); equivalently \(9b(K)+22a=0\bmod7\). Hence
+\[
+ x\cdot y/7=s+2a/9,\qquad \|x\|^2=t-11a^2/9,\qquad \|y\|^2=154/9.
+\]
+The Cauchy restriction in the script is exactly \(49(9s+2a)^2\le154(9t-11a^2)\). Shifting \(b\) by \(m(-1_K)\) changes \((a,t,s)\) to \((a+2m,t+22m^2+2m(7s+4a),s+2m)\); folding charge by \(9j\), i.e. adding \(j1\), changes these to \((A-9j,T-22Aj+99j^2,s'+2j)\). Sign reversal also identifies counts. The finite normalization only identifies signatures with an explicit common translate; a missing identification would weaken the system, not imply a new equality. Each angle on any short input has \(|s|\le6\) by the displayed inequality. Zero sectors use both signs, positive charge only its positive-charge representative.
+
+The two sectors are \(G\), all original physical marks, and \(C\), just the native marks. For isotropic shapes \(G=344W-343C\), where \(W\) is the averaged maximal-extension count. The program reconstructs total shell masses from the published station-atlas evaluation rows and imposes \(\sum_s G_s=G\), \(\sum_s C_s=C\) and \(G_s\ge C_s\). Native masses vanish outside the isotropic shells. The excluded whole raw shells \(018,024,026,121\) are indeed empty on this face (a double below 026 gives an impossible charge-one floor, and a double at 026 would give 121). All raw337s are genuine. The existing five-type physical Hoffman–337 intersections give \(b(K)\in\{-12,-5,2\}\), i.e. \(s=0,-1,-2\); the first is exactly the required flag.
+
+Under \(L=0\) put \(\delta=\#\{J\ne K:|J\cap K|=1,\ J\text{ native 22}\}\); all other \(H-1-\delta\) blocks meet \(K\) in eight. Use \(4\le H\le6,\ 0\le\delta\le H-1\), allowing continuous values in this rectangle, so the certificate applies simultaneously to all integer cases. The angular mass of \(C222\) at \(s=2,0,-1\) is respectively \(1,H-1-\delta,\delta\). Native \(C123\) consists of the 99 stations, of which 22 have \(s=-1\). The entire positive-charge native 339 shell consists of the 231 literal triangle marks \(D_T\) and the \(d_p-1_J\) for \(p\in J\). A triangle hits \(K\) at most once; 154 hit it and 77 miss. For \(d_p-1_J\), \(s=(|J\cap K|-8)/7-\mathbf1_{p\in K}\). Thus \(C339(1,0,-1,-2)=(22,77+14(H-1-\delta),154+8(H-1-\delta)+21\delta,\delta)\). In particular \(\delta\) belongs to the fixed block, not to some average graph.
+
+## Modular rows
+
+The rank-44 level-seven Fricke equations and their triangular eta/binary-theta basis are the same as in the fixed-native028 angular budget and the original covariance computation; here the actual test normal is the Hoffman normal \(y/7\), not an 028 normal. At degree \(d\), dimension \(N\), use the monic zonal harmonic
+\(h(u,v)=\sum p_j u^{d-2j}v^j\), \(p_0=1\),
+\(p_{j+1}/p_j=-(d-2j)(d-2j-1)/(2(j+1)(N+2d-2j-4))\).
+Thus in rank 44 use \(u=s+2a/9,\ v=22m/63\) for centered squared shell length \(m\). The physical lift consists of neutral and both centered charge-three cosets, so charge three is counted twice. For weight \(22+d=3q+r\), cusp indices \(i+j=2q\), the factor between the unscaled \(Y_{14n}\) coefficient at \(j\) and original coefficient at \(i\) is \((-1)^{(22+q-r)/2}7^{-8+2(i-q)-d/2}\). The program inverts the triangular scalar basis using the eta products and \(\sum q^{i^2+ij+2j^2}\) by integer arithmetic.
+
+Rank 48 uses the existing four rank-four-complement unimodular avatars, including the three mod-three projections. On physical components the normal is \(y/\sqrt7\), of square \(22/9\). An auxiliary integral normal \(\lambda\) contributes \(\lambda\cdot u'/c\) to the linear product and \(\lambda^T G\lambda\) to the squared normal, with \(c=1\) or \(3\), and the integral projection rows and Gram matrix in the program. Averaging the same harmonic identity over the eligible extensions uses **\(G+343C\)**, the factor 344 multiplying \(W\), separately at each angle. The first three shell harmonic rows at degrees 2 through 10 are the published level-one relations: degree 2 uses \((48,1,0),(195804,0,1)\); degrees 4,6,8,10 use respectively \((-151740,-192,1),(99180,552,1),(-50220,-432,1),(22140,312,1)\). These equations test real normals and do not require \(y/\sqrt7\) to have integral squared norm. Degree zero/positive-charge doubling and the sign of the \(2a/9\) offset have not been absorbed into shell counts.
+
+## Exact replay
+
+From the repository run:
+\[
+\texttt{python3 verify.py PATH/TO/2026-12-21-rank38-five-support-54/station-atlas.tar.gz}.
+\]
+Only the Python standard library and the archived atlas (SHA256 106053d67cff76f826801be417bd8bd93917487cdc6b2d6438704e87d94995d5) are needed. The script builds 179 columns, 215 equalities and 453 inequalities; it then evaluates 143 signed equality multipliers and 6 nonpositive multipliers on the \(\le\) rows. Every residual column coefficient is checked nonnegative and the only scalar-coordinate residuals allowed to be positive are the manifestly nonnegative \(U016,U121,C014\). The exact rational constant is \(8707417/691\), hence the integer ceiling 12,602. There is no floating solver, row tolerance, or numerical feasibility status in this verification. As a separate dependency check, among the seven supplementary global stock bounds in the row builder only \(G014\le4\) and \(G123\le805\) have nonzero multipliers: the previously given \(G337\ge97150\) row itself is not used in this certificate.
+
+Inputs: the canonical station atlas in 2026-12-21-rank38-five-support-54; 2026-12-21-native339-empty-Hoffman-four-six for \(H,L\) and the template census; 2026-12-21-native-hoffman-337-to-135-fives.md for the five intersections; 2026-12-21-rank38-final-six-stock-bounds for 805; shared-norm-18/original-site-fano-four.md for 4; 2026-12-21-fricke-original28-covariance and the fixed-native028 Fricke budget for the level-seven rows; unpublished-neighbor-sieve/shared-norm-18/site-degree-ten.md and its projection verifiers for the level-one harmonics. This is a per-block lower bound, not an exclusion of the six-family face.
+
+The standalone [replay archive](hoffman-n12-replay.tar.gz) (SHA-256 `f7ed4b03ec1e7a3d4af9dc013c9791b53b14c4206c867a9ecaeba0e4ade6ae31`) contains `verify.py` and the exact dual. Its replay against the [published station atlas](../2026-12-21-rank38-five-support-54/station-atlas.tar.gz) was independently confirmed.
+
+## Whole-population consequence
+
+Each genuine unit135 can serve at most two native blocks in this specific twelve-negative transfer. From a target, an inverse block contains ten of its twelve positive sites. Two distinct inverse blocks meet in one or eight, so their intersection must consist of exactly eight positives; the corresponding omitted pairs of positives are disjoint. Three inverse blocks would therefore be pairwise eight-intersecting and have six common positives. Their [three-way intersection can have only three or four sites](../2026-12-21-native339-empty-Hoffman-four-six/README.md#a-reverse-bound-for-the-resulting-236), a contradiction. Thus on this branch the total number of true unit135s is at least \(6301H\ge25{,}204\). If all genuine 337 negative shores are triangle-free, the same lower bound holds within the triangle-free negative-shore subset of unit135, because adding \(1_K\) only removes sites from the source negative shore. No 135 upper bound contradicting this demand is claimed.
