@@ -1,0 +1,29 @@
+# Three good edges in a native 236: a ternary inverse or a binary 4-matching
+
+Zhang, Yongxian
+
+Use the terminal six-type rank-38 native census convention. None of the assertions below excludes the saturated case. Let (D_U=(3I-A)1_U) and let (g) be a genuine charge-two cost-36 field with three isolated positive edges whose caps are all negative. Thus its seven positives form three induced disjoint edges on six vertices (X), plus an isolated vertex (p); the negatives have size 29. A cap means the unique common neighbor of the ends of an edge. Put
+
+```
+v=D_X-2g,     k=v+D_p.
+```
+
+Here (D_X^2=156), (D_X ·  g=66), and (v) has charge two, norm 36. Its values are (0) on (X), (-2) at (p), (2-d_X) at a negative, and (-d_X) at the zeros. In particular this is never a unit 236. The mark (k) has charge three and norm 39, is zero on X and positive at p. This also classifies the alternatives without imposing a hypothesis on the negative triangles of any marked 337. If (k) is a literal triangle mark, (p) is a vertex of the triangle and (v=D_a+D_b) for its other two vertices. Conversely if (v=D_a+D_b) is literal, (p), its negative double, is the sole common cap of the edge. In the nonliteral branch (k) has a positive single and therefore is neither a positive-double/Hoffman 339 nor a literal; it is a genuine (J_0) or (J_1) or a one-negative-double (Q). This does not give a bound of one per target.
+
+## Exact binary branch
+In the literal case (a,b) are the two old negative sites with no (X) contact. Then (S=X ∪ {a,b}) induces (4K_2), and ((A+I)1_S=0 (mod 2)) because (D_X-D_{ab}=2g). More generally every nonzero binary word in this kernel has weight at least eight: each outside site has an even number (d) of support neighbors, each inside site odd. If the weight is (s) and the support has (e) edges,
+
+```
+7s-e=Σ(out)d/2 ≤ Σ(out){d choose 2}=s(s−1)-e-Σ(in){d choose 2}.
+```
+
+Equality at (s=8) forces every internal degree 1 and every exterior degree zero or two. Conversely we refer here only to actual binary weight-eight words, not to arbitrary induced matchings. They have exactly 52 two-touch sites and 39 blind sites. The partition (8,52,39) is equitable with quotient (((1,13,0),(2,6,6),(0,8,6))): apply (A^2=12I-A+2J) to (1_S) and use (A1_S=1_S+2 · 1_{52}).
+
+For any literal word (S) and signs (ε) on its eight points, the field (D_ε/2) is integral and native (the original-seven residue quotient has exponent seven, so division of an integral mark by two creates no class). If (s=sumε/2) and exactly (k) of the matching edges have unlike signs, this field has charge (s) and cost (28+2s^2+7k). A constant choice of signs on each edge with three positive edges and one negative therefore gives an actual positive-charge unit236, with the six positive ends and cap of the negative edge as the positive shore. Each of the three positive edges has a negative cap, so the three-edge hypothesis is exact and the cap is the isolated root (p). The four choices on a word yield four different fields (the positive shores differ), and each literal source reconstructs its unique octad by the preceding (v). Likewise the choices with two edges of each sign give six oriented true native unit028s, not asserted to be different across all words.
+
+For a fixed true oriented (f) of norm 28 whose positive shore has (e) edges, at most (⌊ e/2⌋) physical octads produce (f). Indeed, choose one of the marked positive edges (E) of an inverse. The two marked negative edges are anticomplete to (E); the [general 028 edge price](2026-12-21-last-six-native339-Hoffman-prices/edge-prices.md) says that at most two negative edges can be anticomplete to (E), so these are uniquely identified. The four positive sites of the marked edges are exactly the positives missing all four of these negative ends: all ten other positives of (f) have two negative marked parents by the octad construction. Thus each positive edge belongs to at most one inverse. In particular (6O ≤ Σ_f⌊ e(f)/2⌋), (O) the number of these binary octads; this is an incidence price, not their exclusion.
+
+One can also recover a word from each of 24 charge-one cost-37 lifts (one unlike signed edge, two positive edges, one negative edge). The unlike edge is the unique pair of opposite doubles. Among the positive single sites not adjacent to either double, four are the positive endpoints and the last is the sole cap of the negative edge; they induce two edges and one isolated site. The negative singles missing all these six endpoints are just the two negative-edge endpoints: any other negative single has two positive parents and must touch one of the recovered six. Hence also these marks are unique to an octad and a sign assignment, not merely flags. Any fixed 137 counted has only its one adjacent opposite-double pair.
+
+## A conditional extremal shape for 028s with matching shores
+If both shores of a true (f) are matchings plus isolates, write (e) for the number of edges on either, (S,T) for the (2e) vertices on each shore incident to an edge, and (w=e(S,T)). For (x=1_S-1_T), (f ·  D_x=28e), (|D_x|^2=56e+14w), so (w ≥ 2e(e-2)). Write (d) for the number of pairs of positive and negative edges anticomplete to one another. Two internal edges span at most two cross edges (a third gives two triangle caps to a single edge). Hence (w ≤ 2(e^2-d)). Equality (d=2e) forces both inequalities tight and (D_x=ef). Every endpoint therefore has exactly (e-2) marked opposite neighbors, and every non-anticomplete edge-pair has two cross edges. In particular when (e=3), all endpoints have their one cross edge; each positive edge and its unique interacting negative edge form an alternating pair of matching cross-edges, hence an induced square. The full twelve endpoints are three pairwise anticomplete induced squares. This is only the equality case of the matching-shore estimate.
