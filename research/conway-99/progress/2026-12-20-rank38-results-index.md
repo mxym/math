@@ -148,3 +148,5 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Native double-inverse 135 with a fixed pair of Hoffman blocks and four marked roots](2026-12-21-native-N12-double-inverse-four-root-price.md): has exact residual-radius and finite sphere prices; on the last six-type face the two-edge matching case is unique for each marked four-set.
 - [All usable prisms of a fixed triangle-free 337](2026-12-21-337-all-usable-prisms-overlap-cap17.md): at most 17 when 026 and 121 vanish, with any two meeting at most one vertex.
 - [Unused zero faces give a 58-per-337 raw040 requirement](2026-12-21-theta0-unused-prism-face-raw040-58B.md): for no026/no121 and wholly triangle-free 337 negative shores; this count does not require empty extra native339.
+
+- [Actual native N12 targets supply a disjoint raw040 stock](2026-12-21-native-N12-disjoint-040-stock.md): in the appropriate triangle-free branches this adds 20F to the earlier 58B and 86B inventories after explicit literal-vector overlap checks. It couples the actual 135-or-339 alternative to 040, but does not yet contradict an upper bound.
