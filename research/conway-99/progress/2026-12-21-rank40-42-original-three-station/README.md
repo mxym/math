@@ -1,0 +1,32 @@
+# An original three-station atlas at ranks 40 and 42
+
+Zhang, Yongxian
+
+These are whole-graph necessary conditions for a hypothetical SRG(99,14,1,2). N denotes the true signed-unit population, counting both neutral signs. For ranks 40 and 42 respectively:
+
+|Scope|Rank 40|Rank 42|
+|---|---:|---:|
+|All graphs: upper bound on N337|48,331|13,144|
+|No 018 and no 026: upper bound on N337|30,517|10,470|
+
+At rank 40, without any absence, N018+N026+N337 **≥477**. With no 018 or 026, N337 **≥4985**. With no 018 or 337, N026 **≥11530**. The exact pre-rounding lower bounds are 5914699/12403, 44863/9 and 34586/3. These improve the unconditional 373 and conditional 4084 and 7994 by [the two-chart join](../2026-12-21-rank40-native-337-bound/README.md) and its later 120/21-axis strengthening (commit ddfc1664); do not read these as per-extension counts. No new rank-42 lower bound is asserted.
+
+In the last rank-40 branch let E be the sum of the numbers of positive edges in the genuine 026s, and I=13N026−2E. The [026/337 transport](../2026-12-20-unit-26-37-transport.md) implies each shore of a 026 induces a matching with at most four edges, and every same-sign edge has opposite-sign cap. I counts its isolated positive vertices over fields; each such root's link has four minus signs and otherwise zero. Directly the eighth certificate gives I≥1205053455/20402, hence I≥59066 by evenness. For another, distinct incidence: record each field at **every** positive root x. If it has a positive neighbor, it is unique; delete from the link this neighbor and its matched opposite-sign cap. The four remaining negative neighbors determine a 4-subset T of the 14. There are at most 99·1001=99099 (x,T), hence the reduced seeds carry at least 13·11530−99099=50791 excess incidences above one. This is not a proof of 50791 equal full-star pairs: erased pairs can differ.
+
+## Rank-specific chart
+
+The public [physical atom atlas and generators](../2026-12-21-portable-station-atlas/README.md), commit d5929aa5, index ordered pair/triple stations; all 4045 columns after the 21 scalar coordinates agree exactly at ranks 38/40/42. Its rank-38 **linear equations and absences are not transported**. Starting again with `original_site_populations.calc(r,[],export=True)`, build the rank-r 21-dimensional original-one-mark quotient, then independently expand both station types and the four triple graph types. In the 44-dimensional original two-cusp rows call fourier(r,d) for *this* rank and use P=7^((44−r)/2)+1: nonisotropic G=PW; isotropic G=PW−(P−1)C. The 48-dimensional marked-extension harmonics have unchanged rank 48 in both cases. Use neither the rank-38 equation C014=0 nor its inequalities pegged to rank 38. The chosen 21 rank-38 scalar labels remain independent at rank 40; at rank 42 they have rank 19. A greedy rational extension to the complete native 21-dimensional basis is used at rank 42. All later sparse cross-shell rows using scalar IDs read the **physical label** of the original ID, not the new basis ordinal.
+
+In rank 42 the finite nonsingular residual space has dimension two and is anisotropic (it is the determinant-49 residual plane itself). Its unique totally isotropic subspace is zero. Hence each isotropic orbit, at one, two or three stations individually, has W=C, and the global original signed Fano count G014=W014≤4 by the fixed-extension bound. This is not imposed at rank 40. Equivalently, 0 is the only isotropic vector in the anisotropic F49 plane; no nonzero-class unit population is identified with C. The general three-field lower bounds do not improve further at rank 42 merely by adjoining these equalities.
+
+The exact elimination dimensions:
+* rank 40: original triple space 181, signed-color refinement 150, 135/234/040 transfer 139;
+* rank 42: original triple space 146 (including the preceding zero-class equalities), signed-color refinement 118, final 107.
+
+The chart’s graph rows are the SRG-mark marginals, local eigen-equation, pair common-neighbor equations, short field profiles and literal marked-vector occupancy. All raw/genuine distinctions and orientation factors are as in the two source articles above. No single graph has been assumed. A fixed-H bound four on *eligible* Fanos at rank40 is not imposed on the whole graph: the conditional Fano cap 22 when no026 is instead the separate [rank-40 finite proof](../2026-12-21-rank40-no026-fano22/README.md).
+
+## Exact checking
+
+Before checking, run `python3 restore.py` to reconstruct the two hash-pinned gzip chart files from the numbered parts. Then run `python3 verify.py` (standard Python). It gives each exact upper or lower fraction and checks every coordinate. For the physical form of each of the 87 used extra colored-neighborhood rows, `verify.py UNRESTRICTED DUAL_ABSENT` accepts the `certificates.json.gz` file or archive from the published unrestricted colored census (779e52f5), and the dual-absence cone stock. The latter files are identified by decompressed-content hash in the checker. Unrestricted colors use all 526 surviving graph-theoretic profiles; dual-absence colors are enabled only when both 018 and 026 are absent. The neighbor vector constraints use only the graph parameters, marking norms, and station displacements, not native rank-38 restrictions. Nothing else from either optimization problem is imported. The additional global physical bounds are the same four as ddfc1664, the stated Fano caps, and the matching 026 no337 rules. For the last, E=693P·atom478−12N121 subtracts the twelve nonunit positive-edge flags per 121, and the raw zero-capped 026 edge atom 3703 vanishes in the absence of 337 (nonunit corrections also have none). The five incidence/shell objectives do not assume that all 040/234/135 labels are native.
+
+For full mathematical source regeneration, extract the reconstruction materials from d5929aa5 to ATLAS; let GRAPH be the checkout's `research/conway-99` directory (with its existing original-site formula and dependencies). Run `python3 rebuild.py ATLAS GRAPH CLEAN_OUTPUT 40` and likewise 42 in a different clean directory. This builds the one-/two-/three-site source, includes actual W/C orbit membership and rank-42 integral residual type, and compares the *entire reduced chart* and atom indices to this archive, not just dual entries. Libraries required for regeneration are Python-FLINT, SymPy, SciPy and NumPy. It is not necessary to regenerate the large chart just to verify the inequalities.
