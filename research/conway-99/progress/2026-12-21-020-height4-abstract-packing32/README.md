@@ -34,3 +34,10 @@ For each such assignment use exact cover. The ordinary columns are the 140 signe
 
 
 Run `python3 verify.py` using Python 3.10 or newer. The independent exact replay visited all **37,664** search states without finding a cover.
+
+## Forced same-seed pairs with no height-four site in either field
+
+On the last six-type support under discussion, count the oriented independent 020s without height four. Their lower bound 5,594 produces at least 55,940 root flags: a flag consists of one such oriented field and one of its ten physical positive roots p. The positive neighborhood row determines four negative seats T in the seven matched axes of N(p), one per chosen axis because the negative shore is independent. All other neighboring seats are zero. Thus the possible seeds (p,T) number at most 99·C(7,4)·2⁴=55,440. Each rooted flag goes to exactly one seed, and the flags at any fixed seed correspond to distinct oriented fields (each field has that root only once).
+
+If m_s counts only the height-four-free oriented fields at seed s, then the number of unordered rooted same-seed field pairs, both height-four-free, is Σ_s C(m_s,2), at least Σ_s(m_s−1)_+≥55,940−55,440=**500**. Different roots on one unordered field pair are counted as different rooted flags; no claim of 500 unrelated locations is made. The [previous exact star calculation](../2026-12-21-rank38-020-triple-closed-star/README.md) restricts the physical pair products to {5,6,9,10,12,13}, so at least 84 rooted pairs lie in one of these six angle classes, without determining which class. Both members in every counted pair are height-four-free.
+
