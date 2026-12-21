@@ -105,3 +105,5 @@ Zhang, Yongxian · 2026-12-20
 - The [pointwise Fricke flag relation](2026-12-21-triangle-pointwise-fricke-flag-balance/README.md) constrains each actual triangle, and the [vertex covariance identities](2026-12-21-fricke-original28-covariance/README.md) use every ordered vertex pair. The [coupled raw127 row](2026-12-21-127-coupled-triangle-negative-path-row.md) is a separate graph-wide necessary condition involving triangle and path flags. None of these equations by itself excludes the six-type face.
 
 A global exclusion will require either a covering reduction to verified impossible branches or a contradiction without selecting any special root. The local counts above alone do not provide that covering reduction.
+
+- [Clean/single-hat 226 exchange eleven without a modular rank bound](2026-12-21-226-clean-single-r11-rank-free/README.md): all five covers, 4,509 projected cores; an independent replay checks the four deepest W cases. This does not exclude rank-free clean/double-hat coexistence.
