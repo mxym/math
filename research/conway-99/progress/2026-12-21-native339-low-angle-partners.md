@@ -29,7 +29,7 @@ Now suppose \(121,228,230\) are absent, as on the last-six support. Fix \(h\) an
 
 In particular \(d=56\) is impossible, because a norm-20 neutral double would shift to charge magnitude one and norm 15, below the short-shell floor. For \(d=42\), the field \(f-D_A\) is charge \(-2\) and norm 28. Either sign of a double in it would shift to charge \(-1\) norm 15 or charge \(-3\) norm 31; both are below the corresponding floors. Larger magnitudes are even more immediately excluded. Hence this case produces a genuine \(228\), impossible on the stated face.
 
-If we additionally fix the source's **signed original-seven class**, then \(b_i-b_j\) really is native neutral, so \(d\in\{28,42,56\}\) given native norm 14 is absent. Consequently \(d=28\) is the sole distance in that specified class. Its size is at most 20 for unit \(h\) and 22 for single-double \(h\), with the anticomplete unit case improved to three below. To see this, a difference of color vectors is supported on \(Z\) and lies in the kernel of the positive semidefinite matrix \(A_Z+4I\). In the unit case \(|Z|=60\) and \(\sum_{x\in Z}d_Z(x)=456+8e(P_h)\le464\) by the \(h\) row; hence
+If we additionally fix the source's **signed original-seven class**, then \(b_i-b_j\) really is native neutral, so \(d\in\{28,42,56\}\) given native norm 14 is absent. Consequently \(d=28\) is the sole distance in that specified class. Its size is at most 20 for unit \(h\) and 22 for single-double \(h\), with the anticomplete unit case improved to two below. To see this, a difference of color vectors is supported on \(Z\) and lies in the kernel of the positive semidefinite matrix \(A_Z+4I\). In the unit case \(|Z|=60\) and \(\sum_{x\in Z}d_Z(x)=456+8e(P_h)\le464\) by the \(h\) row; hence
 \[
  \operatorname{rank}(A_Z+4I)\ \ge\ \left\lceil \frac{240^2}{16\cdot60+464}\right\rceil=41.
 \]
@@ -48,21 +48,15 @@ is neutral of norm \(48-d\), takes \(-1\) on \(A\) and \(+1\) on \(B\). Indeed \
 If \(d=28\), the output \(w\) is genuine \(020\); if \(d=32\), it is genuine \(016\). For \(d=28\), a prescribed \(w\) and fixed \(h,A,B\) recover the unordered two-source pair: they recover the sum \(b_i+b_j\), and its odd coordinates are the common difference mask. Two different decompositions with the same sum and mask would give, by taking the half-sum and half-difference of the two oriented unit norm-28 differences, two nonzero, disjoint signed-unit neutral fields of total squared norm 28. They would both be true \(014\), contrary to the [disjoint-Fano obstruction](../../unpublished-neighbor-sieve/two-fano-core.md). This is an inverse price at the fixed physical marks, not an unrestricted upper bound for the all-graph census.
 
 
-## At most three simultaneous distance-28 sources at anticomplete unit stations
+## At most two simultaneous distance-28 sources at anticomplete unit stations
 
-Continue with unit \(h\), fixed anticomplete \(A,B\), and \(Z=\{h=0\}\). Write \(d_A,d_B\) for the numbers of neighbors in the respective two-sets, and put \(s=d_A-d_B\) on \(Z\). Each true source \(b\) has exactly 30 negatives \(X=N_b\cap Z\) there; define \(\sigma=+1\) on \(X\) and \(-1\) on \(Z\setminus X\). Denote \(\sum_{a\in A}d_{P_h}(a)\) and \(\sum_{y\in B}d_{P_h}(y)\) by \(t_A,t_B\). The \(b\) rows at \(A\) and \(B\) give, respectively, \(d_X(a)=10-d_{P_h}(a)\) and \(d_X(y)=2-d_{P_h}(y)\): the other negatives are \(P_h\cup B\), and \(A,B\) are anticomplete. Hence \(\sum_Xs=16-t_A+t_B\). The \(h\) row at all four roots (they are \(h\)-negative) gives \(d_Z=12-2d_{P_h}\). Therefore \(\sum_Zs=2(t_B-t_A)\) and
+Continue with unit \(h\), fixed anticomplete \(A,B\), and \(Z=\{h=0\}\). Write \(d_A,d_B\) for the numbers of neighbors in the respective two-sets, and put \(s=d_A-d_B\) on \(Z\). Each true source \(b\) has exactly 30 negatives \(X=N_b\cap Z\) there; define \(\sigma=+1\) on \(X\) and \(-1\) on \(Z\setminus X\). Denote \(\sum_{a\in A}d_{P_h}(a)\) and \(\sum_{y\in B}d_{P_h}(y)\) by \(t_A,t_B\). The \(b\) rows at \(A\) and \(B\) give respectively \(d_X(a)=10-d_{P_h}(a)\) and \(d_X(y)=2-d_{P_h}(y)\): the other negatives are \(P_h\cup B\), and \(A,B\) are anticomplete. Hence \(\sum_Xs=16-t_A+t_B\). The \(h\) row at all four roots (they are \(h\)-negative) gives \(d_Z=12-2d_{P_h}\). Therefore \(\sum_Zs=2(t_B-t_A)\) and
 \[
  \sigma\cdot s=32 .
 \]
-Also
-\[
- \|s\|^2\le\sum_Z(d_A+d_B)+2\sum_Z([d_A=2]+[d_B=2])\le48+8=56 ,
-\]
-using the two common-neighbor slots within each of \(A,B\). For \(k\) sources pairwise at distance 28 on \(Z\), their \(\sigma\) columns have length-squared 60 and pairwise dot product four. Thus
-\[
- 4k(k+14)=\Bigl\|\sum_i\sigma_i\Bigr\|^2
- \ge\frac{(32k)^2}{56},
-\]
-which implies \(k\le3\). This also improves the fixed-residue price to three in the anticomplete unit case.
 
-Without the equidistant premise, the same calculation gives \(\sum_{i<j}d_{ij}\le(73/7)k^2\) for the Hamming distances of the \(k\) color strings. In particular, any four sources at the same anticomplete unit stations contain a pair at distance at most 20 by the preceding five-distance restriction. These are local prices for an actual partner fiber. They do not assert that any partner fiber is nonempty.
+The full vector \(A_{\rm graph}(1_A-1_B)\) has squared norm 48, by \(A_{\rm graph}^2=12I-A_{\rm graph}+2\mathbf{1}\mathbf{1}^{\mathsf T}\), the vanishing coordinate sum, and independence of the four roots. Thus \(\|s\|^2\le48\) on \(Z\). For any three sources let \(v=\sigma_1+\sigma_2+\sigma_3\) and \(D=d_{12}+d_{13}+d_{23}\), with distances measured on \(Z\). Then \(\|v\|^2=540-4D\), so there are \(60-D/2\) sites with \(|v|=3\). Pointwise \(v s\le s^2+2[|v|=3]\), since \(s\in\{-2,-1,0,1,2\}\). Consequently
+\[
+ 96=v\cdot s\le48+2(60-D/2)=168-D,\qquad D\le72 .
+\]
+Three pairwise distance-28 sources would give \(D=84\), impossible. The cap of two also applies in any fixed original source residue at these stations. Without fixing a residue, a triple containing a distance-32 pair must have its other two distances sum to at most 40; two distance-28 pairs force the third distance to be at most 16. These are prices for actual fibers, not claims any partner or fiber is forced.
