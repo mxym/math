@@ -1,0 +1,20 @@
+# A five-site Gram obstruction lowers the three-component bound to fourteen
+
+Zhang, Yongxian
+
+Continue the [three-component single-site projection](README.md). Assume B=15, so n=11. If c corners are occupied, the 28 zero marks, two Fanos, 11 residual labels, and remaining 4−c unoccupied corner residuals have a Gram determinant nonzero at seven (independent zero basis, 2I, finite A1..A3 Cartans, 2I). Therefore 45−c≤42, so c=3 or 4.
+
+**Three occupied corners.** Pick a signed shore containing the unoccupied corner x. At all its five singles w_x has value −2/5 and the unoccupied corner root contributes (−2/5)²/2=2/25 to the projection norm, which equals the contribution of an empty occupied-corner A2 pair in the preceding check. Thus the same base formula R−8/25−(4/15)(2−j) applies; there are now five ordinary residual labels partitioned into A1..A3 components and the ambient nondegenerate mod-seven space is fully occupied. For each of the five partitions 11111,1112,113,122,23, the exact same mask test gives zero assignments to the five single sites (the labels must each occur once on that shore).
+
+**Four occupied corners.** There are four A2 corners and three other labels, with partition 111,12,3. The projected span has rank 41 over F7, leaving a one-dimensional nondegenerate residual modulo the radical of the 44-dimensional extension. Hence the residual Gram on all five singles of a chosen shore must have rank at most one over F7; no classification of the residual line by squareclass is needed.
+
+Index those singles by 0,1,2,3,4: site 0 misses both opposite-shore corners; 1 misses just the first; 2 misses just the second; 3,4 see both. The two labels of the first opposite corner occupy 0 and 1, respectively (one per site, one site per label), and the second pair occupies 0 and 2. The two same-shore A2s contain none of these singles. This fixes all four A2 pairing matrices up to harmless within-pair swaps.
+
+Each of the three zero components supplies precisely one zero neighbor of each single as above. Distinct singles on the chosen shore have both their common neighbors on the opposite seven-site Fano shore, so they can never share a private zero neighbor. All their zero neighbors are on the same side of each 5+5 component (the zero set of the other Fano). Thus they are bijectively mapped to its cyclic 5-point side. The entries of the inverse Laplacian on that zero-sum side are 227/660 on the diagonal, −5/132 between cyclic neighbors, −61/660 on the other pairs, by direct inversion of (3I−A+J/10)−¹−J/10. Consequently the projected zero Gram on the five singles is Z=J/900+Σ_{i=1}^3 H_i, where each H_i selects independently one of the twelve undirected Hamilton 5-cycles on the five labels for its cyclic-neighbor entries. The unordered triple enumeration has binomial(14,3)=364 rows and covers every case.
+
+Before removing the zero projection and ordinary labels, the site Gram minus the Fano part is 3I+J/9−J/2: no two singles under study are adjacent and all have the same Fano sign. Subtract the four known A2 Gram projections, matrix Z, and the three remaining labels' Cartan projection. For the latter each label must choose one of the five sites, hence at most 5³ assignments for each path partition. A membership column b contributes pairings (1/5)1−b, and the Gram projection is Y C^{-1}Y^t. All denominators are seven-units, permitting exact mod-seven rank reduction. From the 364·125 cases per partition the numbers of surviving (placement,cycle-triple) pairs are 0,4,0 respectively in the order 111,12,3. In the four survivors the placement is either (3,4,4) or (4,3,3), with the isolated label listed first. In particular both A2 labels must occur at the same physical single vertex of this shore.
+
+The argument applies afresh to each of the four signed shores. Their single sites are disjoint, so those two labels would intersect at least four times. Their A2 adjacency requires intersection exactly one. This excludes the final case and proves B≤14 whenever d=3. This sharpens one two-Fano subcase only. The standard-library checker gives both sets of calculations.
+
+
+Run `python3 verify-gram.py`.
