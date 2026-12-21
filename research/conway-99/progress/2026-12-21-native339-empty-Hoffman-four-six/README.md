@@ -106,3 +106,9 @@ For \(T_{135}=\sum_f t_3(f)\) over all true unit135s, each \(t_3(f)\le6\), and i
  3B_{-1}^{(0)}+B_0^{(0)}+\tfrac16 T_{135}\le U_{135}.
 \]
 Under global \(\theta=0\), \(B_s^{(0)}=B_s\). No claim that the quartet exists or that the sum violates already known global stocks.
+
+### A reverse bound for the resulting 236
+
+For any three native cocliques meeting pairwise in eight sites, let their three-way intersection have size \(t\). It is independent, and every edge from it ends beyond their union, on \(57-t\) sites. If \(h\) counts neighbors in the triple intersection, its first and second moments on those sites are \(14t\) and \(14t+4\binom t2=2t(t+6)\). Cauchy–Schwarz gives \(98t\le (57-t)(t+6)\) for \(t>0\), which fails for \(7\le t\le8\). Thus no set of seven sites belongs to three distinct native cocliques: their pairwise intersections would necessarily be eight, but their triple intersection would be at least seven.
+
+For the preceding \((1,8,8)\) triple under \(L=0\), \(v=1_C-1_A-1_B\) is a genuine native unit236. Its seven positive sites lie in \(C\), allowing at most two choices of \(C\) for any prescribed \(v\). For fixed \(v,C\), the indicator sum \(1_A+1_B=1_C-v\) identifies the common point and the union of the exclusive shores. The shores induce a 4-regular bipartite graph: each exclusive site is outside the other Hoffman coclique and misses their common point. This graph is connected, since two components would give second adjacency eigenvalue 4 on an induced subgraph, violating interlacing with the full graph's second eigenvalue 3. Its bipartition therefore uniquely recovers the unordered pair \(\{A,B\}\). Each genuine target can thus serve at most two physical \((1,8,8)\) triples. This is a reverse count, not a claim that such triples must exist.
