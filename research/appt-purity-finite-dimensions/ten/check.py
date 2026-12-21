@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys
 from collections import Counter
-from curve import M, R, J, D, WINNERS, check, check_curves, lower
+from math import gcd
+from curve import Case, check, check_curves, lower
 from local import local_check
 from certificates10 import BASE10, EXTRA10, CUT, REMOVE
 
@@ -10,13 +11,18 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"through-nine"))
 from verify import cut, dot, row, mixture, join, polar
 
 
-def rays():
+TEN = Case(10,32,52,{380:(148,136232963), 390:(154,142406682), 400:(161,148460084)},
+           BASE10,REMOVE,CUT,EXTRA10)
+
+
+def rays(case=TEN):
+    D = case.d
     V = [(((i,1),),1 << (i-1)) for i in range(1,D+1)]
-    for j,q in enumerate(BASE10):
+    for j,q in enumerate(case.base):
         V = cut(V,row(q,D),j,D)
         print("Probe",j+1,q,"rays",len(V),flush=True)
         check(len({mask for r,mask in V})==len(V))
-    tests = [row(q,D) for q in BASE10]
+    tests = [row(q,D) for q in case.base]
     for r,mask in V:
         values = [dot(h,r) for h in tests]
         check(min(values)>=0 and all(x>0 for i,x in r),r)
@@ -26,9 +32,10 @@ def rays():
     return V
 
 
-def selective(V):
-    h = row(CUT,D)
-    removes = set(REMOVE)
+def selective(V,case=TEN):
+    D = case.d
+    h = row(case.cut,D)
+    removes = set(case.remove)
     found = [(r,A) for r,A in V if r in removes]
     check(len(found)==len(removes))
     added = []
@@ -36,7 +43,7 @@ def selective(V):
         s = -dot(h,a)
         check(s>0)
         for b,B in V:
-            if (A|B).bit_count()>len(BASE10)+2:
+            if (A|B).bit_count()>len(case.base)+2:
                 continue
             t = dot(h,b)
             if t>0:
@@ -45,8 +52,9 @@ def selective(V):
     return [r for r,W in V if r not in removes]+added
 
 
-def tail_check(r,h,ab,K):
-    N0 = 520
+def tail_check(case,r,h,ab,K):
+    M,D = case.m,case.d
+    N0 = case.tail*M
     k0 = K+(N0-D)*ab
     z = (D-1)*N0+M
     c0 = 4*D*(z+M)*k0-z*z*h*h
@@ -55,11 +63,13 @@ def tail_check(r,h,ab,K):
     check(c0>0 and c1>=0 and c2>=0,r,c0,c1,c2)
 
 
-def verify_list(V,targets):
-    central = ((R,2),(D,M-1))
+def verify_list(case,V,targets):
+    M,D,R = case.m,case.d,case.r
+    g = gcd(2,M-1)
+    central = ((R,2//g),(D,(M-1)//g))
     peak = ((1,2),(D,1))
     check(central in V and peak in V)
-    rows = [mixture(terms,D) for terms in EXTRA10]
+    rows = [mixture(terms,D) for terms in case.extra]
     covered,local = Counter(),Counter()
     excluded = reduced = 0
     for r in V:
@@ -72,7 +82,7 @@ def verify_list(V,targets):
         h = a+b
         delta = a-b
         K = h*S-H
-        tail_check(r,h,a*b,K)
+        tail_check(case,r,h,a*b,K)
         if r==peak:
             continue
         last = 0
@@ -99,23 +109,23 @@ def verify_list(V,targets):
                         raise
                     # local_check requires distinct knots 1,R,D, so the
                     # middle gap is positive and the chosen k well-defined.
-                    u,v = local_check(r,N,R+x)
+                    u,v = local_check(case,r,N,R+x)
                     excluded += u
                     reduced += v
                     local[N] += 1
-    print("Tail polynomials, n >= 52",len(V)-1)
+    print("Tail polynomials, n >=",case.tail,len(V)-1)
     print("Polar rows",len(rows),"uses",sum(covered.values()),sorted(covered.items()))
     print("Local checks",sum(local.values()),sorted(local.items()))
     print("Subintervals excluded",excluded,"reduced to curve",reduced)
 
 
-def verify():
-    dims = range(320,520,10)
-    print("Rank intervals checked",sum(check_curves(N) for N in dims),flush=True)
-    targets = [(N,lower(N).numerator,lower(N).denominator) for N in dims]
-    V = selective(rays())
-    verify_list(V,targets)
-    print("PASS. For n <= 31 use the theorem through dimension nine.")
+def verify(case=TEN):
+    dims = case.totals()
+    print("Rank intervals checked",sum(check_curves(case,N) for N in dims),flush=True)
+    targets = [(N,lower(case,N).numerator,lower(case,N).denominator) for N in dims]
+    V = selective(rays(case),case)
+    verify_list(case,V,targets)
+    print("PASS. First n handled here:",case.first)
 
 
 if __name__ == "__main__":
