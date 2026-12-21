@@ -109,3 +109,5 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Clean/single-hat 226 exchange eleven without a modular rank bound](2026-12-21-226-clean-single-r11-rank-free/README.md): all five covers, 4,509 projected cores; an independent replay checks the four deepest W cases. This does not exclude rank-free clean/double-hat coexistence.
 
 - [Native signed-unit 028 positive-edge transport](2026-12-21-native028-positive-edge-high-shell-transport/README.md) sends physical edge flags to three higher inventories (236, 339, 446). Exact joint inverse prices are at most 3, 12 and 6 respectively. On the last rank-38 six-type face the demand is at least 1,860. The resulting inequality is not yet a contradiction.
+
+- [Pointwise positive-angle budget for genuine native norm-28 directions](2026-12-21-native028-positive-angular-budget/README.md) counts actual 337 switches, even when the positive roots move, and gives an obligatory geometric debit without assuming a switch exists. The budget alone does not force a switch.
