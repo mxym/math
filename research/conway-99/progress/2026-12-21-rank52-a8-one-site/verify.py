@@ -57,7 +57,7 @@ def chart(i):
  gg=reduce(gcd,w.values())
  print('row',i,'gcd',gg,{''.join(map(str,k)):m//gg for k,m in w.items()})
  assert gg==4536 and list(m//gg for m in w.values())==expected[i]
- print('dual factor', i, 7**(2*i-23)*DC[4][0]//gg if i in (14,15) else '')
+ print('dual factor', i, 7**(2*i-25)*DC[4][0]//gg if i in (14,15) else '')
 expected={
 14:[221,39,5,-8330,-676,-1,468,81,9,-60,-5],
 15:[117,75,19,5,-450,-280,-15,-1,306,162,45,9,-140,-40,-5],
