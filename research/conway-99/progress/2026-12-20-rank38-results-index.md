@@ -164,8 +164,10 @@ The following statements concern rank 38 and selected support contained in `{016
 
 - [Complete exclusion of the zero-extra-native-339 branch](2026-12-21-last-six-empty339-exclusion/README.md). Disjoint physical stocks of neutral norm-42 fields contradict a strict positive 138-coordinate dual gap. This supersedes earlier conditional subdivisions of the zero-extra branch.
 - [At most three actual native Hoffman blocks and at least 64 raw extra 339s](2026-12-21-last-six-native339-Hoffman-prices/README.md). The baseline count includes the new 123-derived stock proven disjoint from the old lift, Hoffman stocks and magnitude-three fields. The eight rational replays distinguish universal and conditional bounds.
-- [At least 76 actual extra native unit 339s, including 66 with independent positives](2026-12-21-last-six-native339-unit-inventory/README.md). All four rational identities independently replayed, and `L ≥ 66 + T + E` in addition to the now stronger `L ≥ 76` raw bound.
+- [At least 80 actual extra native unit 339s, including 71 with independent positives](2026-12-21-last-six-native339-unit-inventory/README.md). Both the base and the Hoffman integer-split identities were independently replayed. In particular `L ≥ 71 + T + E` and `L ≥ 80`.
 
 - [Actual low-angle partners at a native 339](2026-12-21-native339-low-angle-partners.md): the exact 337 involution and a cap of two for a distance-28 fiber with fixed anticomplete unit stations; existence of such a fiber is not forced.
 
 - [Saturated native 236 decoder](2026-12-21-native236-saturated-three-positive-edges.md): reduction of three good edges to the genuine or nonunit 339 inventory, or to an actual binary octad; the two branches have not both been excluded.
+
+- [All-triangle-free native 042 angle and matching theorem](2026-12-21-native042-theta0-reflection-matching.md): actual monochromatic unit 042 directions admit only 337 angles of magnitude at most 14, and all their low-angle reflection edges form a matching. This does not force a reflection to occur.
