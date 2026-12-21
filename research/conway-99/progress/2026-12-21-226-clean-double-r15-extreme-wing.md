@@ -1,4 +1,4 @@
-# At exchange fifteen, clean/double-hat 226s must split their moving light sites \(1+2\)
+# Clean/double-hat 226s cannot put every moving light site in one wing at exchange 14 or 15
 
 Zhang, Yongxian
 
@@ -14,3 +14,8 @@ Suppose \(S\subset A_q\), so \(J\) has four sites in \(A_p\) and one in \(A_q\).
 
 For the remaining distribution, each \(X\setminus S\) site needs at least one \(J\) neighbor by the dark-degree bound, and the total \(J\) incidences on those five vertices is \(2|J|-|S|=7\). Thus their \(J\)-degree multiset is \(3,1,1,1,1\) or \(2,2,1,1,1\). This last clause is a necessary residual restriction, not its exclusion.
 
+## At exchange fourteen the split is \(1+1\)
+
+Under the same hypotheses, suppose \(|S|=2\), giving exchange fourteen, and \(S\subset A_q\). Then \(J\) has six sites, four in \(A_p\) and two in \(A_q\), and there are two sites of \(R\), both in \(A_q\). The two \(J\) sites mated to \(S\) in \(T\) must lie in \(A_p\) by the same argument: otherwise an occupied same-wing link requires a \(C\)-negative \(R\) mate in \(A_p\). The other four \(J\) sites form two \(J\)-\(J\) edges, also their \(C\)-negative edges. All the \(J\)-\(R\) and \(K\)-cap matches cross wings. Thus to obtain the one internal \(C\)-negative edge per wing, the remaining \(J\)'s must pair one pair in \(A_p\), one in \(A_q\).
+
+Both vertices of the \(A_p\) pair have used their same-wing link mate on one another. Each \(C\)-negative \(A_p\) site has exactly two \(X\)-neighbors: it has three neighbors in \(A\cup M\) (one own-wing link mate, two slots from codegree with the other positive corner), of which just its unique \(C\)-negative mate is negative. For the indicated pair both \(X\)-neighbors of either end must be in \(A_q\), and they must miss the two \(S\) sites there because the pair already uses each endpoint's sole \(T\)-negative neighbor. Hence both endpoints see the same two \(X\setminus S\) sites in \(A_q\). In addition they share \(p\), impossible for an adjacent pair. Therefore the only exchange-fourteen distribution is \(1+1\).
