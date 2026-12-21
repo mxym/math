@@ -1,0 +1,26 @@
+# All true 127 negative components are short paths or isolated stars
+
+Zhang, Yongxian
+
+Let \(f\) be any genuine signed-unit charge-one norm-27 field in an SRG(99,14,1,2). Every component of its negative graph is an isolated vertex, a path with **at most four vertices**, or an isolated \(K_{1,3}\). No assumption about the positive graph, rank, or absent shells is used. This is a generalization and substantial simplification of the path-length part of the [positive-three-path negative-forest theorem](2026-12-21-127-positive-p3-negative-linear-forest.md). In the positive-P3 subfamily the earlier private-wing argument excludes the isolated stars as well; its separate degree-two bound continues to apply.
+
+Write \(P=N^+(f)\) (size eight) and \(N=N^-(f)\) (size nineteen). For \(x\in N\) the signed row is
+\[
+ |N_G(x)\cap P|=2+d_{G[N]}(x).
+\]
+If a negative vertex had negative degree at least five, it would see at least seven of the eight positives, while any one of its negative neighbors sees at least three. They would share at least two positives though adjacent. If its degree were four, it would see six positives. Each of its four negative neighbors must then see exactly three positives, precisely one from the center's six and both of the remaining two (otherwise it would share more than one positive with the center). Two distinct negative neighbors would share those two positives and the negative center, again impossible. Thus the maximum degree is at most three.
+
+A negative triangle \(T\) is impossible, since \(f+D_T\) has charge four and cost \(27+39-30=36<44\). Thus a negative degree-three vertex has an induced \(K_{1,3}\) neighborhood \(W\). As in the previous theorem, \(w=-f-D_W-\mathbf1\) has charge four and norm 50, with its three leaves equal to \(-2\). Indeed \(\|D_W\|^2=74\), all four products with \(f\) are \(-5\), and the pre-fold charge-five norm is \(27+74-40=61\). The three negative doubles exhaust the budget \(\sum_x w_x(w_x+1)=6\), so \(w\le0\). Any external f-negative neighbor of W would become positive in w. Therefore this star is already a whole negative component.
+
+In any other component the maximum degree is two. Three consecutive degree-two vertices are impossible. Each sees four positives. Adjacent ones share at most one positive by the adjacent codegree bound; the first and the third also share at most one positive because the middle vertex is one of their two common neighbors. Thus their three four-sets have union of size at least \(12-3=9\), exceeding \(|P|=8\). Every cycle and every path of order at least five has such a triple. This proves the claimed classification.
+
+## Exact raw 450 price for the negative stars
+
+For this paragraph only assume there is no genuine 018. There is a graph-wide bijection between true127s with a marked negative star component and physical raw charge-four norm-50 fields with exactly three negative doubles whose three sites have a common neighbor. Each of these raw 450s is nonpositive, and the common site is its unique zero center for the marked reversal. This statement is about the triple-double raw type, not the independent positive true450 inventory.
+
+Forward use the \(w\) of the above star proof. Besides its three leaves the values of \(w\) are zero or negative single, and its center is zero. If an external point saw all three leaves, it could not have been f-negative by the isolated-component property. If it was f-zero or f-positive, then \(w_x=-f_x-1+d_W(x)\ge1\), contrary to the budget. So the center is the only common neighbor of the three doubles.
+
+Conversely a raw 450 with three negative doubles is nonpositive by the same norm-and-mass budget. Each double has neighbor-sum zero by the field row, so sees only zeros; in particular the three doubles are independent. Select a common neighbor c; it is zero. These four sites induce a star \(W\), with station product \(-6-6-6+8=-10\) with \(w\). The field \(f=-w-D_W-\mathbf1\) has charge one and norm 27: before its uniform shift it has charge \(-8\) and cost \(50+74-20=104\). All four marked entries are \(-1\); every exterior entry is at least \(-1\) since \(w\le0\) and \(D_W(x)\le0\) there. In the absence of 018, the [raw 127 classification](2026-12-21-226-single-hat-127-paths.md) allows no positive double or larger magnitude. Consequently this f is genuine. Its marked star is a whole negative component by the general result. Applying the forward calculation then shows that the selected c was the unique possible common center. The two transfers are inverse, with no extra multiplicity for permuting the three leaves.
+
+
+In particular the number of induced negative three-paths of a genuine field equals \(n_2(f)+3s(f)\), where \(s(f)\) is the number of its isolated negative stars: each degree-two vertex is the center of one, and each isolated degree-three star center supplies three. Under no018 the nonunit raw127 negative singles form a matching, by the separate 226 pivot argument; hence the graph-wide raw negative three-path count is exactly \(\sum_{f\ {\rm genuine}}(n_2(f)+3s(f))\). Applying the qualitative maximum-order statement to the positive-P3 subfamily gives order at most four, but does not replace the separate global \(n_2\le3\) of that subfamily or its at-least-four-nontrivial-components consequence.
