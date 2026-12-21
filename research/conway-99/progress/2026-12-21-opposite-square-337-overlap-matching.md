@@ -1,4 +1,4 @@
-# Opposite 337 fibers on a square: the extreme overlap is a matching
+# Opposite 337 fibers on a square: dark projection injectivity
 
 Zhang, Yongxian
 
@@ -25,3 +25,16 @@ Their dot product is K−4. With d_x=(3I−A_graph)e_x and D_X=Σ_(x∈X)d_x, th
 **The K=25 relation.** Suppose that unit 018,024,026,121,228,230 are absent. Fix b on P and suppose that c,c′ on H both have K=25 with b. They agree on M,D (including the exact sites) by the block equality above. Relative to b on the exterior, each c unmarks eight negatives on A and marks eight previous zeros on B. Each of the former lies in a set of size 16−e and each of the latter in a set of size 12+e. Thus the exchange r between c,c′ is at most (16−e−8)+(12+e−8)=12. By the neutral minimum and the [distance-seven and distance-eight midpoint](2026-12-20-conway-337-common-pair-midpoint/README.md), r≥7 and r=7,8 would give 121,230. Its signed-unit neutral difference forbids r=9,12 by the assumed absences. Only 10 or 11 remain. In these two cases its shores are independent: if an own-shore edge xy existed, subtract the adjacent pair d_x+d_y on the positive shore of the appropriately oriented difference. The negative of the result has charge two and cost 2r+36−28=2r+8, which is genuine 228 or 230, respectively.
 
 All difference support lies in A∪B, and each of these sites meets exactly one square corner. Hence counting contacts from one r-shore to the four corners gives s=r. This contradicts the square bounds just proved both for r=10 and for r=11. Interchanging P,H gives the converse uniqueness. The extreme K=25 relation is therefore a bipartite matching, with at most min(m(P),m(H)) edges. On these absences K=0,23,24 are impossible, but K=25 itself is not excluded. Neither m(P)+m(H)≤37 nor the nonexistence of the remaining rank-38 support follows from this lemma.
+
+**Injectivity on the 51 dark stations.** On the same six absences, b on P is uniquely determined by its negative subset of D, without specifying any field on H. Suppose b,b′ agree there. Since their dark sizes are 9+e, their M counts are equal. On M,A,B their one-sided exchanges are respectively at most min(e,4−e), 4+e, and 8−e, so r≤12+min(e,4−e)≤14. Every site of either moving shore meets the square at least once, hence s≥r. The square height result eliminates r=10,11 and the previous absences eliminate r=7,8,9,12. The signed-unit difference itself rules out r=13 without 026. If they differ, r=14 is left.
+
+Equality throughout the exchange capacities requires e=2 and exchanges 2,6,6 on M,A,B. Every cap M belongs to one of the two signed shores. The total height on P is 2+6=8, and also on H it is eight. Every corner has height at most four: on P its private twelve-neighbor deck has eight negatives per field, leaving room for at most four lost; on H its external negatives number exactly four per field. Alternatively, at any corner i its adjacent corners already have total height eight, and its whole exterior neighbor-height sum is at most 28−5h_i as shown below. Hence all four heights are exactly four.
+
+Write m for the internal edge count in either difference shore; for a signed site x put d(x) equal to its own-shore degree. The exact height sum on all exterior neighbors of an exterior point i is 2r−5h_i−Σ_(x signed adjacent to i)d(x), by the squared adjacency identity applied to one shore. Thus the two adjacent corners exhaust this row sum eight, and each corner has four additional exterior neighbors all of height zero. No two corners share such a vertex: opposite corners share only the other corners, and the cap of each adjacent edge is signed. These sixteen blanks account for all 44−28 exterior light sites.
+
+For completeness the full integer anomaly budget for a signed-unit neutral r-difference is
+```
+Σ_ext (h−1)(h−2)/2 = 99−19r+r²−5m−W,
+W = Σ_(x signed) binom(d(x),2) ≥0.
+```
+Indeed Σh=10r−4m and counting the common-neighbor witnesses of pairs on one shore yields Σ binom(h,2)=r(r−7)−9m−W. At r=14 the four heights four and the sixteen blanks already spend 4·3+16=28 out of the upper budget 29−5m−W. Thus m=0, and D gets at most one anomaly unit. Every dark height is then at most two except possibly one height three, so their sum is at most 103. But all 28 signed sites are light; the exterior height sum 140 minus the four corner heights 16 and the sixteen blanks leaves exactly 124 in D. Contradiction. This establishes the dark projection result without ruling out any single opposite pair of overlap 25 or bounding the whole fiber by eighteen.
