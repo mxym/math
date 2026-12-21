@@ -39,3 +39,22 @@ Equality means w=3f, hence f is an actual neutral eigenfield. The equal-size-sho
 All forward translations are station vectors and a constant. Thus restriction to fields eligible in a fixed maximal seven-extension preserves the injection. The converse when u is eligible also preserves eligibility: the equality gives 3f in the same residual perpendicular condition, and 3 is invertible modulo seven.
 
 Consequently the number of **oriented independent-shore** height-four 020s is at most the number of true 234s in this recognizable subclass, graph-wide or in one maximal extension. This does not assert that a height-four 020 occurs or forbid the r10 co-positive case.
+
+## Population strengthening from triangles and squares
+
+Write H for the number of oriented independent-shore height-four 020s in the scoped population. On each image u, the four B negatives are independent and have internal negative degree three, so they have twelve incidences into H2. The twelve vertices are distinct: two B sites already have p and their P label as common neighbors. By the negative-triangle switch in the [135/234/444 census](2026-12-21-135-234-444-triangle-switch.md), every negative triangle of a unit234 is an isolated negative component. Such triangles therefore avoid B and these twelve H2 neighbors, leaving at most four disjoint triangles among the other twelve H2 sites.
+
+One can price squares as well. For an H2 site, its ten exterior neighbors have total height ten; the exterior classes are H1,H2 and the six old height-zero sites, since it misses p. Hence its number of H2 neighbors equals its number of old height-zero neighbors. Each old height zero has the height-four root and its old zero mate among the 27 old vertices, and its other twelve neighbors have total height sixteen, so four of those are H2. Thus there are exactly 24 ordered H2–H2 incidences, or twelve edges inside H2. A negative square contains at most one B: B is independent, and the opposite two H2 sites in a square with two B would both be common neighbors of those B sites, which is impossible. A negative square uses four H2 edges if it misses B, and two if it meets B. Under no unit026, the negative squares of unit234 are pairwise vertex-disjoint by the [negative-square theorem](2026-12-21-234-337-negative-squares.md); all miss its isolated negative triangles. If w0,w1 count the squares without or with a B point and t counts negative triangles, then
+```
+3t+4w0+2w1 ≤ 12,     w1≤4,     so 3t+4(w0+w1)≤20 .
+```
+An ordinary unit234 has 24+e(P) negative edges, giving 3t+4w≤24+e(P) in the same no-026 scope. In particular t≤8 there because the positive edge bound is two, as cited in the 135/234/444 switch note. Our images have e(P)=0, so they save four units in this joint bound.
+
+Use positive-charge oriented genuine counts U121,U135,U234, J for the charge-four cost-44 stock (necessarily all negative), and W for 337 negative-square flags meeting both positives, exactly corresponding to unit234 negative-square flags. The 135/234/444 switch note gives Σe(P)=9U121 for unit234 in no026 scope, 11J=Σ_135 t+Σ_234 t and t≤6 for ordinary unit135. The injective h4 census therefore gives
+```
+4H + Σ_234 t ≤ 8U234,
+4H + 4W + 3Σ_234 t ≤ 24U234 + 9U121,
+4H + 11J ≤ 8U234 + 6U135,
+4H + 4W + 33J ≤ 24U234 + 9U121 + 18U135.
+```
+All four inequalities hold graph-wide when 026 is globally absent. They also hold in one fixed maximal seven-extension with no **eligible** unit026: the used square and triangle switches and the contradiction transfers to 026 are translations, constants, or sign changes preserving fixed-extension eligibility, as is the h4 injection. One must not substitute the count from one extension into a graph-wide row. The joint inequalities are prices on the h4 stock; they do not force any h4 input.
