@@ -171,3 +171,5 @@ The following statements concern rank 38 and selected support contained in `{016
 - [Saturated native 236 decoder](2026-12-21-native236-saturated-three-positive-edges.md): reduction of three good edges to the genuine or nonunit 339 inventory, or to an actual binary octad; the two branches have not both been excluded.
 
 - [All-triangle-free native 042 angle and matching theorem](2026-12-21-native042-theta0-reflection-matching.md): actual monochromatic unit 042 directions admit only 337 angles of magnitude at most 14, and all their low-angle reflection edges form a matching. This does not force a reflection to occur.
+
+- [Direct bounds on the whole-graph 337 population](2026-12-21-six337-97958-108381/README.md): on the remaining exactly-six rank-38 face, 97,958 ≤ G337 ≤ 108,381, and G337 ≤ 100,603 if exactly three original-native Hoffman cocliques exist. Three independently reproduced 143-coordinate certificates. Neither the face nor rank 38 is excluded.
