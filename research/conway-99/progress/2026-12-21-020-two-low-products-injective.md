@@ -16,3 +16,6 @@ At q=5 one can shift the output up at the recovered root: w=z+d_p has charge fiv
 
 Established inputs: the angle palette is in [the closed-star triple proof](2026-12-21-rank38-020-triple-closed-star/README.md); the one-edge price is in [the single-reflection theorem](2026-12-21-020-single-reflection-per-seed/README.md). This proves injective prices for the two lower angle classes, not that the required height-four-free pairs must occupy either class.
 
+## The root is also unique in the source pair
+
+At product five the two input fields have no common negative site outside \(T\); at product six they have at most one. Indeed, any such common negative site would make a further negative double in \(z\), or an even larger forbidden magnitude if it touched \(T\). Any other possible common positive root lies outside the closed star of \(p\), so it sees at most two sites of \(T\), by the two-common-neighbor rule applied to it and \(p\). Its total common negative contacts are therefore at most three, not the four needed for a second common seed. Thus these two low products count each unordered pair of oriented fields at just one shared root.
