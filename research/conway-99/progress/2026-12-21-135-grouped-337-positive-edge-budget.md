@@ -65,3 +65,39 @@ With \(S\) the unit \(234\) population and \(U135\) the unit \(135\) population,
 \]
 In particular the term \(38S\) is for the **unit** \(234\) lifts only; the \(45B\) term above already includes the \(8B\) lifts from nonunit \(234\) and their companion cell. The independent-positive unit (234) triangle subtraction is unchanged. The raw double-profile census gives \(U135=W135-60W121-6S-9B\) and \(S=W234-16W121-2B\). Substitution gives (1). In particular the improvement covers \(\theta=0\) but does not by itself assert an exclusion from these inventories.
 
+## Third-station edge prices, and a readable split without 121
+
+Let \(E_D\) count the same raw \(135\) positive-single edges, each with one distinct marked site of value \(+2\) or \(-2\). In other words, an edge in cell \((m,n)\) is weighted by \(m+n\). The unit-\(234\) lifts in the old budget contribute at most \(38S-81W121-3T_0\); this is \(38(S-6W121)+7(21W121)-3T_0\). The \((1,1)\) cell adds \(2\cdot33W121\), and the other positive-double cells have no such edges. In the \(337\) group the \((2,0)\) companion now pays one extra \(16-c\). Writing \(\gamma=e(Z_p,Z_q)=12-c+a\), its weighted price is at most
+\[
+ 45-2\gamma+(16-c)=49-a-\gamma .
+\]
+Thus, on the same no-\(026\) scope,
+\[
+ \boxed{\
+ E_D\le38W234-623W121-27B-3T_0-\sum_b(a(b)+\gamma(b)).
+ }\tag{3}
+\]
+Here \(S=W234-16W121-2B\) is substituted only after summing the weighted cell contributions.
+
+For a physical unordered edge there are 72 third sites missing both ends, 24 adjacent to just one end, and one cap adjacent to both. The stable rank-38 138-axis atlas assigns the \(-2\) flags in these three patterns (respectively T1, T2 with the middle positive, and T3) to W atoms \(1621,2656,3656\). For a \(+2\) flag the T1 atom is also \(1621\) and the other two cannot occur: reflecting at the positive edge by \(f\mapsto D_{\{x,y\}}-f\) would give \(-3\) or \(-4\), impossible on raw \(135\). The same involution identifies the two T1 signs. In the **averaged** W chart, therefore,
+\[
+ E_D^{\rm av}=693(144\,\mathrm{atom1621}+24\,\mathrm{atom2656}
+                         +\mathrm{atom3656}).
+\]
+The corresponding **literal whole-graph** count is \(344\,E_D^{\rm av}\) at rank 38, with the same multiplier on every nonisotropic shell count in (3). For any other fixed-extension or literal convention apply its common field normalization consistently; 693 counts physical edges and is not an extension multiplicity.
+
+Now suppose also unit \(121\) is absent. The double-profile census gives no \(+2\) in any raw \(135\), so the T1 atom vanishes by the reflection above. Splitting the remaining terms gives the stronger joint requirements
+\[
+ \boxed{\begin{aligned}
+ E_{D,2}&\le20W234-12B,\\
+ E_{D,3}&\le18W234-15B-3T_0-\sum_b(a(b)+\gamma(b)).
+ \end{aligned}}\tag{4}
+\]
+The notation \(E_{D,2}\) and \(E_{D,3}\) refers to third sites meeting one or both endpoints, respectively. Their W atoms are \(693\cdot24\,\mathrm{atom2656}\) and \(693\,\mathrm{atom3656}\) in the averaged convention just stated.
+
+* **True \(234\) lifts.** The six positives of a unit \(234\) are independent under the two absences, by the [unit \(234\) profile used in the previous budget](2026-12-21-135-raw-positive-edge-budget.md). For a positive \(p\), the \(+1\) sites of \(u-d_p\) are the five unmarked positives and the six old zero neighbors of \(p\). The T2 edges join those two sets; each common zero of a pair of old positives contributes twice as \(p\) varies. The 30 common-neighbor slots of the old positive pairs have at least \(48-28=20\) negative contributors, by \(\binom d2\ge d-1\) and the 48 contacts from the 28 negatives. Thus the T2 count is at most 20. For T3 use old zero-zero pairs in the \(p\)-link matching. Each \(p\) sees eight negatives and six zeros there, so its negative-negative pair count is one more than its zero-zero pair count. Across the six marked positives there are at most \(24-3\theta(u)\) negative edges with a positive cap: the negative shore has 24 edges and any negative triangle excludes its three edges from the eligible ones. The T3 price is therefore at most \(18-3\theta(u)\).
+* **High lifts from one \(337\).** For the high lift \(f_r\) around \(q\), its positive neighbors of the sole doubled site \(r\) consist of the negative cap of \(qr\) and the six old zero neighbors of \(r\). The cap of \(qr\) is paired with \(q\) in the \(r\)-link, so supplies no internal positive edge there; all T3 flags are exactly the zero-zero pairs among the six. These equal the negative-negative pairs among the six old \(X\)-neighbors in that same link, hence total \(T_q\) over \(r\in Z_q\). Subtracting \(T_q\) from the grouped high price gives a T2 price at most \(c-a_p\).
+* **Two-double companion.** Each \(H\)–\(Z\) edge in \(K^+\) has one doubled cap (its old root) and touches the other old root on its hat endpoint alone. It gives one T3 and one T2 flag. Each cross edge \(Z_p\)–\(Z_q\) gives two T2 flags and no T3. Thus its prices are \(4-a\) in T3 and \(4-a+2\gamma\) in T2. Across the two high groups and this companion, the T2 bound is \(2c-a+4-a+2\gamma=28\); the T3 bound is \(T_p+T_q+4-a\le21-a-\gamma\). Summing with \(S=W234-2B\) proves (4).
+
+In this two-absence branch \(T_0\) is itself a raw three-station count, without a global \(\theta=0\) assumption. Indeed each nonunit \(234\) then has the form \(b-d_q\); its negative singles are old negatives missing \(q\). **Every** negative triangle \(T\) of a \(337\) meets \(q\), since the [negative-triangle reflection](2026-12-20-337-negative-triangles.md) \(-b-D_T-\mathbf1\) is another genuine \(337\), and an old positive missing \(T\) would become \(-2\). Thus no nonunit \(234\) contributes a negative-single triangle, while every true \(234\) is independent-positive in this branch. The averaged W atom for \(T_0\) is \(231\,\mathrm{atom3873}\) (T3 applied to \(234\) with three indices \(-1\)); multiply by 344 for its literal whole-graph count at rank 38. A nonpositive chart margin here has not been certified to exclude the six-type face.
+
