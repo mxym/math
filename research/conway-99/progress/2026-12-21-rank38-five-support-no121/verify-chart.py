@@ -22,7 +22,7 @@ def key(obj):
     return json.dumps(obj, separators=(",", ":"))
 
 
-def verify(chart, index, cert_dir):
+def verify(chart, index, cert_dir, archive):
     lookup = dict(chart["ie"])
     native = chart["native"]
     raw = {key(x): i for i, x in enumerate(index["raw"])}
@@ -32,7 +32,7 @@ def verify(chart, index, cert_dir):
         for label in index["final"]
     ])
     assert basis.nrows() == basis.ncols() == 138 and basis.det()
-    package = read(cert_dir / "certificates.json.gz")
+    package = read(cert_dir / archive)
     names = sorted(package["native"])
     assert matrix([package["native"][k] for k in names]) * basis == matrix([native[k] for k in names])
     names = sorted(package["rows"].keys() & lookup.keys())
@@ -51,5 +51,6 @@ if __name__ == "__main__":
     p.add_argument("chart", type=Path)
     p.add_argument("atom_index", type=Path)
     p.add_argument("--certificate-dir", type=Path, default=Path(__file__).parent)
+    p.add_argument("--archive", default="certificates.json.gz")
     args = p.parse_args()
-    verify(read(args.chart), read(args.atom_index), args.certificate_dir)
+    verify(read(args.chart), read(args.atom_index), args.certificate_dir, args.archive)
