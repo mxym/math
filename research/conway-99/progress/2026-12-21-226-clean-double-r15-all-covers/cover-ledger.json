@@ -1,0 +1,191 @@
+{
+  "scope": "rank at most 38; clean/double-hat genuine 226 on common positive diagonal; exchange fifteen",
+  "command": "python3 verify.py 3 PART 1 FIRST LAST 1",
+  "evidence_convention": "Intervals are inclusive and nonoverlapping; each received exact False at every index, or terminal END with its entire count and no residual. Prefixes cannot pass a prior residual, because the program returns immediately at its first residue.",
+  "parts": [
+    {
+      "selector": 0,
+      "type": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "shape": [
+        86,
+        2136,
+        128,
+        128,
+        128
+      ],
+      "closed": [
+        [
+          1,
+          128,
+          "serial"
+        ]
+      ]
+    },
+    {
+      "selector": 1,
+      "type": [
+        2,
+        1,
+        1
+      ],
+      "shape": [
+        382,
+        11496,
+        976,
+        970,
+        970
+      ],
+      "closed": [
+        [
+          1,
+          970,
+          "serial"
+        ]
+      ]
+    },
+    {
+      "selector": 2,
+      "type": [
+        2,
+        2
+      ],
+      "shape": [
+        288,
+        11408,
+        1440,
+        1440,
+        1440
+      ],
+      "closed": [
+        [
+          1,
+          400,
+          "serial prefix"
+        ],
+        [
+          401,
+          600,
+          "serial"
+        ],
+        [
+          601,
+          800,
+          "serial"
+        ],
+        [
+          801,
+          1440,
+          "serial"
+        ]
+      ]
+    },
+    {
+      "selector": 3,
+      "type": [
+        3,
+        1
+      ],
+      "shape": [
+        624,
+        21296,
+        2208,
+        2208,
+        2208
+      ],
+      "closed": [
+        [
+          1,
+          1640,
+          "serial prefix"
+        ],
+        [
+          1641,
+          1678,
+          "identical Schur-dot prefix"
+        ],
+        [
+          1679,
+          1700,
+          "identical Schur-dot process pool"
+        ],
+        [
+          1701,
+          1900,
+          "serial"
+        ],
+        [
+          1901,
+          2208,
+          "serial"
+        ]
+      ]
+    },
+    {
+      "selector": 4,
+      "type": [
+        4
+      ],
+      "shape": [
+        576,
+        22528,
+        2880,
+        2880,
+        2880
+      ],
+      "closed": [
+        [
+          1,
+          1560,
+          "serial prefix"
+        ],
+        [
+          1561,
+          1600,
+          "Schur-dot exact rank-line schedule"
+        ],
+        [
+          1601,
+          1650,
+          "serial process pool, explicit individual indices"
+        ],
+        [
+          1651,
+          1725,
+          "identical Schur-dot"
+        ],
+        [
+          1726,
+          1738,
+          "identical Schur-dot prefix"
+        ],
+        [
+          1739,
+          1800,
+          "identical Schur-dot process pool"
+        ],
+        [
+          1801,
+          2000,
+          "serial"
+        ],
+        [
+          2001,
+          2200,
+          "serial"
+        ],
+        [
+          2201,
+          2880,
+          "serial"
+        ]
+      ]
+    }
+  ],
+  "final_pool": "ALL CLOSED [(3, 1679, 1700), (4, 1720, 1725), (4, 1739, 1800)]",
+  "base_sha256": "f36754f6fd8e7e6dc6fff889ce1d2c752a3bea44832f8d484690061c3aad9807"
+}
