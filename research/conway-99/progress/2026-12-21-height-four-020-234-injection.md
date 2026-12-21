@@ -58,3 +58,21 @@ Use positive-charge oriented genuine counts U121,U135,U234, J for the charge-fou
 4H + 4W + 33J ≤ 24U234 + 9U121 + 18U135.
 ```
 All four inequalities hold graph-wide when 026 is globally absent. They also hold in one fixed maximal seven-extension with no **eligible** unit026: the used square and triangle switches and the contradiction transfers to 026 are translations, constants, or sign changes preserving fixed-extension eligibility, as is the h4 injection. One must not substitute the count from one extension into a graph-wide row. The joint inequalities are prices on the h4 stock; they do not force any h4 input.
+
+
+## Stronger paired-orientation price
+
+Pair each input f with −f; the two distinct unit234 images have negative shores B∪H2 and A0∪H2 respectively. Negative triangles are exactly the triangle components of H2 (triangles in a unit234 are isolated, whereas B or A0 has negative degree three). Pure H2 negative squares are the four-cycle components of H2, common to the two orientations. Here H2 has maximum degree two, as checked above.
+
+Consider a negative square containing one B site. Its other three vertices form an H2 path of length two. Each path endpoint y has an H2 neighbor, so d_H2(y)≥1. Since y sees B, the two common-neighbor slots for y and p force exactly one h0 contact and no A0 contact; thus d_H2(y)=1. The middle has two H2 neighbors, hence two h0 contacts and no signed near-p contacts. This is therefore an entire three-path component of H2. Its endpoints each see exactly one signed near-p site, which in this case is the same B site, so that component can close to at most one B or A0 site, not both. In the opposite image the endpoints have negative degree one and cannot be square corners.
+
+If t and w0 count triangle and square components of H2 and w1^+,w1^− count the one-anchor squares in the two images, the twelve H2 edges give
+```
+3t+4w0+2(w1^+ + w1^−) ≤ 12.
+```
+Thus summed over the two distinct images, 3t(u)+4w(u) is at most 24. The paired image assertion is unconditional for any independent-shore height-four source; it does not need the no026 square packing assumption. In the population substitution retain the no026 scope and normalization above. Each ± input pair saves 24 units over the ordinary pair budget 48 for two independent-positive images, so the coefficient is 12 per oriented input:
+```
+12H + 4W + 3Σ_234 t ≤ 24U234 + 9U121,
+12H + 4W + 33J ≤ 24U234 + 9U121 + 18U135.
+```
+This supersedes the coefficient 4 in the preceding joint square/triangle rows. The triangle-only prices above still hold. Pairing also preserves eligibility in a fixed extension.
