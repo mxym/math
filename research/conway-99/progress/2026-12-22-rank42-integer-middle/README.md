@@ -2,7 +2,7 @@
 
 Zhang, Yongxian
 
-In an SRG(99,14,1,2) of Seidel rank 42 over F7 whose selected genuine types are contained in {026,125,230}, the total number of actual Hoffman 22-cocliques satisfies **48 ≤ M ≤ 54**. There are at least **60** distinct actual genuine 230s with independent positive shores, each making product 8 with at least 28 of these cocliques. Two of these 230s have the same signed seven-residue, a neutral difference of squared norm at least 28, and at least **14** actual Hoffman cocliques simultaneously at product 8 with both. The branch remains open.
+In an SRG(99,14,1,2) of Seidel rank 42 over F7 whose selected genuine types are contained in {026,125,230}, the total number of actual Hoffman 22-cocliques satisfies **48 ≤ M ≤ 54**. There are at least **60** distinct actual genuine 230s with independent positive shores, each making product 8 with at least 28 of these cocliques. Two of these 230s have the same signed seven-residue, a neutral difference of squared norm in {28,42,56,70}, and at least **14** actual Hoffman cocliques simultaneously at product 8 with both. The branch remains open.
 
 ## Source rows and integer slices
 
@@ -32,7 +32,9 @@ At rank 42 the seven-residual plane is anisotropic. Centering a charge-two field
 
 A pair in a single residue class has integral neutral difference of squared norm divisible by 14 (divisible by seven because the difference has zero residue, by two because the sum of coordinates is zero). Squared norm 14 is a Fano vector. There is at most one eligible Fano line, and incidence by this possible difference is a matching: a vector of a fixed squared norm cannot have both its translates by +r and −r at that same squared norm for nonzero r. Select at least half the fields in this class with no such matched pair. The resulting sizes k may be taken as 4,11,14,15,17,20,23 for the seven values of m above.
 
-For each of these k fields retain exactly 28 of its actual incidences. If d_i is the number of fields incident to the i-th of the m cocliques, ∑d_i=28k. The integer sum ∑ binom(d_i,2) is minimized by balancing the d_i, differing by at most one. Dividing this sum by binom(k,2) and taking a ceiling gives at least 14 in every m slice. This counts actual cocliques in a single graph, not independent per-site averages. The two fields it produces are distinct and not different by a Fano vector.
+For each of these k fields retain exactly 28 of its actual incidences. If d_i is the number of fields incident to the i-th of the m cocliques, ∑d_i=28k. The integer sum ∑ binom(d_i,2) is minimized by balancing the d_i, differing by at most one. Dividing this sum by binom(k,2) and taking a ceiling gives at least 14 in every m slice. This counts actual cocliques in a single graph, not independent per-site averages. The two fields it produces are distinct and not different by a Fano vector. Their difference and sum have squared costs totaling 120 by the parallelogram identity; the sum has charge four, so its cost is at least 44. The difference has cost at most 76, hence one of 28, 42, 56, 70.
+
+At least one shared coclique contains at most one positive point from each field. For a fixed 230, at most seven middle cocliques have two positive points (six positive pairs and at most one duplication). Whenever all seven are present in the shared family, two of the seven must be the endpoints of the unique Fano line, by the earlier k=2 inverse. If both fields have seven such shared cocliques, the two sets therefore overlap on those endpoints and cover at most twelve cocliques. Otherwise they cover at most thirteen. Neither case covers fourteen.
 
 ## Replay
 
