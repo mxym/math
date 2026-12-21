@@ -82,3 +82,5 @@ Every other outside old \(F\)-zero has at most one contact to the selected negat
 The standard-library companion `verify-four-cycle.py` gives 114 endpoint allocations surviving the exact degree/deck reading, 59 distinct decks and no compatible six-row assignment. This exclusion is independent of the reverse matching condition used for the ternary triangle. In particular any four-source cap graph in the matched-reverse scope must be a five-vertex path (a five-cycle also violates the independent \(D\le9\) bound).
 
 Replay the two independent finite reductions: `python3 verify-triangle.py` and `python3 verify-four-cycle.py`. Both require only Python's standard library.
+
+The [five-vertex path proof](five-path.md) eliminates that remaining four-record shape in the matched-reverse scope and gives a second exact linear charge bound.
