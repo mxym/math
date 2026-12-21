@@ -117,7 +117,7 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Exact cross-wing slot identity for genuine 337 without unit 026](2026-12-21-337-far-components-at-least-nine.md) retains the individual counts and nonnegative slack for physical common-neighbor slots. Its standalone component bound is weaker than the prior bound of ten; it is an identity, not a new exclusion.
 
 - [At most 86 unordered 020 decompositions of a fixed native neutral 028](2026-12-21-fixed-native028-angle20-cap86/README.md): on the rank-38 six-type face, by the nonsplit terminal-plane incidence count.
-- [Five native Hoffman intersection types](2026-12-21-native-hoffman-337-to-135-fives.md): the twelve-negative case gives true 135 with at most five inverse flags.
+- [Five native Hoffman intersection types](2026-12-21-native-hoffman-337-to-135-fives.md): the twelve-negative case gives true 135 with at most two inverse flags.
 - [Pairwise compatibility of native 339 directions used by one true 337](2026-12-21-native339-337-angle-compatibility.md): gives only products 7 or 14 and overlap-safe discounts on the usable stock.
 - [Grouped 337 price for raw 135 positive edges](2026-12-21-135-grouped-337-positive-edge-budget.md): replaces the coefficient +5 by −13 and an extra nonnegative cross-wing debit, in the absence of unit026; this does not give a contradiction.
 
