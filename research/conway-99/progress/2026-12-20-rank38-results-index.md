@@ -173,3 +173,6 @@ The following statements concern rank 38 and selected support contained in `{016
 - [All-triangle-free native 042 angle and matching theorem](2026-12-21-native042-theta0-reflection-matching.md): actual monochromatic unit 042 directions admit only 337 angles of magnitude at most 14, and all their low-angle reflection edges form a matching. This does not force a reflection to occur.
 
 - [Direct bounds on the whole-graph 337 population](2026-12-21-six337-97958-108381/README.md): on the remaining exactly-six rank-38 face, 97,958 ≤ G337 ≤ 108,381, and G337 ≤ 100,603 if exactly three original-native Hoffman cocliques exist. Three independently reproduced 143-coordinate certificates. Neither the face nor rank 38 is excluded.
+
+- [Stronger whole-graph 337 upper bound 106,543](2026-12-21-last-six-106543/README.md), independently replayed in the four integer native-Hoffman branches. Retaining the earlier lower bound gives 97,958–106,543; this does not exclude the six-type face.
+- [The three-native-Hoffman intersection brackets](2026-12-21-six337-H3-intersection-brackets/README.md), independently replayed in 301 coordinates: the whole-graph 337 population is 98,334–99,508, and is 98,501–98,684 when some block has degree two in the intersection-one graph.
