@@ -64,3 +64,5 @@ END (1, 1, 1, 1) (22, 588, 198, 180, 150) (149, 150, 2, 0)
 These are three nonoverlapping checked intervals, not three independent replays of the whole theorem. In particular 149 and 150 reached full closure once in the suffix execution. Alternatives with extra W-point certificates, SMT, or incomplete date-stamped loops are not needed and are not counted as independent checks. The release script can reproduce any interval under one unified source.
 
 Independent replay of the final source covered 141–148 and reproduced `(141,148,8,0)`.
+
+The separate independent run of cores 149–150 also completed using the unified verifier: `END (1, 1, 1, 1) (22, 588, 198, 180, 150) (149, 150, 2, 0)`. Thus both suffix intervals, covering 141–150, were independently reproduced. The worker also re-ran the prefix 1–140 with the unified source and obtained 140 tested and zero residuals.
