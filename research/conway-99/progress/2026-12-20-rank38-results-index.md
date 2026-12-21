@@ -160,8 +160,10 @@ A global exclusion will require either a covering reduction to verified impossib
 
 ### December 21: nonempty extra native 339s on the terminal six-type face
 
-The following statements concern rank 38 and selected support contained in ({016,020,125,127,226,337}), not all of rank 38. No statement assumes negative shores free of triangles.
+The following statements concern rank 38 and selected support contained in `{016,020,125,127,226,337}`, not all of rank 38. No statement assumes negative shores free of triangles.
 
 - [Complete exclusion of the zero-extra-native-339 branch](2026-12-21-last-six-empty339-exclusion/README.md). Disjoint physical stocks of neutral norm-42 fields contradict a strict positive 138-coordinate dual gap. This supersedes earlier conditional subdivisions of the zero-extra branch.
 - [At most three actual native Hoffman blocks and at least 64 raw extra 339s](2026-12-21-last-six-native339-Hoffman-prices/README.md). The baseline count includes the new 123-derived stock proven disjoint from the old lift, Hoffman stocks and magnitude-three fields. The eight rational replays distinguish universal and conditional bounds.
-- [At least 76 actual extra native unit 339s, including 66 with independent positives](2026-12-21-last-six-native339-unit-inventory/README.md). All four rational identities independently replayed, and (Lge66+T+E) in addition to the now stronger (Lge76) raw bound.
+- [At least 76 actual extra native unit 339s, including 66 with independent positives](2026-12-21-last-six-native339-unit-inventory/README.md). All four rational identities independently replayed, and `L ≥ 66 + T + E` in addition to the now stronger `L ≥ 76` raw bound.
+
+- [Actual low-angle partners at a native 339](2026-12-21-native339-low-angle-partners.md): the exact 337 involution and a cap of three for a distance-28 fiber with fixed anticomplete unit stations; existence of such a fiber is not forced.
