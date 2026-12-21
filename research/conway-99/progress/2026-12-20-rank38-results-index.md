@@ -150,3 +150,10 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Unused zero faces give a 58-per-337 raw040 requirement](2026-12-21-theta0-unused-prism-face-raw040-58B.md): for no026/no121 and wholly triangle-free 337 negative shores; this count does not require empty extra native339.
 
 - [Actual native N12 targets supply a disjoint raw040 stock](2026-12-21-native-N12-disjoint-040-stock.md): in the appropriate triangle-free branches this adds 20F to the earlier 58B and 86B inventories after explicit literal-vector overlap checks. It couples the actual 135-or-339 alternative to 040, but does not yet contradict an upper bound.
+
+- [Joint native Hoffman and triangle angles improve the fixed-block bound](2026-12-21-native-Hoffman-triangle-joint-12641/README.md): when L=0, an independently replayed certificate now forces at least 12,641 N12 flags per actual block, without assuming triangle-free negative shores.
+- [The six-block intersection-one graph cannot be 2P3 under L=0](2026-12-21-native-L0-hoffman-2P3-exact/README.md): two integer separators for both physical overlap tables check all 28,424 original columns; other six-block graphs are not excluded here.
+- [A common-point intersection-one four-cycle is excluded under L=0](2026-12-21-native-L0-c4-one-common-root.md): an actual native028 shore would need too many degree-two sites.
+- [Four pairwise-eight blocks with common core four](2026-12-21-L0-four-all8-core4-ledgers.md): leave three exact triangle ledgers, none claimed realizable.
+- [Paired native339 six-cycle decoder](2026-12-21-native339-all12-paired-sixcycle.md): gives a physical incidence alternative with native137 and both-shore P3 in native028 when there are no nonstation native123s.
+- [Physical sign intersections in the N12-derived 040 inventory](2026-12-21-native-N12-040-sign-intersection-one.md): force an exact one-point coclique intersection and improve the last-six lower bound to 20F+4D, with separately gated spread bounds.
