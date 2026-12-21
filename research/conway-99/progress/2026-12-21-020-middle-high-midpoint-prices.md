@@ -80,3 +80,25 @@ Therefore a simultaneous sign pair of neutral sums U and −U decodes at most fo
 ### A height-four difference in the q=10 neutral-sum stock
 
 For clarity restrict now to the subclass in which both reconstructed source 020s have no height-four site. If their q=10 difference F of norm 20 has a height-four vertex v, then v sees every blind site of F (the six exterior neighbors of a height-four root are all blind, and the height count gives six total). In particular v sees all common seed roots. It cannot be a common positive, by independence. If it is a common negative, all its eight F-support neighbors are first- or second-source private positives; they already use the two fields' four positive-neighbor quotas, leaving no room for a common seed root. Otherwise v is zero in both inputs. If there were at least three shared roots, it would see at least three common positives, and since both inputs have no height-four site it would see exactly three positives in each, all common. The eight F-support neighbors then are all first- or second-input private negatives, providing four negative neighbors in either input, contrary to its equal positive and negative height there. Thus there are at most two shared seed roots in this case. For this restricted source subclass one may price the neutral sum by 2L_10^(H4 difference)+3L_10^(no H4 difference), instead of 3L_10. This does not assert that every q=10 difference has H4.
+
+## Final sign-symmetric inventory table
+
+Here each L inventory is oriented and is symmetric under sign reversal, including any retained source restriction. Short differences, H4 of a difference, and the condition that both decoded sources have no height-four site are all sign-invariant. For a simultaneous sign reversal of an unordered pair, roots for the reversed orientation are the common negative roots of the original orientation. The geometric caps therefore apply to the *total* over a pair of opposed neutral sums U,−U, not to one oriented sum alone.
+
+- At q=9 the common support size is nine. If the smaller shore has size at most three, the larger shore has no root and the combined number is at most three. Otherwise the sizes are four and five; on either side at most one common root can have four common neighbors, since two four-sets in a ground set of at most five intersect in at least three. Thus the combined number is at most three.
+- At q=10 the only case allowing a combined number above three is shore sizes four and six. On the four-side there are at most three roots (their complements are disjoint pairs in the six-side); on the six-side at most one root (all would have the same four neighbors). Thus the combined bound is four. For two height-four-free sources whose decoded difference has H4, the preceding two-roots-per-orientation proof lowers the case four plus six to at most three combined. The other sizes already give at most three.
+- At q=12 the preceding norm-16 forest argument gives at most four combined.
+- At q=13 the physical Fano split has six common positives, of which exactly three are Fano-blind and are the three common seed roots, and seven common negatives, all Fano-height one. So the reversed orientation has no shared seed, and the combined number is exactly three when a source occurs.
+
+For the height-four-free source pool H_q with total at least 500, put `M_10 = (3/2) L_10^(H4 difference) + 2 L_10^(no H4 difference)`. A safe alternative without the split is M_10=2 L_10. The upper terms in the necessary inequality are:
+
+| q | Upper allowance for H_q |
+|---|---|
+| 5 | K_5 |
+| 6 | K_6 |
+| 9 | min(3 K_9, (3/2) L_9) |
+| 10 | min(3 K_10, M_10) |
+| 12 | min(5 K_12, 2 L_12) |
+| 13 | min(2 K_13, (3/2) L_13) |
+
+The sum of the six allowances must be at least 500. Here K is a physical charge-four output inventory after the station shift, while L is an oriented sign-symmetric physical neutral sum inventory before the station shift. Any sharper independent low-product inventory and the shared-cost budgets from the [separate 468/470 allocation](2026-12-21-020-shared-inventories-468-470.md) can also be imposed on H_5,H_6,H_12,H_13; they should not be interpreted as additional distinct source populations.
