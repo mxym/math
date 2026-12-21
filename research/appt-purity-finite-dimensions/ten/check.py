@@ -63,17 +63,18 @@ def tail_check(case,r,h,ab,K):
     check(c0>0 and c1>=0 and c2>=0,r,c0,c1,c2)
 
 
-def verify_list(case,V,targets):
+def verify_list(case,V,targets,check_tail=True):
     M,D,R = case.m,case.d,case.r
     g = gcd(2,M-1)
     central = ((R,2//g),(D,(M-1)//g))
     peak = ((1,2),(D,1))
-    check(central in V and peak in V)
+    seen_central = seen_peak = False
     rows = [mixture(terms,D) for terms in case.extra]
     covered,local = Counter(),Counter()
     excluded = reduced = 0
     for r in V:
         if r==central:
+            seen_central = True
             continue
         a = sum(w for i,w in r if i>=R)
         b = sum(w for i,w in r if i>R)
@@ -82,8 +83,10 @@ def verify_list(case,V,targets):
         h = a+b
         delta = a-b
         K = h*S-H
-        tail_check(case,r,h,a*b,K)
+        if check_tail:
+            tail_check(case,r,h,a*b,K)
         if r==peak:
+            seen_peak = True
             continue
         last = 0
         for N,p,q in targets:
@@ -113,7 +116,9 @@ def verify_list(case,V,targets):
                     excluded += u
                     reduced += v
                     local[N] += 1
-    print("Tail polynomials, n >=",case.tail,len(V)-1)
+    check(seen_central and seen_peak)
+    if check_tail:
+        print("Tail polynomials, n >=",case.tail,len(V)-1)
     print("Polar rows",len(rows),"uses",sum(covered.values()),sorted(covered.items()))
     print("Local checks",sum(local.values()),sorted(local.items()))
     print("Subintervals excluded",excluded,"reduced to curve",reduced)

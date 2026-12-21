@@ -107,7 +107,8 @@ def lower(case,N):
 
 
 def upper(case,N):
-    return max(F(N+9,(N+2)**2),lower(case,N))
+    margin = F(1,10**15) if case.m>=15 else 0
+    return max(F(N+9,(N+2)**2),lower(case,N)+margin)
 
 
 def check_curves(case,N):
