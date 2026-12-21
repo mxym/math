@@ -1,0 +1,27 @@
+# All-rank exact double profile of raw 133 and the 024–232 edge switch
+
+Zhang, Yongxian
+
+Let A be the adjacency matrix of a hypothetical SRG(99,14,1,2). A raw field of type (a,t) is an integral vector w with Aw=−4w−2a 1 and squared norm t; its sum is −11a. Write W_at for the full oriented count and U_at for the count with entries in {−1,0,1}. Fix any station-stable eligible sector (in particular the whole graph, or one fixed maximal extension containing the original stations). For 024 we count both signs. E024 is the sum of unordered edges in its negative shore over all oriented 024 fields, equivalently in its positive shore by sign reversal. Write E232 for the sum of unordered positive edges over **all raw** 232 fields. There is no rank, marking-absence or triangle hypothesis.
+
+**Theorem.** Each raw 133 has at most one entry +2 and at most one entry −2, no other nonunit entries, and these sites are adjacent whenever both exist. Its full two-by-two profile, indexed by whether +2 and −2 occur, is
+$
+n_{11}=2E024,quad n_{10}=12W024-2E024,quad
+ n_{01}=5W232-W335-2E024,quad
+ n_{00}=U133=W133-12W024-5W232+W335+2E024.
+$
+Both W024=U024 and W335=U335 unconditionally. Exactly W335 raw 232 fields have a nonunit entry; each has a unique −2 and four positive sites, all adjacent to it. All other 232 fields are unit, with five positive sites. Moreover E232=E024, with no orientation factor in this last equality.
+
+**Short floors and translations.** Since d_x=(3I−A)e_x has charge 1, squared norm 23, and w·d_x=7w_x+2a, replacing w by w±d_x takes (a,t) to (a±1,t+23±14w_x±4a). Integral fields always have t≥11|a|. For clarity, the two further short floors needed here follow directly. A nonzero neutral t≤12 cannot have an absolute double: shifting at such a site would give absolute charge 1 and cost ≤7. It is then unit with each shore of size s=t/2≤6. Each negative sees ≥4 positives by the field row, so the pairs of positives have ≥6s common-negative witnesses but can supply at most 2 binom(s,2)<6s. Likewise a charge-one field at cost ≤19 cannot have a positive double (neutral shift to cost ≤10, even the zero field impossible since t≠23), or a negative double (shift to charge 2, cost ≤18). For a unit field of this charge the positive shore has s≤4, and each of the s+11 negatives sees ≥2 positives; but s+11>2 binom(s,2). Thus nonzero neutral cost≥14 and charge ±1 cost≥21. Parity follows from t≡sum(w) mod 2.
+
+**Auxiliary shells.** A double of either sign in 024 shifts to a field of absolute charge 1 with cost ≤19, so every 024 field is genuine and has twelve sites of each sign. In 335 a positive double shifts to charge 2 of cost ≤18 and a negative double to charge 4 of cost ≤42, both below their integral floors. Thus every 335 has one positive site y and 34 negatives. Its row at y gives ten negative neighbors and four zero neighbors.
+
+In 232 a positive double shifts to charge 1 of cost ≤19 and a negative triple to charge 3 of cost ≤21. If g_y=−2, h=g+d_y is 335 with h_y=+1. Conversely every such h recovers g=h−d_y; the only nonunit entry is at y and its four positive sites are precisely the zero neighbors of y in h. This is a bijection, since y is uniquely recoverable in both directions. A unit 232 has five positives by norm and sum.
+
+**Double flags in 133.** If w_x≥3 or w_z≤−3, the station of opposite sign shifts respectively to neutral cost ≤10 (zero again impossible by w≠d_x) or to charge 2 cost ≤18. If w_x=+2 then f=w−d_x is 024 with f_x=−1. The inverse w=f+d_x has no other positive double, and a negative double can occur only at a negative neighbor of x in f. Thus exactly 12W024 fields have a positive double. If w_z=−2 then g=w+d_z is 232 with g_z=1. Conversely each positive z of g recovers a unique w=g−d_z. Its only possible additional negative double would have to be a pre-existing negative double of g not adjacent to z. This is impossible even for nonunit 232, by the preceding four-neighbor description. Thus exactly 5(W232−W335)+4W335=5W232−W335 fields have a negative double.
+
+The preceding two assertions show in particular that each negative site x of f∈024 has at most one negative neighbor (or w=f+d_x would have two negative doubles). Sign reversal proves both 024 shores induce matchings. Each negative edge xz of f now gives exactly two distinct both-double fields by distinguishing either x or z for adding a single station. Conversely each both-double field recovers the distinguished x and the edge xz uniquely. This proves n11=2E024 and hence the displayed table by subtraction.
+
+**Edge switch.** For a negative edge xz in f∈024, g=f+d_x+d_z is raw 232 and g_x=g_z=1. Conversely, for any positive edge xz of any raw 232, f=g−d_x−d_z is 024 and f_x=f_z=−1. The charge/norm check uses d_x·d_z=−5 on an edge. The edge is unchanged, so E232=E024. Each positive shore of a raw 232 is also a matching: for each positive x, w=g−d_x has a positive double at every positive neighbor of x but at most one such entry.
+
+**What this says about a chart.** The four numbers above are exact; all must be nonnegative. The raw two-site 133 atoms for (+2,+2) or (−2,−2) vanish both near and far, while (+2,−2) vanishes at nonadjacent sites. The result neither forces positive E024 nor excludes a whole rank or support.
