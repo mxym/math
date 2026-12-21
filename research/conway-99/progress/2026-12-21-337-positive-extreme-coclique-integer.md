@@ -1,0 +1,25 @@
+# Integer moment sharpening of the positive-angle coclique price
+
+Zhang, Yongxian
+
+Use the hypotheses and notation of the [three-vector bound](2026-12-21-337-positive-extreme-coclique-cap.md): both common neighbors of the 337 roots are negative, all counted 22-cocliques are eligible in one H, and l=e(E) on the eight exclusive near zeros. There is no assumption on negative triangles. The upper bounds on m for l=0,1,2,3,4,5 and l≥6 improve to **5,5,4,3,2,2,0**, respectively. In particular the exact eligible 444–337 incidence of the preceding note is at most 5B337(H), or the sum of these bounds over the actual 337s.
+
+If m≥s take just s of these cocliques. They contain the two roots and otherwise twenty of the 54 far zeros F; their pairwise intersections on F have size six by the preceding eight-intersection proof. For x∈F let t_x count its occurrences. Throughout put d_x=|N(x)∩E|. We have
+\[
+  \sum_F t=20s,\quad \sum_Ft^2=6s^2+14s,\quad \sum_Fdt=24s,\quad \sum_Fd=48-2l,\quad \sum_{\rm all}d^2=224-2l .
+\]
+Indeed each E-site has one root, seven negative and six zero neighbors; at every E-site each chosen coclique has four neighbors, exactly one of which is the root. The last equation is 1_E^TA²1_E.
+
+**Unconditional cap five.** Take s=6. The two roots have d=4, accounting for 32 squared contacts. The negatives have Σd=56 and contribute at least 3·56−2·35=98 by (d−1)(d−2)≥0. At F use (d−t+1)(d−t+2)≥0: their contribution is at least −2·54−3(48−2l)+3·120−300+2·144=96+6l. So the total is at least 226+6l, greater than 224−2l.
+
+**Dependence on l.** Write C, X, N for the two common negatives, sixteen exclusive near negatives and seventeen far negatives. If Σ_C d=a then Σ_X d=24−2l−2a and Σ_N d=32+2l+a. Indeed with η=A1_P the all-site sum Σηd=1_P^TA²1_E=24, and Σ over negatives of d equals 56. On C, X, E, N respectively use the bounds
+\[
+           d^2\ge d,\quad 3d-2,\quad d,\quad 5d-6 .
+\]
+These are integer-rounding inequalities. Together with the roots, the non-F contribution is at least 130+6l, independently of a. Three further elementary choices suffice.
+
+* For s=5, on F use (d−t+1)(d−2t+4)≥0. This follows by t=0,1,2,3,4,5, using 0≤d≤4 (a far vertex sees at most two E neighbors per root). The all-site sum of squares is at least 194+16l, so l≤1.
+* For s=4 or 3, on F use (d−t)(d−t+1)≥0. The all-site sum of squares is at least 82+8l+54s−6s²; hence l≤2 when s=4 and l≤3 when s=3.
+* For s=1 use d²≥−3d,d,3d−2,5d−6 on C,X,E,N respectively. With the roots this contributes ≥98+14l. On F use d²≥d−2t+2dt, which for t=0,1 is just d²≥d or d²≥3d−2. Thus the total is at least 154+12l, forcing l≤5.
+
+These are necessary bounds. In particular none of them forces any 337 to have such a coclique or requires a five-type support to occur.
