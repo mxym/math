@@ -24,3 +24,9 @@ Run python3 verify.py with its two gzip archives beside it (standard library; no
 - `floors.json.gz` SHA-256: `eee33e0c54a85d41e475e6624a84c25d39d224d894389fadf338358d30713c1e`.
 
 The coordinate convention and earlier replay are in [the 51/56 checkpoint](../2026-12-21-rank38-five-support-51/README.md); the numerical binaries here store the exact selected rows, not solver output alone. The checker evaluates the rational combinations over all 138 coordinates.
+
+### Rebuilding the station chart
+
+The [portable station-atlas archive](station-atlas.tar.gz) contains the physical labels of all 4,066 original columns and the exact generation and elimination scripts. Its SHA-256 is `106053d67cff76f826801be417bd8bd93917487cdc6b2d6438704e87d94995d5`. Extract it into a scratch directory and follow its README to regenerate the three-station chart; the existing `verify.py` does not require that rebuild.
+
+With `python-flint` installed, run `python3 verify-chart-provenance.py /path/to/rank38-135040-transfer-reduced.json.gz /path/to/atom-index.json.gz` from this certificate directory. The checker computes the exact change of basis to account for different free coordinates selected by elimination. A full regeneration was tested: all 5,156 original inequalities, 351 native forms, and 32 conditional expressions agreed after this change of basis. The selected certificate inputs then matched in both archives (217 and 234 ordinary chart rows; the additional analytic rows are checked by `verify.py`).
