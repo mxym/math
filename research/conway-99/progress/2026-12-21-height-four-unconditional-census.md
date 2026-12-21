@@ -25,6 +25,8 @@ The independently proved paired-image cap for height four is that the sum of 3t+
 
 ## Positive edge stock with 026 present
 
+The exact edge identity below was already established in the [234 positive-path census](2026-12-21-234-positive-path-switch.md); it is reproduced to specify the source stock used in this budget.
+
 Given a genuine234 u and one of its positive edges e, put τ=u−D_e. As ||D_e||²=36 and u·D_e=22, it has charge zero and squared norm 26. The two endpoints are −1 and no negative double is possible: exterior coordinates can only increase. A positive coordinate ≥3 would shift to charge −1 cost at most 7, below 21. Two +2 sites would subtract two stations to yield charge −2 and norm at most 26+50−56=20, below 22. Thus τ is either genuine unit026 or has exactly one positive double z. In the latter case v=D_z−τ has charge one and norm21, hence is a true121 with five positives, one positive edge, and independent negative shore.
 
 If τ is genuine 026, reversal τ+D_e is unit234 precisely when e is an isolated edge of its negative sign graph and its unique cap is positive in τ. At its endpoints τ=-1, D_e=2; an exterior negative neighbor creates a double, and at the cap the station shift is −2. These conditions suffice at all the other sites as well. This gives a bijection on genuine026 flags. Write E026 for the number of flags on oriented true026 (isolated negative edge, positive cap).
@@ -51,3 +53,11 @@ Let J count charge-four norm44 fields (all negative units). The established flag
 12H + 4W + 33J + 2B1 + B2 ≤ 24U234 + 9U121 + 4U026 + 18U135.
 ```
 These hold even with unit026 present. The exact stock E026 or the exact sign-edge mass can be kept instead of the 4U026 replacement. The source injection/paired-image budget is from the preceding height-four note. Ordinary t≤9 on a 234 (isolated triangles among 28 negatives), while its h4 images have t≤4. Thus unconditionally 5H+11J≤9U234+6U135. If unit026 is absent, the earlier upper t≤8 and analogous 4H+11J≤8U234+6U135 apply. The latter also holds if unit228 is absent: nine triangles force e(Pos u)≥3 because e(N)=24+e(P); and a three-edge positive shore yields genuine228 by the same station transfer: $D_P-2u$ has charge two and cost $70-14e(P)$, so a fourth edge is impossible and three edges give genuine 228. No inequality here forces any h4 input or proves a graph exists.
+### Sharper triangle-only and factorial budgets
+
+The [sharpened triangle-switch moments](2026-12-21-triangle-switch-moments-sharpened.md) give $t\le6$ for ordinary 234 and two disjoint exceptional classes, each of size $3U_{121}$, with $t\le3$ and $t\le4$ respectively. Height-four images have independent positives and are in neither exceptional class, so their $t\le4$ saves a further two per image in the first moment and eighteen in the factorial moment. Thus, without any marking absence,
+
+$$2H+11J+15U_{121}\le6U_{234}+6U_{135},\qquad
+18H+\sum_{u\in234}t(u)(t(u)-1)\le30U_{234}-126U_{121}.$$
+
+The factorial sum equals the corresponding sum for genuine 135 by the triangle-switch bijection. A further [overlap-weighted refinement](2026-12-21-444-unconditional-overlap.md#price-the-matching-234-stock-in-the-triangle-census) includes the matching 234 stock.
