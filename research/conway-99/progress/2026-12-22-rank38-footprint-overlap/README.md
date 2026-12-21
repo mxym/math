@@ -1,0 +1,15 @@
+# The number of pairwise disjoint rank-38 extension footprints
+
+Zhang, Yongxian
+
+For a nonsingular projective direction (d) in the rank-38 native space (Q^-(5,7)), let (F_d) be the maximal isotropic two-spaces H in (d^\perp). There are 400 such H. The set of pairwise disjoint footprints has size at most **12**, or at most **10** if all the directions have the same square class. These are exact in the finite geometry alone; nothing is asserted about realization as fields.
+
+For distinct normals (d,e), (F_d\cap F_e) is empty if they span a hyperbolic plane; it has 16 members if their span is anisotropic (the orthogonal four-space is split, with two rulings of eight), and 8 if their span is degenerate (the orthogonal four-space has a one-dimensional radical; every isotropic two-space includes it and is determined by an isotropic direction in a nonsingular ternary quotient). Thus put an adjacency between two directions exactly when their span is hyperbolic.
+
+Normalize each projective representative to norm 1 or norm 3, depending on square class, up to sign. For the bilinear form defined by the norm, the hyperbolic criterion is that (\langle d,e\rangle^2-Q(d)Q(e)) be a nonzero square. In the two unmixed cases the eligible bilinear values are ±3 and ±2, respectively; in the mixed case they are 0 or ±2. Sign choices and Witt extension make each of these four ordered Gram types a single orbit. Fix one pair in each class and generate all possible common neighbors from the six-dimensional form (x_1y_1+x_2y_2+z^2-3w^2). The four common-neighbor graphs have 651,651,1904,1904 vertices and clique numbers 8,8,10,10. The standalone C++ runner checks them by exact enumeration with greedy proper coloring as an upper bound at every branch. Adding the fixed pair gives the two asserted upper bounds.
+
+**Application.** For any D distinct directions let (L=400D-|\bigcup_d F_d|). In the graph where edges instead mean that two footprints overlap, the number of components is at most the disjoint-footprint clique bound, since a representative from each component has a disjoint footprint. Traverse a spanning forest parent before child. Each nonroot footprint already meets the union in at least eight H. Therefore (L\ge8(D-12)), or (8(D-10)) in one square class; replace a negative right side by zero.
+
+In the [four-family trade](../2026-12-22-four-direction-016-trade/README.md), apply this to its (D_4) directions. If (D_4=20), at least (17200-8000+64=9264) H are clean. They each contribute at least 66 oriented 016, and one oriented 016 is eligible in 400 H. Hence (N_{016}\ge1530) after even rounding. In the single-square-class case the same calculation gives (N_{016}\ge1532). With no 020 the prior ceiling is 1536. This does not exclude (D_4=20).
+
+Replay: `g++ -O3 -std=c++17 verify.cpp -o verify && ./verify`; the four reported node counts are 394633, 393960, 54410603, 44235743.
