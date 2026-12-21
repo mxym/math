@@ -19,4 +19,22 @@ When \(s=6\), both cell bounds are equalities: on \(B\setminus Y\) the \(b=1,2\)
 
 Let \(U_E\) and \(U_H\) be the two occupied labels in \(E\) and \(H\). On the wing at \(e\in E\), the number of \(b=2\) non-\(Y\) sites is \(2+[e\in U_E]\). Indeed apply \(A^2=12I-A+2J\) to the indicator of \(Y_i\) at \(e\). The required neighbor sum is \(16-b(e)\); the other triangle sites supply \(2-b(e)\), the \(Y\) neighbors supply \(2b(e)\), and the remaining \(12-3b(e)\) wing neighbors have \(b=1,2\). At \(h\in H\) its two neighbors in \(X_i\) supply eight, its neighbors in \(H\) supply \(|N_H(h)\cap U_H|\), and the \(Y\) neighbors supply \(2b(h)\). Among its \(6-3b(h)\) non-\(Y\) wing neighbors, exactly \(2-|N_H(h)\cap U_H|\) have \(b=2\).
 
+## The twenty height-two sites when \(s=6\)
+
+Let \(K=\{w:b(w)=2\}\) and \(D=\{w:b(w)=0\}\), where both sets are outside \(X\cup Y\). The set \(K\) consists of twelve members of \(B\) and eight of \(V\). The set \(D\) consists of the unused \(E\) site and the four unused \(H\) sites. Define \(t=\mathbf 1_K-\mathbf 1_D\), zero on \(X\cup Y\).
+
+The exact neighborhood identities are
+$
+A1_Y=3(1+t)+1_X−1_Y,\quad A1_X=3(1−1_X+1_H−1_E),
+\quad A t=1+1_X+4\,1_Y−1_H+1_E.
+$
+At a Y site the first identity says two matched Y links; at an X site it says four, and outside this is just 3b. The last identity follows by applying A to the first, using A²1_Y=12·1_Y−A1_Y+48·1 and A1=14·1.
+
+Consequently each y in Y sees exactly five K points: at y its K degree less its D degree is five, and D misses Y (b=0 there). Conversely each K point sees two points of each Y_i, hence six Y sites. Every point of B outside Y, including all twelve members of K∩B, has exactly one K neighbor: it misses E,H. If a is the indicator that the two H sites with positive b are adjacent, then
+$e(D)=2+a,\quad e(K,D)=2e(D)+2,\quad e(K)=11+e(D)=13+a.$
+Indeed H is 2-regular with six edges, deleting two vertices leaves 2+a, and E and H are mutually anticomplete. Sum At over D: its right side sums to two (the unused E gives two, the four H give zero). Summing over K gives twenty. These are the two edge formulas. Writing K_B=K∩B and K_V=K∩V then gives
+$2e(K_B)+e(K_B,K_V)=12,\qquad e(K_V)=1+a+e(K_B).$
+
+For clarity, each V vertex has *one* V neighbor in each of the three physical E wings: in its own wing this is its mate inside the neighborhood of its E root, and for another E root the two common neighbors are its old E contact and one site in that other wing. Every site missing E has two neighbors in every E wing. These restrictions may be used jointly with, not independently instead of, the three Y--Y matches.
+
 These are necessary occupation and placement constraints on the norm-28 collision case, not a physical completion or an exclusion of the incidence catalog.
