@@ -157,3 +157,11 @@ A global exclusion will require either a covering reduction to verified impossib
 - [Four pairwise-eight blocks with common core four](2026-12-21-L0-four-all8-core4-ledgers.md): leave three exact triangle ledgers, none claimed realizable.
 - [Paired native339 six-cycle decoder](2026-12-21-native339-all12-paired-sixcycle.md): gives a physical incidence alternative with native137 and both-shore P3 in native028 when there are no nonstation native123s.
 - [Physical sign intersections in the N12-derived 040 inventory](2026-12-21-native-N12-040-sign-intersection-one.md): force an exact one-point coclique intersection and improve the last-six lower bound to 20F+4D, with separately gated spread bounds.
+
+### December 21: nonempty extra native 339s on the terminal six-type face
+
+The following statements concern rank 38 and selected support contained in ({016,020,125,127,226,337}), not all of rank 38. No statement assumes negative shores free of triangles.
+
+- [Complete exclusion of the zero-extra-native-339 branch](2026-12-21-last-six-empty339-exclusion/README.md). Disjoint physical stocks of neutral norm-42 fields contradict a strict positive 138-coordinate dual gap. This supersedes earlier conditional subdivisions of the zero-extra branch.
+- [At most three actual native Hoffman blocks and at least 64 raw extra 339s](2026-12-21-last-six-native339-Hoffman-prices/README.md). The baseline count includes the new 123-derived stock proven disjoint from the old lift, Hoffman stocks and magnitude-three fields. The eight rational replays distinguish universal and conditional bounds.
+- [At least 76 actual extra native unit 339s, including 66 with independent positives](2026-12-21-last-six-native339-unit-inventory/README.md). All four rational identities independently replayed, and (Lge66+T+E) in addition to the now stronger (Lge76) raw bound.
