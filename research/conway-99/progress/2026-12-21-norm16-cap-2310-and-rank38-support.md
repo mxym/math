@@ -4,7 +4,7 @@ Zhang, Yongxian
 
 Let $N_{016}$ count graph-wide oriented neutral integral $-4$-eigenvectors of squared norm 16. **Unconditionally, $N_{016}\le2310$.** This follows by linking two established, independently checkable results:
 
-1. The [shadow count](2026-12-20-eleven-edge-overlap/README.md#4-counting-consequences) gives $3N_8+4N_{6+2}+2N_{4+4}+H_2\le6930$. It explicitly derives the conditional cap 2,310 when the $4+4$ deck is absent. Every term is a nonnegative graph-wide oriented population or shadow count.
+1. The [shadow count](2026-12-20-eleven-edge-overlap/README.md#4-two-good-fields-force-three-matched-cubes) gives $3N_8+4N_{6+2}+2N_{4+4}+H_2\le6930$. It explicitly derives the conditional cap 2,310 when the $4+4$ deck is absent. Every term is a nonnegative graph-wide oriented population or shadow count.
 2. The rank-free [$4+4$ deck exclusion](2026-12-20-rank-free-44/README.md) removes that deck at every rank, and the preceding [$6+2$ exclusion](2026-12-20-rank-free-62/README.md) leaves only the eight-cycle deck. Consequently $3N_{016}+H_2\le6930$ outright.
 
 The bound counts the same 016 objects as the rank-38 station chart; there is no division by two or by the number of maximal extensions.
