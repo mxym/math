@@ -1,0 +1,235 @@
+{
+  "schema": "Conway99 clean/double 226 exchange16 exact projection core ledger v1",
+  "source": "Use the published clean/double exchange-sixteen cover verifier, with selectors 0 through 4. See exact cover ledger companion for old stdout notes.",
+  "equality": "Inclusive 1-based projection indices; every recorded interval was exhausted with zero residual. Some older records are terminal observation checkpoints, not archived stdout.",
+  "parts": [
+    {
+      "selector": 0,
+      "cycles": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "shape": [
+        22,
+        588,
+        198,
+        180,
+        150
+      ],
+      "closed": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          148
+        ],
+        [
+          149,
+          150
+        ]
+      ]
+    },
+    {
+      "selector": 1,
+      "cycles": [
+        2,
+        1,
+        1
+      ],
+      "shape": [
+        66,
+        5116,
+        1389,
+        1373,
+        1258
+      ],
+      "closed": [
+        [
+          1,
+          1258
+        ]
+      ],
+      "released_source_recheck": [
+        [
+          1219,
+          1258
+        ]
+      ]
+    },
+    {
+      "selector": 2,
+      "cycles": [
+        2,
+        2
+      ],
+      "shape": [
+        48,
+        4424,
+        990,
+        990,
+        990
+      ],
+      "closed": [
+        [
+          1,
+          515
+        ],
+        [
+          516,
+          584
+        ],
+        [
+          585,
+          660
+        ],
+        [
+          661,
+          820
+        ],
+        [
+          821,
+          990
+        ]
+      ]
+    },
+    {
+      "selector": 3,
+      "cycles": [
+        3,
+        1
+      ],
+      "shape": [
+        100,
+        8848,
+        2166,
+        2166,
+        2062
+      ],
+      "closed": [
+        [
+          1,
+          640
+        ],
+        [
+          641,
+          772
+        ],
+        [
+          773,
+          944
+        ],
+        [
+          945,
+          1000
+        ],
+        [
+          1001,
+          1070
+        ],
+        [
+          1071,
+          1140
+        ],
+        [
+          1141,
+          1400
+        ],
+        [
+          1401,
+          2062
+        ]
+      ],
+      "released_source_recheck": [
+        [
+          1,
+          640
+        ]
+      ]
+    },
+    {
+      "selector": 4,
+      "cycles": [
+        4
+      ],
+      "shape": [
+        84,
+        8544,
+        1846,
+        1846,
+        1846
+      ],
+      "closed": [
+        [
+          1,
+          490
+        ],
+        [
+          491,
+          980
+        ],
+        [
+          981,
+          1007
+        ],
+        [
+          1008,
+          1008
+        ],
+        [
+          1009,
+          1150
+        ],
+        [
+          1151,
+          1200
+        ],
+        [
+          1201,
+          1204
+        ],
+        [
+          1205,
+          1225
+        ],
+        [
+          1226,
+          1240
+        ],
+        [
+          1241,
+          1280
+        ],
+        [
+          1281,
+          1400
+        ],
+        [
+          1401,
+          1846
+        ]
+      ],
+      "released_source_recheck": [
+        [
+          1,
+          490
+        ],
+        [
+          491,
+          980
+        ],
+        [
+          1201,
+          1204
+        ],
+        [
+          1226,
+          1240
+        ]
+      ]
+    }
+  ]
+}
