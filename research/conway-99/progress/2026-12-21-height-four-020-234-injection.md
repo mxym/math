@@ -1,0 +1,41 @@
+# Height-four neutral 020s inject into a recognizable unit 234 subclass
+
+Zhang, Yongxian
+
+In a hypothetical SRG(99,14,1,2), let f=1_S−1_R be an oriented neutral norm-20 field with both ten-site sign shores independent. Call a site outside S∪R height h when it has h neighbors in each sign. Suppose some p has height four. Then f determines a true unit234 u. This is an injection **without keeping p as a mark**, and the six-site sum below characterizes its image. No rank or other marking absence is imposed, beyond the expressly assumed independent shores. In particular it applies to the 020 differences in the no228 branch, where independent shores follow from the edge shift.
+
+## Forward map
+
+Each signed site has four opposite-sign neighbors. For an exterior site of height h, its exterior neighbors have total height 20−5h by A²=12I−A+2J on 1_S. Thus h≤4, and the six exterior neighbors of p are all height zero. The [height first and second moments](2026-12-21-angle2-no-height-four/README.md) are 100 and 30 on 79 exterior sites, giving n0=9−n3−3n4. Consequently n4=1, n3=0, n0=6 and (n1,n2)=(48,24). Thus p is unique.
+
+Set A0=N(p)∩S and B=N(p)∩R, both of size four. In the neighborhood matching of p, the six height-zero neighbors are paired among themselves, and A0 and B mate across signs. Any far S site has exactly two common neighbors with p, both in B, since it misses the height-zero sites and has no same-sign neighbor. Its B-pair is unique: two sites of B already share p, so each B-pair can have only one further common neighbor. Thus the six sites P=S∖A0 give the six distinct two-subset labels on B. Each b∈B sees precisely three of P. The analogous facts hold for the six far R sites and A0.
+
+Write D=3I−A_graph. The integer field
+```
+h=A_graph 1_S−3·1_R−1=−D_S+3f−1
+```
+has charge −1 and squared norm 49: D_S²=410 by independence and f·D_S=70, so (h+1)²=170 and the sum of h+1 is 110. Set u=d_p−h. Its charge is two and its norm is 23+49−2·19=34, since h(p)=3 and h·d_p=7·3−2=19.
+
+On S the intermediate h is −1, on R it is zero, and outside it is height minus one. Accounting for the station vector d_p shows that u is +1 exactly on P and −1 exactly on B and the 24 height-two exterior sites. All remaining values are zero. Thus u is genuinely unit234 with six independent positives. Its negative sites incident to exactly three positives are precisely B: each height-two exterior site sees at most two old S sites, while all four B sites see three P sites. Equivalently the B sites have negative internal degree three, since the charge-two row of a negative site equates its positive and negative degrees.
+
+Recover f from u by reading those four B sites. Each pair of B has a unique positive cap label in P, and its *other* common neighbor is p. The p-neighborhood matching with B gives A0. The six R sites outside N(p) are the second common neighbors (besides p) of the six A0 pairs. Together with S=A0∪P and R equal to B plus those six sites, this is the exact inverse on the image. There is at most one preimage, not merely a bounded number of possible roots.
+
+## Six-site exact converse
+
+Take any true unit234 u with six independent positives P. Let B be the negative sites seeing exactly three of P. The following are necessary for an image: B consists of four independent sites, their six distinct pairs each share exactly one P site and these P labels are all distinct; the other common neighbor of every B-pair is the same site p. Suppose these conditions hold. Every p–P edge is forbidden by its two shared B neighbors. The site p cannot be negative because then it misses P but has a negative neighbor in B; it cannot be positive since each P label has only two B-neighbors and p touches all four. Thus u(p)=0. Its zero row then gives exactly four negative neighbors, namely B.
+
+Let A0 be the four p-neighborhood mates of B, and C the six sites given by the second common neighbors of pairs of A0. The inverse predicate explicitly checks that u(p)=0, u vanishes on A0, p misses P, S=A0∪P is independent, and C is disjoint from S∪B; it also checks that the other negatives have P-height at most two. These inexpensive predicates all hold in the direct images. The six C sites are distinct and nonadjacent to p: a nonneighbor of p has exactly two common neighbors with p, while no neighbor of p can hit two A0 sites in the neighborhood matching. Thus every r∈C sees exactly two A0 points, and R=B∪C is a separate ten-set.
+
+The scalar test is
+```
+                         L=Σ_{r∈C}(d_P(r)+u(r)).
+```
+One always has L≤12 under the preceding predicates, with equality if and only if this u is a forward image. To prove it, put h=d_p−u (charge −1, norm 49) and w=h+D_S+1. We have h=-1 on S, h·D_S=-90, w neutral and w²=180. On S the value of w is 3; on B it is −3. On C it is −1−u(r)−d_P(r), since each such r misses p and sees exactly two A0 sites. For f=1_S−1_R, of squared norm 20, this gives
+```
+                 w·f=48+L ≤ sqrt(180·20)=60.
+```
+Equality means w=3f, hence f is an actual neutral eigenfield. The equal-size-shore eigen-equation gives e(S)=e(R); since S is independent, so is R. The root p then has height four. The forward formula h=−D_S+3f−1 returns precisely u. Conversely the forward image makes w=3f and L=12. This tests just six known outside sites in the final step; the equivalent pointwise equality is u(r)=0 and d_P(r)=2 at each r∈C.
+
+All forward translations are station vectors and a constant. Thus restriction to fields eligible in a fixed maximal seven-extension preserves the injection. The converse when u is eligible also preserves eligibility: the equality gives 3f in the same residual perpendicular condition, and 3 is invertible modulo seven.
+
+Consequently the number of **oriented independent-shore** height-four 020s is at most the number of true 234s in this recognizable subclass, graph-wide or in one maximal extension. This does not assert that a height-four 020 occurs or forbid the r10 co-positive case.
