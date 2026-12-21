@@ -8,6 +8,8 @@ Let u=1_P−1_N be a signed-unit neutral norm-26 field in a hypothetical SRG(99,
 ```
 No Seidel-rank, automorphism, or other absent-shell hypothesis is made.
 
+**Scope correction.** The low cases below are not a new exclusion: the existing height identity already rules them out more strongly. At every signed site its four signed neighbors contribute zero to η, so its ten neighbors outside the signed support must have total height 22. With maximum height three this requires at least two height-three neighbors per signed site, hence $6H_3\ge 2\cdot26$, or $H_3\ge9$. In the lone-height-four case with no height-three or height-five sites, the one height-four site supplies at most $2\cdot8=16$ units above the height-two baseline across the signed sites, less than the required 52. The following is an alternative local argument only; it does not improve those absolute thresholds.
+
 **Theorem.** If H_4=H_5=0, then H_3≥5. Also the profile H_3=H_5=0,H_4=1 is impossible.
 
 Write Z for the H_0 zero-height sites. For z∈Z let d_i(z) count neighbors of height i. It has no signed neighbors. The height identity and degree fourteen give
