@@ -1,10 +1,10 @@
-# A 337 has at least nine far negative components when 026 is absent
+# Exact cross-wing slot identity for a 337 without 026
 
 Zhang, Yongxian
 
 Let \(b\) be a true unit \(337\) on a hypothetical \(\operatorname{srg}(99,14,1,2)\), with positive roots \(p,q\). Assume there is no true unit \(026\). The result also holds in one fixed extension if all marks and the absence apply there. No hypothesis on the number of negative triangles is made; in particular the entire argument includes the case with no negative triangles.
 
-The roots are nonadjacent, and neither of their two common neighbors can be zero by the [unit 026–337 transfers](2026-12-20-unit-26-37-transport.md). Thus both common neighbors are negative; denote their set by \(H\). Set \(X_p=N(p)\cap b^{-1}(-1)\setminus H\) and similarly \(X_q\), and let \(Z_p,Z_q\) be the four zero neighbors of each root. Each root has ten negative neighbors by the field equation \(Ab=-4b-6\mathbf1\), so \(|X_p|=|X_q|=8\) and \(Z_p,Z_q\) are disjoint. The remaining seventeen negative sites form \(F\). The [short far-path theorem](2026-12-20-337-short-paths.md) says \(F\) is a forest of paths of order at most four. Let \(c\) be its component count, including isolates. We prove \(c\ge9\), hence \(e(F)\le8\).
+The roots are nonadjacent, and neither of their two common neighbors can be zero by the [unit 026–337 transfers](2026-12-20-unit-26-37-transport.md). Thus both common neighbors are negative; denote their set by \(H\). Set \(X_p=N(p)\cap b^{-1}(-1)\setminus H\) and similarly \(X_q\), and let \(Z_p,Z_q\) be the four zero neighbors of each root. Each root has ten negative neighbors by the field equation \(Ab=-4b-6\mathbf1\), so \(|X_p|=|X_q|=8\) and \(Z_p,Z_q\) are disjoint. The remaining seventeen negative sites form \(F\). The [short far-path theorem](2026-12-20-337-short-paths.md) says \(F\) is a forest of paths of order at most four. Let \(c\) be its component count, including isolates. The bare slot identity below recovers \(c\ge9\) on its own. The [earlier paired-forest theorem](2026-12-20-conway-337-colored-paths/README.md) already gives the stronger bound \(c\ge10\), so the novelty here is the exact identity retaining the physical slot slack, not the lower bound.
 
 Write \(K=H\sqcup X_p\sqcup X_q\), \(a_p=e(H,X_p)\), \(a_q=e(H,X_q)\), and \(a=a_p+a_q\). Let \(u\) be the number of hats in \(H\) having no neighbor in \(K\). The two hats themselves are nonadjacent: otherwise they would have the two common neighbors \(p,q\) on an edge. The negative degree of a site with \(d\) positive neighbors is \(2+d\), so each far negative has exactly two negative neighbors, each hat has four, and the whole negative graph has 45 edges. Since \(e(F)=17-c\), there are \(2c\) edges from \(F\) to \(K\), and \(e(K)=28-c\).
 
@@ -53,5 +53,5 @@ a&u&\text{further necessary conditions}\\ \hline
 2&0&s+t+w=1.
 \end{array}
 \]
-In the second row both hats meet one private negative each, not necessarily in different wings. Neither row is asserted to be realizable.
+In the second row both hats meet one private negative each, not necessarily in different wings. Both profiles at \(c=9\) are already excluded by the stronger cited paired-forest theorem; the identity can instead be used, with its nonnegative slack, at \(c\ge10\).
 
