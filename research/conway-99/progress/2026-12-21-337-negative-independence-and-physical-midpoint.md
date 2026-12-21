@@ -28,3 +28,17 @@ In particular either shore of a co-positive exchange of radius \(r\) is negative
 **Physical midpoint consequence.** For an independent-shore exchange b → b + f between true 337s with the same positive pair let f = 1_A − 1_B (negative to zero on A). Its symmetric midpoint is b − L(f), with L(f) = A_G 1_A − 3·1_B − 1. The [signed-shore transform theorem](2026-12-21-independent-neutral-shore-transform-injective.md) proved that a repetition of L is possible only at r = 14. There the two inputs have the form f_ij = v_i − v_j and f_kj = v_k − v_j for three distinct indices, v_i = 1_{X_i} − 1_{Y_i}, in the three-half exceptional packet. The X_i have six and the Y_i eight sites. There are no X–X edges, each Y_i is independent, and X_i meets only its own Y_i among the Y halves. If the two exchanges are both based at this same actual b, its negative sites include X_i ∪ X_k ∪ Y_j, the union of both positive shores of the exchanges. This is an independent twenty-set, just ruled out.
 
 Consequently, for a fixed actual 337 endpoint, **the full symmetric midpoint determines the other co-positive 337 whenever the exchanged shores are independent**, at every radius. This does not assert simplicity of the unrestricted abstract map L, uniqueness when the endpoint is not given, or uniqueness for general exchanges with internal shore edges.
+
+## General unit charges
+
+The same matching proof applies to an integral signed-unit field of charge \(a\), with \(m=|P|\) and \(|N|=m+11a\). Write \(I\subseteq N\), \(S=N\setminus I\). The exact analogue of the slack identity is
+\[
+ 3m+11a(a-2)-e(P)-(2a-4)|I|+e(I)=u+v,
+\]
+where \(u\) counts edges of \(S\) with no positive cap, and \(v\) counts, over all positive roots, matching edges in the root's neighborhood disjoint from \(S\). Adjacent positive roots do not cause double-counting: no edge has two distinct triangle caps. In detail,
+\[
+ d_P(N)=(4+2a)m+2e(P),\qquad
+ e(N)=2am+11a(a-2)+e(P),
+\]
+and the signed row at a negative gives \(e(S)=e(N)-(2a-4)|I|-d_P(I)+e(I)\). Counting the neighborhood matches yields \(e(S)-d_P(S)+7m=u+v\), which gives the stated identity. In particular a unit \(335\) has no independent negative set larger than 18, and a unit \(339\) has at most \(\lfloor(42-e(P))/2\rfloor\) independent negative sites. These last bounds refer only to signed-unit fields, not arbitrary raw fields of the same norm and charge.
+
