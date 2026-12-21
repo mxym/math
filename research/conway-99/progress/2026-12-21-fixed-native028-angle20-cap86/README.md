@@ -1,0 +1,19 @@
+# A norm-28 native direction: at most 86 unordered norm-20 decompositions
+
+Zhang, Yongxian
+
+Assume Seidel rank 38 and the selected six-family support 016,020,125,127,226,337. Fix a nonzero integral neutral native direction d in Y28. A field f of squared norm 20 and positive product f·d=14 gives a pair f+g=d with g=d−f another integral neutral norm-20 field. Thus X(10,2), the number of positively marked 020s, is twice the number k of unordered decompositions; the signs of the fixed target are not both counted. Here all 020s are signed unit, and the mark d need not be unit for this bound.
+
+Two different decompositions {f,g},{h,l} share no summand. Their four cross products are t=f·h=g·l and 14−t=f·l=g·h. Each is at most 13 by the nonzero neutral minimum 14. Differences at t=11,8,7 have costs 18,24,26, all unavailable: the first two shells are pure, and a nonunit 026 would translate at a doubled site to the absent 121. Consequently t and 14−t both lie in {1,2,4,5,9,10,12,13}. In particular none is zero modulo seven.
+
+Let rho be the native reduction into the six-dimensional nonsplit form over F7. Fix a maximal totally singular plane H. Count *all* decompositions with rho(f) perpendicular to H, not one arbitrarily assigned H per decomposition. Since d is native, rho(g)=−rho(f), so the two summands are simultaneously eligible. In H-perp/H the unoriented pair specifies a norm-6 axis in an anisotropic plane. The elementary circle calculation from [the fixed-H norm-16 argument](../2026-12-21-fixedH-norm16-caps/README.md) applies here with norm 6. Writing the plane x²+y², its length-6 representatives up to sign are (2,3),(2,−3),(3,2),(3,−2). Perpendicularity partitions these four axes into two pairs. No two used axes can be perpendicular since all their actual cross products are nonzero modulo seven. Hence at most two axes occur. 
+
+On one axis orient all decompositions by choosing the summand with a fixed one of its two quotient residues. Its dot with the corresponding summand for every other decomposition is 6 modulo seven, hence 13 in the allowed list. Their difference is a Fano of norm 14, with residue in H. Three summands would yield two Fanos of product 7 (differences from a common origin); distinct nonopposite Fanos never have that product. Thus each axis occurs at most twice. If H contains no Fano residue, each occurs at most once. In this six-family face [the Fano angle exclusions](../../unpublished-neighbor-sieve/shared-norm-18/original-site-fano-four.md) give at most two unoriented physical Fano lines: no024 forbids angles one and two, no230 angle four. Every Fano has nonzero native residue (the native 14-shell is empty). This is the only use of the global Fano line count.
+
+For clarity, in the nonsplit six-space over Fq, q=7, the number of singular projective points is (q+1)(q³+1). Through each point there are q²+1 maximal singular planes, from the singular points of its nonsplit four-dimensional orthogonal quotient. Each such plane contains q+1 projective points, giving (q³+1)(q²+1)=17,200 planes. An anisotropic point's perpendicular space is a nondegenerate five-space: it has (q+1)(q²+1) singular projective points, q+1 maximal planes through each, hence 400 maximal planes in total. These standard counts also follow from counting zeros in successive hyperbolic planes. A nonzero Fano residue is singular: it is eligible precisely if it belongs to H since H-perp/H is anisotropic, so it appears in 50 planes.
+
+If k_H is the number of decompositions eligible in H, then k_H≤2+2·1{H contains a Fano residue}. This pays for *both* axes even when their repeats use the same Fano. Counting all incidences gives
+```
+ 400 k = sum_H k_H ≤ 2·17200 +2·(2·50)=34600.
+```
+Hence k≤86 and X(10,2)≤172. This is only an upper bound for an auxiliary angle on the specified rank-38 face, not a forced 337 switch or a rank exclusion.
