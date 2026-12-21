@@ -1,0 +1,26 @@
+# Sums of retained triples at one cost-20 closed-star seed
+
+Zhang, Yongxian
+
+Use the last rank-38 six-family palette, so a pair of distinct independent-shore 020s at one common positive closed-star seed has inner product 5,6,9,10,12 or 13. At each seed choose **one retained set** in which no pair has product 13, as in the [previously established 4,040-triple lower bound](../2026-12-21-020-single-reflection-per-seed/README.md). The same choice applies between different triples: two triples taken from separately selected sets need not satisfy this assumption.
+
+For a retained unordered triple write s=f_1+f_2+f_3, Q the sum of its three pair products, and g=s+D_T as in the original triple construction. The sum has squared norm 60+2Q, and g is an actual charge-four field with squared norm 8+2Q. The seed root x satisfies g_x=-1; on its link the four mates of T have value -1 and the other ten sites zero. Consequently fixing x and g recovers T and s. Assume two different unordered decompositions of s. They cannot share one field: the two remaining unordered pairs then have equal sums, contradicting the established difference-Sidon theorem within the seed. (Rearrange the parallelogram to produce the same oriented difference without the two unordered pairs being identical.) Therefore all nine cross products lie in D={5,6,9,10,12}.
+
+**Q≥20 gives a unique decomposition at (x,g).** If two occurred then 60+2Q, the sum of nine cross products, would be at most 108; hence Q≤24. In the 3-by-3 cross matrix the row and column sums are 20 plus the sums of the two inner products incident with that field. At Q=20,21,23,24 each possible internal triangle has a required row not representable as a sum of three members of D. At Q=22 only (6,6,10) passes this single-row screen. Its margins (32,36,36) force the two high rows and columns of the cross matrix to consist entirely of 12, making the low-to-low entry 8, which is forbidden. The supplied small checker tests every shape, including two different internal triangle shapes at equal Q. No three-cube exclusion and no native rank are needed for this uniqueness once the angular alphabet and Sidon premise hold.
+
+**Q=19 gives at most two at (x,g), using the rooted (12,12,12) exclusion.** The triangle is (5,5,9). Label the unique 5/5 field low and the other two high. Its margins are (30,34,34). Up to independently exchanging the high fields on each side, the cross matrix is either
+```
+6  12 12     10 10 10
+12 10 12     10 12 12
+12 12 10     10 12 12 .
+```
+The total is three labeled matrices. In the first form each low meets both opposite highs at 12; in the second all four high-to-high products are 12. Between any two groups each high meets at least one opposite high at 12. With three decompositions, if any pair of groups is in the second form, pick a high of the third group and one of its high 12-neighbors in each of that pair; these form a 12 triangle. If no pair is in that form, take a low in one group, and a high-to-high 12 edge between the other groups. Again this is a 12 triangle in one physical seed, forbidden by the [rooted theorem](../2026-12-21-020-rooted-product-twelve-triples-excluded/README.md), whose integer replay is separate.
+
+**Q=18 gives at most two at (x,g), without using the cube exclusion.** Every such triple is (6,6,6). All margins of two decompositions are 32, whose only multiset representation is (10,10,12); consequently their full cross Gram is 10J+2P for a permutation matrix P. The [rank-38 localized splitting](../2026-12-20-rank38-337-seven-common-pair.md) gives a six-dimensional unimodular constituent in the integral -4 eigenlattice at 7; the complementary block is divisible by 7. Thus the physical Gram mod 7 of any collection of *neutral integral eigenvectors* has rank at most six; not every ambient real or integral vector space has dimension six.
+
+For each triple consider the two-plane of formal contrasts W={u in F7^3: sum u_i=0}, sent to the corresponding combinations of the three fields. W has nondegenerate ordinary form, since 3 is nonzero in F7. Within a group its Gram 14I+6J vanishes on W modulo seven. The mutual forms for different groups are 2P on W. If there were three decompositions, relabel to make both permutation matrices out of the first group the identity, and call the remaining one R. The six-by-six contrast Gram has zero diagonal blocks and invertible off-diagonals. A vector (u,v,w) in its formal kernel would obey v+w=0, u+Rw=0, u+R^Tv=0, after ignoring the nonzero factor 2. Hence (R+R^T)w=0. If R is a transposition or the identity (i.e. R^2=I), then 2R is invertible; if R is a 3-cycle, R+R^T=-I on W. Thus the six contrasts already have nonsingular Gram. The common physical sum s is orthogonal to all of them and s²=96=5 mod 7. Adjoining s gives Gram rank seven, impossible.
+
+It follows that the at least 4,040 retained rooted triples yield at least **2,020 distinct ordered pairs (physical root x, actual output g)**. In particular this does not say there are 2,020 different physical g-fields. All lower-Q conclusions concern this same retained set, not all globally occurring triples across seeds.
+
+
+Run `python3 check.py` for the small exact cross-table verification. The independent replay also gave the only counts 6 and 3 at Q=18,19 and zero at Q=20,…,24.
