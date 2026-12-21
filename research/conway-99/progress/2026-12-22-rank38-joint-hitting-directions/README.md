@@ -1,0 +1,43 @@
+# A singly occupied physical direction must carry two kinds of markings
+
+Zhang, Yongxian
+
+Let the five hitting families be the **genuine** markings 024, 026, 121, 125, 228 (not the raw theta shells). In a negative four-dimensional residual space over F7 of the Conway 99 graph, suppose that among the compatible five families there is only one occupied projective direction. It must carry genuine 024 and at least one of genuine 026 or 121. The other seven families are not restricted. Multiplicities on the occupied direction are not restricted. The same four-space statement applies in K-perp/K for a compatible totally singular K of dimension (40−r)/2 at r=36, 38, 40.
+
+At rank 38 let D count occupied actual projective directions in the six-dimensional residual space. Let J count those same directions that carry genuine 024 and also genuine 026 or 121, counting a direction once even if it bears all three labels. Then
+\[
+D+J\ge14.
+\]
+For each of the 2,752 singular points p, let d(p),j(p) count the respective directions in its perpendicular. At least one is present by the fixed-four-space hitting theorem. When d(p)=1 it projects to exactly one nonzero line (its norm is nonzero), so the local result gives j(p)=1. Thus d(p)+j(p)≥2. Each nonsingular direction sees exactly 400 singular points; 400(D+J)≥5504. This does not require the projection of multiple distinct hits to remain distinct. In particular a 12-direction graph requires at least two actual joint labels, and without 024, or without both 026 and 121, D≥14. This does not eliminate the entire rank or the unrestricted twelve-direction case.
+
+## Two local cases, exhaustive with the previously checked square case
+
+The residual norms t−11a²/9 in family order are (3,5,5,2,6) mod 7. Only 125 is square, and the one-direction 125 case was excluded independently (a0fecab55b). For a nonsquare direction e, Witt equivalence permits one representative of norm 6. To rule out a single direction that fails the conclusion, allow all 024+228 multiplicities on e (mode 3), or allow all 026+121+228 multiplicities on e (mode 5). The remaining hitting types are absent within the four-space. This is about physical compatibility with K: directions elsewhere in the original space are not assumed absent.
+
+Use diag(1,1,1,3) with its 175 norm-2 sites modulo antipodes and its 50 singular points h. Each true 016 mark has one such site; let its mass be counted per sign. At h, its four possible sectors have seven such sites each. For 42 clean h outside e-perp the unmodified local perpendicular-pair theorem applies: exactly two orthogonal sectors are occupied with integer masses m,n, satisfying m,n≥14, 2m−n and 2n−m≥1, 33≤m+n≤120. These inequalities are the previously certified clean five-hit-sector rows (ea598575; f3698a65; a0fecab55b/98a5abca). In the implementation X016 for a local sector has weight 1 per oriented antipode; the full physical count is 2 times the sum over occupied sector masses. The eight other h are not assumed to have perpendicular occupied sectors. At these h the physical populations of the allowed exceptional families live on their one projected line; all 016 sectors are initially admitted.
+
+If two 016 sites have inner product ±3 mod 7, their genuine fields, after orienting, have ordinary inner product 3 or −4 (the ordinary absolute bound is 8). Thus either a norm-26 difference or a norm-24 sum is produced. Every raw 024 is genuine; raw 026 is either genuine or a translate/sign of a genuine 121. The projected residual class of that mark is the corresponding difference/sum up to sign. Consequently permit the site pair only if x±y along e has norm 3 in mode 3, respectively norm 5 in mode 5. All other pairs are allowed: these are necessary tests, not a characterization.
+
+### Projection and exact certificates
+
+The sector matrices are the published four auxiliary translates, 16 orthogonal reparametrizations and 10 quadratic harmonics (640 rows), as in shared-norm-18/two_type_residue_balance.py. Raw 125 reduces to eight true 016 per oriented carrier since true 125 is absent. Raw 127 subtracts the transport from 018 (nine per source); its remaining nonnegative population is left free. In mode 5 the raw 026 at each antipodal sector is **true 026 + 8 times true 121**: the three possible nonunit sign profiles give 3, 3, 2 copies, respectively, with unchanged projected antipodal class. This is the 026 recipe in the published allrank-three-color-census/global-tripcounts.py, and is used both in the local ceiling and the simultaneous harmonics. Positive charges are not counted twice anew. The genuine station rows are joined to their sector averages, not summed a second time.
+
+The checker first reconstructs the scalar dirty-h ceiling from 60 terms in mode 3, respectively 69 in mode 5. It bounds 2(m+n), or more generally twice the sum of all four 016 masses, by 47846495776/146552141 in mode 3 and 8900/37 in mode 5. Therefore that integer sum is ≤163 or ≤120. The q=3 shell/sector case (respectively norm 5) is one projective O(2,7)-orbit, checked explicitly; on the selected projective line all allowed normalized norm-6 228 coordinates and (mode 5) norm-5 coordinates are permitted. The other 016 sectors are not suppressed in proving either cap. The actual stationary chart is identified by SHA-256 f8f25af801d2dafb290f94692ba2ebd965671e39397383988e33c68481b9d686; its station coordinates have no implicit nonnegativity in the replay, so residual coefficients must equal zero on those coordinates.
+
+At each clean h label the perpendicular pairs A,B and C,D. Necessary occupancy (A and B) or (C and D) means each of four unions A∪C,A∪D,B∪C,B∪D is hit. Branch on one unmet clause, within the mask of compatible sites; the first chosen member of that clause partitions the search. On closing all clauses reinsert every site compatible with the selected ones; where two reinstated sites conflict, branch by removing at least one. This yields exhaustive superpools, not physical realizations. Quotient by norm-preserving reflections that preserve e; no graph symmetry is assumed. Mode 3: 31,777 DFS nodes, 1,516 initial pools, 1,570 completed superpools, 10 ambient orbits. Mode 5: 30,837 / 1,648 / 1,600 / 13. The exact recomputation checks six short Farkas rays in each mode and four/seven simultaneous angular rays. At a long orbit form its basis-preserving finite isometry stabilizer, average the necessary real constraints (not the graph) over it, project to each h orbit and each sector, and evaluate uncompressed exact 640-row source indices. The nonnegative-row multipliers must be positive; equality multipliers may be signed; every physical-coordinate coefficient is ≤0 and the constant is −1. Integers and Fraction only; no LP status is used. The largest individual dual has 553 nonzero terms. Replay in a few seconds with Python 3.10+; concatenate the five checked-in binary parts to restore the gzip:
+
+    cat witnesses.part01 witnesses.part02 witnesses.part03 witnesses.part04 witnesses.part05 > witnesses.json.gz
+    python verify.py 3 witnesses.json.gz allrank-trip-joint-reduced.json.gz
+    python verify.py 5 witnesses.json.gz allrank-trip-joint-reduced.json.gz
+
+Combined witnesses: 132353 bytes, SHA-256 d8d028eea172e11073af7294141c04214e930b90a3da03a084ebc7d638232342. The underlying published station chart need not be copied. The singleton-line obstructions themselves do not rule out a nonsquare line carrying all required labels.
+
+## A stronger global count using intersections of perpendiculars
+
+In rank 38 any two distinct nonsingular normals have at least 50 singular points in their common perpendicular (50, 57, or 64 by the quadratic type). If J>0, fix a joint direction. At each of the 400 singular points in its perpendicular the selected direction alone contributes weight 2. Every other weight unit, of which there are D+J−2, contributes there at least 50 times. Comparing this with the total excess above the requirement of weight 2 per singular point gives
+[
+400(D+J)-5504\ge50(D+J-2).
+]
+Thus **D+J≥16** when J>0. In particular any hypothetical 12-direction example must have at least four joint directions, as shown by the J=0 case below.
+
+If J=0, every singular point has multiplicity d_p≥2, so initially D≥14. For D=14, the excess incidence above two is 400·14−5504=96. Counting pairs of directions at all singular points, the lower bound is 50·binom(14,2)=4550. But for 2≤d_p≤14, binom(d_p,2)−1=(d_p−2)(d_p+1)/2≤15(d_p−2)/2; hence the upper bound is 2752+15·96/2=3472, a contradiction. Therefore **D≥15 if J=0**, in particular if 024 is absent or both 026 and 121 are absent. These joint-direction consequences impose no new unconditional lower bound on D alone beyond twelve.
