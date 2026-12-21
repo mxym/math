@@ -24,4 +24,9 @@ The preceding two assertions show in particular that each negative site x of f�
 
 **Edge switch.** For a negative edge xz in f∈024, g=f+d_x+d_z is raw 232 and g_x=g_z=1. Conversely, for any positive edge xz of any raw 232, f=g−d_x−d_z is 024 and f_x=f_z=−1. The charge/norm check uses d_x·d_z=−5 on an edge. The edge is unchanged, so E232=E024. Each positive shore of a raw 232 is also a matching: for each positive x, w=g−d_x has a positive double at every positive neighbor of x but at most one such entry.
 
+
+**Which switched 232 fields are nonunit?** For a negative edge $xy$ in an oriented 024 field $f$, let $z$ be its unique common neighbor. The negative shore is a matching, so $f(z)$ is zero or positive. In the switched raw 232, $g=f+d_x+d_y$, one has $g(z)=f(z)-2$. Thus the switch is nonunit exactly when the edge cap is zero in $f$. In that case $h=g+d_z$ is a true 335 with sole positive $z$, and $x,y$ are adjacent zero neighbors of $z$. Conversely, if $h$ is a 335 and $x,y$ are two adjacent zero neighbors of its sole positive $z$, then $f=h-d_x-d_y-d_z$ is a 024: the station sum squared is 39 and its scalar product with $h$ is 25, giving $35+39-2\cdot25=24$. It has the distinguished negative edge $xy$ and zero cap $z$.
+
+Writing $\alpha(h)$ for the number of edges among those four zero neighbors, this gives $E_{232,\mathrm{nonunit}}=\sum_h\alpha(h)\le2W_{335}$ and $E_{232,\mathrm{unit}}=E_{024}-\sum_h\alpha(h)$. There is no factor of two: the edge is unordered throughout, and the ambient neighborhood induces a matching.
+
 **What this says about a chart.** The four numbers above are exact; all must be nonnegative. The raw two-site 133 atoms for (+2,+2) or (−2,−2) vanish both near and far, while (+2,−2) vanishes at nonadjacent sites. The result neither forces positive E024 nor excludes a whole rank or support.
