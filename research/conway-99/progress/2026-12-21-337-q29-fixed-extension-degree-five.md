@@ -1,0 +1,18 @@
+# At most five product-29 neighbors of a 337 in a common rank-38 extension and seed
+
+Zhang, Yongxian
+
+On the last no121 support, with no 018/024/026/121/228/230, fix one maximal extension H, a closed-star seed (p,O), and an eligible true337 b in that seed. There are at most five eligible true337s c in that same seed with b·c=29. Any two such c have mutual angle 23. This is conditional on the common extension and is not a graph-wide incidence bound.
+
+In fact, each f_c=b−c is a true independent-shore 016. The same-positive-pair r=8 transfer would give 230, so c's second positive root v_c differs from b's second positive root u. The difference is unit, hence b(v_c)=c(u)=0 and f_c has +1 at u and −1 at v_c. For distinct c,c′, opposite signs between f_c and f_{c′} can occur only at v_c or v_{c′}; at a nonzero coordinate of b they cannot occur, and at a b-zero coordinate a negative difference marks the other field's second positive root. Thus f_c·f_{c′}≥−2 and c·c′≥19 since f_c·f_{c′}=c·c′−21.
+
+Use the [maximal marked lattice and its anisotropic quotient](https://github.com/mxym/math/blob/main/research/conway-99/maximal-marked-lattice/README.md): for this maximal isotropic H the eligible classes lie in H⊥ and reduce to the anisotropic plane H⊥/H, with pair product computed by the centered evaluation product modulo seven (the evaluations are 7-tight). Explicitly the centered 337 is b+(1/3)·1, since b sums to −33. Its squared norm is 37−11=26≡5, and two centered fields have product c·c′−11. Thus this plane has norm 5 on each centered class and precisely the stated offset on physical products. The two possible classes of c having product 4 with the fixed b class are the vectors sharing the projection (4/5)b and carrying the two opposite nonzero vectors in the one-dimensional perpendicular line. Products between these classes are 5 if equal and 0 otherwise. Hence c·c′ is congruent to 2 or 4 modulo 7. In the physical range 19 to 29 the only surviving value is 23 (25 would give a forbidden 024). The upper end uses the [separate common-seed product-30 exclusion](2026-12-21-common-star-337-high-angles-29-30.md). This shows both that all the c classes agree and that the f_c have pairwise product 2.
+
+If six such fields existed, take any six. More generally set F=Σ f_c over m of them and let t count their second roots v_c adjacent to u, with multiplicity. Then ||F||²=2m²+14m. Every f_c is zero on the original p-star. The remaining 84 vertices split into u; the eight old b-negative neighbors of u outside the p-star; the 17 remaining far b-negatives; the four old b-zero neighbors of u; and the 54 remaining far b-zeros. (The two common neighbors of p,u are both b-negative by absence of 026.) Each f_c has four negative neighbors at its positive u, and its only negative on a b-zero is v_c. Its seven other negatives are b-negatives. The absolute values of the summed coordinates on these five sets are therefore m, 4m−t, 3m+t, t and 6m+t. For n integral entries of sum s, their sum of squares is at least L(n,s)=(n−r)a²+r(a+1)², where s=na+r with 0≤r<n. This holds for arbitrary signs by convexity over integers. At m=6 this gives, for t=0,...,6 in order,
+```
+ m² + L(8,4m−t) + L(17,3m+t) + L(4,t) + L(54,6m+t)
+         = 164, 164, 164, 164, 164, 166, 168,
+```
+but the exact norm is 156. Thus there are at most five. If five occur the same calculation excludes t=0 and t=5, so their second roots include both an adjacent and a nonadjacent choice relative to u.
+
+The five-field endpoint costs are 122,120,118,118,118,122 against norm 120. Without the stated common extension, the congruence step is not available; this is separate from the [unconditional physical angle-29 shadow theorem](2026-12-21-337-q29-shadow-triangles.md).
