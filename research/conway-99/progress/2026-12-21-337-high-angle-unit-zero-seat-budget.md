@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Shorter and stronger follow-up.** The [three-seat projection theorem](2026-12-21-337-three-zero-seat-projection.md) uses direct counting of far common negatives, yielding sharper zero-seat thresholds for a physical seed and, under its shell absences, full injectivity on three specified rows. The station-budget calculation here gives an alternative inequality; the results are not additive exclusions.
+
 Work in an SRG(99,14,1,2) with no true026, so both common neighbors of the two positives in every genuine337 are negative. Consider two true337s b,b′ with the same closed-star seed (p,O) and physical product q between 14 and 23, and assume their difference F=b−b′ is signed-unit. Neither independence of the two F shores nor a common maximal extension is required. A zero-height seat is an old near-zero vertex of O which misses the support of F.
 
 **Conclusions.** For q=15,...,23 at most two seats of O have F-height zero, whether or not the two fields have the same positive pair. The same conclusion holds for q=14 when the positive pair is shared. This excludes prescribed local support patterns, not an entire angle or the nonunit-difference case.
