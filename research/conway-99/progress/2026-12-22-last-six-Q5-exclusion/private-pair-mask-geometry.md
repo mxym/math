@@ -1,0 +1,41 @@
+# Extending the private-pair mask to the terminal Q=5 cases
+
+Keep the same orientation and normalization as the Q6 proof. An original genuine independent-positive native339 has three positive pairs; each is D (two negative common neighbors), P (one productive shared zero), F (one failed shared zero), or M (two shared zeros). PPP is the paired six-cycle class. A whole P3 means a connected component on three vertices, not merely an induced path in a larger component. The previously proved 15-site one-sided theorem is essential: a marked oriented028 cannot carry an additional whole positive P3. Consequently the masks here are actual oriented flags without repeated price.
+
+## Non-PPP profiles with a failed or repeated zero
+
+The only non-PPP profiles are DDD, DDP, DDF, DPP, DFP, and DDM; letters are unordered. The repeated-M case has exactly two D pairs by the earlier M/DD proof. If no pair is D or M, the three shared zeros are distinct, by no three positives with a common zero. Their six vertices carry the alternating cycle. If there are k chords between the shared zeros, the reflected charge-3 field has norm 39−14k; its lower norm floor is 33, so k=0. Then it has three +1 at the old zeros, which saturate its defect and force a genuine unit339. A failed zero edge cap would meet at least two of the six marked sites and become at most −2, impossible. Hence that type is PPP.
+
+There cannot be two F pairs. Their two shared zeros and the three old positives form a P5, possibly with one extra edge between its two zero sites, because neither old zero can see all three positives. The norm of the reflected charge-2 field is 36, or 22 if that extra edge is present. Its two outer old positive sites each have value +1, ruling out norm22. In the norm36 case the two old zero sites are also +1; there is no +2: on the path the three old positives read +1,0,+1, and outside it the change is nonpositive, while the old field was unit. Each F contributes a zero edge cap outside the path (neither old zero can be the other's edge cap). If the caps are distinct, they give at least two negative doubles. If they coincide, the site sees at least three marked sites because the two path arms share at most one vertex, giving a value at most −3. Either case contradicts the following elementary bound, with no need for a branch-specific census. An integer charge-a field has cost at least 11|a|; a positive single in a positive-charge field uses two units of defect. Write d_p=(3I−A)e_p, of charge one and cost 23, with pairing ⟨b,d_p⟩=7b(p)+2a. In a charge-two cost-36 field, add d_p at a site with value at most −3; the new charge-three cost is at most 25<33. If there are two negative doubles at p,q, first add d_p, making a charge-three cost-39 field. In the adjacent case q now has value −3, and adding d_q gives charge four and cost 32<44. In the nonadjacent case q stays −2, and adding d_q gives charge four and cost 46 with both p,q positive singles, exceeding the available defect two. This rules out DFF and, with the previous arguments, gives the six profiles used. The proof does not impose T=1 on any statement except the certificate's explicit assignment itself.
+
+For one native339, the number of roots of odd shared negative-link incidence is at least 0,2,1,2,1,0 on the six non-PPP profiles in the order DDD, DDP, DDF, DPP, DFP, DDM. A P pair contributes to each of its two endpoints; an F pair contributes to exactly one; an M contributes twice to each, hence does not change parity. At each odd root at least one private zero has a negative mate since the total zero-to-negative link count is even there. This lower bound is at least 3−d−2f−m when the profile has d pairs of type D, f of type F, and m of type M. These prices do not touch the PPP private sites or the two baseline flags at each Q0. For E=0, the exact old ledger gives V_s=W−Q0+2G−n. Here G=s_Q is the shared Q0 count; the distinction between productive and failed shared Q0 flags is retained in the separate F_Q coordinate, and is not collapsed into G.
+
+The exact Q6 mixed zero-cap inverse proves the same two residual private flags per exceptional e4 pair here. Its true output has one D and one productive shared pair at the marked root independently of any other failed labels at the field; in the Q0 output choose a private flag with a non-double negative mate. This is outside the Q0 baseline. As in Q6, parity and mixed exception use are alternative lower bounds on the same stock, not assumed mutually disjoint. A true236 with a positive P3 has four isolated positives and no paid isolated positive edge; its three units n(g)−1 are omitted from the ordinary edge bill. Thus the required rows are
+\[
+ n-S-3Z\ge p_1+u-L_b,\qquad n-S-3Z\ge3u,
+\]
+using the same physical e4/e5 and private/fifth inverses as Q6, with Z the true236 positive-P3 count from the nine-slot exact E=0 ledger.
+
+## A partially paired D0 mark
+
+In a single PPP companion pair, let A and B now be the sets of *matched* private groups in its two decks; write m=|A|+|B|. On either sign, mark an omitted-index line when its two required groups are actually matched and at least one of those corresponding groups is also matched on the opposite sign. Let rho be the total of such marks. Each pair contributes at least 2(m−3) marks: the bound is nonpositive for m<=3; for m=4 the splits 3+1 and 2+2 give at least two; for 5 the split 3+2 gives four; and for 6 all six are present. The actual private-negative fee in this pair is 2(6−m). Summing therefore gives
+\[
+ V_d+\rho\ge3J_d.
+\]
+
+Every such mark pays one true nonsaturated (236, isolated good edge) flag. At e=5 use the fifth edge in the seven-set with its negative cap at the old opposite centre; the two old opposite leaves survive isolated, so the reverse is nonsaturated. At e=4, if either matched positive private edge is nonsaturated under reversal, use that edge. Otherwise both are saturated and their two disjoint isolated opposite edges are the E_j,E_k of the proved e4 exterior lemma. Choose j so that the corresponding other opposite group U_k is matched. The edge E_j cannot use one endpoint of the matched U_k (then it would not be isolated), nor the entire U_k (the previously proved adjacent cross-block is nonempty). It must therefore be wholly in the seven-set. Its cap is the negative opposite centre on the reflecting sign and it reverses to a true nonsaturated 236. This choice may pay on the opposite sign; in the nonusable case the opposite sign has no one-sided mark, by the 15-site theorem and uniqueness of the companion. In a usable case the ordinary private nonsaturated flag can be chosen directly, so the opposite sign never bears the same payment. The inverse f=D_edge−g recovers the exact orientation and edge. This proves that all rho flags are different and that they avoid the positive-P3 stocks:
+\[
+ n-S-3Z\ge \rho.
+\]
+This last inequality is used independently of the previous private/fifth bills, not as an extra disjoint charge. It yields the per-mask row n−S−3Z+V_d≥3J_d. Combining this result with the non-PPP odd-root debit and the two Q0 baseline flags, all disjoint from PPP flags, gives the scalar row
+\[
+ n-S-3Z+V_s\ge 3J_0-D-2F-M+2Q_0.
+\]
+
+## Integer exhaustion at T=0
+
+In this branch the new stock variables count actual finite objects, not reals rounded at an optimizer. DDP counts a genuine profile and the (3,3,0) variable counts unordered PPP companion pairs with that mark signature. The verifier first reconstructs exact bounds forcing G≥5, 223<J0<225, DDP<1, and the (3,3,0) mask stock <1. The T=0 ledger gives G≤Q0=5, while every listed quantity is an integer and the mask/DDP nonnegative. Hence substitute G=5, J0=224, DDP=0 and m_(3,3,0)=0. The final two rows put J_d strictly between 32 and 34, but it is twice an unordered companion-pair count. This contradicts parity. No assumption on B=G337 is used.
+
+## Exact T=1 replay
+
+At T=1 the F_Q slot is retained from the published E=0 exact nine-slot ledger. The full 162-coordinate row combination closes at −1. It uses only the physical isolate payments (not the optional K-based saturation refinement) and the scalar rho row, in addition to the previous raw137 and E=0 necessary counts. The rho and T=0 shape restraints are not assumed to be disjoint across different inequalities.
