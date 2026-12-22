@@ -1,0 +1,32 @@
+# At most four single-double product-seven cube sources per isolated 121 pivot
+
+Assume no genuine 026/228. For any actual true121 h and one of its three isolated positive sites t, at most four distinct physical product-seven cubical sources yield h from t. Hence K71 ≤12 U121, with U121 counting the actual charged physical fields (not reflection-orbits). A source of type 71 has exactly eight like-sign sites so its common cube, if present, is unique. This limits the single-double part of the entire cube bill; it does not constrain noncubical five-flags or prove the terminal seven-palette impossible.
+
+Use the source representations f,F (both positive at t), h, u=f+F=d_t−h, R and the cube as in be715b0cdf25f8b3edfcd98fe82b4a633d31f50a. Define A to be the ten h-negatives away from t; define Z to be its eight h-neutral neighbors; R the four other h-positives. These are the 22 private single sites of u. Each member of A is +1 in exactly one of f,F, each member of R and Z is −1 in exactly one. Call that field its owner. Only ownership up to interchanging the two fields matters. Each owner has 5 A, 2 R and 4 Z. The main edge pq and the other two isolates i,j are both split by the partition of R. Each A has two R parents, with label multiset pq,ij (one each), pi,pj,qi,qj (two each); exactly six A connect differently owned R parents. Each A also has two Z parents (two common neighbors with t, both neutral since h-negative sites are independent); these four R/Z points are its only possible private negative neighbors in its own 020. Since A is outside the cube and can see at most one cube station of the needed sign, at most ONE of its four parents can have the other owner. It follows at once that every A with the same owner for both R parents has that same owner; each owner gets two such A, and three of the six mixed-R A.
+
+For a fixed owner there are exactly four deficient A (those missing one of their four R/Z parents): each of its four negative cube vertices needs a uniquely different positive A as its fourth neighbor, since t is blind. The other A is not deficient. Thus each of the three mixed-R A retains both its Z parents, and exactly one of the two same-R A loses one Z parent. Make the graph L on Z whose ten edges are precisely the unordered pairs of Z parents of the A sites. Its edges are distinct because each Z pair already has t as a common neighbor. In a valid balanced split of its eight vertices, on each side four of its edges are wholly internal and one is a crossing edge owned by that side. In particular the whole graph has 4+4 internal edges and 2 crossing edges.
+
+The degree restrictions on L are actual. Each z in Z has one or two h-positive neighbors, one of which is t, so two plus that many h-negative neighbors in total. In N(t) the six old h-negatives (independent) mate with six distinct Z, leaving two Z mated to each other. Thus d_L(z) is at least 2 and at most 4; a degree-four z must be one of the two mated Z and have two positive neighbors. The only Z with two positive neighbors are the two exceptional common neighbors of t with the other isolated positives, and these exceptional vertices are nonadjacent (the rank-free cost21-six-exceptional-dark-witnesses.md). Hence at most one degree four. The verifier below normalizes ONE viable partition as the first four and last four vertices, taking all choices of four edges in each K4 and two of the sixteen crossing edges. All 27,000 choices are checked (15²·120). Every candidate with at least one viable partition is representable after relabeling. Count all balanced partitions up to interchange, forgetting all further restrictions. Of the 7,848 with the stated degree restrictions, 6,696 have only one viable partition and 1,152 have two; none has three.
+
+Given a particular partition of Z, the owners of all eight internal edges of L are fixed (their A cannot lose both Z parents). Each of the two crossing edges must have same-owner R parents, the first pair on one R side and the other pair on the other side. These R pairs must be disjoint and partition R, one each of p/q and i/j. Each has multiplicity two in the A-label census. For either crossing edge, the other A with its particular R label is an internal edge; it must have the exact same owner as both R parents. Thus its known owner fixes those R parents and fixes the owner of that crossing edge. Applying this to both edges recovers every owner in R and A as well as Z, up to simultaneous interchange. At most two private partitions result.
+
+Finally fix one such owner partition and identify one owner for all its candidate sources. The corresponding oriented 020s have the form f_j=H+z_j with the SAME private signed field H zero on every cube, and z_j genuine oriented alternating cube signs. Therefore every (A_host+4I)z_j is the same. Distinct signed cubes in one shadow are disjoint: signs agree on their overlap since the common shadow equals each cube's own signs on its sites. A nonempty overlap would have size one by the nonzero norm14 floor on their difference; at that common point the cube difference, a true 014, is zero but has three distinct neighbors of the same sign from one of the two cubes, violating the Fano exterior contact rule. Reference: research/conway-99/unpublished-neighbor-sieve/shared-norm-18/n16-matched-partitions.md, Genuine cube shadows. As H has twelve supported sites, three disjoint such cubes would yield three actual 020 fields at pairwise product 12 with all cube stations exclusive. This is exactly the rank-free e=8 case excluded in research/conway-99/progress/2026-12-21-020-fully-exclusive-cubes-excluded/README.md (no common closed star or further absence needed). Hence there are at most TWO cube choices for each private partition, and each specifies f,F completely. This proves the four cap.
+
+```python
+from itertools import combinations as C
+from collections import Counter
+Q=list(C(range(4),2)); P=[(i,j+4) for i in range(4) for j in range(4)]
+cuts=[set(a) for a in C(range(8),4) if 0 in a]
+H=Counter(); total=0
+for left in C(Q,4):
+ for right in C(Q,4):
+  for cross in C(P,2):
+   total+=1
+   E=(*left,*[(a+4,b+4) for a,b in right],*cross)
+   d=[sum(i in e for e in E) for i in range(8)]
+   if min(d)<2 or max(d)>4 or d.count(4)>1: continue
+   n=sum(sum(a in s and b in s for a,b in E)==sum(a not in s and b not in s for a,b in E)==4 for s in cuts)
+   H[n]+=1
+assert total==27000 and H=={1:6696,2:1152}
+print('PASS',total,H)
+```
