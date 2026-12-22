@@ -1,5 +1,7 @@
 # Four matching 339 exceptions force a fifth genuinely different low-edge field; a nonunit native 028 at the boundary
 
+**Superseded as a restriction:** the [next argument](2026-12-22-339-three-cap.md) rules out fourfold fibers entirely; the complementary-field construction below is used by that proof.
+
 Zhang, Yongxian
 
 Let P be the independent positive triple of exactly four exceptional 339 fields g_i with twelve far negative sites forming six disjoint matching edges. The four sets F_i are disjoint, the underlying 60 far points X are fixed and their unused remainder U has size 12. The six distinct common neighbors of pairs of P, two per pair, are H; the other 30 neighbors of P private to its three members form Q (10 each). Each g_i has three positive sites, 36 negatives, all of H negative, four zero and six negative sites in each private ten, and its twelve F_i as far negatives. Use the published fixed station and disjointness theorems and the [unconditional cap four](2026-12-22-339-unconditional-four-cap.md).
