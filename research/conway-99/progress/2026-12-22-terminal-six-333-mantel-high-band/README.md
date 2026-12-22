@@ -47,10 +47,10 @@ each input incidence at C weight 1/min(3,d(C)+1). Every fiber of size f
 has f≤min(3,d(C)+1) for each of its inverses, so the total weight of a
 fiber is at most one. If each coclique supplies at least A favorable
 incidences and the intersection-eleven graph has E edges, then
-$
+$$
  U\ge A\sum_C \frac1{\min(3,d(C)+1)}
     \ge A\max(K-E, (2K-E)/3).
-$
+$$
 The last inequality uses the two pointwise lower bounds 1−d/2 and
 (4−d)/6 and the degree sum 2E.
 
