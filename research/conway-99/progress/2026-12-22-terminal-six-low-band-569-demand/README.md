@@ -34,6 +34,24 @@ is 5+p negative doubles, 47−3p negative singles, and 2−p positive
 singles. The negative doubles all lie in the inverse coclique and
 are independent. All p=0,1,2 are allowed in the count.
 
+## A second, distinct demand: common 337 fields on two axes
+
+For each true 337 field b, let m_b count actual cocliques favorable to b.
+Then the number of incidences of one b and an unordered pair of favorable
+cocliques is Σ_b binom(m_b,2). The integer identity
+binom(m,2) ≥ t·m − binom(t+1,2) holds for every nonnegative integer m and t.
+Apply it with t=11 and divide by binom(K,2). Since Σ_b m_b≥5371K,
+B≤99320, and K is an integer from 211 through 217, some pair of actual
+cocliques is simultaneously favorable for at least
+ceil((59081K−66·99320)/binom(K,2)) ≥ 267 true 337 fields.
+
+Alternatively, discard one endpoint per intersection-eleven edge, at most
+12 endpoints in total, then take exactly 199 remaining cocliques. With
+t=10 the same argument gives a pair **not meeting in eleven** with at
+least ceil((10·5371·199−55·99320)/binom(199,2)) = 266 common favorable
+337 fields. This counts the same b favorable to both axes, not the same
+569 output from two inverses.
+
 ## Replay
 
 Run both commands with the same SHA-pinned verifier and six original
