@@ -64,7 +64,7 @@ For two levels the [current coverage](rank-guide.md#2-two-levels-and-ordered-ext
 
 ## 2. Uniform bounds in all dimensions
 
-* **Witnesses with few positive eigenvalues.** A bipartite entanglement witness with $p$ strictly positive eigenvalues has [rank at most $(p-1)^2$](../positive-inertia.md). At $p=3$ its support is a two-by-two tensor product, so it cannot detect any PPT operator. The lower bound $p\ge3$ was proved by [Feng et al., Lemma 11](https://arxiv.org/pdf/2204.09252#page=8).
+* **Witnesses with few positive eigenvalues.** A bipartite entanglement witness with $p$ strictly positive eigenvalues has [rank at most $(p-1)^2$](../positive-inertia.md). A [local compression](../positive-inertia.md#4-local-compression-preserving-both-signs) preserves the two sign counts in local dimensions at most $p-1$, giving at most $(p-2)^2$ negative eigenvalues. At $p=3$ its support is a two-by-two tensor product, so it cannot detect any PPT operator. The lower bound $p\ge3$ was proved by [Feng et al., Lemma 11](https://arxiv.org/pdf/2204.09252#page=8).
 
 * **APPT and purity.** For a trace-one APPT state, $\mathrm{Tr}\,\rho^2\le1/(mn-1.01)$ implies AS. The [proof](../uniform-purity.md) gives a quantitative approximation of a block-positive operator near maximal Frobenius norm by a global unitary conjugate of a pure partial transpose. See the [hyperplane estimates](../hyperplane-ball.md) and the [sharp bound at a large Schmidt coefficient](../hyperplane-sharp.md).
 * **PPT with a positive perturbation.** Suppose $X\succeq0$, $\|X\|_{\mathrm F}^2\le2.10$ and $E=E^*$ with $\|E\|_{\mathrm F}\le0.0005$. If $I+X+E$ is PPT it is separable in that orientation. The [cubic proof](../cubic-radii.md) also classifies the supporting functionals.

@@ -14,7 +14,7 @@ $$
 $$
 例如 $(a,b,c,d)=(11/10,1,4/5,3/\sqrt{28})$ 在 APPT 边界上，且不属于任何秩四 Schatten 保证球。见[给定权重的证明与两个边界例子](weighted-spectra.md)和[有理数计算器](weighted-spectra.md#testing-rational-examples)。范围外尚不能据此推出 AS。
 
-**见证的正特征值数与总秩。** 若双体纠缠见证有 $p$ 个严格正特征值，则总秩至多为 $(p-1)^2$。当 $p=3$ 时，它必支撑在 $2\times2$ 的局部子空间上，不能检测任何 PPT 态。见[秩界和支撑证明](positive-inertia.md)。其中 $p\ge3$ 是 [Feng 等人的已知结论](https://arxiv.org/pdf/2204.09252#page=8)。
+**见证的正特征值数与总秩。** 若双体纠缠见证有 $p$ 个严格正特征值，则总秩至多为 $(p-1)^2$，进一步有负特征值数至多为 $(p-2)^2$，可在保留正负惯性指数的同时将两侧分别压缩到至多 $p-1$ 维。当 $p=3$ 时，它必支撑在 $2\times2$ 的局部子空间上，不能检测任何 PPT 态。见[秩界和支撑证明](positive-inertia.md)。其中 $p\ge3$ 是 [Feng 等人的已知结论](https://arxiv.org/pdf/2204.09252#page=8)。
 
 **秩受限半径与二值谱。** 设 $X\succeq0$，$\mathrm{rank}\,X\le k$。对 $I+X$ 的 Schatten $q$ 范数扰动球，$1\le q\le18/7$ 时所有维数和所有秩上限的 APPT、AS 精确半径都相同。$18/7<q\le\infty$ 时只剩 $m\ge4,\ k=4$ 尚未判定。对高值重数 $k$、低值重数 $l=N-k$ 的二值谱，现有证明尚未覆盖 $k=4<\binom m2$ 和 $3\le l<\min(1891,\binom{m+1}2)$。见[结论、证明依赖及复算方法](en/rank-guide.md)与[有序极值计算器](two-level-extrema.py)。半径结论针对整个球，单个球外谱需要另行判断。
 

@@ -72,3 +72,20 @@ $$
 Hence $t\le1/2$ and $\mathrm{Tr}\,W_+=1+t\le3/2$. At equality the [Frobenius equality argument](en/triangular.md#4-the-case-of-frobenius-norm-one) makes $W$ a pure partial transpose. Its two positive Schmidt coefficients have product $1/2$, so they are both $1/\sqrt2$. Conversely the swap divided by two on matched two-dimensional supports, extended by zero, attains the bound. $\square$
 
 For the low-multiplicity problem the [three-slot estimates](positive-slots.md) still apply when the positive count is larger. Corollary 2 does not bound the first three positive eigenvalues in that remaining case.
+
+## 4. Local compression preserving both signs
+
+**Theorem 4.** For a witness with $p$ positive and $q$ negative eigenvalues, there exist local maps to spaces of dimensions at most $p-1$ whose tensor product sends $W$ by congruence to a witness with the same positive and negative counts. Consequently
+$$
+ q\le(p-2)^2,\qquad
+ \mathrm{rank}\,W\le p+(p-2)^2 .
+$$
+For $p>3$ this improves the upper bound in Theorem 1. For example, a witness with four positive eigenvalues has at most four negative eigenvalues. The compression can change their sizes.
+
+**Proof.** Let $S=\mathrm{ran}\,W$ and $r=p-1$. Lemma 3 implies $\dim U_g S\le r$ for every $g$, since the range of $U_g|W|U_g^*$ equals $U_g S$. The corresponding bound holds for contractions on the first factor.
+
+Choose $g_0$ attaining the largest possible dimension $d=\dim U_{g_0}S$. Let $L$ on the first factor be the coordinate projection onto this $d$-dimensional subspace in an adapted orthonormal basis. Then $L$ is injective on $U_g S$ for all $g$ in a neighborhood of $g_0$. Indeed a nonzero minor of order $d$ for $L U_{g_0}$ applied to a basis of $S$ remains nonzero there, and $\dim U_g S\le d$. Thus $L\otimes I$ is injective on $S$. If it kills $v\in S$, then $L U_g v=0$ in that neighborhood, hence $U_g v=0$ there. Conjugate linearity in $g$ gives $v=0$.
+
+On $S'=(L\otimes I)S$ all contractions on the first side still have dimension at most $r$, since contraction by $x$ there amounts to contraction by $L^*x$ before projection. Repeat the argument with the factors interchanged to obtain a map $M$ to dimension $e\le r$ on the second side. Then $C=L\otimes M$ is injective on $S$. In a spectral factorization $W=X J X^*$ with $J=\mathrm{diag}(I_p,-I_q)$, the matrix $CX$ still has full column rank. Hence $CWC^*$ has inertia counts $p,q$ for the two signs by completing these columns to a basis. It is block positive by locality.
+
+Its negative subspace contains no nonzero product vector. The standard dimension bound is $(d-1)(e-1)$, as in [Sarbicki, Theorem 3](https://arxiv.org/pdf/0711.1936#page=8). Explicitly the projective product variety has dimension $d+e-2$ in dimension $de-1$. Disjointness from the projective negative space of dimension $q-1$ forces $(q-1)+(d+e-2)<de-1$. Hence $q\le(d-1)(e-1)\le(p-2)^2$. $\square$
