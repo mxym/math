@@ -1,5 +1,7 @@
 # Rank 38 terminal six: actual 569 demand at B = 99316–99320
 
+> **Later result:** the stated 99,316–99,320 band was [excluded by exact integer trees](../2026-12-22-terminal-six-low-tree-99321/README.md). The conditional deductions below remain valid.
+
 Zhang, Yongxian
 
 Here B is the true 337 population on the rank-38 terminal-six face.
