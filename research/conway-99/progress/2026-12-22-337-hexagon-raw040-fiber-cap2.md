@@ -1,5 +1,7 @@
 # A directed raw040 has at most two marked induced positive hexagons
 
+The [prior full injection](2026-12-21-337-negative-hexagon-exits.md#a-unique-positive-hexagon-on-every-neutral-norm-40-field) is stronger than this bound. The argument below is retained for its separate edge/moment estimates.
+
 Zhang, Yongxian
 
 The cap is unconditional. Keep the orientation of the raw neutral norm-40 field, and count induced hexagons on its positive *single* sites. Each is a physical inverse marked negative cycle in a true337 as in [the earlier cap-three lemma](2026-12-22-337-hexagon-raw040-fiber-cap3.md). That lemma already handles any field with a positive double (at most two marks) and excludes any positive triple in a field with a mark. Suppose all positive sites are singles; denote them by P, their number n, and the number of edges on them by e. Put t_x = |N(x) ∩ P|. The degree and common-neighbor equations of the graph give

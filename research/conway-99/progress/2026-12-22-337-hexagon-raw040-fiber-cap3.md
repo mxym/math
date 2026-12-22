@@ -1,5 +1,7 @@
 # The raw040 fiber of a negative 337 hexagon has at most three marks
 
+The [prior full injection](2026-12-21-337-negative-hexagon-exits.md#a-unique-positive-hexagon-on-every-neutral-norm-40-field) is stronger than this bound. The argument below is retained for its separate edge/moment estimates.
+
 Zhang, Yongxian.
 
 Let b be any genuine337 and C an induced negative 6-cycle. Set u=b+D_C+1. Its charge is zero and norm 40 since ||D_C||²=114 and b·D_C=−6. Its six C-entries are +1, with exterior u=b+1−d_C. Conversely an actual raw040 and any induced +1 hexagon C give b=u−D_C−1 of charge three and norm 37, automatically true337, with negative C. We count these as physical marked hexagons. The output orientation u is kept.

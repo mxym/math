@@ -1,4 +1,6 @@
-# Every negative hexagon in a genuine 337 has a distinct directed raw040 image
+# An alternative proof of the directed raw040 hexagon injection
+
+The [December 21 argument](2026-12-21-337-negative-hexagon-exits.md#a-unique-positive-hexagon-on-every-neutral-norm-40-field) already proved this injection (and the longer-cycle version). This note is an independent proof: it eliminates the remaining nine-site theta by a common-neighbor budget without invoking the 026 component classification.
 
 Zhang, Yongxian
 
