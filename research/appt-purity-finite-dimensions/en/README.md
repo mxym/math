@@ -64,6 +64,8 @@ For two levels the [current coverage](rank-guide.md#2-two-levels-and-ordered-ext
 
 ## 2. Uniform bounds in all dimensions
 
+* **Witnesses with few positive eigenvalues.** A bipartite entanglement witness with $p$ strictly positive eigenvalues has [rank at most $(p-1)^2$](../positive-inertia.md). At $p=3$ its support is a two-by-two tensor product, so it cannot detect any PPT operator. The lower bound $p\ge3$ was proved by [Feng et al., Lemma 11](https://arxiv.org/pdf/2204.09252#page=8).
+
 * **APPT and purity.** For a trace-one APPT state, $\mathrm{Tr}\,\rho^2\le1/(mn-1.01)$ implies AS. The [proof](../uniform-purity.md) gives a quantitative approximation of a block-positive operator near maximal Frobenius norm by a global unitary conjugate of a pure partial transpose. See the [hyperplane estimates](../hyperplane-ball.md) and the [sharp bound at a large Schmidt coefficient](../hyperplane-sharp.md).
 * **PPT with a positive perturbation.** Suppose $X\succeq0$, $\|X\|_{\mathrm F}^2\le2.10$ and $E=E^*$ with $\|E\|_{\mathrm F}\le0.0005$. If $I+X+E$ is PPT it is separable in that orientation. The [cubic proof](../cubic-radii.md) also classifies the supporting functionals.
 * **PPT with a subtraction.** For $0\preceq X\preceq bI$ the [two-eigenvector theorem](../two-modes.md) applies to $b\le1/32$, $b\,\mathrm{Tr}\,X\le2$. Without a trace bound, $b\le1/60$ and $\|X\|_{\mathrm F}^2\le2.04$ suffice by the [two-coordinate calculation](../joint-compression.md). Both give separability when $I-X$ is PPT.

@@ -81,3 +81,25 @@ $$
  h\ge\frac{1-kz/(2V-1)^2}{k-1}\qquad(k>1).
 $$
 The other ordering uses the second inequality. Inserting $k=J_r$ and $2V-1>r$ proves the stated strict bound. $\square$
+
+## 4. Choosing different scales on the two spectral subspaces
+
+Still at a maximizer in Theorem 2, suppose $V>1$ and put $s=\mathrm{Tr}\,R^2$. The positive and residual parts here refer to the selected subspace and its orthogonal complement. We have $0<s<z$ since the complementary trace is $1-V<0$. Set
+$$
+ D=\frac{V^2}{s}+\frac{(V-1)^2}{z-s}.
+$$
+A stronger version of (1) is
+$$
+ D(1+u-kh)\le k,\qquad D(1+h-ku)\le k .
+$$
+Indeed put $F'=\alpha R+\beta(R-W)$ with $\alpha=V/(sD)$, $\beta=(V-1)/((z-s)D)$. The two summands are orthogonal in Frobenius inner product. This operator has trace one, squared norm $1/D$ and marginals $H,K$. Each product compression $F'_g=(\alpha+\beta)R_g-\beta W_g$ has at most $k$ positive eigenvalues. The Gaussian calculation in Section 1 gives the claim. In particular
+$$
+ \min(h,u)\ge\frac{1-k/D}{k-1}\qquad(k>1).
+$$
+The gain can be read off from
+$$
+ D=\frac{(2V-1)^2}{z}+\frac{[Vz-(2V-1)s]^2}{z s(z-s)} .
+$$
+For $k=3$, $V>3/2$ forces $s\ge V^2/3>V/(2V-1)\ge Vz/(2V-1)$, so the improvement over (1) in the lower bound on the smaller purity is strict.
+
+Finally, [the support theorem](positive-inertia.md) excludes every witness with at most three strictly positive eigenvalues from detecting a PPT operator. A possible violation at $k=3$ must have further positive eigenvalues beyond the selected ones.
