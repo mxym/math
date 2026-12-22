@@ -1,0 +1,101 @@
+{
+  "scope": "rank38 final palette, two marked primary edges of same physical triangle, centered angle2 and an actual shared dark edge. 677 after preceding 1108−431",
+  "baseline": "43d18faf248fa07824144e72ece13a39b8d5115f",
+  "source": "26-full-sweep-verify.py",
+  "method": "Integer exact checks for entirely excluded representatives; no solver needed. Each survivor has an LP-feasible board, not necessarily a graph.",
+  "first100": "2ee1c84645acf5e76cff387fb81ae473cf4df035",
+  "complete": {
+    "representatives": 677,
+    "excluded": 225,
+    "LP_survivors": 452,
+    "no_price_holds": 0,
+    "fully_rejected_boards": 4856,
+    "strict_integer_prices": 3291,
+    "group_interval": 1472,
+    "empty_domain": 93
+  },
+  "shards": [
+    {
+      "range": [
+        0,
+        99
+      ],
+      "closed": 39,
+      "parts": 11,
+      "states": {
+        "EXACT": 639,
+        "interval": 181,
+        "empty": 15
+      }
+    },
+    {
+      "range": [
+        100,
+        199
+      ],
+      "closed": 55,
+      "parts": 16,
+      "states": {
+        "EXACT": 828,
+        "interval": 240,
+        "empty": 36
+      }
+    },
+    {
+      "range": [
+        200,
+        299
+      ],
+      "closed": 38,
+      "parts": 12,
+      "states": {
+        "EXACT": 628,
+        "interval": 532,
+        "empty": 18
+      }
+    },
+    {
+      "range": [
+        300,
+        399
+      ],
+      "closed": 40,
+      "parts": 9,
+      "states": {
+        "EXACT": 489,
+        "interval": 392,
+        "empty": 24
+      }
+    },
+    {
+      "range": [
+        400,
+        499
+      ],
+      "closed": 53,
+      "parts": 13,
+      "states": {
+        "EXACT": 707,
+        "interval": 127
+      }
+    },
+    {
+      "range": [
+        500,
+        599
+      ],
+      "closed": 0,
+      "parts": 0,
+      "states": {}
+    },
+    {
+      "range": [
+        600,
+        676
+      ],
+      "closed": 0,
+      "parts": 0,
+      "states": {}
+    }
+  ]
+}
