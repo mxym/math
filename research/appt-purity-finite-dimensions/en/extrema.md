@@ -124,11 +124,11 @@ If $c_k>0$, choose a pure partial transpose attaining zero pairing on the averag
 The bounds are attained by AS states exactly when this unique spectrum is AS. Otherwise they are strict for AS by compactness. Sufficient cases for attainment are as follows.
 
 * For $R\le k\le N-J$ use the [operator norm bound](../joint-bound.md). This also follows from $\|W\|_1\le m$ for trace-one block-positive $W$, by summing the block trace norm bounds. Dividing the two-level spectrum by its midpoint puts it within operator norm $1/m$ of $I$.
-* For $k<R$ it suffices that $k$ is triangular, $k=2$, or $4k/L_-(r,s)^2\le2.04$. See the [rank-restricted proof](rank.md). The stronger [trace and Frobenius criterion](../trace-radius.md) covers all $k\ge1035$ and some smaller values. At the cutoff put $\Lambda=L_-(r,s)$. Apply its Theorem 1 with $\epsilon=1-\Lambda^2/(2k)$ and $\Delta=1-(\Lambda^2+\Lambda)/(2k)$, since the perturbation is $2P_k/\Lambda$. The [calculator](../two-level-extrema.py) uses a lower bound for $\Lambda$ from 64 rational bisections for this last test. A missed sufficient test leaves AS undetermined.
-* For $l<J$ it suffices that $l=1,2$ by the [two-deficit theorem](../deficit-disk/README.md), or $l\ge799980000$ by the [subtraction theorem](../flat-subtractions.md).
+* For $k<R$ use the [rank results](rank-guide.md) at $q=\infty$. They cover **every $k$ except $4$** here. Indeed the two-level spectrum at the endpoint is proportional to $I+(2/L_-(r,s))P_k$ with $P_k$ a rank-$k$ projection.
+* For $l<J$ use the [two-deficit theorem](../deficit-disk/README.md) for $l=1,2$, or the [two-eigenvector estimate](../two-modes.md) for $l\ge1891$. For $l=3$ the [positive eigenvalue estimates](../positive-slots.md) restrict possible witnesses.
 * These statements cover all positions when $m=2$.
 
-In particular, the formula for the APPT extremum alone does not decide the AS question at $m\ge4$, $k=4$.
+The [calculator](../two-level-extrema.py) implements these cases. Its undetermined ranges are $k=4<R$ and $3\le l<\min(1891,J)$. An undetermined result gives no separation example.
 
 ## 6. Kernel multiplicity
 

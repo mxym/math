@@ -127,16 +127,16 @@ $$
 以下任一条件足以保证达到。
 
 1. $R\le k\le N-J$。用[联合负谱界](joint-bound.md#2-单个较大特征值与有界其余谱)。
-2. $k<R$，且 $k$ 是三角数、$k=2$，或 $4k/L_-(r,s)^2\le2.04$。后一条件特别包括全部 $k\ge11325$。这是[带秩限制的半径定理](rank-moments.md#1-结论)在 $q=\infty$ 的应用。进一步由[迹与平方范数判据](trace-radius.md)推到全部 $k\ge1035$，还包括某些更小的 $k$。具体令 $\Lambda=L_-(r,s)$。此处 $Z_k$ 正比于 $I+2P_k/\Lambda$，故可用该文定理 1 检验 $\epsilon=1-\Lambda^2/(2k)$ 和 $\Delta=1-(\Lambda^2+\Lambda)/(2k)$。
+2. $k<R$ 且 $k\ne4$。此处 $Z_k$ 正比于 $I+2P_k/L_-(r,s)$，应用[秩受限半径的证明索引](en/rank-guide.md)中 $q=\infty$ 的结果。
 3. $l=1$ 或 $l=2$。用[两个下偏差](deficit-disk/README.md)。
-4. $799980000\le l<J$。用[下偏差定理](flat-subtractions.md#4-two-levels-and-the-positive-eigenvalues-of-witnesses)。
+4. $1891\le l<J$。用[同时估计压缩矩阵两端的证明](two-modes.md)。
 5. $m=2$。这里也可直接由第 1、3 项覆盖全部位置。
 
 这里没有证明一般 APPT 与 AS 等价，也没有证明所有剩余二值谱的等价性。例如 $m\ge4,\ k=4$ 尚不能直接应用上述各项。
 
 ## 5. 计算某一个位置
 
-[计算脚本](two-level-extrema.py)只依赖 Python 3.10 以上标准库。执行 `python3 -B two-level-extrema.py 4 7 4 --digits 15`，输入依次为两个局部维数和从 1 开始的位置。这个例子返回 $0.060644846240811\le A_4\le0.060644846240812$，以及 $c_4,B_4$ 和前四项和的界。AS 输出只使用第 4 节中第 1 至 4 项的充分条件，其中对 $\epsilon,\Delta$ 的检验用 64 次有理数二分得到的 $\Lambda$ 下界。未命中时表示脚本尚不能判定。
+[计算脚本](two-level-extrema.py)只依赖 Python 3.10 以上标准库。执行 `python3 -B two-level-extrema.py 4 7 4 --digits 15`，输入依次为两个局部维数和从 1 开始的位置。这个例子返回 $0.060644846240811\le A_4\le0.060644846240812$，以及 $c_4,B_4$ 和前四项和的界。AS 输出只使用第 4 节中第 1 至 4 项的充分条件，覆盖情况与前述范围一致。未命中时表示脚本尚不能判定。
 
 当 $s>0$ 时，(1) 的最大本征值是 $[r+\sigma,r+\sigma+1]$ 内下式的唯一根，
 $$

@@ -1,6 +1,6 @@
 # Absolute PPT and absolute separability
 
-**Yongxian Zhang** · AI-assisted research drafts · [Full index in Chinese](../README.md)
+**Yongxian Zhang** · AI-assisted research drafts · [Rank and two-level results](rank-guide.md) · [Full index in Chinese](../README.md)
 
 A positive operator is **absolutely PPT** (APPT) if every global unitary conjugate has positive semidefinite partial transpose. It is **absolutely separable** (AS) if every such conjugate is separable. Throughout this guide the spaces are complex, $2\le m\le n$, $N=mn$, and we allow positive scalar rescaling.
 
@@ -23,6 +23,12 @@ $$
 For instance, $(\alpha,\beta,\gamma)=(1,1,1)$ is on the boundary. Putting $\gamma=0$ gives the entire quarter disk for the two nonnegative deviations. On $3\times n$ one can also allow arbitrary intermediate eigenvalues when the six smallest are equal and positive. Divide by their common value and use the three largest eigenvalues minus one in the test.
 
 Read the [disk proof](disk.md), its [two-row lemma](allocation.md) and the [three-deviation theorem](three.md). The last step of the disk proof has a [fixed polynomial certificate](../upper-coefficients.md) and an alternative integer interval calculation. Both are included in Section 3 below. The proof for three deviations uses the disk at the boundary.
+
+For $m\ge4$, take $X\succeq0$ with at most five nonzero eigenvalues, padded to $a\ge b\ge c\ge d\ge e\ge0$. Set $s=\mathrm{Tr}\,X^2$. If $s\le40/(9+\sqrt{17})$, or $e=0$ and $s\le625/196$, the common APPT and AS test for $I+X$ is
+$$
+ \boxed{16-4s-4a(bc+de)+(be-cd)^2\ge0.}
+$$
+The [fixed-weight proof](../weighted-spectra.md) gives [four](../weighted-spectra.md#5-four-independent-upper-deviations) and [five](../weighted-spectra.md#6-five-independent-upper-deviations) distinct deviations on the APPT boundary outside every Schatten guarantee ball with the same rank limit. The AS conclusion still has the stated restriction on $s$. Use the [rational calculator](../weighted-spectra.md#testing-rational-examples) for one to five upper deviations in local dimensions at least four.
 
 ### How large can one ordered eigenvalue be?
 
@@ -52,18 +58,26 @@ $$
 $$
 Its proof uses the [marginal inequalities](triangular.md), [marginal purity](half.md) and [disk theorem](disk.md). Equality of the two radii is a statement about balls. An individual APPT spectrum outside the ball needs a separate argument.
 
-With the additional constraint $\mathrm{rank}\,X\le k$, the [rank formulas](rank.md) and [trace criterion](../trace-radius.md) give equality of the two sharp radii for all $k\ge1035$, as well as triangular $k$, $k=2$ and further ranges. For $1\le q\le2$, $k\ge91$ suffices. The cutoffs are sufficient. The [graph note](../colex-radius.md) studies the associated extremum for a fixed number of edges.
+With $\mathrm{rank}\,X\le k$, the [rank guide](rank-guide.md) gives equality of the two sharp radii for **all ranks through $q=18/7$**, and at every exponent when $k\ne4$ or $m\le3$. The remaining radius range is $m\ge4,\ k=4,\ q>18/7$. For example, at $q=2$ the radius is $\sqrt{2r/(r-1)}$ for the largest $r\le m$ with $K_r\le k$. See [the formulas](rank.md) and [the graph argument](../colex-radius.md).
+
+For two levels the [current coverage](rank-guide.md#2-two-levels-and-ordered-extrema) leaves $k=4<K_m$ and $3\le N-k<\min(1891,m(m+1)/2)$ undetermined. The [subunital comparison](../normalized-marginal.md) and the [positive eigenvalue bound](../positive-slots.md) impose additional restrictions on possible witnesses.
 
 ## 2. Uniform bounds in all dimensions
 
 * **APPT and purity.** For a trace-one APPT state, $\mathrm{Tr}\,\rho^2\le1/(mn-1.01)$ implies AS. The [proof](../uniform-purity.md) gives a quantitative approximation of a block-positive operator near maximal Frobenius norm by a global unitary conjugate of a pure partial transpose. See the [hyperplane estimates](../hyperplane-ball.md) and the [sharp bound at a large Schmidt coefficient](../hyperplane-sharp.md).
-* **PPT with a positive perturbation.** Suppose $X\succeq0$, $\|X\|_{\mathrm F}^2\le2.04$ and $E=E^*$ with $\|E\|_{\mathrm F}\le10^{-4}$. If $I+X+E$ is PPT it is separable in that orientation. The [proof](frobenius.md) also classifies the supporting functionals.
-* **PPT with a subtraction.** Suppose $X\succeq0$, $\|X\|_\infty\le1/20000$ and $\|X\|_{\mathrm F}^2\le2.0005$. PPT of $I-X$ implies separability. See the [Gaussian comparison](../quantitative-flat.md) and [subtraction theorem](../flat-subtractions.md).
-* **Both signs.** The [signed criterion](../signed-margin.md) gives an APPT-to-AS test at $F_\theta\le1.0001$ and a separate PPT-to-separability result with error terms. It also supplies a marginal estimate for the [rank bounds](../trace-radius.md).
+* **PPT with a positive perturbation.** Suppose $X\succeq0$, $\|X\|_{\mathrm F}^2\le2.10$ and $E=E^*$ with $\|E\|_{\mathrm F}\le0.0005$. If $I+X+E$ is PPT it is separable in that orientation. The [cubic proof](../cubic-radii.md) also classifies the supporting functionals.
+* **PPT with a subtraction.** For $0\preceq X\preceq bI$ the [two-eigenvector theorem](../two-modes.md) applies to $b\le1/32$, $b\,\mathrm{Tr}\,X\le2$. Without a trace bound, $b\le1/60$ and $\|X\|_{\mathrm F}^2\le2.04$ suffice by the [two-coordinate calculation](../joint-compression.md). Both give separability when $I-X$ is PPT.
+* **Both signs.** For $X=X_+-X_-$ with positive and negative parts, $\|X\|\le1/100$ and $(\|X_+\|_{\mathrm F}+\|X_-\|_{\mathrm F})^2\le2.04$ suffice for the same conclusion. See the [full table](../joint-compression.md) and the [adaptive comparison](../adaptive-comparison.md) for a separate linear error bound.
 
 ## 3. Reproducing the finite checks
 
-Run the following from the parent directory using Python 3.10 or newer, with assertions enabled. These seven checks use only the standard library.
+Run all 30 arithmetic checks from the parent directory with Python 3.10 or newer. They use only the standard library.
+
+~~~sh
+python3 -I -B verify-spectral-families.py
+~~~
+
+See the [proof and certificate guide](rank-guide.md#3-reading-the-longer-proofs) for the newer arguments. To rerun just the original seven checks with assertions enabled, use
 
 ~~~sh
 python3 -B upper-end-check.py

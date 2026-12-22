@@ -1,6 +1,6 @@
 # Sharp Schatten radii with a rank limit on the perturbation
 
-**Improved thresholds.** The [trace and Frobenius criterion](../trace-radius.md) reduces the sufficient rank limit to $k\ge1035$ for all exponents and $k\ge91$ for $1\le q\le2$. The proof below gives the first bounds using the $2.04$ theorem.
+**Current coverage.** For every rank limit $k$ the two sharp radii coincide for $1\le q\le18/7$. For $18/7<q\le\infty$ they coincide unless $k=4$ and $m\ge4$, which remains open in these drafts. See [the proof guide](rank-guide.md) for the additional arguments. The formulas below are unchanged.
 
 **Yongxian Zhang** · AI-assisted research draft. This is an English version of the [rank-restricted argument](../rank-moments.md). The [negative moment theorem](moments.md) uses the [disk bound](disk.md), including a finite coefficient calculation.
 
@@ -38,7 +38,7 @@ When $k\ge K_m$ or $k=K_r$, this is $r/K_r^{1/p}$. For $k=K_r+s<K_m$ with $0<s<r
 | $k<K_m$ and $k^{1-2/q}R_{\rm PPT}^2\le2.04$ | $2\le q\le\infty$ |
 | $r\ge151$ | $1\le q\le\infty$ |
 
-In particular **$k\ge11325$ suffices for equality of both sharp radii for every Schatten exponent and all local dimensions**, and $k\ge1275$ suffices when $q=2$. These are sufficient thresholds. For instance, the table leaves open the AS radius at $k=4,\ m\ge4,\ q=2$.
+These are the original sufficient conditions. In particular they give $k\ge11325$ for every exponent and $k\ge1275$ at $q=2$. The [trace and Frobenius criterion](../trace-radius.md) improved those cutoffs to $1035$ and $91$. The [subsequent results](rank-guide.md) remove both cutoffs with the single remaining range indicated above. The proof of those results uses Sections 2–4 of this note.
 
 ## 2. Duality and graphs
 
@@ -81,6 +81,8 @@ $$
 Substitute $K_{151}=11325,\ K_{51}=1275$ and include the already settled range $k\ge K_m$ to obtain the dimension-independent thresholds.
 
 ## 4. Equality and splitting a mass
+
+The [five-edge argument, Section 4](../five-flip.md#4-consequence-for-every-rank-and-every-exponent-up-to-two) extends the following classification to every $k<K_m$.
 
 **Theorem 3.** Let $k<K_m$ and suppose $r\ge51$ or $k=K_r$ or $k=2$. Every equality case in (4) is a pure partial transpose. Up to local unitaries the positive squared Schmidt coefficients are exactly the following lists.
 

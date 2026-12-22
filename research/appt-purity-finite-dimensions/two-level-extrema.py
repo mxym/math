@@ -73,14 +73,15 @@ def calculate(m, n, k, digits):
         r, s = graph_data(k, -1)
         low, high = graph_interval(r, s, -1, steps)
         c = (low/(low+2), high/(high+2))
-        known = (s == 0 or k == 2 or k >= 1035 or squared_radius_test(k, r, s)
-                 or trace_radius_test(k, r, s))
+        # See en/rank.md, rank-five.md, ranks-seven-eight.md, rank-twelve.md.
+        known = k != 4
         branch = f"upper, L-({r},{s})"
     elif l < J:
         r, s = graph_data(l, 1)
         low, high = graph_interval(r, s, 1, steps)
         c = (1-2/low, 1-2/high)
-        known = l <= 2 or l >= 799980000
+        # See equal-deficits.md and two-modes.md.
+        known = l <= 2 or l >= 1891
         branch = f"lower, L+({r},{s})"
     else:
         c = (F(m-1,m+1),)*2
@@ -142,10 +143,20 @@ def self_test():
                 verify(c == b == (F(0),)*2)
             if k == N-2:
                 verify((3-c[0])**2 >= 8 >= (3-c[1])**2)
-    for l in (799979999, 799980000, 800000000):
-        _, flag, _ = calculate(40001, 40001, 40001**2-l, 10)
-        verify(flag == (l >= 799980000))
-    print("OK: cubic brackets, trace-radius and 2.04 criteria, normalization and endpoints")
+    for k in range(1, 45):
+        # Every rank below K_10, including both neighbors of the exception.
+        verify(calculate(10, 11, k, 10)[1] == (k != 4))
+    for m in (2, 3, 4, 10, 61, 62, 63, 64, 84):
+        n = m+1
+        R, J = m*(m-1)//2, m*(m+1)//2
+        for k in (R, m*n-J):
+            branch, known, _ = calculate(n, m, k, 10)
+            verify(branch == "middle" and known)
+        for l in (1, 2, 3, 1890, 1891, 1952, 1953, 2015, 2016, J-1):
+            if l < J:
+                branch, known, _ = calculate(m, n, m*n-l, 10)
+                verify(branch.startswith("lower") and known == (l <= 2 or l >= 1891))
+    print("OK: cubic brackets, normalization, endpoints and AS flags at k=4 and l=1891")
 
 
 def main():
