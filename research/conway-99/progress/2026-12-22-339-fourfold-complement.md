@@ -1,0 +1,24 @@
+# Four matching 339 exceptions force a fifth genuinely different low-edge field; a nonunit native 028 at the boundary
+
+Zhang, Yongxian
+
+Let P be the independent positive triple of exactly four exceptional 339 fields g_i with twelve far negative sites forming six disjoint matching edges. The four sets F_i are disjoint, the underlying 60 far points X are fixed and their unused remainder U has size 12. The six distinct common neighbors of pairs of P, two per pair, are H; the other 30 neighbors of P private to its three members form Q (10 each). Each g_i has three positive sites, 36 negatives, all of H negative, four zero and six negative sites in each private ten, and its twelve F_i as far negatives. Use the published fixed station and disjointness theorems and the [unconditional cap four](2026-12-22-339-unconditional-four-cap.md).
+
+The following virtual completion is actually a genuine, distinct fifth native 339, not another matching exception:
+```
+  g5 = 2 D_P − 1 − Σ_{i=1}^4 g_i .
+```
+Indeed its charge is 3. ||2D_P−1||²=555, and its dot with each g_i is 111; the pairwise g_i·g_j are 18 (3 positive, 6 H and 9 common private negatives, no common far sites). Hence ||g5||²=555+4·39+12·18−8·111=39. It takes +1 on all three roots. At charge 3 the sum is −33, so these three positives spend the entire 6-unit defect: all entries are in {−1,0,+1}, no further positives. The old F_i become zero and U is entirely negative. Thus its far negative set is exactly U. The field is native since each g_i is native. Distinct fixed triples P produce distinct g5 because P is exactly its positive support. Four exceptional fields already exhaust all exceptions possible at this P, so there is no ambiguity selecting the four.
+
+**Incidences determining e(U).** For any h∈H the sum over all three old roots of their common-neighbor counts with h is 1+1+2=4: equivalently 2d_H(h)+d_Q(h)=4. It has two neighbors in P, and eight in the four F_i (two per matching, by station geometry). Its remaining neighbors give d_U(h)=d_H(h). For u∈U the corresponding three codegrees with the roots sum to 6, giving 2d_H(u)+d_Q(u)=6. In each exceptional g_i this far point outside F_i has exactly two F_i-neighbors; hence its remaining degree is d_U(u)=14−8−d_H(u)−d_Q(u)=d_H(u). Since it is far negative in g5, its total negative degree is 2, so d_U(u)≤2. Counting both ways yields 2e(U)=Σ_{u∈U}d_H(u)=Σ_{h∈H}d_H(h)=2e(H). Denote this common edge count by e.
+
+**The per-P native defect.** The fixed equations 4g_i=2D_P−D_Fi−2 give 4g5=4+D_{X∖U}. Thus
+```
+ η = 4g5−2D_P+D_U+2 = 6+D_X−2D_P = 1+D_{P∪H},
+ |η|²=14(6−e).
+```
+For the last vector identity use 1_X=1−1_P−1_Q−1_H, A1_P=2·1_H+1_Q, D(3I+A)1_P=−D_P−6. The squared norm also follows from the nine-site internal edge count 12+e. It is zero on P and all F_i, has entry 2−d_H(h) on H, −d_H(q) on Q, and 1−d_H(u) on U. If e=6, U would have six far edges at b=12, hence g5 would itself be a fifth matching exception, impossible. If e=5, η is a signed-unit neutral 014 (any coordinate magnitude at least 2 would require at least 8 units of opposite neighbor mass, impossible as each sign has total mass≤7). Its H entries are nonnegative and sum 2, so two distinct hats are positive and share an old root in P with entry zero. This is impossible in a literal neutral 014 by the 42-slot same-sign Fano property. Therefore g5 always satisfies e(F_g5)≤4.
+
+**When e=4, native 028 is definitely nonunit.** η then has norm28. Its total positive mass on H is 4; the only other possible positives are among U with d_H=0. Eight H contacts in U and the pointwise limit 2 leave at most eight such positive U sites. Thus its total positive mass is ≤12, whereas a signed-unit neutral028 would have 14 positive sites. This is a necessary native **nonunit** stock, not an assertion that a native unit028 suffices.
+
+In particular, if every native norm-28 neutral field is signed-unit, then the bound on the new field is at most three far edges. This sufficient condition holds when there is no native nonliteral raw 123 (e.g. native T=0 and native 014 absent), e=4 is impossible. Choose x with |η(x)|≥2. Up to sign η(x)≥2; then d_x−η has charge1, norm 51−14η(x)≤23. If η(x)≥3 it is below its floor 11; otherwise it is a native raw 123. If this must be a literal station d_y, η=d_x−d_y has norm 0,42, or56 instead of28. To see the stated sufficient premise, an entry +2 of a raw123 subtracts to a native unit norm-14 mark, while an entry +3 subtracts to zero and hence is a literal station. An entry −2 shifted upward has charge two and norm 22 but leaves a positive pivot, violating the equality case of the mass floor; more negative entries are below that floor. Thus with only literal native 123s and no 014, each fourfold forces a new native independent-positive 339 with at most THREE far edges. No total exclusion is claimed.
