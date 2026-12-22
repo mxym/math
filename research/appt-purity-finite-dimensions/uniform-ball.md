@@ -1,5 +1,7 @@
 # APPT 态在可分球边界外的全维数统一保证
 
+**后续结果。** [统一纯度界](uniform-purity.md)将定理 1 的 $\delta$ 提高到 $0.01$，另有[有理数复算](uniform-purity-check.py)。
+
 本文为书面研究稿，未经独立评审或 Lean 形式化，不作优先权主张。研究对象是 [Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum)。[Kocupyr 的公开稿件](https://hexagonmath.org/2612.02322v2)给出在每个固定维数下存在正余量的结论。这里给出不依赖维数的显式常数，度量使用最优缩放后到单位阵的 Hilbert–Schmidt 距离。常数相当保守。
 
 ## 1. 结论及证明思路

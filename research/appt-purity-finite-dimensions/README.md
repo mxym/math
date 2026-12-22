@@ -1,5 +1,7 @@
 # APPT、绝对可分性与最大纯度
 
+[English guide and proofs](en/README.md) · [三个独立上偏差](en/three.md) · [负谱幂次和](en/moments.md) · [每个位置的 APPT 极值](en/extrema.md) · [统一纯度界](uniform-purity.md)
+
 设 $2\le m\le n,\ n>2,\ N=mn$。考虑 $\mathbb C^m\otimes\mathbb C^n$ 上的复密度矩阵。任意全局酉共轭后仍有正半定部分转置称为 APPT，任意全局酉共轭后仍可分称为绝对可分（AS）。本目录分别研究最大纯度 $\mathrm{Tr}(\rho^2)$、所有取等谱和给定谱的绝对可分性。
 
 **阅读入口。** 要查具体尺寸，先看下表和[任意维数的双层切换点](exact-onset/README.md)。要查 APPT 能否推出 AS，见[精确谱族与边界邻域](#3-绝对可分性的精确谱族)。两个集合的最大纯度和取等谱相同，仍不能推出集合相同。[Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum) 的一般情形在这里没有解决。
@@ -87,30 +89,44 @@ $$
 | $I+pvv^*-qww^*$，$p\ge0,\ 0\le q\le1$ | $p^2+4q\le4$ | [异号偏差](opposite.md) |
 | $I-pvv^*-qww^*$，$0\le q\le p\le1$ | $4p+q^2\le4$ | [双下偏差](deficit-disk/README.md) |
 | $I+bP$，$\mathrm{rank}\,P=r(r-1)/2,\ 2\le r\le m,\ b\ge0$ | $0\le b\le2/(r-1)$，取较高谱值的重数 | [三角数秩](triangular.md) |
-| $I+pvv^*+qww^*$，$p\ge q\ge0$，$3\times3$ | $p^2+q^2\le4$ | [完整圆盘](row-angle.md) |
-| 同上，$m\ge3$ 且 $q\ge\sqrt{237/263}\,p$ | $p^2+q^2\le4$ | [等高锐界](sharp-two.md)、[不等高圆弧](upper-arc.md) |
-| 同上，$m\ge3$ 且 $q$ 充分小 | $p^2+q^2\le4$ | [另一端圆弧](boundary-consequences.md) |
-| $I+pvv^*+q(ww^*+zz^*)$，$p\ge q\ge0,\ m\ge3$ | $p+q^2\le2$ | [三上偏差](three-joint.md) |
+| $I+pvv^*+qww^*$，$p\ge q\ge0,\ m\ge3$ | $p^2+q^2\le4$ | [任意比例的圆盘](upper-disk.md) |
+| $I+pvv^*+qww^*+rzz^*$，$p,q,r\ge0,\ m\ge3$ | $p^2+q^2+r^2+pqr\le4$ | [任意维数的三上偏差](three-upper-all.md) |
 | $I+bP+pvv^*$，$Pv=v$，$R\le\mathrm{rank}\,P\le N-J$，$p,b\ge0$ | $b\le2/(m-1)$ 且 $p\le\phi_m(b)$ | [高端一项](joint-bound.md) |
 | $I+bP-pvv^*$，$Pv=0$，$R\le\mathrm{rank}\,P\le N-J$，$p,b\ge0$ | $b\le2/(m-1)$ 且 $p\le1-(m-1)b^2/[2(2-(m-2)b)]$ | [低端一项](bottom-singleton.md) |
 
-最后两行中，除对应的例外项外，允许将中间 $N-m^2$ 个位置的谱值独立改到 $[1,1+b]$，详见对应稿件的谱排序。另有[大重数二值谱](two-level.md)，只要两种重数均至少为某绝对常数 $K_0$，APPT 就等价于 AS。[大重数平台与一个例外项](large-plateaus.md)将此结论扩展到三值谱 $(a,H^{[k]},L^{[j]})$ 和 $(H^{[k]},a,L^{[j]})$，只要求谱降序且 $k,j$ 充分大，另允许满足稿内条件的中间谱值。
+最后两行中，除对应的例外项外，允许将中间 $N-m^2$ 个位置的谱值独立改到 $[1,1+b]$，详见对应稿件的谱排序。在 $3\times n$ 上还有更强的[最低六项判据](three-rows-tail.md)。只要 $\lambda_{N-5}=\lambda_N>0$，最大三项与最低项之比分别减 1 得 $p,q,r$ 后，$p^2+q^2+r^2+pqr\le4$ 就是 APPT 与 AS 的共同充要条件，中段所有谱值只须满足排序。对[大重数二值谱](two-level.md)，现在有[明确的充分门槛](flat-subtractions.md#4-two-levels-and-the-positive-eigenvalues-of-witnesses)。若高值重数 $k<R$，只需[高值重数 $k\ge1035$](trace-radius.md)。若低值重数 $l<J$，只需 $l\ge799980000$。其余情形不需要这两个额外门槛。[大重数平台与一个例外项](large-plateaus.md)将此结论扩展到三值谱 $(a,H^{[k]},L^{[j]})$ 和 $(H^{[k]},a,L^{[j]})$，只要求谱降序且 $k,j$ 充分大，另允许满足稿内条件的中间谱值。
 
-**尚未解决。** $m\ge3$ 的一般 APPT 谱问题仍然开放。即使只取两个上偏差，除 $3\times3$ 外，本目录也没有覆盖全部系数比例。[两个负幅度的边际归约](two-marginal-reduction.md)记录了一个更强候选不等式的必要条件和条件推论。
+**两个上偏差加一个下偏差。** $I+\alpha xx^*+\beta yy^*-buu^*$ 的 APPT 充要条件为 $\alpha^2+\beta^2\le4(1-b)$。在此条件下，若 $u$ 的第二大 Schmidt 系数足够小，则当前方向可分，门槛与维数无关，见[混合偏差的邻域](mixed-neighborhood.md)。若 $x,y$ 都与 $u$ 的两个 Schmidt 支撑的张量积正交，则有[显式的局部缩放证明](mixed-filter.md)。
+
+**尚未解决。** $m\ge3$ 的一般 APPT 谱问题仍然开放。两个偏差的三种符号组合已分别处理。三个独立的上偏差已经处理，尚不能任意叠加更多谱值。[两个负幅度的边际归约](two-marginal-reduction.md)记录了一个更强候选不等式的必要条件和条件推论。
+
+**APPT 轨道里的具体方向。** 由 [Mergen 公开稿的极小方向结论](https://www.gokhanmergen.com/agentic-information-theory/papers/absolute-separability-povm-bounds.html)可知，若 $Z$ 为 APPT，且当前方向的 $Z^\Gamma$ 奇异，则 $Z$ 可分。我们在[核维数与两端重数](singular-transpose.md)中证明，非零时若核至少二维，则整个谱绝对可分，两端必须为比例 $(m+1)/(m-1)$ 的平台。所有使部分转置最小本征值在酉轨道上达到最小的方向也都可分。固定 $m$ 时，这些方向还有[独立于长边的可分邻域](kernel-neighborhood.md)。轨道其余方向仍需研究。
 
 ### 3.1. 块正算符与一般扰动
 
-* [两个边际的平方根](marginal-roots.md)给出矩阵不等式和共同边际估计。[三角数秩稿](triangular.md)由此得到迹一块正算符最大的 $k$ 个负幅度之和至多为 $(\sqrt{1+8k}-1)/4$，全部负幅度的平方和至多为 $(m-1)/(2m)$，[立方和至多为 $1/8$](triangular.md#5-负部的其他幂次和)。因此对正半定扰动，Schatten $3/2$ 范数下的精确绝对可分半径是 2。精化见[行子空间的尾质量](triangular-tail.md)和[边际纯度](marginal-purity.md)。
-* 设 $X\succeq0$ 的本征值为 $b_i$。$\sum b_i^2/(2+b_i)\le1$ 或 $\sum b_i^2\le2m/(m-1)$ 都保证 $I+X$ 绝对可分。参见[谱判据的证明](triangular.md#4-正扰动谱判据)、[正扰动外侧的 PPT 邻域](positive-neighborhood.md)和[任意符号的扰动](signed-perturbations.md)。
+* [任意维数的双上偏差](upper-disk.md)证明迹一块正见证的两个最大负幅度满足 $\mu_1^2+\mu_2^2\le1/4$。证明使用[多行分解](multirow-coupling.md)、[投影估计](upper-end.md)和[整数区间程序](upper-disk-check.py)。最后的区间计算也可改用[八个固定区间上的系数证明](upper-coefficients.md)。较早的[等高锐界](sharp-two.md)、[不等高圆弧](upper-arc.md)和[另一端圆弧](boundary-consequences.md)仍可单独阅读。
+
+* [三个独立上偏差](three-upper-all.md)先在[三行系统](three-upper.md)用两个对称函数比较边际和最优 Schmidt 系数，再将剩余行合并，给出三个最大负幅度的全部非负线性组合的锐界。系数均正且取等时，见证必为 Schmidt 秩三纯态投影的部分转置。后两项等高时另有[不依赖区间证明的解析推导](three-joint.md)。
+* [两个边际的平方根](marginal-roots.md)给出矩阵不等式和共同边际估计。[三角数秩稿](triangular.md)由此得到迹一块正算符最大的 $k$ 个负幅度之和至多为 $(\sqrt{1+8k}-1)/4$，全部负幅度的平方和至多为 $(m-1)/(2m)$，[立方和至多为 $1/8$](triangular.md#5-负部的其他幂次和)。因此对正半定扰动，Schatten $3/2$ 范数下的精确绝对可分半径是 2。精化见[行子空间的尾质量](triangular-tail.md)和[半数以内的边际纯度](half-purity.md)。
+* [全部负谱幂次和与正扰动半径](negative-moments.md)证明每个实数 $1\le p<\infty$ 下，$\sum_i\mu_i^p$ 的最大值为 $\max_{2\le r\le m}\binom r2 r^{-p}$，按整数 $r$ 取最大值。对 $X\succeq0$，$I+X$ 的精确 APPT 和绝对可分保证半径在全部 Schatten $q$ 范数下一致，$1\le q\le\log 3/\log 2$ 时均为 2。
+* 对 $X\succeq0$，若 $\|X\|_{\rm F}^2\le 2.04$ 且 $\|E\|_{\rm F}\le 0.0001$，则 $I+X+E$ 只要 PPT 即可分，任一零配对的迹一块正见证都是纯态投影的部分转置。见[全维数 2.04 定理](frobenius-204.md)和[有理数复算](frobenius-204-check.py)。
+* 额外限制 $\mathrm{rank}\,X\le k$ 时，[秩受限半径](rank-moments.md)和[迹与平方范数判据](trace-radius.md)证明全部 $k\ge1035$、所有三角数 $k$ 和 $k=2$ 下，两类精确 Schatten 半径仍一致。当 $1\le q\le2$ 时，$k\ge91$ 即可。对 Frobenius 范数，令 $r\le m$ 为满足 $\binom r2\le k$ 的最大整数，半径恰为 $\sqrt{2r/(r-1)}$。另见[固定边数的图谱半径](colex-radius.md)，其中 $1\le\alpha\le2$，对 $r\ge10^6$ 的任意图或至多 $r+1$ 个非孤立顶点的图均给出同一个极图。
+* 设 $X\succeq0$ 的本征值为 $b_i$。$\sum b_i^2/(2+b_i)\le1$ 或 $\sum b_i^2\le2m/(m-1)$ 都保证 $I+X$ 绝对可分。参见[谱判据的证明](triangular.md#4-正扰动谱判据)、[正扰动外侧的 PPT 邻域](positive-neighborhood.md)和[任意符号的扰动](signed-perturbations.md)。[加强的余量定理](signed-margin.md)将有符号谱函数 $F_\theta$ 的门槛在 APPT 条件下提高到 $1.0001$，在当前方向为 PPT 且 $\theta\ge0.004$ 时提高到 $1+10^{-9}$ 并允许独立误差。
 * 给定方向时，[三行系统的秩条件](smaller-spike.md)允许任一上偏差的 Schmidt 秩至多为二。[两行正算符与多行向量](two-row-tail.md)允许额外多行和任意秩的两行正算符。双 qutrit 完整证明依次使用[行 Gram 恒等式](row-gram.md)、[对角项分配](row-shift.md)和[角度区间证书](row-angle.md)。
 
 ### 3.2. 边界、邻域和有序本征值
 
+* [所有二值 APPT 谱和有序本征值的上下界](two-level-exact.md)给出全部尺寸、全部位置的公式。设 $c_k$ 为高低重数 $k,N-k$ 下允许的最低谱值与最高谱值之比的最小值，只需一个至多三阶矩阵。令 $A_k=1/(k+(N-k)c_k)$，则 $\lambda_k\le A_k,\ \lambda_{k+1}\ge c_k A_k,\ \sum_{i\le k}\lambda_i\le k A_k$，取等谱唯一。另列出 AS 也可达到的范围。可用[有理数脚本](two-level-extrema.py)计算。
 * 令 $k=r(r-1)/2,\ 2\le r\le m$。在迹一 APPT 和 AS 集合中，第 $k$ 大本征值的最大值均为 $(1+2/(r-1))/(N+r)$。当 $m\ge3$，第二大本征值的最大值为 $(1+\sqrt2)/(N+2\sqrt2)$。见[有序本征值及其邻域](upper-outliers.md#4-有序本征值的精确最大值)，以及[上偏差稳定性](upper-stability.md)和[双 qutrit 圆盘邻域](disk-stability.md)。固定 $k$ 后，若第 $k$ 大本征值相对最优值的亏损至多为 $D/m$，对每个固定 $D>0$，$m$ 充分大时不论 $n$ 多大都能推出 AS，见[长宽比不受限的版本](upper-outliers.md#6-不限制长宽比时的有序本征值门槛)。
-* 固定 $m$、任意 $n\ge m$ 时，[算符范数邻域](operator-neighborhood.md)将以单位阵为中心的可分半径 $1/m$ 对 PPT 算符提高到 $(1+\eta_m)/m$，其中 $\eta_m>0$。证明使用[接近取等的能量估计](operator-rigidity.md)。[两端谱值的稳定性](edge-stability.md)允许第 3 节最后两行的平台分裂，也覆盖 $\lambda_N/\lambda_1$ 充分小的所有 APPT 谱。
+* 固定 $m$、任意 $n\ge m$ 时，[算符范数邻域](operator-neighborhood.md)将以单位阵为中心的可分半径 $1/m$ 对 PPT 算符提高到 $(1+\eta_m)/m$，其中 $\eta_m>0$。证明使用[接近取等的能量估计](operator-rigidity.md)。[对称张量构造](operator-counterexample.md)给出另一侧界，对普通 PPT 的保证半径在 $m\ge3$ 时至多为 $1/(m-1)$，因而 $\eta_m$ 不能取统一正常数。[两端谱值的稳定性](edge-stability.md)允许第 3 节最后两行的平台分裂，也覆盖 $\lambda_N/\lambda_1$ 充分小的所有 APPT 谱。
+* 在 $3\times n$ 上存在不依赖 $n$ 的 $\epsilon>0$，使 $\lambda_{N-5}-\lambda_N\le\epsilon\lambda_1$ 的 APPT 谱都绝对可分。见[最低六项的稳定性](three-rows-tail.md#4-允许最低六项分裂)。这不要求 $\lambda_2-\lambda_3$ 也小。
 * 任意 $2\le m\le n$ 时，若 $m\lambda_N\le10^{-11}\lambda_1$，APPT 就蕴含 AS。见[最低谱值的显式门槛](rectangular-margin.md)，其中也给出了同时允许 Frobenius 范数误差和算符范数误差的可分邻域。若相对某一共同谱值只有 $O(m)$ 项偏差，[推论 7](rectangular-margin.md#5-只有线性多个偏差时可以去掉最低谱值下界)去掉了一上一下或两下稳定性定理中的最低谱值下界。
-* [两个例外值的稳定性](two-outlier-stability.md)处理一上一下或两下，须有最低谱值和范数条件。长宽比有界时，[直接推论](boundary-consequences.md)包括迹一 APPT 态只要 $N\lambda_1$ 充分接近 3 就绝对可分。[多个上偏差的稳定性](upper-outliers.md)处理三角数秩、三上偏差及不等高圆弧。
-* [显式可分球余量](uniform-ball.md)适用于所有 APPT 态，纯度不超过 $1/(N-1-10^{-26})$ 时一定绝对可分。关于平坦谱，依次见[近似结论](flat-spectra.md)、[平方范数有界时的精确结论](flat-exact.md)和[长矩形](flat-rectangular.md)。
+* [两个例外值的稳定性](two-outlier-stability.md)处理一上一下或两下，须有最低谱值和范数条件。长宽比有界时，[直接推论](boundary-consequences.md)包括迹一 APPT 态只要 $N\lambda_1$ 充分接近 3 就绝对可分。[多个上偏差的稳定性](upper-outliers.md)处理三角数秩、任意三个上偏差的中心及整个双上偏差圆盘。
+* [所有有限 Schatten 指数的邻域](moment-stability.md)允许正扰动超出精确保证半径一个固定比例。对 $1\le q\le Q<\infty$，该比例只依赖 $Q$，给定方向检验 PPT 即可推出可分。若 $q$ 在 $(2,\infty)$ 的固定紧区间内，给定任意固定倍数，小边充分大时同样成立。
+* [只用谱两端的可分球](edge-ball.md)取 $e$ 为最高 $R$ 项和最低 $J$ 项组成的表。$(m^2-1)\sum e_i^2\le(\sum e_i)^2$ 即可推出绝对可分。若已知 APPT，则 $m^2-1$ 可换成 $m^2-1-\delta_m$，其中 $\delta_m>0$ 与 $n$ 无关，见[两端可分球的邻域](edge-ball-stability.md)。
+* [统一纯度界](uniform-purity.md)适用于所有维数。APPT 态的纯度不超过 $1/(N-1.01)$ 时一定绝对可分。证明将[早期余量](uniform-ball.md)中的 $10^{-26}$ 提到 $0.01$。关于平坦谱，依次见[近似结论](flat-spectra.md)、[平方范数有界时的精确结论](flat-exact.md)和[长矩形](flat-rectangular.md)。
+* [任意有符号扰动的定量比较](quantitative-flat.md)以显式二次矩控制需要加入的白噪声。[超平面内的可分球](hyperplane-ball.md)证明中心 $I-\psi\psi^*$ 的球在 $\psi$ 纠缠时有正半径，最大 Schmidt 系数平方 $h\to1$ 时半径渐近于 $\sqrt{2(1-h)}$，$h\to0$ 时半径趋于 1 且亏损为 $h$ 阶。[更精确的界](hyperplane-sharp.md)在 $h\le4/5$ 时给出半径下界 $4/17$，在 $4/5\le h<1$ 时给出下界 $(1+1/(2h(1-h)))^{-1/2}$，后一界恰好在 Schmidt 秩二时取等。
+* [下偏差的显式可分性](flat-subtractions.md)证明 $X\succeq0$、$\|X\|_\infty\le1/20000$、$\|X\|_{\rm F}^2\le2.0005$ 时，只要 $I-X$ 为 PPT 就可分，含边界的取等见证分类及[有理数复算](flat-subtractions-check.py)。
 * [高斯压缩](gaussian-witness.md)和[块正见证的局部逼近](local-witness.md)导出[白噪声量的有限维逼近](local-separability.md)。加入范数控制与局部可分余量后可得[精确局部判据](local-exact.md)。这些结果没有给出无条件的有限维截断。
 
 ## 4. 维数趋于无穷时
@@ -142,7 +158,19 @@ $$
 
 ## 6. 复算
 
-每个含计算证书的子目录给出入口、依赖关系和运行记录。保留目录结构，在相应目录中用 Python 3.10 或更高版本或 C++20 编译器执行稿内命令。双上偏差的四份区间证明和复算入口如下。
+每个含计算证书的子目录给出入口、依赖关系和运行记录。保留目录结构，在相应目录中用 Python 3.10 或更高版本或 C++20 编译器执行稿内命令。本轮的检查只需 Python 3.10 以上标准库，在本目录执行下列命令即可。
+
+~~~sh
+python3 -B upper-end-check.py
+python3 -B upper-coefficients-check.py
+python3 -B upper-disk-check.py
+python3 -B frobenius-204-check.py
+python3 -B uniform-purity-check.py
+python3 -B flat-subtractions-check.py
+python3 -B two-level-extrema.py --self-test
+~~~
+
+双上偏差先运行第一项，再在第二、三项中任选其一，分别核对固定区间系数和自适应整数区间证明。接下来三项检查有理常数比较，最后一项为极值计算的自测。书面归约仍需单独审阅。以下四份较早的区间证明可以独立复算。
 
 | 结论 | 检验 | 输出 |
 |---|---|---|

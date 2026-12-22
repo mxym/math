@@ -2,6 +2,8 @@
 
 本文研究 [Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum)。在算符范数给出的可分球之外，加入 PPT 条件后可以把半径增大一个只依赖于较小局部维数的正数。证明允许趋于零的本征值的个数没有上界。使用[接近取等的能量估计](operator-rigidity.md)。本篇为解析研究稿，未经独立评审或形式化验证，不作优先权主张。
 
+**上界。** [对称张量构造](operator-counterexample.md)表明 $m\ge3$ 时保证半径至多为 $1/(m-1)$，相对余量随 $m$ 增大会趋零。所构造的 PPT 纠缠算符均不具有 APPT 性质。
+
 ## 1. 结论
 
 固定整数 $m\ge2$，允许 $n\ge m$ 任意大。$\Gamma$ 表示第一因子部分转置，$\|\cdot\|_\infty$ 为算符范数，$\|\cdot\|_1$ 为迹范数，$\|\cdot\|_2$ 为 Hilbert–Schmidt 范数。
