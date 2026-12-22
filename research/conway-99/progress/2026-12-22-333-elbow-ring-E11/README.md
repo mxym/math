@@ -33,3 +33,8 @@ The real linear system is invariant under independent interchanges of the twin n
 This closes equality 12, not all configurations with eleven or fewer edges.
 
 Run `python3 verify.py`. Independent replay regenerated both complete charts and checked both integer witnesses, each with RHS −1, and the unique high-twin geometry.
+
+
+## Removing the Fano-stock and no024 assumptions
+
+The later [rank-free five-overlap theorem](../2026-12-22-333-any-elbow-spectrum-five/README.md) also gives this cap without native C014=0, global G014≤4, or no024. Two same-product-3 neighbors must overlap in 14 with k=3 and l=0, so the physical elbow inclusions used above still hold. A h=26 twin sharing a center is impossible outright; only the all-low certificate is needed. A mixed-color shared-center pair of product 6 is already outside the five-overlap spectrum. The nonedge test for a matched center and leaf is not an elbow, so retain the absence of genuine 018 there, and retain the absence of genuine 230 for the norm-22 shore restrictions.
