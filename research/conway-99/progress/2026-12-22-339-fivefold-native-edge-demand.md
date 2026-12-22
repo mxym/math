@@ -1,5 +1,7 @@
 # Any fivefold native 339 matching fiber forces two distinct native one-positive-edge 339s
 
+**Superseded as a restriction:** a [later exact theorem](2026-12-22-339-unconditional-four-cap.md) rules out fivefold fibers altogether. This note records the station geometry and the intermediate inventory implication used there.
+
 Zhang, Yongxian
 
 Refer to the [earlier disjointness/rook-grid theorem](2026-12-22-339-fixed-triple-exception-rook.md) and its notation. This strengthens the rank-free upper bound of five matching exceptions at a fixed positive triple P to FOUR whenever the original-residue-zero inventory contains at most one native signed-unit 339 whose three positive sites induce exactly one edge. No negative-triangle, Fano, or other absent-shell hypothesis. The label 'native' only identifies the actual sector of the newly produced fields. The original cap five in the absence of these conditions still stands.
