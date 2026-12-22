@@ -1,6 +1,6 @@
 # A local root-near codegree cut for a true 337
 
-Zhang, Yongxian
+Zhang, Yongxian.
 
 Assume no signed-unit 026 and let S be the negative shore of a true 337 with positive roots p,q. Its four zeros adjacent to root p form Y. For i∈S write t_i=|Y∩N(i)|=2-1_{i~p}−|N_S(i)∩N_S(p)| (the roots are nonadjacent). For each y∈Y, the two vertices y,i have 2−1_{i~y} common neighbors; among these are their shared original root p if i~p, plus all shared vertices in S. Summing this inequality over the four choices of y proves
 
