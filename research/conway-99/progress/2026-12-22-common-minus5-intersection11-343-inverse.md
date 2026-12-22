@@ -1,0 +1,30 @@
+# Narrow 343 receipts for common physical −5 angles at intersection 11
+
+Zhang, Yongxian
+
+Assume the terminal six-family exclusions, and the further condition that graph-wide raw 014 is empty. Under these assumptions any two different actual Hoffman cocliques have intersection at most 11 and do not have intersection 9 or 10: these would give an actual unit neutral 026 or 024. We count actual fields, not their residues and not per-extension averages.
+
+For a true charge-three norm-37 field b and distinct physical Hoffman cocliques C,D, assume b(C)=b(D)=−5. Write s=|C∩D| and K=(C∩D)∩N_b, where N_b is the negative support. Put h=−b+1_C+1_D−1. It has charge 2 and norm 46+2s. Write d_v for the charge-one station vector and D_U=∑_{v∈U}d_v; its coordinates are diagonal 3 and −1 on neighbors. An independent m-set U contained in K gives
+    g=D_U−h,  charge m−2,  norm 46+2s−15m+2m².
+Indeed h=+2 on K, D_U²=21m+2m², and h·D_U=m(14+4). On U the output is +1; on K\U it is −2. The elementary signed-square defect for positive charge c is t−11c=∑_v g(v)(g(v)+1). Four marked positive singles spend at least eight, so taking m=4 requires s≥6, with equality giving a true unit 230, absent here. Taking m=5 requires s≥11. Thus s=4,5,6 gives |K|≤3; s=7,8 gives |K|≤4. The following is the sharpened intersection-11 transport.
+
+Assume s=11 and |K|≥5. With m=5, the ten units of defect are all spent by the five marked positive singles; no other +1 or double is possible. In particular |K|=5, and g=D_K−h is true 343, with its complete positive support precisely the independent set K. Let d_K(v)=|N(v)∩K| and H={v:g(v)=−1, d_K(v)=0}. Put j=|P_b∩(C∩D)|. On the rest of the common part, g=b−1; on C△D, g=b; outside C∪D, g=b+1−d_K. These statements follow because each non-K point in C∪D misses K. Therefore both original positive vertices are either common or outside (an exclusive positive would be an additional g-positive), and outside C∪D no vertex with d_K=0 can be in H. Hence
+    H=((C∩D)∩Z_b) ⊔ ((C△D)∩N_b),   |H|=6+j.
+In particular g reads j without any additional mark. Every C occurring in any inverse contains K and exactly six of H. Both C,D are unlabelled: once the unordered pair is fixed, b=g−D_K+1_C+1_D−1 is fixed. No claim is made that each formal inverse necessarily occurs.
+
+The following elementary bound is useful. An independent set T of size t=9,10,11 is contained in at most two actual Hoffman cocliques in this high band. For the outside touch count d_T, ∑d_T=14t and ∑d_T²=2t²+12t, by the two-common-neighbor rule for pairs in T. Cauchy gives at least ceil(98t/(t+6)) outside vertices meeting T, so the outside blind pool has size at most 31,27,24 respectively. Three cocliques through T would have three blind exclusive-to-T sets of size 22−t and pairwise intersection at most 11−t; their union has size at least 33, impossible.
+
+Any two candidate cocliques for fixed g share at least 11−j points of K∪H, so in the high band their intersection is exactly 11. If j=0 or 1, three candidates would have a common independent set of at least 9 points (K plus at least four points of H). They are therefore impossible, and the unordered receipt has at most one unmarked inverse in these two cases.
+
+If j=2, H has size eight. Write O_i=H\C_i for each candidate coclique. Any three omission sets must span at least five H-points, since otherwise three C_i contain a common independent 9-set. Thus, if there are at least three candidates, the omission sets are distinct and their two-subsets form a graph on H whose components are K2 or P3 (isolates allowed). There are at most 5 edges in that graph. An actual inverse with pair i,j uses disjoint O_i,O_j: in this case the common part is K, four H-points, and the two old positive vertices outside K∪H.
+
+Use the published [actual 569 three-inverse theorem](2026-12-22-569-three-inverse-caps/README.md): a seven-negative-double raw 569 has at most three distinct actual inverse cocliques with charge-three norm-37 true sources at −5; if there are three, their triple intersection has size seven. On the graph whose vertices are the candidate C_i and whose edges are the actual unordered inverses, a fixed vertex C_i uses the same raw 569 for all its neighbors:
+    w_i=b_{ij}−1_{C_j}=g−D_K−1+1_{C_i}.
+Its seven negative doubles are exactly K⊔O_i. Thus its degree is at most three and any three neighbors have pairwise disjoint omission sets: their triple intersection is exactly K⊔O_i, so their omission union exhausts H\O_i.
+
+* If there are five candidates, the omission graph is 2P3 ⊔ K2, and at every vertex any three disjointness-neighbors include an intersecting pair of omissions. The actual-inverse graph then has maximum degree two, hence at most five edges.
+* If there are four candidates and their omissions are not four disjoint pairs, a pair is already unavailable, leaving at most five actual inverses.
+* For four disjoint omissions, suppose all six actual inverses existed. Every triple of candidates would be the three neighbors of the fourth, so its triple coclique intersection lies in K∪H. Set W_i=C_i\(K∪H), all of size 11, with |W_i∩W_j|=2 and empty triple intersections. In particular W_i has only five points belonging to no other W_j. The set K∪H is independent: any two H-points are in at least one of the four candidate cocliques, and every H-point misses K. Each of the two points of O_i is outside C_i, so it has four C_i neighbors, all in W_i. Their common neighbors number at most two, hence at least six points of W_i meet O_i. No such point can be shared with another W_j, since O_i⊂C_j whenever O_i,O_j are disjoint. This contradicts the five private W_i points.
+* At most three candidates plainly give at most three actual pairs.
+
+Thus for j=2 the genuine narrow 343 receipt has at most five physical unmarked inverses. For j=0,1 it has at most one. The scope is graph-wide G014=0 and the indicated actual coclique overlap, and the argument supplies a marked stock transport only, not a numerical 337 bound.
