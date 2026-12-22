@@ -5,7 +5,8 @@ Zhang, Yongxian
 In the original rank-38 station chart, write $N_j=344\,U_j$ for
 the actual directed **unit** population of the six named types
 $j=018,024,026,121,228,230$. The three neutral counts in that
-list are even, by the free sign involution. Raw global shells
+list are even, by the free sign involution. The factor 344 comes from
+the [rank-38 extension normalization](../2026-12-20-rank38-global-trip-census/README.md). Raw global shells
 are written G and native raw shells C. As in the source chart,
 $T=C_{123}-99$, $H=C_{222}$, and $B=G_{337}$.
 
@@ -39,5 +40,6 @@ python3 verify.py OLD stable38.json
 ```
 The station archive has SHA-256
 106053d67cff76f826801be417bd8bd93917487cdc6b2d6438704e87d94995d5; the
-verifier also checks the member and OLD hashes. These are arithmetic
+verifier also checks the member and OLD hashes. The included archive is a
+byte-identical copy of the [original station atlas](../2026-12-21-rank38-five-support-54/station-atlas.tar.gz). These are arithmetic
 constraints, not exclusions by themselves.
