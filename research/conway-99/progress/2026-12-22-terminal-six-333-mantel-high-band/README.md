@@ -1,5 +1,7 @@
 # Rank 38 terminal six: 333 caps and low-degree 22-cocliques
 
+> **Later result:** the sub-bands at or above 100,240 (up to the old upper endpoint 100,248) are now [excluded by integer trees](../2026-12-22-terminal-six-upper-tree-100239/README.md). Their conditional demand bounds below remain valid.
+
 Zhang, Yongxian
 
 On the terminal-six (H0,Q=1,T=E=0) branch, write B for the actual
