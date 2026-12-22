@@ -1,0 +1,22 @@
+# Exact native C460 inventory and a physical four-cycle floor
+
+Zhang, Yongxian.
+
+Let A be the adjacency matrix of an srg(99,14,1,2). Write C_ct for the number of native directed fields g of charge c and squared Euclidean norm t, not a count per maximal extension. We use positive-charge convention sum g=-11c, Ag=-4g-2c·1; changing every sign recovers the opposite convention. The native shells are stable under addition of D_i=(3I-A)e_i, sign, and shifts by 1 (charge −9). C_ct below denotes C(c,t), e.g. C460=C(4,60). All statements hold at every admissible rank.
+
+**Theorem.** The number of C460 fields having neither a +2 nor a −3 equals
+C460−36 C339−42 C446+253 C222, and is at least 2079. Independently C460≥10395.
+
+Proof. ||D_i||²=23, D_i·D_j=2−7A_ij (i≠j), g·D_i=7g_i+2c. Any field of charge c obeys t≥11|c| by integrality; equality at positive c means exactly 11c entries −1. Native 222 is thus a negative 22-set, independent since at a negative coordinate Ah_i=0. For a C460 field g, adding or subtracting D_i and, where specified, the constant field gives the following exact marked bijections.
+
+1. If g_i≥3 then g−D_i has charge 3 and norm ≤25, impossible. A marked +2 in g corresponds via h=g−D_i to a marked −1 in C339 (h_i=−1 and the shift is reversible). Two +2 positions i,j force A_ij=0: g−D_i−D_j has charge 2 and norm 22−14A_ij. Its entries are 0/−1, with −1 at both i,j. Conversely, every native 222 and *every* pair of its 22 negatives creates such a g exactly. There is no third +2 (away from i,j the two added columns are nonpositive). The number of fields having +2 is therefore Σ_{339}n_{−1}−231 C222.
+
+2. If g_z≤−4 then g+D_z+1 has charge −4 and norm ≤32, impossible. Distinct −3 positions z,w give g+D_z+D_w+1 of charge −3 and norm 25−14A_zw, impossible. Thus a −3 is unique. The map h=−g−D_z−1 is a bijection from marked −3 in C460 to marked −1 in C446; in particular h_z=−1 and the same affine involution recovers g. If g also has +2 at i≠z, then h_i=−3+A_iz; in C446, Σ(h_j²+h_j)=2 implies that h has only ±1,0 except possibly a unique −2, and in the latter case there are NO positive entries. Hence A_iz=1 and h_i=−2. But then Ah_i=0 while the adjacent h_z=−1, impossible. The two banned classes are disjoint.
+
+3. In C339 the coordinates lie between −2 and +2 (−3 via +D_i would give norm32<44 at charge4, +3 via −D_i norm8<22). Each marked +2 by −D_i corresponds to a marked −1 in C222, total 22 C222, and each marked −2 by +D_i corresponds to a marked +1 in C446, total Σ_{446}n_{+1}. The sum and norm moments of each C339 imply n_{−1}=36−n_{+2}−3n_{−2} (eliminate n_{+1}). C446 either has one +1 (with 45 negatives −1), or one −2 (and 42 negatives −1); thus n_{−1}=42+3n_{+1}. Summing gives Σ_{339}n_{−1}+Σ_{446}n_{−1}=36 C339+42 C446−22 C222. Combining parts 1–2 gives the stated exact simple subtype count.
+
+4. Any induced four-cycle U has 4 vertices and 4 edges, so g_U=Σ_{i∈U}D_i has charge4 and norm60. Its four positive coordinates are exactly U, all +1; an exterior vertex has ≤2 neighbors in U, since three would include an opposite pair whose two common neighbors already belong to U. Thus g_U is simple and injectively recovers U. Opposite pairs are nonadjacent and their two common neighbors cannot be adjacent (an edge cannot have two mates). Every nonedge therefore lies on exactly one induced C4 as diagonal, and there are 99·84/4=2079 four-cycles.
+
+5. For a triangle L with a vertex i joined to precisely one vertex of L, D_{L∪{i}} lies in C460 by the same four-vertices four-edges count. Its sole +2 is i, and after subtracting D_i the positive sites of D_L recover L. These are distinct from the simple images. A triangle has 3·12 exterior adjacent vertices (none adjacent to two, by λ=1); there are 99·7/3=231 triangles. Thus these 8316 fields and the 2079 above give C460≥10395.
+
+The new row is not a total graph exclusion. In a rank38 real-H-coordinate linear relaxation with equality for the native C460 Fricke row, pilot floating minimization of the new simple-stock gap before imposing it gives about −672886.7 (unrestricted chart), −289639.1 (no026), and +9946.0 (terminal six); these are diagnostics, not rational certificates. The six-support terminal bounds did not move under this inequality.
