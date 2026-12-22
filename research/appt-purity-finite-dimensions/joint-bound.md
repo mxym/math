@@ -1,5 +1,7 @@
 # 块正算符的两个负谱量及一类 APPT 谱的绝对可分性
 
+**相关结果。** 另一端只有一个更低谱值的情形见[低端一项](bottom-singleton.md)，两种判据的邻域见[两端谱值稳定性](edge-stability.md)。
+
 本稿为独立的书面推导，不用极射线枚举、数值优化或形式化库。它研究 [Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum) 的一个谱族。尚未经外部同行评议，不作优先权断言。
 
 ## 1. 联合界

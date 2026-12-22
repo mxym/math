@@ -1,5 +1,7 @@
 # 三维因子下两个最大负特征值的和与绝对可分谱
 
+**后续结果。** 现有[任意维数的等高锐界](sharp-two.md)和[$3\times3$ 上的完整双上偏差判据](row-angle.md)。本文保留早期证明和 APPT 圆盘的计算。
+
 本文采用 [Mergen 的 POVM 矩阵方法](https://www.gokhanmergen.com/agentic-information-theory/papers/absolute-separability-povm-bounds.pdf)，用三个 Hermitian 矩阵的联合数值域选取第一行，得到一个更小的通用上界。上述预印本的公开摘要给出的常数为 $\sqrt{51}/9$。下文给出独立推导，未作外部同行评议、优先权认证或 Lean 形式化。
 
 已有公开结果在 $3\times3$ 给出等高秩二的精确门槛 $\sqrt2$，见 [Kocupyr 的稿件](https://hexagonmath.org/2612.02322v2) 和 [KuprelAI 的分块证明](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two)。本文关注同一个常数可以保证的维数范围。 更强的全维数估计见[后续联合分析](two-spikes-all/README.md)。

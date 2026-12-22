@@ -2,7 +2,7 @@
 
 设 $2\le m\le n,\ n>2,\ N=mn$。考虑 $\mathbb C^m\otimes\mathbb C^n$ 上的复密度矩阵。任意全局酉共轭后仍有正半定部分转置称为 APPT，任意全局酉共轭后仍可分称为绝对可分（AS）。本目录分别研究最大纯度 $\mathrm{Tr}(\rho^2)$、所有取等谱和给定谱的绝对可分性。
 
-**阅读入口。** 要查具体尺寸，先看下表和[任意维数的双层切换点](exact-onset/README.md)。要查 APPT 能否推出 AS，见[两个下偏差](deficit-disk/README.md)、[一上一下](opposite.md)和[边界稳定性](two-outlier-stability.md)。两个集合的最大纯度和取等谱相同，仍不能推出集合相同。[Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum) 的一般情形在这里没有解决。
+**阅读入口。** 要查具体尺寸，先看下表和[任意维数的双层切换点](exact-onset/README.md)。要查 APPT 能否推出 AS，见[精确谱族与边界邻域](#3-绝对可分性的精确谱族)。两个集合的最大纯度和取等谱相同，仍不能推出集合相同。[Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum) 的一般情形在这里没有解决。
 
 本目录为有 AI 辅助的书面证明和计算机辅助证明。未经独立同行评议，未作 Lean 形式化，不主张文献优先权。各稿标出引用的公开结论、所用证书和适用范围。
 
@@ -78,20 +78,38 @@ $$
 
 这些计数只指本目录的结论。在已知严格超过旧公式的尺寸中，还有许多尺寸缺少真正的最大值或取等谱。
 
-## 3. 全维谱判据及其局限
+## 3. 绝对可分性的精确谱族
 
-令 $v,w$ 为正交单位向量，所列算符允许先归一化。下表前三行给出充要条件。最后一行给出部分边界及充分条件。
+下文 $v,w,z$ 为正交单位向量，$P$ 为正交投影，$R=m(m-1)/2,\ J=m(m+1)/2$。谱和矩阵均可先归一化。表中每行在所列范围内给出 APPT 和 AS 共同的充要条件。
 
-| 谱族 | 结论 | 证明 |
+| 谱族及范围 | 共同判据 | 证明 |
 |---|---|---|
-| $I+pvv^*-qww^*$，$p\ge0,\ 0\le q\le1$ | APPT 和 AS 均等价于 $p^2+4q\le4$ | [异号偏差](opposite.md) |
-| $I-pvv^*-qww^*$，$0\le q\le p\le1$ | APPT 和 AS 均等价于 $4p+q^2\le4$ | [完整曲线和取等见证](deficit-disk/README.md) |
-| 两个谱值，各自重数均至少为某绝对常数 $K_0$ | APPT 等价于 AS，含边界 | [大重数二值谱](two-level.md) |
-| $I+pvv^*+qww^*$，$m\ge3,\ 0\le q\le p$ | APPT 等价于 $p^2+q^2\le4$。$q$ 充分小时 AS 也等价。等高时 $p=q\le7/5$ 保证 AS | [圆周端弧](boundary-consequences.md)、[全维等高界](two-spikes-all/README.md) |
+| $I+pvv^*-qww^*$，$p\ge0,\ 0\le q\le1$ | $p^2+4q\le4$ | [异号偏差](opposite.md) |
+| $I-pvv^*-qww^*$，$0\le q\le p\le1$ | $4p+q^2\le4$ | [双下偏差](deficit-disk/README.md) |
+| $I+bP$，$\mathrm{rank}\,P=r(r-1)/2,\ 2\le r\le m,\ b\ge0$ | $0\le b\le2/(r-1)$，取较高谱值的重数 | [三角数秩](triangular.md) |
+| $I+pvv^*+qww^*$，$p\ge q\ge0$，$3\times3$ | $p^2+q^2\le4$ | [完整圆盘](row-angle.md) |
+| 同上，$m\ge3$ 且 $q\ge\sqrt{237/263}\,p$ | $p^2+q^2\le4$ | [等高锐界](sharp-two.md)、[不等高圆弧](upper-arc.md) |
+| 同上，$m\ge3$ 且 $q$ 充分小 | $p^2+q^2\le4$ | [另一端圆弧](boundary-consequences.md) |
+| $I+pvv^*+q(ww^*+zz^*)$，$p\ge q\ge0,\ m\ge3$ | $p+q^2\le2$ | [三上偏差](three-joint.md) |
+| $I+bP+pvv^*$，$Pv=v$，$R\le\mathrm{rank}\,P\le N-J$，$p,b\ge0$ | $b\le2/(m-1)$ 且 $p\le\phi_m(b)$ | [高端一项](joint-bound.md) |
+| $I+bP-pvv^*$，$Pv=0$，$R\le\mathrm{rank}\,P\le N-J$，$p,b\ge0$ | $b\le2/(m-1)$ 且 $p\le1-(m-1)b^2/[2(2-(m-2)b)]$ | [低端一项](bottom-singleton.md) |
 
-* [联合负谱界](joint-bound.md)证明单个最大负幅度与全部负幅度之和可以用同一个 Schmidt 向量控制。它给出三层最优谱的 AS 证明，也允许中段在两端之间变化。
-* 两个下偏差的推导还有[初步界](two-deficits.md)、[短弧](deficit-arc/README.md)与[等深的纯解析证明](equal-deficits.md)。两个上偏差可参看[三维因子估计](two-spikes.md)与[带秩条件的分块证明](rank-two-row.md)。后者注明已有的 $3\times3$ 等高精确结果。任意维数的全圆盘尚未证完。
-* [两个例外值的稳定性](two-outlier-stability.md)允许其余任意多项有小偏差，给出包括 PPT 边界的精确 AS 结论。需要最低谱值和范数条件。长宽比有界时，[直接推论](boundary-consequences.md)包括迹一 APPT 态只要 $N\lambda_1$ 充分接近 3 就绝对可分。
+最后两行中，除对应的例外项外，允许将中间 $N-m^2$ 个位置的谱值独立改到 $[1,1+b]$，详见对应稿件的谱排序。另有[大重数二值谱](two-level.md)，只要两种重数均至少为某绝对常数 $K_0$，APPT 就等价于 AS。[大重数平台与一个例外项](large-plateaus.md)将此结论扩展到三值谱 $(a,H^{[k]},L^{[j]})$ 和 $(H^{[k]},a,L^{[j]})$，只要求谱降序且 $k,j$ 充分大，另允许满足稿内条件的中间谱值。
+
+**尚未解决。** $m\ge3$ 的一般 APPT 谱问题仍然开放。即使只取两个上偏差，除 $3\times3$ 外，本目录也没有覆盖全部系数比例。[两个负幅度的边际归约](two-marginal-reduction.md)记录了一个更强候选不等式的必要条件和条件推论。
+
+### 3.1. 块正算符与一般扰动
+
+* [两个边际的平方根](marginal-roots.md)给出矩阵不等式和共同边际估计。[三角数秩稿](triangular.md)由此得到迹一块正算符最大的 $k$ 个负幅度之和至多为 $(\sqrt{1+8k}-1)/4$，全部负幅度的平方和至多为 $(m-1)/(2m)$，[立方和至多为 $1/8$](triangular.md#5-负部的其他幂次和)。因此对正半定扰动，Schatten $3/2$ 范数下的精确绝对可分半径是 2。精化见[行子空间的尾质量](triangular-tail.md)和[边际纯度](marginal-purity.md)。
+* 设 $X\succeq0$ 的本征值为 $b_i$。$\sum b_i^2/(2+b_i)\le1$ 或 $\sum b_i^2\le2m/(m-1)$ 都保证 $I+X$ 绝对可分。参见[谱判据的证明](triangular.md#4-正扰动谱判据)、[正扰动外侧的 PPT 邻域](positive-neighborhood.md)和[任意符号的扰动](signed-perturbations.md)。
+* 给定方向时，[三行系统的秩条件](smaller-spike.md)允许任一上偏差的 Schmidt 秩至多为二。[两行正算符与多行向量](two-row-tail.md)允许额外多行和任意秩的两行正算符。双 qutrit 完整证明依次使用[行 Gram 恒等式](row-gram.md)、[对角项分配](row-shift.md)和[角度区间证书](row-angle.md)。
+
+### 3.2. 边界、邻域和有序本征值
+
+* 令 $k=r(r-1)/2,\ 2\le r\le m$。在迹一 APPT 和 AS 集合中，第 $k$ 大本征值的最大值均为 $(1+2/(r-1))/(N+r)$。当 $m\ge3$，第二大本征值的最大值为 $(1+\sqrt2)/(N+2\sqrt2)$。见[有序本征值及其邻域](upper-outliers.md#4-有序本征值的精确最大值)，以及[上偏差稳定性](upper-stability.md)和[双 qutrit 圆盘邻域](disk-stability.md)。固定 $k$ 后，若第 $k$ 大本征值相对最优值的亏损至多为 $D/m$，对每个固定 $D>0$，$m$ 充分大时不论 $n$ 多大都能推出 AS，见[长宽比不受限的版本](upper-outliers.md#6-不限制长宽比时的有序本征值门槛)。
+* 固定 $m$、任意 $n\ge m$ 时，[算符范数邻域](operator-neighborhood.md)将以单位阵为中心的可分半径 $1/m$ 对 PPT 算符提高到 $(1+\eta_m)/m$，其中 $\eta_m>0$。证明使用[接近取等的能量估计](operator-rigidity.md)。[两端谱值的稳定性](edge-stability.md)允许第 3 节最后两行的平台分裂，也覆盖 $\lambda_N/\lambda_1$ 充分小的所有 APPT 谱。
+* 任意 $2\le m\le n$ 时，若 $m\lambda_N\le10^{-11}\lambda_1$，APPT 就蕴含 AS。见[最低谱值的显式门槛](rectangular-margin.md)，其中也给出了同时允许 Frobenius 范数误差和算符范数误差的可分邻域。若相对某一共同谱值只有 $O(m)$ 项偏差，[推论 7](rectangular-margin.md#5-只有线性多个偏差时可以去掉最低谱值下界)去掉了一上一下或两下稳定性定理中的最低谱值下界。
+* [两个例外值的稳定性](two-outlier-stability.md)处理一上一下或两下，须有最低谱值和范数条件。长宽比有界时，[直接推论](boundary-consequences.md)包括迹一 APPT 态只要 $N\lambda_1$ 充分接近 3 就绝对可分。[多个上偏差的稳定性](upper-outliers.md)处理三角数秩、三上偏差及不等高圆弧。
 * [显式可分球余量](uniform-ball.md)适用于所有 APPT 态，纯度不超过 $1/(N-1-10^{-26})$ 时一定绝对可分。关于平坦谱，依次见[近似结论](flat-spectra.md)、[平方范数有界时的精确结论](flat-exact.md)和[长矩形](flat-rectangular.md)。
 * [高斯压缩](gaussian-witness.md)和[块正见证的局部逼近](local-witness.md)导出[白噪声量的有限维逼近](local-separability.md)。加入范数控制与局部可分余量后可得[精确局部判据](local-exact.md)。这些结果没有给出无条件的有限维截断。
 
@@ -124,4 +142,13 @@ $$
 
 ## 6. 复算
 
-每个含计算证书的子目录给出入口、依赖关系和运行记录。保留目录结构，在相应目录中用 Python 3.10 或更高版本执行稿内命令。例如二十维有限段用 `python3 -B verify20.py`，无穷尾段另用[全维切换点证书](exact-onset/README.md)。[传递证明](transfer/README.md)和[两个下偏差](deficit-disk/README.md)各有自己的 `python3 -B boxes.py`。高维极射线枚举需要数 GB 内存。运行记录用于核对中间计数，证明还依赖正文中的覆盖、归约及取等论证。
+每个含计算证书的子目录给出入口、依赖关系和运行记录。保留目录结构，在相应目录中用 Python 3.10 或更高版本或 C++20 编译器执行稿内命令。双上偏差的四份区间证明和复算入口如下。
+
+| 结论 | 检验 | 输出 |
+|---|---|---|
+| 双 qutrit 完整圆盘 | [C++20](row-angle-check.cpp) | [六个区域](row-angle-check.txt) |
+| 三行系统的秩条件 | [Python](smaller-spike-check.py) | [两个区域](smaller-spike-check.txt) |
+| 全维数等高秩二 | [Python](sharp-two-check.py) | [整数区间](sharp-two-check.txt) |
+| 全维数不等高圆弧 | [C++20](upper-arc-check.cpp) | [两个区域](upper-arc-check.txt) |
+
+二十维有限段用 `python3 -B verify20.py`，无穷尾段另用[全维切换点证书](exact-onset/README.md)。[传递证明](transfer/README.md)和[两个下偏差](deficit-disk/README.md)各有自己的 `python3 -B boxes.py`。高维极射线枚举需要数 GB 内存。运行记录用于核对中间计数，证明还依赖正文中的覆盖、归约及取等论证。

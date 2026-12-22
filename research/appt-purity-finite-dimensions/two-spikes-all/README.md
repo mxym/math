@@ -1,5 +1,7 @@
 # 任意维数下两个负特征值的界和秩二谱的绝对可分性
 
+**后续结果。** 本文的 $7/5$ 已由[等高锐界](../sharp-two.md)提高到精确门槛 $\sqrt2$。另见[不等高圆弧](../upper-arc.md)。本文的局部缩放引理仍在后续证明中使用。
+
 本稿处理 [Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum) 的一个定量问题，改进[三维一侧的估计](../two-spikes.md)。证明包括一个只有三个实变量的有理区间检验，未作外部同行评议或形式化验证。
 
 已有公开结果在 $3\times3$ 给出等高秩二的精确门槛 $\sqrt2$，见 [Kocupyr 的稿件](https://hexagonmath.org/2612.02322v2) 和 [KuprelAI 的分块证明](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two)。本文关注同一个常数可以保证的维数范围。

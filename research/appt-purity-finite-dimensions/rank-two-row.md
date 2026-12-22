@@ -1,5 +1,7 @@
 # 三行系统中的秩一压缩与不等高的两项
 
+**后续结果。** [$3\times n$ 的秩条件](smaller-spike.md)已放宽至任意一项，[$3\times3$ 的完整判据](row-angle.md)已去掉对本征向量的秩限制。
+
 [公开的双 qutrit 等高秩二证明](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two)把矩阵分配给三个二行子系统。等高的 $3\times3$ 门槛也见 [Kocupyr 的稿件](https://hexagonmath.org/2612.02322v2)。这里使用前一证明的构造，保留各项的权重及最后一个非对角块的范数，给出 $3\times n$ 上的可分判据和一个有附加假设的精确双负谱界。下述结果未经外部评审或 Lean 验证。
 
 ## 1. 行压缩判据
