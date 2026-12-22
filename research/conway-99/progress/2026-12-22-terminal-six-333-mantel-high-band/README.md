@@ -42,11 +42,19 @@ cocliques has at least ceil((843754−2960·112−105·111)/95)=5270 favorable
 field b is recovered, and any two different inverse cocliques meet in
 eleven; there are at most three inverse cocliques per w by the
 [three-inverse bound](../2026-12-22-favorable569-three-inverses.md).
-If at least one inverse is one of the L degree-at-most-one cocliques,
-there are at most two inverses in that fiber. Thus at least L·5270/2
-different outputs have multiplicity at most two. If there are U different
-outputs in all, summing fiber sizes gives 3U ≥ (K+L/2)·5270.
+Write d(C) for the intersection-eleven degree of a coclique and give
+each input incidence at C weight 1/min(3,d(C)+1). Every fiber of size f
+has f≤min(3,d(C)+1) for each of its inverses, so the total weight of a
+fiber is at most one. If each coclique supplies at least A favorable
+incidences and the intersection-eleven graph has E edges, then
+$
+ U\ge A\sum_C \frac1{\min(3,d(C)+1)}
+    \ge A\max(K-E, (2K-E)/3).
+$
+The last inequality uses the two pointwise lower bounds 1−d/2 and
+(4−d)/6 and the degree sum 2E.
 
-Consequently there must be at least 175667 distinct actual favorable
-569 images at B≥100240, and at least 182694 at B≥100245. This strengthens
-the demand, not the supply bound; it is not a contradiction.
+For A=5270, K≥88, and the proved E caps of 64 and 56, there must be
+at least 196747 distinct actual favorable 569 images at B≥100240, and
+at least 210800 at B≥100245. This strengthens the demand, not the
+supply bound; it is not a contradiction.
