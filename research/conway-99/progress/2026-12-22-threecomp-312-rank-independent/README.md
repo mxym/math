@@ -24,3 +24,11 @@ ALL DONE 176493 [(38, 1), (39, 40), (40, 4348), (41, 26069), (42, 146035)] open 
 The same near catalogue was also independently regenerated as part of the stronger even-rank ≤42 determinant screen; its terminal check is not a second independent run of the broader parity-union filter. The final lightweight single-file verifier removes unused lower-rank routines, inserts explicit int64 and digest assertions, and otherwise retains the same near and far tests. Source SHA-256 (UTF-8, LF, terminating newline): `4f8c105035fddd72a01d899c110d30e775ec7baed8b89d4c3647357adb18a6e5`.
 
 The final standalone checker was independently rerun through `--frontier`; it matched the near counts and digest (161.2 seconds under the first independent cloud load cited here). The complete broad parity-union far result above is the coverage evidence for the rank-independent conclusion.
+
+## Separate feasible-even-rank replay
+
+The independently run alternative driver `verify-feasible-even.py` regenerates the same entire near cover and applies the feasible-even-rank determinant condition through rank 42 using the preceding capsule. It also returned zero holds and the exact same histogram after **3,378.39 seconds** with two workers. This is corroboration in the feasible-even-rank scope; it does not replace the broader parity-union check for the rank-independent claim.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python verify-feasible-even.py ../2026-12-22-rank40-337-template312/capsule-verify.py --jobs 2
+```
