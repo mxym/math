@@ -18,3 +18,9 @@ for a,b in product(range(25),repeat=2):
 for a,b in product(range(26),repeat=2):assert cap(a)+cap(b)<=cap(a+b)
 assert cap(34+17+3-51)==3
 print('PASS: original atlas denomination, switching covariances, co-degree cap 3, third-same-residue carrier, signed loss arithmetic.')
+
+assert 33+6+12+99-2*66==18
+assert 42*3==126 and 126-14*4<72<=126-14*3
+assert [e for e in range(4)if (27+e)%2==0]==[1,3] # positive even degrees cannot give one edge
+assert 2*(6*12+9*3)-3*(6*33)+4*99==0
+for t in range(4):assert 33-3+7*t-18==12+7*t
