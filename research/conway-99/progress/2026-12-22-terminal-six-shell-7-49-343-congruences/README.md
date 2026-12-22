@@ -38,7 +38,7 @@ Run `python3 verify.py OLD STABLE`. OLD is the same public
 [low-tail source](../2026-12-22-terminal-six-low-tail-envelope/verify.py)
 used in the earlier congruence checker. STABLE is the `stable38.json`
 member of the public
-[station archive](../2026-12-21-rank38-station-unrestricted-duals/rank38-stable-atlas.tar.gz).
+[station archive](../2026-12-22-rank38-whole-shell-congruence-corrections/station-atlas.tar.gz).
 The script checks both full SHA-256 hashes and uses only Python's
 standard-library rational arithmetic. The identities are necessary
 conditions; none alone excludes the terminal-six face.

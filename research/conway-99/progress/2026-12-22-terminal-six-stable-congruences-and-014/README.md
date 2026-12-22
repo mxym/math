@@ -39,7 +39,7 @@ C123=99 in the raw chart definition.
 Run `python3 arithmetic.py OLD STABLE`. Here OLD is the public
 [low-tail source verifier](../2026-12-22-terminal-six-low-tail-envelope/verify.py)
 with hash 59274fae…, and STABLE is the member `stable38.json` of the
-[public station archive](../2026-12-21-rank38-station-unrestricted-duals/rank38-stable-atlas.tar.gz).
+[public station archive](../2026-12-22-rank38-whole-shell-congruence-corrections/station-atlas.tar.gz).
 The verifier checks the full hashes. This part uses only exact
 Fraction arithmetic and does not load the three-station chart.
 
