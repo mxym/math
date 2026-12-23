@@ -1,0 +1,21 @@
+# Two reconstruction choices suffice for any nonunit four-opposite-edge axis
+
+Zhang, Yongxian
+
+No rank, shell or second-positive hypothesis. At a 337 slot the component-pair axis X of 53560a4c/a202bf37 is neutral, of cost 76−2r (20≤r≤28), and on N[p] has zero at p, +1 on the four Q, −1 on their four mates and zero at the other six. A specific (X,p) recovers Q and the unordered selected component pair as in eec4d172. The following is valid for *every* signed neutral field H of cost ≤36 with this local shape, even without a source pair.
+
+Every coordinate of H has absolute value at most two, since shifting at a triple yields charge ±1 cost at most 36+23−42=17. At a nonunit H normalize its sign at a chosen double y to H(y)=+2. The sets of near negatives and positives of H are now called Q0 and M0; both are four-sets and they are reciprocal mate sets. Form f=d_y−H of charge one, f²=71−2r when applied to X, f(p)=0, f(y)=1. Let a,b be the numbers of the two near parents of y in Q0,M0. In N(p), f has exactly 4−a positives (unit) and 4+(2−a−b) negative sites of which b are doubles. The remaining near sites are zero. In particular a,b are themselves read from f,p.
+
+The number of possible normalized (H,y) from (f,p) is at most 1 except at (a,b)=(1,0), where it is at most 2:
+
+* a=0: Q0 equals all four near positives of f, so M0 and the near values of H are fixed. Exactly the two parent values of f+H on N(p) are −1; their common neighbor other than p is y.
+* a+b=2: there are exactly four near negative f sites, equal to M0. Recover Q0 by taking mates, then use the same parent test.
+* a=1,b=0: the five negative neighbors of p in f include all three mates of its three positive neighbors. The remaining two are one mate of the missing Q0 site and the other parent of y. There are at most two assignments; either fully specifies Q0. In particular there is no unfixed choice of a far pivot once an assignment is made.
+
+These exhaust a,b≥0 with a+b≤2. The argument uses the actual seven matching edges, not just a two-walk cost. For normalized H there is no sign factor. Converting back to actual unnormalized X can cost a factor of 2: the slots for X and −X at p are generally different. In a sum over unoriented physical lines use just one pivot per line or keep genuinely marked doubles. This lemma does not merge receipts for the two opposite slots.
+
+In the two-walk notation m=Σ f_+, t=4−a, one also has m≥8−a+b. Indeed the 2m−t two-walks from p into the positive mass must include at least 2t+4+2b from the near negatives and at least a from the near zeros which see y. The b prescribed negative doubles cost 2b further over 2m+11. Hence 71−2r≥27−2a+4b, or r≤22+a−2b. This leaves all nonunit transverse axes on the actual charge-one 125,127,129,131 inventories for 20≤r≤23, and the previously known 123 boundary at r=24. At r≥25 there is no nonunit axis. One may retain only f,p with the exact local positive/negative counts and negative double values displayed above. This also covers nonunit pair axes for the distinct second-root zero-touch branch; the pivot need not itself be a second positive of a 337.
+
+For a *unit* remaining X, if x is a negative site seeing no member of Q, x is not in N[p] (all its four near negatives are mates of Q). Then b(x)+b′(x)=1, so x is a unique positive of one source and zero in the other. Conversely every such unopposed zero-touch second positive gives one uncovered negative. In particular the four positive near sites Q cover all but at most two actual negatives of X by their neighborhoods. There may be two such uncovered sites; this is not an exclusion.
+
+One may use only actual marked capacity, not products of independent shell counts: for cost 76−2r the nonunit contribution to selected component pairs is at most twice the sum of 1+[a=1,b=0] over physical f with f²=71−2r and their eligible zero roots p. The unit contribution counts only the oriented fields with four matched near pairs and at most two uncovered negatives. This alternative to the broad triangle bound makes no claim that its right-hand side is small without additional geometry.
