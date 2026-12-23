@@ -1,0 +1,1 @@
+'use strict';const C=n=>n*(n-1)/2;let N=0,m=1e9;for(let t=0;t<=10;t++)for(let d=0;d<=2;d++)for(let a=d;a<=2*d;a++)for(let c=Math.max(0,5*t-45);c<=Math.min(t,C(t));c++){const q=C(t+1)+a-31-c,k=2*c-(2*d-a)*Math.min(t,5)-(a-d)*t,margin=234+2*k+3*(q+Math.max(0,q))-30*t;if(margin<0)throw Error([t,d,a,c]);m=Math.min(m,margin);N++;}console.log(N,m);
