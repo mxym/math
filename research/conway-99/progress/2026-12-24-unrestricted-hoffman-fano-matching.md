@@ -1,0 +1,12 @@
+# Each Hoffman coclique has at most one Fano neighbor
+Author: Zhang, Yongxian. In SRG(99,14,1,2), independent of rank or marking assumptions.
+
+Let C be an independent set of size 22. Equality in the Hoffman bound (least eigenvalue −4) gives exactly four neighbors in C for each of the 77 outside vertices. The 77 by 22 incidence matrix M of those four-subsets has M^T M=12I+2J: each point occurs 14 times, each pair twice, with no witness inside C.
+
+A true neutral norm-14 field has signed independent shores X,Y of size seven, and each signed site has four neighbors on the opposite shore. Every exterior site sees the same j points of either shore. Counting pairs of X via degree four on Y already uses 7·6=42=2·binom(7,2), so j≤1. Thus 70 exterior sites have j=1 and 15 have j=0. The last set I is independent: from a blind site the two-step count to X is 14, and all its 14 neighbors are exterior and each sees at most one X point. Both C=I∪X and C'=I∪Y are Hoffman cocliques and their intersection is I. Conversely two 22-cocliques meeting in 15 have characteristic-vector difference a true neutral norm-14 field; this recovers the original two sets by the preceding description. This is between unoriented lines and unordered coclique pairs.
+
+Suppose C has a Fano neighbor, with X its seven points in C outside the intersection, Y the opposite shore outside C. Then M·1_X=1+3·1_Y. Indeed the Y vertices see four X sites and each remaining outside vertex sees one. For two candidate neighbors write d=|X∩X'|, e=|Y∩Y'|. Taking the dot product in the two ways gives
+   12d+98=77+3·7+3·7+9e, equivalently 4d=7+3e.
+For 0≤d,e≤7 the only possibilities are (4,3) and (7,7). In the former, each of the three common external points has all four of its C-neighbors in X∩X'. Their four-neighbor sets coincide, contradicting that a pair of distinct vertices has at most two common neighbors. The latter is the same line and neighbor. Hence the intersection-15 graph of the actual Hoffman cocliques is a matching, no fixed C is reused, and
+   G014 ≤ G222,
+where neutral G014 counts both signs and G222 counts actual charge-two norm-22 fields (negative indicators of Hoffman cocliques). The factor of two is not to be inserted a second time.
