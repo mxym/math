@@ -1,0 +1,28 @@
+# The 20 negative vertices of a true 129 form a forest
+
+Zhang, Yongxian.
+
+Let A be the adjacency matrix of a putative SRG(99,14,1,2), and let f be any true 129: it has integral entries in {−1,0,1}, charge 1, norm 29 and sum −11, with (A+4I)f=−2·1. (Here and below norm denotes squared norm.) Thus P={f=1} has 9 points, N={f=−1} has 20, and Z={f=0} has 70. No rank, short-shell absences, automorphism assumption or centered-angle assumption is used.
+
+Write e=e(P). At each negative vertex x, d_P(x)=d_N(x)+2; at each positive x, d_N(x)=d_P(x)+6. Counting cross edges gives 40+2e(N)=54+2e, hence e(N)=7+e.
+
+Suppose there is a shortest negative cycle X of order m. It is induced. Since e(N)≥m, e≥m−7. Every vertex on X sees at least four positives and any other negative at least two. Over all pairs of positives, the common-neighbor stock is exactly 2·binom(9,2)−e=72−e, by λ=1, μ=2. Counting their negative common vertices alone uses at least 6m+(20−m)=5m+20. Thus 5m+20≤72−e≤79−m, or m≤9.
+
+Across all unordered pairs of X, the graph supplies 2·binom(m,2)−m common neighbors with multiplicity. Internal witnesses use exactly m (each cycle vertex sees its two cycle neighbors, including when m=3). Hence exterior witnesses have exactly m(m−3) pair incidences. The nine positives have at least 4m incidences with X in total. By integer convexity of binom(d,2), their pair incidences are at least the balanced distribution on nine vertices:
+  
+|m|outside budget|positive contact minimum|minimum positive pair incidences|
+|---|---:|---:|---:|
+|3|0|12|3|
+|4|4|16|7|
+|5|10|20|13|
+|6|18|24|21|
+|7|28|28|30|
+|8|40|32|42|
+|9|54|36|54|
+
+The first six rows are impossible. In the last row equality forces exactly four contacts at each positive and exactly four positives adjacent to each member of X (every member had ≥4). Thus d_N(x)=2 on X; it has no negative neighbor outside the cycle. The 9 cycle vertices must send 9·(14−2−4)=72 edges to the 70 zeros, but no zero can meet two cycle vertices because all 54 pair incidences are already consumed by positives. Contradiction. Thus N is a forest, with exactly 20−e(N)=13−e components.
+
+## Strengthening: each tree has at most ten vertices
+If T is a negative tree component on m≥2 vertices, then e≥m−8. The total of d_P over T is 4m−2; by convexity the minimum of ∑_{x∈T} binom(d_P(x),2) is 6m−6 (two endpoints with 3, the rest with 4). Add ≥20−m from the other negatives and compare with 72−e to get m≤11. For m=11 equality is forced throughout: e=3, the tree is an eleven-point path, other nine negatives are isolated, and every pair of positives uses its entire common-neighbor quota within N. For each positive vertex p, summing the quotas for its pairs with the other eight positives gives
+ ∑_{x∈N, x~p}(d_P(x)−1)=16−d_P(p).
+Subtract the 6+d_P(p) neighbors in this sum to get ∑_{x∈N, x~p}d_N(x)=10−2d_P(p), even. The only odd-degree negatives in the whole graph are the two path endpoints, so each p sees both or neither. Both endpoints have three positive neighbors, so they have three common neighbors, contradicting μ≤2. Therefore m≤10.
