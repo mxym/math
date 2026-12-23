@@ -17,3 +17,25 @@ In a fixed hole, each pair of third cocliques shares \(T\), so \(|H\cap H'|+|A\c
 **The price of the second choice.** Set \(j=|H\cap H'|,\ a=|A\cap A'|\); then \(j\ge1\). If \(a>0\), a common exterior site has at least two neighbors in \(J\) but must avoid \(H\cup H'\), leaving just \(j-1\le1\) seats, impossible. Thus \(a=0\). If \(j=3\), \(C,C'\) have exchange distance 11. For any distance-11 pair write \(I=C\cap C'\), \(S'=C\setminus I,\ R'=C'\setminus I\) and let \(L\) be the exterior sites with exactly one neighbor in \(S'\). The scalar formula for affine eigenfields \(V(L)=2(V(S')+V(R')-V(I))\) follows by summing \(A1_{S'}\) against \(V\): \(A1_{S'}=4\,1_{R'}+2\,1_{\rm exterior}-1_L\) and \(AV=-4V-2q\mathbf1,\ \sum V=-11q\). Now \(V=1_{C_1}\) meets the common set in seven, each private shore in three, giving \(-2\) for \(|C_1\cap L|\), contradiction.
 
 Hence \(j=1\) or 2. The difference \(f=1_C-1_{C'}\) is a true neutral 026 or 024 respectively with independent shores, disjoint from \(S\cup R\). In the first case there is ALSO a physical neutral field of norm 24. Namely set \(v=D_{H'}-D_H+3f\), with \(d_x=3e_x-Ae_x\) and \(D_E=\sum_{x\in E}d_x\). The difference of the \(D\)'s is supported as a **linear combination of station vectors** on the independent set \(J\) with \(12-2j\) nonzero coefficients summing to zero. It has squared norm \(21(12-2j)\) and pairs with \(f\) to \(-7(12-2j)\); \(\|f\|^2=28-2j\). Therefore \(\|v\|^2=24j\). A norm-24 neutral with a double would translate by a single station to an absolute charge-one field of norm at most 19, below the genuine minimum 21. Thus for \(j=1\) this also produces a genuine 024. In particular absence of genuine 024 reduces the price to at most one third coclique per hole. This is not a global injection into 024 lines. The bound counts third cocliques, not all original 335 sources.
+
+---
+
+# Unconditional uniqueness of the extremal third coclique in a fixed 022 hole
+
+Use any physical distance-11 pair \(C_1,C_2\) of Hoffman 22-cocliques, \(S=C_1\setminus C_2,\ R=C_2\setminus C_1,\ J=C_1\cap C_2\). We strengthen the fixed-hole bound of commit 9d39b60a. Suppose two distinct third cocliques \(C,C'\) have intersections ten with each of \(C_1,C_2\), six with \(J\), and the same four points \(T_S\subseteq S\) and four \(T_R\subseteq R\). Put \(H=C\cap J,\ H'=C'\cap J\); \(A=C\setminus(C_1\cup C_2),\ A'=C'\setminus(C_1\cup C_2)\). Let \(j=|H\cap H'|,\ a=|A\cap A'|\).
+
+The coclique exchange gap and the Fano contact identity give \(|C\cap C'|\le11\): if their exchange were seven, \(C_1\) would have equal intersection \(10=7t-6\) with both Fano endpoints, impossible for integer \(t\). Thus \(1\le j,\ j+a\le3\). Any point of \(A\cap A'\) would have at least two neighbors in \(J\), all in \(J\setminus(H\cup H')\), whose size is \(j-1\le1\) if \(a>0\). Hence \(a=0\), so \(j=1,2,3\) (the earlier third-coclique proof separately excludes 3; we need not invoke it). In particular \(|C\cap C'|=8+j\).
+
+Write \(c,c',c_1,c_2\) for the four indicators (each of charge \(-2\) and squared norm 22), and \(\mathbf1\) for the all-ones vector of charge \(-9\). Define
+\[
+ B=c_1-c_2+c+c'-\mathbf1,\qquad v=B-D_{T_S}.
+\]
+Here \(B\) has charge five. The 022 line \(c_1-c_2\) is orthogonal to \(c,c',\mathbf1\), giving \(\|B\|^2=22+44+2(8+j)+99-88=93+2j\). Each \(T_S\)-point has \(B(x)=2\). Since \(d_x\cdot B=7B(x)+2q_B=24\), \(D_{T_S}\cdot B=96\). The four \(T_S\)-points are independent, so \(\|D_{T_S}\|^2=4\cdot21+2\cdot4^2=116\). Consequently \(v\) has charge one and squared norm \(17+2j\). For \(j=1\) this is 19, below the charge-one minimum 21.
+
+For \(j=2,3\), let \(O=J\setminus(H\cup H')\) and \(k=|O|=j-1\). We have \(B\cdot c_2=11-22+10+10-22=-13\) and \(d_t\cdot c_2=-4\) for every \(t\in T_S\), so \(v\cdot c_2=3\). Then \(g=v-c_2\) has charge three and norm squared \(33+2j\). Each \(o\in O\) has \(v(o)=-1\) since it is blind to \(T_S\); hence \(g(o)=-2\) and \(d_o\cdot g=-8\). Put \(w=g+D_O\). The sites in \(O\) are independent, so \(w\) has charge \(3+k\), value \(+1\) at every \(o\in O\), and squared norm
+\[
+ 33+2j+21k+2k^2-16k=33+2j+5k+2k^2.
+\]
+An integer field of charge \(3+k\) has sum \(-11(3+k)\); each of its \(k\) positive entries already contributes two to \(\sum_x w(x)(w(x)+1)\), with all other summands nonnegative. Its cost must be at least \(33+13k\). At \((j,k)=(2,1)\) and \((3,2)\) the computed value is smaller by two (44 vs 46, and 57 vs 59). Both cases are impossible.
+
+Therefore **each fixed physical hole of a distance-11 exchange has at most one extremal third coclique, at every rank, with no missing-shell hypothesis**. The four-hole theorem gives at most four third cocliques per exchange axis. In particular, the summed two-root 999 price of d7ae4c8a is now at most **54 marked configurations per physical unoriented 022 exchange**, or at most \(27N_{022}\) when \(N_{022}\) counts both orientations. This improves the former unconditional 108; it does not exclude a single isolated third coclique or all 999 sources.
