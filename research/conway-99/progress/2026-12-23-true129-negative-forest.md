@@ -26,3 +26,12 @@ The first six rows are impossible. In the last row equality forces exactly four 
 If T is a negative tree component on m≥2 vertices, then e≥m−8. The total of d_P over T is 4m−2; by convexity the minimum of ∑_{x∈T} binom(d_P(x),2) is 6m−6 (two endpoints with 3, the rest with 4). Add ≥20−m from the other negatives and compare with 72−e to get m≤11. For m=11 equality is forced throughout: e=3, the tree is an eleven-point path, other nine negatives are isolated, and every pair of positives uses its entire common-neighbor quota within N. For each positive vertex p, summing the quotas for its pairs with the other eight positives gives
  ∑_{x∈N, x~p}(d_P(x)−1)=16−d_P(p).
 Subtract the 6+d_P(p) neighbors in this sum to get ∑_{x∈N, x~p}d_N(x)=10−2d_P(p), even. The only odd-degree negatives in the whole graph are the two path endpoints, so each p sees both or neither. Both endpoints have three positive neighbors, so they have three common neighbors, contradicting μ≤2. Therefore m≤10.
+
+
+## Strengthening: every negative tree is subcubic and a caterpillar
+
+For a negative vertex x put a=d_N(x). Its positive neighborhood has a+2 vertices and the other 7−a positive vertices are nonneighbors of x. The sum of the positive degrees of its a negative neighbors is at most a+2(7−a)=14−a: each negative neighbor y can have at most one common positive neighbor with x, while each positive nonneighbor p of x can meet at most two neighbors of x. Since d_P(y)=d_N(y)+2, it follows that
+
+    sum_{y in N, y~x} d_N(y) ≤ 14−3a.
+
+The left side is at least a, so a≤3. If a=3 the sum is at most five, and at least one of the three neighbors is a leaf. Deleting all leaves once leaves maximum degree two, and, by the forest theorem, each nonempty component of that remainder is a path. Thus every negative tree is a caterpillar (including the small degenerate paths). If two degree-three negative vertices are adjacent, at each one the remaining two neighbors must have degree one: the neighboring degree three and the two leaf degrees already sum to the upper bound five. Their whole component is therefore the six-vertex double star. Again no rank or family-absence assumptions are used.
