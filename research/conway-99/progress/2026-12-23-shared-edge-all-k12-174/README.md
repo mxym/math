@@ -1,0 +1,14 @@
+# Complete K=12 layer of the shared-dark-edge rank-38 seven-family branch
+
+Zhang, Yongxian.
+
+The full original census of 3,292 K=12 boards is now excluded in the shared physical dark edge, angle-two, rank-38 last-seven branch. These are local boards, not the 1,108 original representative labels (the same representative may have other charges). This is not an exclusion of all shared dark edges, the seven-family face, or rank 38.
+
+The first exact price packet 1df9e9eb6d1c75c0d16c91bfd790dc9a04ba3ef2 ruled out 2,954 of 3,292 boards. The exact source/equivalence binding 0ec2ee8c379dd2fd46560452ca87cbaed075efe7 binds the 338 others to 251 equivalence classes: 25 old labels already dead (16 classes); 61 new classes (=79 labels) have exact half, interval or empty projections; 174 classes (=234 labels) needed real-wing completion. In the last group the first 106 classes represent 159 labels; the other **68** classes represent **75**.
+
+All 68 further domains returned literal CLOSED on the same 26-to-50-station physical wing methods as the preceding 106. No timeouts, pilot returns or unfinished branches were counted. The complete receipt table is embedded in verify.py and byte-bound by SHA256 bd8023c729de9ff58ddc0116c25a42be9eab30eec1b2faf25b4b640cfd0fa2cb; it matches the actual old 106 table record-by-record and the exact 174 HOLD identifiers of the prior cover. The three internal work counters total (1,971, 401,208, 147) for the last 68 first-pass receipts; these are performance tallies, not 147 surviving graphs. Each terminal result was CLOSED, and the verifier offers a complete independent empirical re-execution of the original kernel. Numerical eigenvectors only propose integral test rays, whose negativity is checked by exact integer products before pruning; successful replays verify the final closed status, not deterministic equality of performance counters.
+
+Audit with Python standard library: python verify.py /tmp/conway-k12-235-root/coverage.json /tmp/conwayK12-106-root/manifest.json /tmp/conwayK12-106-root/wing.py. The paths are movable; all inputs are pinned. To recalculate all 68 use the same command with --run (NumPy); optional --shard 0 --shards 8 through --shard 7 --shards 8 partitions the full input exactly. Add --all174 for all 174. A manifest check or selected shard is not a second execution of the entire wing search.
+
+Thus 3292=2954+25+79+159+75, all first-pass exclusions. This packet adds 68 full equivalence classes beyond the preceding published 106, without separately subtracting 68 from the original 1108 labels.
+Independent check at 2026-12-23 10:53 UTC reproduced the entire pinned coverage/receipt manifest, including all 174 domain IDs, the 106 earlier record matches, and the binding of 68 newly closed domains to 75 literal boards. An independent full physical-wing replay of the last 68 is underway; this is not a claim of a second complete computation of all 174.
