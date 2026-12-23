@@ -1,0 +1,9 @@
+# M48 / actual Y8 / only phase t=0: W=520 entire layer
+Author: Zhang, Yongxian. Within the same rank-42 no-Fano palette and normalizations as the four high layer run at 069e44eacd269041e36d0be31774e62baaab86d0. This excludes W=520, not any interior W or the entire M=48 stock.
+
+Use the EXACT SAME v2 high-W source and 22-field book, append four named integer dual directions in extra.prices. No new relaxation, parent mask, normalization or sufficiency assumption. The former four directions in extra.prices target E=292, E=290, E=286 and E=288 respectively; for the last two, previously valid enknown lookup rows were reanchored to the actual integer E and the price recomputed by the unchanged full verifier. Do not infer strictness from numerical optimization. The portable verifier computes every price exactly; the tiny (286,902),(288,904) list is not input to the proof. The original 41 admissible even-E groups are regenerated and every integer T is visited.
+
+Extract replay.tar.xz from the source at 069e44ea. Extract this supplement alongside it. Run python3 verify520.py --high /path/to/high-v2 [all --base,--t0,--t2,--square,--legacy,--ordinary,--singleton,--rich,--census flags from the original README and optionally its --sg-cache]. Linux /dev/stdin allows passing the expanded list with no mutable book. On other platforms use a normal file as --price containing json.dumps(json.loads(high/verify.prices)+json.loads(extra.prices)) with the identical high/verify.py --W 520 command.
+
+
+Assemble `cat supplement.tar.xz.b64.* | base64 -d > supplement.tar.xz`; archive size 54,700 bytes, SHA-256 `ca7d587dfbadca4329098ff7cf4656ae865affd7c77e472bfe8f542fa260690b`. Independent exact full-layer replay against the original v2 verifier and pinned verified angular cache returned FULL 520 41 1196 0 (41 E groups, 1196 individual T tickets, none surviving); exit 0. The W520 layer is closed in this specified palette; it is not the full M48/Y8 classification.
