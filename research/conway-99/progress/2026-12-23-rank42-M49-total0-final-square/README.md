@@ -1,0 +1,9 @@
+# M49, native 335 total zero, remaining phases: all excluded
+
+Author: Zhang, Yongxian.
+
+Hypotheses: rank 42, no Fano, full signed palette {026−,125+,230+}. The verified directed 4480-row census gives M49/Y0 exactly t=0,1,2,3. Phase t0 is excluded in the separate mean-333 package (3380 W,E groups; the extra 333 dual closes the 275 remaining triples). For t=1,2,3 this sidecar uses only the earlier globally valid joint-square price verifier, same SHA-256 b3f6aee71e6641b6e3833d8bcabe02f7ca2b70cf3a512f6f112f496a892cb72d as M49/Y12/Y8. All admissible (W,E) group counts are exactly 3273,3176,3061, respectively, with zero T remaining (9510 groups in this package, or 12890 including t0). The t3 pass uses exactly the identical 22 new prices to the previously archived t3-only package, so it need not be rerun to establish new t1/2 if previously validated. Concatenate the price parts numerically as verify.prices; python verify.py P B E C 49 0 0 1 2, with identical four old official inputs as t3. Here indices 0,1,2 mean t=1,2,3. For just new t1,2, pass 0 1. A second independent 333 angular chart has been developed for t1/2 but is not needed for these exclusions.
+
+Consequently M49/Y0 is closed. By the directed phase enumeration the complete raw335 totals at M=49 are exactly 0,4,8,12,16,20,24. Combining their seven complete, separate packages closes M49 in this no-Fano palette. This does not close rank 42. For the same palette, M52,M51,M50 were previously closed; the remaining bounded Hoffman count is M48, with Y=0,4,8. Other palettes and Fano cases are not asserted.
+
+Independent replay: t=1 3273, t=2 3176 (zero failed in both), t=3 separately replayed 3061 and published at 769cc604f248697fbb219b09eb849bf45568f61f using identical price rows. The special t=0 package is cb4be6f750a7a2c54dd0df9e86c171a459f4a625. All 12,890 groups in Y0 are now independently closed. Other M49 stocks should only be counted independent after their own replay.
