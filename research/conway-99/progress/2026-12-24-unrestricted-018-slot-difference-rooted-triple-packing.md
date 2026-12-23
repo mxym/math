@@ -11,3 +11,6 @@ For d=20 the difference w is a signed unit field with 10 points in each shore; i
 **Double neighbors, d=20.** If S is two common negative neighbors, h+D_S has charge 2, two +1 sites, and squared norm (26+2μ)+46+4−56=20+2μ. Thus μ≥3 and μ≤5. At μ=3 the charge-two field has norm26 with its positive and negative mass saturated, so is a genuine signed-unit 226 with these two positives. The neutral m_i−m_j has squared norm 26−2μ ∈{20,18,16}, respectively, is unit (costs ≤20 forbid doubles), and perpendicular to w. If the whole graph has no 016 and w is its only unoriented 020 line, μ=4 necessarily. This conditional restriction was not used in the 70/630/280 proof.
 
 Baseline references: unrestricted four-distance proof at 9f9132db5b9b66960ab7e454562da1a9de362627; all-heights j=7 theorem at 691af1e9945d94f3ea36e01139db2223c2463fce.
+
+
+**Relation to the preceding work.** The per-root bound 70 for costs 16 and 20 and the whole-line 630 bound for cost 20 were already given in [Unconditional capacity and scalar pressure](../unpublished-neighbor-sieve/shared-norm-18/norm18-triple-remaining-bridges.md). They are included here for a uniform proof, not as new numerical records. The extension to cost 18, the explicit 280 price for the one-edge shore, and the two-common-neighbor refinement are the additional statements here.
