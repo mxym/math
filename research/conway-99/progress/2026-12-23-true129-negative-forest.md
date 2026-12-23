@@ -35,3 +35,14 @@ For a negative vertex x put a=d_N(x). Its positive neighborhood has a+2 vertices
     sum_{y in N, y~x} d_N(y) ≤ 14−3a.
 
 The left side is at least a, so a≤3. If a=3 the sum is at most five, and at least one of the three neighbors is a leaf. Deleting all leaves once leaves maximum degree two, and, by the forest theorem, each nonempty component of that remainder is a path. Thus every negative tree is a caterpillar (including the small degenerate paths). If two degree-three negative vertices are adjacent, at each one the remaining two neighbors must have degree one: the neighboring degree three and the two leaf degrees already sum to the upper bound five. Their whole component is therefore the six-vertex double star. Again no rank or family-absence assumptions are used.
+
+
+## Uniform consequence for smaller genuine charge-one fields
+
+For a genuine signed-unit charge-one field with p≤9 positive and p+11 negative vertices, the same row equations give e(N)=e(P)+2p−11. If a negative shortest induced cycle has order m, its vertices consume at least 6m positive-pair incidences while other negatives consume at least p+11−m. Therefore 5m+p+11≤p(p−1)−e(P), and e(P)≥m−2p+11, so 6m≤p²−22. In particular m≤9. The nine-slot convexity table above is a lower bound for p≤9 positive vertices as well (append empty slots). It rules out m≤8; m=9 requires p=9 and was already contradicted. Thus the negative shore is a forest in every such field.
+
+For a negative tree on m≥2 sites, the positive incidence count is 4m−2. Convexity gives at least 6m−6 positive-pair incidences from that tree, plus p+11−m from all other negative sites. Since e(P)≥m+10−2p, the pair budget gives 6m≤p²−15. Also the proof of the neighbor-degree sum now gives
+
+    sum_{y in N, y~x} d_N(y) ≤ 2(p−2)−3d_N(x).
+
+Consequently every genuine 127 (p=8) has negative components that are paths of at most eight vertices or isolated K1,3 stars (a degree-three vertex forces all three neighbors to be leaves). For 125 (p=7) all components are paths of order at most five, for 123 (p=6) at most three, and for 121 (p=5) the negative shore is independent. The latter small-shell cases may also follow from specialized prior arguments; this uniformly derives them without ranks, missing-shell hypotheses or key selection.
