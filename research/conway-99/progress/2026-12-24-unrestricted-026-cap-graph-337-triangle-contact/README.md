@@ -1,0 +1,22 @@
+# Exact 026 cost of contacts of negative triangles in 337 fields
+
+Zhang, Yongxian
+
+No missing shell or rank hypothesis. Use all B physical charge-three 337 fields and all oriented true 026 fields. For b write t_b for its number of negative triangles, c_b for the number of unordered touching pairs, z_b for its zero triangles, d_b for the number of its two positive roots that lose their slot, a_b for all zero-zero mate edges about its two roots. Write T=Σt_b, A=Σa_b. By d9f53365 all negative triangles are disjoint and have at most one edge between any two; touching means exactly one such edge. In particular t_b≤10 and Σ_b [x_b+(x_b)_+]≤0 for x_b=C(t_b+1,2)+a_b−31−c_b. Also z_b=31−a_b−t_b. The following exact formula, not a raw-shell estimate, bounds the entire incidence count of contacts.
+
+Use the two unconditional transfers from research/conway-99/progress/2026-12-20-unit-26-37-transport.md. In an oriented true 026 field u let E_0(u) be its negative edges with zero triangle cap, and P_0(u) their actual caps. Each such edge is an isolated component of the negative shore. For each i in E_0 write U_i={p_i,x_i,y_i}, the triangle with its zero cap first. The exact transfer gives g_i=u+D_Ui true 337, g_i(p_i)=1 and g_i(x_i)=g_i(y_i)=0. No other u-negative may touch U_i, else it would have value −2 in g_i. In particular the p_i are distinct (two equal caps would touch the other isolated negative edge), so |P_0|=|E_0|≤4. Also Σ_u |P_0(u)|=A by the zero-edge bijection.
+
+**Exact bidirectional identity.** For different i,j in one u with adjacent caps, the sole edge between U_i and U_j is p_i p_j: their other four points are u-negatives outside the opposite triple and cannot touch it. The field g_i is thus negative on all of U_j. Its reflection b=−1−D_Uj−g_i=−1−u−D_Ui−D_Uj is true 337, and U_i,U_j are both negative in b and touch via that edge. Conversely if S,U are two touching negative triangles of b, let their single edge join p_i∈S to p_j∈U. Reflect b in U, obtaining g=−1−D_U−b. On S it takes (+1,0,0) with positive p_i. Therefore u=g−D_S is a **true** 026 by the same unconditional theorem, and on S and U it has zeros at p_i,p_j and negative ones at their four other vertices. This gives exactly the two edges above, and recovers b by the symmetric formula; exchanging i,j has no effect on the unordered flag. Hence
+
+    Σ_b c_b = Σ_(oriented true 026 u) e(G[P_0(u)]).
+
+A graph on m≤4 vertices in this host has at most m edges (five edges on four vertices contain two triangles sharing an edge, against λ=1). Thus Σc_b≤Σ_u |P_0(u)|=A; more precisely the difference is Σ_u(|P_0|−e(P_0)). By the neutral-040 transfer, W=Σ(C(t_b,2)−c_b)≤Σz_b=31B−A−T. Together these give the exact aggregate resource bound
+
+    Σ_b C(t_b+1,2)+Σ_u (|P_0(u)|−e(G[P_0(u)])) ≤ 31B.
+
+The integer tangent C(t+1,2)≥8t−28 yields **8T≤59B**, with the whole positive cap deficiency available on the left. At B=100,000, T≤737,500, excluding the full formerly feasible T≥800,000 window regardless of N026 or neutral-slot occupancy. This excludes a subset of the parameter space, not the rank itself. The residual nonnegative exact cost 31B−ΣC(t+1,2)−Σ(|P_0|−e(P_0)) is Z−W=Y_1+Y_2, the number of oriented 040 fields having one or two positive triangles.
+
+**Optional independent elementary bound without transferring to 026.** Given a 337 g and a zero matched pair x,y around positive p, a contact received by this particular pair comes from a negative triangle S of g which touches p at exactly one site and misses x and y entirely. The outside negative neighborhoods of the three vertices of the host triangle (p,x,y) are disjoint. The first contains ten negative sites, and the other two contain ≥7 each (a zero sees 6+its count of positive neighbors, including p). Of the 35 negative sites only at most eleven are available for S's other two vertices; disjoint triangles imply at most five such contacts per zero pair. Each root receives at most one contact for each S, since all negative triangles in the reflected field are disjoint. Consequently Σ2c≤ΣK_b, where K=(2d−a)min(t,5)+(a−d)t (d counts bad roots and a−d counts the roots having two bad pairs). The attached standard JavaScript certifies 30t≤234+2(2c−K)+3(x+x_+) on the full 354-row feasible box (no solver). Summing gives the weaker T≤39B/5 independently; the stronger cap-graph formula above requires no code.
+
+The auxiliary elementary local-price checker was independently rerun (354 rows, minimum margin zero); the stronger cap-graph identity and 8T≤59B are direct proofs.
+
