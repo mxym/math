@@ -1,0 +1,7 @@
+# M49, sixteen genuine 335 fields: complete verifier setup
+
+Zhang, Yongxian
+
+The only possible 444 averages in the rank-42 no-Fano 026−/125+/230+ case are t=0,1 (native Y=2). Reuse the complete M49 total20 corrected Python verifier and the same four upstream scripts in the same order, substituting this sidecar and command arguments 49 16. The two full phases have 2,808 and 2,695 nonempty (W,E) groups, respectively. Every admissible T must be tested. Old price data in baseline goes through its own RT kernel; common six-square prices from 49:16.new use NT. At an integral triple a single strictly positive certificate suffices, without adding scores from different relaxations. The terminal low/medium-W survivor set of the preliminary scalar scan was 1,620 triples; the final two joint prices reduced it to three and then zero. Raw residue count=16 is not a claim about the total M49 case.
+
+Independent exact replay: both full phases completed in a fresh cloud run, 2808 and 2695 W,E groups, totaling 5503 with zero failures. Their nonempty W bands were 511…615 (odd) and 512…612 (even). Concatenate all five prices fragments without inserted newlines as sibling `.prices`, then run `python verify.py <Y8>/verify.py <Y16-t0>/verify.py <Y16-t2>/verify.py <M50-Y36-32>/verify.py 49 16` or add phase indices. The prior seven RT baseline and six new exact NT certificates are joined disjunctively, not summed across relaxations. Other M49 inventories remain separate.
