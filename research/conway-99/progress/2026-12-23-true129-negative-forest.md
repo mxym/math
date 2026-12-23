@@ -46,3 +46,12 @@ For a negative tree on m≥2 sites, the positive incidence count is 4m−2. Conv
     sum_{y in N, y~x} d_N(y) ≤ 2(p−2)−3d_N(x).
 
 Consequently every genuine 127 (p=8) has negative components that are paths of at most eight vertices or isolated K1,3 stars (a degree-three vertex forces all three neighbors to be leaves). For 125 (p=7) all components are paths of order at most five, for 123 (p=6) at most three, and for 121 (p=5) the negative shore is independent. The latter small-shell cases may also follow from specialized prior arguments; this uniformly derives them without ranks, missing-shell hypotheses or key selection.
+
+
+## Final short-field branching restriction
+
+At a negative vertex x let Y=N(x)∩N be its a negative neighbors. A positive vertex outside N(x) has at most two contacts in Y. At most binom(a,2) such positive vertices can have two contacts, because any pair of Y already has x as a common neighbor and can have at most one additional one. The positive neighbors of x contribute at most a contacts in total (one for each y∈Y). Thus the bound above can be sharpened to
+
+    sum_{y in Y} d_N(y) ≤ p−2−2a + min(p−a−2, binom(a,2)).
+
+For p=9 and a=2 or 3 the bound is four. In particular a degree-three vertex has at least two leaf neighbors and its remaining neighbor has degree at most two. If that last neighbor has degree two, its other neighbor must be a leaf, by applying the bound at the degree-two vertex adjacent to the degree-three vertex. A pair of adjacent degree-three vertices is therefore impossible (strengthening the earlier conditional double-star description). Every negative component of a genuine 129 is either a path of order at most ten, a four-vertex claw, or its five-vertex single-edge subdivision. No rank or absent-type assumption is used.
