@@ -1,0 +1,8 @@
+# Antipodal pair of singleton 335 fields: at most 32 genuine high incidences
+
+Zhang, Yongxian
+
+Use the hypotheses and the frozen 29-row identity of the singleton-335 bound (M=48, Y=1, with eight actual 335 fields). Let h have phase (1,0), k the unique field in phase (6,0). Let N_h count *all* native 123 at angle +13, stations included; N_h≤18. Multiply the exact identity by 24: its total right side is 442. The phase-(6,0) 335 bins at angles 1,8,15,22 have indices 672,673,131,19 and costs respectively 0,11,20,27. No prepaid station is charged in these bins. If N_h=18 then 442−24·18=10, forcing h·k=1. For every x in the N_k list, b=k−x has charge 2, norm 35+23−26=32 and phase (6,0); distinct x give distinct b. Its angle with h is 1−h·x; all native 123 angles with h are −1,6,13, so this is 2,−5,−12. The last does not occur at (2,32,6,0); the angle 2 and −5 bins are 482 and 481, priced at 2 and 6 in twenty-fourths, respectively. Consequently 2N_k≤10, so N_k≤5, *also* including the unique native station. Whatever the two values, N_h+N_k≤34 (≤23 if either is 18). Remove exactly one station from each rooted incidence list to obtain ≤32 genuine native 123 high incidences per antipodal pair, hence ≤128 over all eight 335 sources. This is a bound on an incidence sum; neither every source individually nor the number of distinct native 123 is asserted to equal 16/128.
+
+
+Independent exact review: regenerated the frozen singleton angle-orbit table, confirming 335 antipodal bins `{1:672,8:673,15:131,22:19}`, 232 bins `{−5:481,2:482,9:483,16:287}` (no −12), native123 angles −1,6,13, and the same exact price weights. The conclusion is a paired incidence bound, not a per-singleton bound of 16.
