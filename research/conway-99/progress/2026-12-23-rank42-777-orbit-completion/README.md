@@ -1,0 +1,23 @@
+# Conditional A2 key 8947848 (777): strict end tickets and orbit census
+
+Zhang, Yongxian.
+
+Only the six native 123 fields of an A2 component are assumed PNN-free, in the rank-42 no-Fano M51/Y24 chart already defined in the 347-to-14 and nine-to-five reductions. This is not a closure of the unconditional e000/δ0 or of Y24.
+
+The script's `coverage` regenerates the 6 signed private-family allocations from the named 12-site remote graph, pair codegree budgets, matching feasibility and reciprocal chamber quotas. It finds 2704 distinct named allocations. For all 6 axis permutations, simultaneous sign reversal and each of 64 possible endpoint swaps it retains the actual 12 remote labeled graph automorphisms. The hard-coded list REPS consists of 255 allocations and the script verifies that their explicitly generated orbits are disjoint and their union is EXACTLY the original set of 2704 (no canonical-key collision or multiplicity assumption). All ordinary orbit IDs 0 through 253 except 215 had previously passed strict physical completion (=253 orbits). The two final expensive ones are 215 and 254. They use all candidate perfect matchings for signed chamber blocks 1 and 13 in lexicographic product order; the lists have 12 x 7 or 20 x 20 entries respectively. The full 84 + 400 terminal ticket IDs for these two are included in the ledger, excluding repeated tickets by their integer ID, not by the node counter.
+
+Regenerate in a fresh Python environment with NumPy and SymPy (SymPy is used only at fully specified 51-site cores). Example POSIX invocation with script saved as verify.py:
+
+```
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python verify.py coverage
+for i in $(seq 0 253); do [ "$i" = 215 ] || python verify.py "$i" 0 1 0 || exit 1; done
+for i in 215 254; do for r in $(seq 0 15); do python verify.py "$i" "$r" 16 0 || exit 1; done; done
+```
+
+An independent rerun may parallelize across orbit IDs or the 16 disjoint residue classes of special tickets. A nonzero DROP only resumes tickets already recorded strictly below DROP in the relevant class (do not use without that ledger). For standard orbit IDs the final three integers must be 0 1 0. Only 'STRICT CHECK ... False' with successful exit counts. A matching/row/PSD failure uses exact integers, never a floating solver's status: floating eigensystems only propose integer test vectors; negative quadratic energies and determinant violations are retested exactly. If time or the internal node cap is exceeded the program cannot assert success. No symmetry suppression is needed inside ticket branches.
+
+For a completed private graph K on 12 remote, 3 root, 36 private vertices, the exterior columns v on the other 48 stations must realize sum(vv^T)=12I+2J-K-K^2=:E and sum(v)=14-K1. Therefore each column [v;1] annihilates every exact rational nullvector of the augmented moment matrix, even when tested merely mod 101. The physical Gram is Q=27I-9K+J mod 7. Rank>42 fails; at rank 41 or 42 a physical extension column 1-2v must belong to col Q (otherwise bordering adds at least two ranks); at rank 42 its congruence Schur complement must also vanish. Each external station has the previously forced two private neighbors in each axis, no root neighbors, and an enumerated remote subset; the checker tests all such columns, tolerating repetitions. A positive E_ij with no candidate column containing that pair precludes even a repeated-column solution. On the last orbit ticket 42 the surviving eight 51-site cores fail at this exterior step; a bare core is never interpreted as a contradiction. The proved conditional conclusion after both 666 keys and this 777 key is that the previously enumerated all-six-PNN-free configurations must use the 151515 remote graph, which remains open.
+
+
+Verification status at publication: the original researcher reports strict completion of all 255 orbits. The supplied final ledger covers all 484 special tickets and was independently checked for exact ID coverage, with all 84 and 400 distinct IDs strictly false. Independently regenerated the 2,704 labeled allocations, 12 actual relabelings and 255 disjoint orbits. A separate strict rerun of orbit 254 ticket 42 independently reproduced its eight completed physical cores and all eight outside-pair failures. Independent full reruns of the ordinary and special tickets are still in progress: 165/253 ordinary orbits and 114/484 special tickets had reproduced strict failures at this checkpoint. The earlier ordinary-orbit logs are not supplied as a fabricated consolidated ledger; the provided checker regenerates them. This is a conditional research result, with the remaining independent reruns explicitly pending.
