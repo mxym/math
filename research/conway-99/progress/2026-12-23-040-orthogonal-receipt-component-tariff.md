@@ -1,0 +1,9 @@
+# Common-triangle orthogonal receipts after the component bound
+
+Zhang, Yongxian
+
+Assume the rank-38 last seven-family face. Preserve the conventions of the orthogonal-020 receipt supplier (in particular signed pair versus line, simultaneous sign choices, distinguished actual p with two matched negative neighbors). Let F0 count exactly its rooted receipts on orthogonal legs. Let Is, H135, J234 be respectively the marked isolate-pair flags on 121, the isolated positive P3 flags on true135, and the admissible isolated-positive-pair flags on true234 of its sum-line accounting. The earlier bound F0≤5(Is+H135+2J234) used only the ≤5 decompositions of a fixed sum line, with all remaining incidence multiplicities retained. A sum line paying any such receipt has three or four double sites. Its entire ordinary 040 component has at most five vertices by the K6 exclusion and the defect determinant lemma. Every decomposition gives a **distinct neighbor** of the sum line, and vice versa; hence there are at most four, not five. Thus
+  F0 ≤ 4Is+4H135+8J234 ≤ 36U121+12U135+40U234.
+The underlying per-field caps are respectively 9,3,5. When there are fewer than two actual Fano directions, every three-double component has at most four vertices (a noncomplete size-five component would need two different defects, while an ordinary three-double K5 is impossible). Of the three suppliers H135 comes specifically from the three-double K1,2, so this improves the corresponding bound to F0≤4Is+3H135+8J234≤36U121+9U135+40U234. Neither upper bound on its own contradicts the current overall receipt demand, which includes nonorthogonal legs.
+
+Independent check: each actual sum-line partner is one unordered decomposition, so the proven five-vertex component bound replaces five by four in the earlier physical marked supply without altering any sign or endpoint factor.
