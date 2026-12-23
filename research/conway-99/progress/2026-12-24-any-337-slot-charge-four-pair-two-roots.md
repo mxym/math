@@ -1,0 +1,29 @@
+# At most two roots for the charge-four pair ticket on any 337 slot
+
+Zhang, Yongxian
+
+This is a companion to [the mixed-slot rectangle inverse](2026-12-24-mixed-337-short-component-charge-four-injection.md). No neutral record, rank or missing shell is assumed. At each actual 337-occupied slot (p,Q), write c_s for the number of components of its graph on all 337 occupants, using edges of half squared distance at most 19. We may choose a representative in each component. For any two representatives b,b′ in different components, r=||b−b′||²/2 lies in [20,28]: the common positive at p and ten common negative neighbors of p contribute eleven to b·b′, and only the two foreign positive roots can contribute oppositely. Define
+```
+F=d_p−1−b−b′,       charge(F)=4,       ||F||²=108−2r.
+```
+Here ||d_p−1||²=144, (d_p−1)·(b+b′)=92, and ||b+b′||²=148−2r. The values of F are zero at p, −2 on the four mutually independent vertices of Q, and zero on the other ten neighbors of p. Elsewhere F=−1−b−b′. Thus its only possible further entries ≤−2 are the two second positive roots, which are outside N[p]. If those roots agree it has −3 there and no additional −2. If they differ, a root with value zero in the other field gives a further −2; a negative in the other gives −1. In particular the set K of actual −2 entries has size four, five, or six. There are no positive doubles. 
+
+**Inverting a fixed root.** The pair (F,p) gives Q and the literal sum d_p−1−F. Any other unordered decomposition of that sum into actual occupants of this recovered slot either agrees or forms a four-point rectangle: writing the other summands as a,c yields r(b,a)+r(b,c)=r and the opposite sides have equal lengths, by the equal norms. At least one side is short because r≤28. This identifies the same unordered pair of short components; for chosen representatives the pair is identical. At r≤26 both sides are short (each nonzero side is at least seven), so a cross-component pair is in fact the only physical decomposition in this slot. No claim of unselected-pair uniqueness is needed at r=27 or 28.
+
+**How many roots can the same unrooted F serve?** Each actual root is adjacent to a four-set Q of K and no other member of K, and Q is independent. Distinct vertices of the host have at most two common neighbors; hence two root four-sets intersect in at most two, and a given four-set cannot have two distinct roots. With four or five double sites the root is unique. With six, the respective two-point complements of the four-sets must be disjoint, initially giving at most three roots.
+
+Suppose there were three. Their complementary pairs partition K. Any two points of K appear together in at least one independent root four-set, so K is independent. Call the three roots P. Each pair of roots shares two members of K and hence is nonadjacent. Also each root sees four points of K. Let D_S be the sum of station vectors over S. Its norm is 2|S|²+21|S|−14e(S). Put Y=F+D_K+1; it has charge one, norm 113−2r (D_K²=198, F·D_K=−36, adding 1 at charge 10 changes cost by −121), and is −3 at every vertex of P. Thus Y+D_P has charge four, squared norm 113−2r+81−114=80−2r≤40, below the mass floor 44. This excludes all three-root cases.
+
+For two roots p_1,p_2 we necessarily have six double sites, no triple entry, and Q_1=T∪A, Q_2=T∪B for disjoint two-sets T,A,B. The roots are nonadjacent and their two common neighbors are exactly T. The only possible edges inside K are between A and B; write e for their number. Now the same Y has squared norm 113−2r−14e and value −3 at both roots, so
+```
+ Z=Y+d_(p1)+d_(p2),        charge 3,       ||Z||²=87−2r−14e.
+```
+It vanishes on T, and equals 1−d_K on A∪B (these vertices see one root, the T vertices see two). If e≥2 its norm is below 33. For e=1 only r=20 could reach 33, but two endpoints away from the sole edge are positive while charge-three norm-33 fields have only nonpositive entries. Thus **K is independent**. Then A∪B gives four positive entries of Z, forcing its norm at least 33+8=41 by ||Z||²−33=Σ Z_v(Z_v+1). In particular **r≤23** in every two-root case. At r=23 the image is a genuine 341 with exactly the four prescribed positives. For r=20,21,22 the raw charge-three costs are 47,45,43 respectively, with the same independent positive four-set; the proof does not require unit entries elsewhere. 
+
+**Global supply.** Let V_r be the actual class of charge-four fields of cost 108−2r with at least one eligible inverse slot (or any proved superset with the necessary coordinate conditions above). Write V_r^I for those with exactly six independent −2 entries and no −3. Then
+```
+ Σ_(all 337 slots s) binom(c_s,2) ≤ Σ_(r=20…28)|V_r| + Σ_(r=20…23)|V_r^I|.
+```
+This is one ticket per pair even for an unanchored slot. It is an alternative price for the same counts as the mixed tickets where both apply, not an additive requirement. In particular at most one root is available at r=24,…,28, and at most two at r=20,…,23, with the extra root requiring the displayed six-double signature. A triple negative never coexists with that exception. No unrestricted counts for these special fields, or nonexistence of the graph, follow just from this injection.
+
+The extra-root objects also admit a separate physical price. Given Z and a marked independent four-set of entries +1, there are three unordered splits into a pair A and a pair B. Each pair has exactly two common neighbors. Choose one as the corresponding p_i (at most four choices per split); their common pair then recovers T, and hence K and F from the equation above. Thus one may pay extra-root F's by genuine marks on charge-three fields, counting at most twelve per eligible positive four-set. Distinct extra-root fields cannot recover from the same full mark. Keeping the mark itself can be sharper than the coarser twelve times all positive four-subsets.
