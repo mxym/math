@@ -20,3 +20,16 @@ The integer tangent C(t+1,2)≥8t−28 yields **8T≤59B**, with the whole posit
 
 The auxiliary elementary local-price checker was independently rerun (354 rows, minimum margin zero); the stronger cap-graph identity and 8T≤59B are direct proofs.
 
+**Sharper by charging an actual root axis (without 040).** At a positive root p of b, let a_p be its zero-zero mate pairs and m_p the number of its 7−a_p mate pairs containing a negative vertex but containing no vertex of any negative triangle. The t_b negative triangles are disjoint and each touches p in exactly one negative vertex. Thus the number of pairs **both** of whose two vertices lie in negative triangles is t_b−(7−a_p−m_p). They necessarily lie in different negative triangles (otherwise their common triangle would have two possible caps, including the positive p). Conversely these double-used pairs are precisely the contact edges of b whose host triangle cap is p. The two positive roots do not charge the same edge, by λ=1. Write c_other(b) for contacts whose host cap is not a positive root of b. Then
+
+    c_b=2t_b−14+a_b+Σ_(p positive in b)m_p+c_other(b),
+    14B−2T=Σ_(b,p) m_p+Σ_b c_other(b)+Σ_u(|P_0(u)|−e(P_0(u))).
+
+Consequently **T≤7B** without any rank or absent type. At B=100,000 all T>700,000 are excluded. The three right-hand defects stay in the original actual counting ledger; at equality each must vanish separately. The middle term is itself identifiable from u: for a cap edge p_ip_j its actual triangle mate x lies outside U_i,U_j, has D_i(x)=D_j(x)=−1, and the corresponding b(x)=1−u(x). Thus it does not count as a positive cap exactly when u(x)=+1; u(x)=−1 is impossible by the true-field transfer. In particular one may combine the last two defects as Σ_u(|P_0|−#cap edges having u-zero triangle mate).
+
+**No four-edge cap graph.** For a fixed oriented u and any two distinct zero-cap triples, D_i·D_j=18−7[p_i adjacent p_j]: outside the caps they have no cross edges, as shown above. If ij and kl are disjoint edges in the cap graph, let h be the number of the four cross-pair edges from {i,j} to {k,l}. The two true 337 fields b_ij,b_kl supplied by the bijection then have squared difference
+
+    ||D_i+D_j−D_k−D_l||²=4·39+2·(11+11)−2·(4·18−7h)=56+14h.
+
+Every pair of 337 fields has dot product ≥−4, hence squared difference ≤82. Therefore h≤1. On a 4-cycle, opposite edges have h=2. In a triangle plus pendant edge, that pendant edge and the opposite triangle edge also have h=2. These are all four-edge simple four-vertex graphs compatible with λ=1. Thus e(P_0)≤3. For every nonempty cap set its defect |P_0|−e(P_0) is at least one unless it consists of exactly three vertices inducing a triangle. In particular a cap graph on four vertices always pays into the true deficit.
+
