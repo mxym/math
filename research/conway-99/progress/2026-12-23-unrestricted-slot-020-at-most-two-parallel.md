@@ -1,0 +1,11 @@
+# No three parallel 337 pairs for the same true 020 line
+
+Author: Zhang, Yongxian.
+
+Use only the unrestricted inverse theorem 69b77df. Fix a true 020 difference admitting any parallel pair. Its nine blind sites B induce at least one edge, their degrees are at most two, and no chosen positive root of an inverse is incident to a blind edge. There are precisely forty external height-one sites. For a root pair P_i let X_i comprise the height-one neighbors of its two roots. Those two eight-element neighborhoods are disjoint, and the sixteen in X_i are all height-one common negatives of the two 337 fields. Distinct inverse pairs P_i use disjoint roots.
+
+Suppose three different pairs are present. For i≠j, the two roots of P_j are blind negatives in b_i. Each has exactly two common negative neighbors (the roots of P_i are isolated in B). Each site of X_i∩X_j is such a neighbor of one of these roots, and cannot meet both since the two members of P_j have disjoint height-one neighborhoods. Thus |X_i∩X_j|≤4. Inclusion-exclusion gives |X_1∪X_2∪X_3|≥48−12=36; at most four of the forty height-one sites remain outside.
+
+Fix an actual edge xy in B; neither endpoint is a root in any pair. Write l_x=d_B(x)≥1. Since a blind site x sees total height 20, with fourteen neighbors of heights 0, 1 or 2, it has exactly 8−2l_x height-one neighbors. In each b_i the site x has only two common negative neighbors, and its l_x blind neighbors already use that many. Therefore at most 2−l_x of its height-one neighbors are in each X_i. At least (8−2l_x)−3(2−l_x)=2+l_x≥3 are outside the entire union. The same holds at y. As adjacent host vertices x,y have only one common neighbor, together they require at least 3+3−1=5 sites outside, versus at most four. Contradiction.
+
+Hence the maximum number of unordered parallel 337 pairs per unordered genuine cost-20 difference is two on the entire graph. If the maximum two occurs, 69b77df gives a second genuine neutral unit of squared norm 16, 18 or 20 disjoint from the first, with support consisting of the four roots and the symmetric difference of their two height-two station sets. This does not by itself prohibit two pairs or control differences of higher cost.
