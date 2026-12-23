@@ -23,3 +23,6 @@ The complete six-arm census, all histograms and upper prices 54/36/42/54/42/44 w
 ## Unconditional improvement
 
 The subsequent [fixed-hole uniqueness proof](../2026-12-24-extremal-third-hoffman-hole.md#unconditional-uniqueness-of-the-extremal-third-coclique-in-a-fixed-022-hole) excludes two extremal third cocliques in any one hole at all ranks, without assuming the absence of 024. Thus the exact summed source price from the six arm types above is already an **unconditional bound of 54 per actual unoriented 022 exchange line**, or 27 N022 for the graph-wide oriented population. The previous 108 bound is superseded; no new enumeration is needed.
+
+**Absent 024.** Any single extremal triple already contains two distinct genuine unoriented 024 lines, represented by (1_{C_0}-1_{C_1}) and (1_{C_0}-1_{C_2}): their exchange distances are twelve, the fields are visibly unit neutral, and their difference has cost 22. They cannot be opposite either, as both are positive on the eight sites in (C_0\setminus(C_1\cup C_2)). Thus with no genuine 024 the whole remaining 999 two-return type is impossible (not merely subject to a smaller positive cap).
+
