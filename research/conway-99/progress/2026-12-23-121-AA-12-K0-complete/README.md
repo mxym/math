@@ -14,3 +14,5 @@ Every realized host supplies nonnegative integer multiplicities of at most 72 co
 
 
 Verification status: the base stage was run in full by the researcher, covering all 65,847 placements, with 13 weak survivors. A separate fresh checker independently reproduced all 13 terminal closures: `PASS K0 all 13, [direct,physical tree,price leaves,impossible cores]: [5, 8, 31, 28]`. The separate full independent base replay is still in progress at publication; it is not asserted complete here. This and K3 cover two of the four signed small-wing classes, not all 12+24.
+
+Independent replay update: the separate root base replay also finished, `PASS K0 entire parent catalogue, 65847 -> 13; 1796 integer prices`. Both the whole base and all terminal cases are now independently reproduced.
