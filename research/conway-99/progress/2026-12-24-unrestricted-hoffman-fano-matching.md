@@ -1,5 +1,5 @@
 # Each Hoffman coclique has at most one Fano neighbor
-Author: Zhang, Yongxian. In SRG(99,14,1,2), independent of rank or marking assumptions.
+Author: Zhang, Yongxian. In SRG(99,14,1,2), independent of rank or marking assumptions. This is a short alternative incidence-matrix proof of the previously established result in [Roots and pairs of independent sets](../marked-coset-shells/README.md#roots-and-pairs-of-independent-sets); the new application is its explicit coupling to the unrestricted 138-coordinate census.
 
 Let C be an independent set of size 22. Equality in the Hoffman bound (least eigenvalue −4) gives exactly four neighbors in C for each of the 77 outside vertices. The 77 by 22 incidence matrix M of those four-subsets has M^T M=12I+2J: each point occurs 14 times, each pair twice, with no witness inside C.
 
