@@ -1,0 +1,21 @@
+# A simultaneous rooted-inventory packing for the trimmed global slot ledger
+
+Zhang, Yongxian
+
+Keep exactly the neutral records remaining after the deletion in cbe37c95 (only certain 026 entries removed; no 337 entry removed). R′ denotes their combined slot excess and R′_N the excess using only the retained neutral records. At a 337-occupied slot s let n_s be its number of 337s and c_s∈{1,2,3} the number of ≤19-short components of its 337 graph. Call s anchored if at least one neutral record remains; fix one retained signed anchor U_s in each such slot. Let b_i count true 337s with i eligible ends. Then exactly
+
+    2(R′−B−R′_N) = Σ_s(n_s−c_s) + Σ_{anchored s} c_s
+                   + Σ_{unanchored s}(c_s−2) − b_1 − 2b_0.
+
+Indeed R′−R′_N = Σ_s(n_s−1+[s anchored]); Σ n_s=b_1+2b_2. Use n_s−c_s as the number of actual spanning forest edges. If later using a cycle cancellation, retain the alternative n_s−c_s=E_s−β_s on the ACTUAL short-edge graph, not on an already contracted or direction-identified graph.
+
+At every anchored slot choose one actual field b from each short component; choices may optimize local costs. The complementary charged K_s(b) rooted at p from 49f09a31 has signs +Q,−M. These K receipts alone give a simultaneous injection of Σ_anchored c_s into actual rooted charge-two inventory: (K,p) reads Q as its positive neighbors, recovers the preselected U_s, then recovers b. This bound only pays the combined c_s term, not 2A plus an additional separate component charge.
+
+At c_s=3 one has the fourth candidate G_s with signs reversed and cost τ+17−4m_s+2ΣD; the three selected K costs are 4m_s+18−2D_i and their four-ticket cost sum is 71+τ+8m_s. One may choose any three from these actual four, subject only to collisions with the mate side. The following simultaneous feasibility is unconditional. The only repeated tickets lie in the same unordered pair {s,s*}. On its two sides all K are distinct, likewise G, and G_s can only collide with at most one K on the other side. If both sides have c=3, each has 4 distinct candidates and their union has at least 6, so one can allocate three distinct tickets to each, with no shared ticket (two-set Hall). If just one side has c=3, first reserve the other side's at most two K; at worst its reservation removes one G. All other cases already use the disjoint K. Consequently
+
+    2(R′−B−R′_N) ≤ Σ_s(n_s−c_s) + Σ_T j_T
+                         + Σ_{unanchored s}(c_s−2) − b_1 − 2b_0,
+
+where j_T is the actual number of pairs (integral charge-two field F of squared cost T, actual negative root p having the opposite four signed mate edges). All 337 grades and all possible nonunit fields remain. The same physical root may not be paid again from a second shell model.
+
+There is an explicit mixed low-cost/angle fallback if pools beyond T=46 are unavailable in the 138-atom chart. For every baseline K with cost>46, use instead the pair (h,U_s), where h=b+U_s−d_p has p=−1, blind on N(p), cost 22+2D and h·U_s=m_s−6+D. In fact ||h−U_s||²=34. One pair recovers at most one slot: if a second root r produced a unit b′, then b−b′=d_p−d_r has absolute value≥3 at p. Also b is forced once the root is known. Thus these pairs are not multiplied by the number of possible roots. For m=8 the fallback grades are only D=0; for m=9, D=0,2,3; for m=13, D∈{0,2,…,11}. All fallback fields h have cost ≤44. In D=0 they are exactly actual Hoffman-coclique/neutral incidences; in D=2,3 the fields are true 226,228, as an entry of absolute value ≥2 shifts below the charge-one floor 21 or charge-three floor 33. If L_{m,D} counts all eligible physical pairs (h,U) in these grades (e.g. a superset requiring the stated costs, inner product and appropriate blind root), the same upper bound holds with Σ_{T=30,32,…,46}j_T + Σ_{m,D}L_{m,D} in place of Σ_T j_T. Never count the discarded K in this alternative price. For m=13 there is at most one fallback component of grade 0 or 2 per slot; the stronger three-component restrictions and cost-30 equality injections are in 5068939c. The resulting inequality is a joint necessary bound, not yet a numerical contradiction. Compare it only against the retained-ledger lower bound; that lower bound includes the positive 016,026 and B surplus, not the original 2986+B alone.
