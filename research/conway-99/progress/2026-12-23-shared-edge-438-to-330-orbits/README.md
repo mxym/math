@@ -1,0 +1,23 @@
+# The 438 still-open shared-dark-edge labels reduce to 330 case domains
+
+Zhang, Yongxian.
+
+This is an exact **relabeling reduction**, not a new nonexistence claim, and in particular not 108 freshly impossible labels. Work on the final-palette centered-angle-two common-real-dark-edge model in the old 677 endpoint/phase/cap labels (see [first layer](https://github.com/mxym/math/commit/43d18faf248fa07824144e72ece13a39b8d5115f)). From these, 225 were already entirely eliminated [26-seat sweep](https://github.com/mxym/math/commit/50f3739c7ba4573765b55501b6df14626ea06180), two more [114,408](https://github.com/mxym/math/commit/3fe565bd045846306a6b41e4ef22d57167540dd5), and twelve further [signed branches](https://github.com/mxym/math/commit/07719fdd76623d98ed59d9202baa4d69b97f31ad). The remaining 438 labels comprise 222 singleton domains and **108 paired domains**, i.e. 330 tasks under the relabelings below. Across all 677 original labels the same test gives 341 singleton and 168 paired classes, i.e. 509 domains. No pair mixes an already excluded label with a formerly open label, so no new original labels become impossible just from this ledger.
+
+## Bijection, not just a checksum
+
+At the common root c, label the neighbors by tips 0,…,13 in seven mate pairs. Every other vertex is the unique common neighbor, apart from c, of two nonmate tips; write its label as that unordered pair. Therefore *any* tip permutation preserving mates induces a permutation of all 99 point labels by transporting unordered pairs. It acts on potential graph realizations by relabeling the entire unknown edge set, not by assuming that a hypothetical graph has an automorphism.
+
+Fix the distinguished tips 0,1 as a set: either retain or interchange the two primary tips. Permute the six other mate pairs arbitrarily, allowing a flip of each. The two complete centered directions P,R are transported either in order or exchanged, with a simultaneous sign reversal permitted. Simultaneous sign reversal interchanges the two common-dark orientations and their two basic 236s, and does not alter the original primary-edge pair. There are only 720 axis permutations to try after fixing the swap and sign: matching the first centered direction on each tip pair fixes its flip uniquely (its entries there are opposite nonzero signs). The verifier compares both directions on **all 99** coordinates, not just central signs; it separately transports the specified common dark edge, all true six-cycle data and the cap w by actual label, in both directions.
+
+For every paired pair of seeds an explicit composed permutation and its inverse are checked. Each carries the 26 sites onto the other 26, and for each of their 325 unordered pairs the assigned status (present, absent, or undetermined cross-dark bit) agrees. Necessity restrictions on free bits, ordinary adjacency ranks, PSD, fields, and any full graph completion then conjugate by the same permutation. The correlation K is unchanged: Rᵀ(4I+G)P is invariant under simultaneous negation or exchanging P and R since G is symmetric. Thus all board shapes, all permitted K, and both-wing cases, not only the (2,2) board subset, transfer.
+
+Example: **#517 ↔ #675** via tip permutation (1,0,9,8,11,10,13,12,6,7,4,5,2,3) in image order of 0,…,13, exchanging the two centered directions with no sign change. #334 remains a singleton. Only when an entire member is actually proven impossible can that exclusion be transferred to the other member.
+
+## Replay
+
+Run `python verify.py` (standard library only, about one second) for the full 677-label result and both directions of all 108 live pair mappings; `--all` prints all explicit transporters. The ordered-list digest of the 330 sorted live classes is 67526ed0483546c3de661d523830f871bc5386bef48046ae498dba5d6671df46. This first verifier works at the more general phase/cap level and does not require comparison of any restricted list of final boards.
+
+Optional `OPENBLAS_NUM_THREADS=1 python boards.py` regenerates all **24,797** (2,2) boards over the 677 input labels (including their former excluded regions and correlations outside the legal range). It compares their complete literal matrices after canonical axis relabeling: 18,076 board classes, multiplicities 11,859×1, 5,965×2, 252×4. It rechecks the same 330 sets on the 438 live labels after |K|≤12 and explicitly identifies #517/9 and /15 with #675/1 and /3, #517/10 and /18 with #675/12 and /16. NumPy required for this optional independent audit.
+
+Both independent replays passed: the whole-label bijection reproduced the exact digest, and the literal board audit returned 24,797→18,076 with multiplicities 11,859/5,965/252 and identical 330 open domains.
