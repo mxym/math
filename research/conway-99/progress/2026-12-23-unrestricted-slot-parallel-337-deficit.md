@@ -1,0 +1,22 @@
+# Parallel 337 records on the unrestricted four-neighbor slots: exact deficit and the first surviving shell
+
+Author: Zhang, Yongxian.
+
+No rank or missing-shell assumption is needed. The graph is SRG(99,14,1,2). A genuine 337 field b has two +1s, 35 negatives, and (A+4I)b=-6 everywhere. A qualifying slot at a positive root p consists of four pairwise nonadjacent zero neighbors, with the other ten neighbors all negative. Take two distinct 337 fields b,c with the same slots at both p and q. More generally the first identity only requires that p,q are the two positives of each and the fields agree on both closed neighborhoods. Then h=b−c is a genuine neutral unit field with two shores P,N of equal size r, all outside the closed neighborhoods of p,q. On P the field b is 0, c is −1; on N, b is −1, c is 0. The roots p,q are entirely blind to h. At any external station x, write j_x for the number of neighbors in P, equally in N by Ah=−4h. Let e=e(P)=e(N), L=Σ_(x in P∪N) binom(d_same(x),2), z0 the number of external blind stations (j=0) with b=0, and K the external common negative stations. Then the exact balance is
+  (r−8)²−2 = 7e+L+Σ_(x outside, j_x≥3) binom(j_x−1,2)+z0+Σ_(x in K, j_x≥2)(j_x−1).
+
+To see this, on a support vertex its opposite-shore degree is four plus its same-shore degree. Thus both shores have the same edge count e, there are 4r+2e cross edges, and Σ_outside j=10r−4e. Counting common neighbors of all pairs in P and removing internal witnesses gives
+  Σ_outside binom(j,2)=2 binom(r,2)−e−Σ_P binom(d_same,2)−Σ_N binom(4+d_same,2)=r(r−7)−9e−L.
+Let T=Σ_(outside,j≥3)binom(j−1,2). Since 1−j+binom(j,2) is 1 at zero, zero at one and two, and binom(j−1,2) at larger j, the number of wholly blind external sites is n0=99−19r+r²−5e−L−T. On the other hand sum (A+4I)b=−6 over P. Its own b values vanish and its N neighbors contribute −(4r+2e), so Σout j b=−2r+2e. The unweighted Σout b=−33+r. Both positives are blind and outside b=c, hence
+  −33+3r−2e=Σout(1−j)b=4−n0+z0+Σ_(K,j≥2)(j−1).
+Eliminate n0 to obtain the stated identity.
+
+In particular parallel genuine 337s cannot differ by cost 14, 16 or 18: RHS is nonnegative, but r=7, 8, 9 makes LHS negative. For r<7 the ordinary neutral minimum 14 applies; alternatively degree and pair budgets from the first two equations rule out 0<r<7 directly. Thus every difference of two parallel 337 records has cost at least 20. At r=10, e=0 and the entire residual budget is two. At r=11 e≤1; if equality, L=0 and every other summand is zero.
+
+**The cost-20 equality for qualifying roots.** The shares of h are independent. A root p blind to h has exactly Σ_(x∈N(p)) j_x=2r=20, by counting the two common neighbors with each P vertex. The two positive roots are nonadjacent because they are qualifying. In N(p), ten common negatives have total j at most 10−X+E, where X counts blind negatives among them and E=Σ_(K,j≥2)(j−1). Four zero neighbors have total j at most 8+T, since (j−2)_+≤binom(j−1,2) for j≥3. At r10 the identity gives T+z0+E=2. Thus equality holds simultaneously everywhere, for both p and q. It follows:
+* z0=0; neither p nor q has any blind neighbor; apart from the two roots every blind site is common negative.
+* All four zero neighbors of either root have j≥2. Every j≥3 external site must be one of these four at *both* roots, is b-zero and has j=3 (the bound (j−2)≤binom(j−1,2) is strict above 3).
+* Every common negative of height ≥2 is a neighbor of both roots and has j=2. There are exactly T external height-three sites, and 2−T such height-two common negatives. They comprise the two distinct common neighbors (hats) of p,q. Write k=2−T for the number of negative hats; the other 2−k hats are zero, height three.
+* The blind set has 9−T=7+k sites; p,q are isolated there. Each other blind vertex x is common negative, has no positive neighbor (p,q have none blind), and all its neighbors avoid h support. Since (Ab)(x)=−2, it has exactly two common negative neighbors, and in particular at most two neighbors in the blind set.
+
+The restriction is on parallel edges of the slot graph. It does not exclude distinct partners q,q' at just one common slot, and the exactly enumerated remaining r10 possibilities above are not assertions of existence.
