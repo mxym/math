@@ -1,0 +1,10 @@
+# Negative K throughout the complete 26-site (2,2) census
+
+Zhang, Yongxian.
+
+This supplements commit 240382dfc96fd482bdfc2204e7605edc9802000c, which matched its 307 negative representative receipts to the **429** then-open original labels. We now drop every such earlier whole-label exclusion and consider the full underlying 24,797 (2K2,2K2) 26-site boards, across 18,076 physical domains. All 472 negative boards (332 physical domains) have K=−4; the old 307 get reused by the public whole-domain isomorphisms on 99 site labels. The 25 additional domains required no GF(7) or Seidel-rank condition: 19 single-row interval contradictions, 3 empty half families, 1 empty joint class, 2 empty complete 24-wing assignments. The inherited 307 also used no mod-7 test (the single real negative quadratic form is explicitly certified). Thus no negative K in the supplied full local (2,2) catalog, without calling any of the intervening rank-38 whole-label exclusions. This is not elimination of all shared-edge cases nor of every possible marked pattern of higher ranks unless separately bound to this catalog. The all-board census is over the previously admissible interval −12≤K≤12 or not, as appropriate: the program checks every negative score in the **unfiltered allrecords**, and they are all −4.
+
+Run `OPENBLAS_NUM_THREADS=1 python extension.py binding.py old307.json extra25.json verify.py`, where binding.py, old307.json (=receipts.json), verify.py come unmodified from the cited public packet. The driver verifies the original 307-key binding, recomputes and partitions all 472 board labels, and checks all 25 new integral receipts exactly. To recheck rather than reuse the separately published old tests, additionally run the original verifier with its original receipt file. The count of original 1108 representatives does not change.
+
+
+Independent replay regenerated the complete 24,797-board catalogue, bound exactly the 332 distinct domains covering 472 negative literal boards, and verified the 25 remaining receipts (19 intervals, 3 half-empty, 1 pair-empty, 2 full-wing-empty). No extra whole representatives are counted.
