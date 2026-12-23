@@ -25,3 +25,21 @@ Accordingly let K(u) count the opposite-signed marked-edge pairs in u with the p
     Σ_(oriented unit q) s(q)s(−q) = Σ_(oriented 026 u) K(u) + 2Σ_b Pz(b),    Σ_u K(u)≤4A.
 
 The last bound holds because each negative zero-cap edge in u has at most four positive candidate edges. When T=0, each s(q) is zero or one and the left side equals twice the number of actually two-sided paying lines. When also N026=0, precisely the remote-zero prism term remains; local prism partner graphs on the far zero faces then have maximum degree one. For such a prism, the three distinct host caps of its three cross edges are negative in both b and b': they see one point of each face and must sum to −2 there. These caps cannot themselves be a triangle when the corresponding b is negative-triangle-free. This is a price on real events, not a bound that the global prism count alone supplies without a field multiplicity.
+
+
+**A graph-wide vertex-disjoint short matching with a common root AND a common remote triangle.** This step needs no upper price for an ambient shell. Put r(b,c)=37−b·c. In a bin (p,S), fix a host triangle S wholly nonadjacent to the root p. Consider the actual fields b with b(p)=+1, S a zero triangle remote from BOTH positives in b. Each field contributes twice per such S across the bins. For fixed p exactly 140 host triangles are blind: of 231 total there are seven containing p; among the others, each of its 14 neighbors belongs to exactly six triangles not containing p, and such a triangle cannot touch two of those neighbors (otherwise their unique common triangle would already contain p). The number of bins is 99·140.
+
+Here is the exact center computation. All charge-three fields have affine direction the neutral −4 eigenspace of dimension 44. For p disjoint and blind to S, let w=(3d_p−2·1)/7, with squared norm 15, as in cf4b7756. Every rooted b satisfies (b−w)⊥1,d_p. The vector v obtained by removing the span of 1,d_p from D_S is
+    v=D_S+1/3−(3/28)(d_p+1/9).
+Indeed ||D_S+1/3||²=28, ||d_p+1/9||²=196/9, and their scalar product is 7/3 (d_p·D_S=6 since p is blind to S). Thus ||v||²=111/4 and (b−w)·v=18−12=6. Set
+    c=w+(8/37)v=(15d_p+8D_S−8·1)/37.
+Now b−c is orthogonal to c and has squared radius 37−(15+48/37)=766/37. In fact b−c vanishes at p and all three sites of S. These four evaluations are independent in the neutral eigenspace: the centered station fields d_i+1/9 have Gram diagonal 196/9, off-diagonal −56/9 within S and 7/9 between S and p. The two contrasts inside S have eigenvalue 28, the all-S mode has positive norm 28, and d_p remains independent as witnessed by v above. Consequently the sphere dimension is at most 40; pairs have centered scalar product 766/37−r.
+
+If all distinct distances in a bin satisfy r≥21, all the off-diagonal scalar products are strictly negative, so there are at most 41 fields (the strict obtuse bound in 40 dimensions). For completeness any nontrivial linear dependence cannot have coefficients of both signs, since the two disjoint positive combinations would have negative mutual product yet be equal. Two independent dependencies yield a nonzero linear combination with both signs (equivalently, a dependence with coefficient sum zero is impossible), so m≤d+1. If r≥22, summing scalar products gives m≤floor(22/(22−766/37))=16.
+
+On all B fields take a maximal matching of pairs sharing at least one positive root and at least one host triangle S remote-zero in BOTH fields, with r≤20. If its size is M20, the B−2M20 unselected fields form an independent set for precisely this marked edge family. Therefore
+    Σ_(remaining b) f_b ≤ 99·140·41/2=284130,
+    14 M20 ≥ 7B−T−284130.
+The same proof for r≤21 and its own maximal matching gives
+    14 M21 ≥ 7B−T−110880.
+At B=100000, T=0 these are respectively ≥29705 or ≥42080 vertex-disjoint actual pairs with BOTH marks. Do not add these matchings, the native 028/042 matching L, or the separate short forests. The full lower bound for f_b in the first section can be retained for any chosen residual set. In particular because a_b+4I_b≤6 (if I_b=1, at each root one of its four zeros cannot be a zero-zero mate endpoint, so a_b≤2), the all-field version also gives 26M20≥7B+A+4B_1−T−284130 and analogously with 110880 for M21.
