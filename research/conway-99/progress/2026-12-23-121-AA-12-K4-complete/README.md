@@ -14,3 +14,5 @@ Every realized host supplies nonnegative integer multiplicities of at most 72 co
 
 
 Verification status: original full base scan 18,123→147 completed; independent fresh terminal replay reproduced all 147, `PASS K4 all 147, [direct,physical tree,price leaves,impossible cores]: [34, 113, 384, 208]`. Independent full base replay is still ongoing, not claimed completed here. The relation to K5 is the literal signed adjacency symmetry verified by this script.
+
+Independent replay update: the separate root base replay also finished, `PASS K4 entire parent catalogue, 18123 -> 147; 2011 integer prices`. Both the whole base and all terminal cases are now independently reproduced.
