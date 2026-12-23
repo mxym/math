@@ -1,0 +1,10 @@
+# Complete common-dark-edge representative 91 and its 450 image
+
+Zhang, Yongxian.
+
+At mod-seven rank 38, under the final palette and the previously established (2,2) shape and |K|≤12, source representative 91 has exactly 24 retained actual boards. The full private-wing hull replay excludes 23; its sole HOLD is 91/1. This residual has K=4; full raw half-star counts 66,268,1405,1378, selected mixed halves 66 and 1378 filtered to 60 and 966; all 27,838 eligible half-pairs and 55,676 required tickets tested. Four complementary crucial 44/50-station projected cases; no completion, final RESULT 91 1 CLOSED [4,0,0]. These are actual finite branches, not sampled queries. The 99-coordinate simultaneous signed isometries in the paired original contact catalogue map all 24 source 91 boards bijectively up to canonical full board equivalence onto the 24 source 450 boards. This is one newly excluded equivalence domain and two original labels, not a global graph result. See pinned 069ee24710cfaeeb592d0d9277d799cdcb5a2a26 for 438→330 equivalence relation. The same packet design and 24-wing kernel as d51a0b42fdc4e3207f125259089b954cd52fc403.
+
+Use Python with NumPy (one BLAS thread): python hull.py 91 data.json; python transfer.py; python wing.py 91/1. Expected hull FINAL 24 total exactly 1 HOLD on 91/1; transfer prints PASS 24; wing prints CLOSED. Numeric eigenvectors propose signs only; accepted PSD violations use exact integer quadratic forms. Log included independently of replay. No truncations certified.
+
+
+Independent verification at publication: all 24 hull boards and their exact dispositions were regenerated (23 excluded, one HOLD), and all 24 physical transfers passed. The original researcher fully ran and closed wing 91/1, as shown in the supplied log. Separate canonical independent rerun of that last wing remains in progress; this is explicitly not a claim of full independent numerical replay. This brings the worker-certified, publicly documented whole-label count in this exact catalogue to 689/1,108, with 419 labels in 320 equivalence domains remaining; fully internally replayed count remains 687 pending the last wing.
