@@ -1,0 +1,13 @@
+# Same positive pair: one middle-unit direction per marked pair, with a shore-degree inverse test
+
+Zhang, Yongxian
+
+In the same-positive-pair forest of a289a77d684d2285bd2c002bf242fda49d90b36d fix an unordered pair P={p,q} of positive sites. Orient an actual neutral unit direction δ and write b−c=b'−c'=δ. Its positive and negative shores both have r points. Every b is −1 on the entire negative δ shore, and zero on its positive shore. Besides that fixed negative r-set it has a negative set K of size 35−r on the zero-δ sites; P is disjoint from K. Similarly every c is negative on the positive δ shore and on K. For two distinct receipts let t=37−b·b'=37−c·c'. Then r+t=35−|K∩K'|.
+
+If p,q are nonadjacent, each b has exactly ten negative neighbors of p. With δ(p)=0 the near positive/negative δ counts are equal, say j,j. Exactly 10−j of the 14−2j zero-δ neighbors of p belong to K, hence at least six belong to K∩K'. Applying the same bound at q and subtracting its two potential common neighbors with p gives |K∩K'|≥10. In particular r+t≤25. If p,q are adjacent, p has eleven negative neighbors in b, and its neighbor q is a zero-δ site known to be positive rather than in K. At least 2(11−j)−(13−2j)=9 shared K sites are seen at p, and likewise at q. Their neighborhoods have overlap only one, so r+t≤18. In a fixed-P nondecreasing Kruskal forest two selected copies require t≥r. The actual per-(δ,P) price is therefore **one at every r≥13 for nonadjacent P, or every r≥10 for adjacent P**. This applies within the same-P forest and does not claim that p alone suffices to distinguish copies in different positive pairs.
+
+For any one receipt put S=supp δ and m=(b+c)/2=1_P−1_K−(1/2)1_S. At a signed site x∈S put a_x=its number of neighbors of the same δ sign. Its total signed-site degree is 4+2a_x by Aδ=−4δ. Since m_x=−1/2 and Am=−4m−6, evaluation gives
+
+    d_K(x)=2−a_x+|N(x)∩P|.
+
+Consequently every signed site of same-sign degree three must be hit by P; every degree-four such site must see both p,q; any degree ≥5 is impossible. In particular, two specified degree-four sites force P to be a pair of their common neighbors and so determine at most one unordered P (none if the sites are adjacent). More generally a candidate (δ,P) is genuinely geometric, not every zero-δ pair. For a zero-δ site z put j_z=number of neighbors of either δ sign, and let e be the common edge count within each δ shore. Summing this displayed degree equation over S gives Σ_{z∈K}j_z=2r−2e+j_p+j_q. At z∈K itself, d_K(z)=2−j_z+|N(z)∩P|, forcing j_z≤4 and forcing each j_z≥3 K site to see P. These necessary conditions do not assert that a compatible K actually exists.
