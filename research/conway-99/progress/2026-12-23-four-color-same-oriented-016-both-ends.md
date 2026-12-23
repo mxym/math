@@ -1,0 +1,20 @@
+# Pricing a single 016 present at both positive ends of a 337
+Zhang, Yongxian
+
+This is an actual whole-graph result in SRG(99,14,1,2). There is no absence condition, rank condition, or cost restriction on either of the blind charge-two fields. A true 337 b has two positive vertices p,q, nonadjacent. They each have ten negative and four zero neighbors. Suppose one and the same **oriented** true 016 u records both slots: u(p)=u(q)=+1, and its four negative neighbors at each root are exactly those four b-zeros. Opposite orientations of the same 016 line at the two ends are not included.
+
+**A far-negative obstruction.** Any b-negative w missing both positive roots must meet some member of the union of their two sets of four zero neighbors. Otherwise the two common neighbors of w,p and the two common neighbors of w,q would all be b-negative. The true 337 equation gives w just two negative neighbors in total. Thus the two pairs must coincide, forcing those two vertices to have p,q,w as three distinct common neighbors, above the host bound. In particular for *different* independent-shore neutral anchors u,v at the two ends, the whole N_u∩N_v is b-zero: members adjacent to a root are its recorded zero neighbor; the rest cannot see either recorded four-set by independence in its respective negative shore. No such member is a positive root. For the same u this gives N_u⊂Z_b.
+
+Let A be the number of b-negatives in P_u other than p,q, so b·u=2−A. Write D=d_p+d_q and f=b+u−D. Then f has charge one and
+```
+ f²=37+16+50−2(26+14)+2(2−A)=27−2A.
+```
+The true charge-one floor 21 gives 0≤A≤3. This is a **unit** f: at p,q its value is −1, at the two common neighbors x,y it is +1, on the rest of the two open neighborhoods it is zero (u+b is −1 there), and outside N[p]∪N[q] the sum b+u has no negative double because N_u is b-zero. Its entire positive set is {x,y} together with the 6−A remaining u-positives not in the closed root-neighborhoods and not b-negative. In particular it contains 8−A≥5 sites. The sites x,y are nonadjacent, since they already share p,q. The other positives form an independent set, and no third positive meets both x,y, since their only common neighbors are p,q. Thus the positive induced graph consists of two disjoint stars centered at x,y (either center may be isolated), and possible further isolates.
+
+Fix such a true f and an unordered choice of its center pair {x,y}. If there is a source, p,q are uniquely the two common neighbors. Any two candidate decompositions u_i+b_i=f+D satisfy u_1−u_2=b_2−b_1, a signed-unit neutral field because the 337s have the same positive roots. The two 016s therefore have no opposite nonzero site. They share the positives p,q and all f-positives outside {x,y}: at least five. The unconditional two-016 shore overlap bound (unpublished-neighbor-sieve/norm16-packing.md, “A bound on the overlap of two norm-sixteen vectors”) then forces at least four common negatives; with no opposite sites this gives product at least nine, impossible for distinct 016s. Hence f and its center pair recover at most one u, and b=f+D−u is fixed.
+
+Let U1,t count actual unit charge-one fields of squared cost t. The physical bound for those 337s whose two ends are recorded by the same oriented 016 is
+```
+ 6 U1,21 + 15 U1,23 + 21 U1,25 + 28 U1,27 .
+```
+Indeed a 121 has five positives with one edge, so a center pair must consist of one of the two edge endpoints and one of the other three isolates (the two centers are nonadjacent); in the remaining costs bound by all pairs of six, seven or eight positives. A finer sum retains only center pairs on actual positive graphs having the two-star property and for which both common neighbors are negative with the required closed germ. For the four-family preselection this bounds the net one-per-337 two-end contributions of this subclass. None of these sources belongs to the double-Hoffman subclass with a common 016: in that subclass the opposite 337 root has value −1 in the first neutral anchor, whereas here it has value +1. It does not price unrelated fields at either end.
