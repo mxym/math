@@ -1,0 +1,21 @@
+# Global first moment of the native 123 shell and five whole-phase upper cuts
+
+Zhang, Yongxian.
+
+Scope: rank42, no-Fano {026,125,230}, M51/Y24. This applies to every allowed integer inventory W,t,E and every physical station (no dark-site, A2, or positive-edge layout hypothesis). It is not the exclusion of the whole M51/Y24 branch. Let F=W−99, R=2(F−261−3t)−E as in the published high/low-path and ordinary-shell stock. For each shell denote by G_at the sum of the fields after centering each charge-a field b to b+(a/9)1. If 9·norm−11a² is nonzero modulo 7, take the average of these sums over the eight signed phases of that norm; otherwise take the native sum. In particular S=G222=sum_C(2/9−1_C), and V=G123 is also the centered sum of all genuine native 123 fields: the 99 centered station fields have zero sum.
+
+The new identity, *as a vector on all 99 stations*, is
+    18 V = 84 S −17 G444 −6 G335 +42 G333 +3 G232 +4 G450.       (A)
+The raw-coordinate form is
+    18 L123 + 17 L444 + 6 L335 −42 L333 −3 L232 −4 L450 −84 L222 +18W+27t−10982 = 0.
+This time the point may lie in any number of actual cocliques and W,t are *symbolic*. Run the fixed-site checker with the same pinned public source tar and SymPy as 6cb7491265f7c7dfe26ce970869ac0eee273498d. It keeps W,t as variables, removes the zero 222 membership condition, uses the exact same harmonic normalizations, and proves the raw identity by exact rational row-span. 143 physical atoms, rank 129 checked, no optimization. To pass to (A), substitute the known ordinary mass n_at in G_at=L_at+(a/9)n_at. The relevant masses are n123=W,n222=51,n444=t,n335=3,n333=2−t/2,n232=4,n450=5628−9W−7t. An averaged population is not automatically the population of each of its eight phases.
+
+For a single signed grade with m distinct charge-a norm-k fields, every distinct pair differs by a nonzero integral native neutral field. Its cost is even, a multiple of seven by its native norm congruence, and native 014 is absent in this no-Fano palette, so its squared norm is at least 28. The squared norm of one centered field is d=k−11a²/9, and hence every off-diagonal scalar product is at most d−14. This gives squared norm of their sum ≤(d−14)m²+14m. The square root of this expression is concave for m≥0 in all five shells here (d>14); for 8 signed grades apply the triangle inequality and Jensen, or use the same single-phase bound if native. Consequently, with n the ordinary averaged shell size,
+    ||G_at|| ≤ sqrt((k−11a²/9−14)n²+14n).
+This inequality does not assume identical counts or mean vectors in different signed phases.
+
+The published necessary inventory (858e3c5b and the 59-path improvements) gives 3S·V≥7(34F−9R) by dropping nonnegative unmarked high flags. Also D=||S||²=14T−9044 and T≤656+3t+E, so D≤140+42t+14E. Here T counts actual overlap-eight coclique pairs, and the bound follows from the nonnegative native signed 028 stock after subtracting the two opposite actual differences for each such pair (exact stock formula in the cited F–F cap). By Cauchy in (A) we must have
+    42(34F−9R) ≤ 84D + sqrt(D)·[17||G444|| + 6||G335|| +42||G333|| +3||G232|| +4||G450||].
+All right terms are increasing in D≥0, so use its indicated upper. The small standard-library checker loops all attainable W (99≤W≤625 because n450≥0), and all even 0≤E≤F including the conditions R≥0 and W≡t (mod2). For each radical it computes a strict-safe upper by ceiling the square root after a 1000² scaling, wholly integer; it then squares only a positive residual to test impossibility. For t=0,1,2,3,4 respectively the resulting W upper bounds are 618,617,616,615,612. At those maxima the E projections under this particular relaxation are {508,510,512,514,516}, {500,502,504,506,508}, {496,498,500}, {492}, {466,468,470,472,474,476,478,480}. All other existing restrictions still apply; none of these lists is a witness. This cuts whole W layers rather than isolated maximal E points.
+
+Independent replay: against the pinned archive specified in the sibling Python script, the symbolic station chart reproduced 437 auxiliary rows, 143 physical atoms and exact rank 129. Run `python 2026-12-23-rank42-Y24-universal-centroid-bounds.py` to reproduce all five integer upper bounds. Both scripts passed.
