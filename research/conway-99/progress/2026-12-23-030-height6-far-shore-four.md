@@ -1,0 +1,31 @@
+# A height-six unit neutral norm-30 field has at most four internal edges on either distant signed shore
+
+Zhang, Yongxian
+
+Let a (99,14,1,2) strongly regular graph have adjacency matrix A. A signed-unit neutral norm-30 field is an integral vector n with entries 0, +1, −1, with 15 entries of each sign, satisfying An=−4n. Suppose a zero p has six positive neighbors. Then it has six negative neighbors as well. Let S+ and S− be the nine positives and nine negatives *not adjacent to p*. Each of the graphs induced on S+,S− has the same number e of edges. **Then e≤4.** This statement needs neither a host-rank assumption, an absent field type, nor a second field. It applies, in particular, to the genuine high 030 made by a same-phase disjoint pair of 121s. It is not a proof that such a field or such a pair is impossible.
+
+### Height frame and the old equality case, derived here
+
+Each vertex link is a perfect matching: each neighbor has exactly one neighbor in the link by λ=1. Each of the six positive neighbors of p sees at least four negatives by An=−4n. At most six positive–negative edges lie inside the link, and each of the nine distant negatives sees at most two near positives: these are common neighbors with its nonneighbor p, so μ=2. Thus 6·4≤6+9·2, with equality throughout. The same applies with signs reversed. The twelve signed neighbors are matched in opposite-sign pairs, the other two zero neighbors q,r are a matched edge, and each distant signed vertex has exactly two opposite signed parents adjacent to p. Every distant nonsigned vertex has two parents in N(p), and these must be nonmates (mates already have p as their only common neighbor). Conversely every unordered pair of nonmate vertices of N(p) has exactly one common neighbor besides p, necessarily outside N[p]. Thus the 84 exterior vertices are labelled bijectively by the nonmate pairs on the 14-neighbor link.
+
+Call the six positive and six negative neighbors the signed X labels. There are 24 gateway vertices with one of q,r as a parent, 30 exterior vertices with one positive and one negative X-parent (not mates), and 30 with two same-sign X-parents. The latter comprise S+,S− and another 6 zero vertices of either X-parent sign. On a gateway whose X-parent has sign ε=±1, the numbers of neighbors in S+,S− differ by −ε; on a same-sign-parent zero the corresponding difference is −2ε; and on a mixed X-parent zero the two counts are equal. This is the ordinary zero eigenrow. Each of the nine vertices of S+ is nonadjacent to q and to r and has no q- or r-neighbor among X, so its two common neighbors with q and also with r are gateways. Hence all gateways together see 36 positive incidences, 36 negative incidences.
+
+Write d(v) for the degree of a distant signed site inside its own signed shore. For v∈S+ or S− the opposite-shore degree is 2+d(v), by its eigenrow and its two opposite parents; hence the two own-shore edge totals equal e. Put K=Σ_{S+∪S−} binom(d(v),2). Count common-neighbor witnesses of unordered S+ pairs. There are 2·binom(9,2)−e=72−e. Among near vertices only the six negative X parents contribute, each with three S+ neighbors, giving 18. The S+ sites give Σ_{S+}binom(d,2), and the S− sites give Σ_{S−}binom(2+d,2)=9+4e+Σ_{S−}binom(d,2). Consequently
+```
+Σ_{distant zeros v} binom(b_v,2) = 45−5e−K,
+```
+where b_v counts its S+ neighbors; the identical identity holds for S−. The 24 gateways with total 36 give at least 12 by integer convexity. Six same-sign-parent zeros have b_v≥2 and give at least six more. In particular 5e+K≤27, so e≤5.
+
+Assume equality e=5. Each nine-shore degree sequence sums to 10 and contributes at least one to K. Thus K=2, and on each shore its degrees are exactly one 2 and eight 1s. Both pair-count bounds above are sharp. At every gateway the two distant signed neighbor counts are in {1,2} and differ by one, hence are 1,2. At each same-sign-parent zero they are respectively 0,2 (in the order determined by its parents). At each mixed-parent zero they are m,m with m∈{0,1}. This is also the equality case of the published height-frame lemma in 0599a13a0748b630642330d10443945e8f54e60b.
+
+### An explicit 226 and its impossible negative neighbor
+
+For a station i set d_i=(3I−A)e_i and D_U=Σ_{i∈U}d_i. The identities A²=12I−A+2J and d_i·d_j=21[i=j]+2−7A_ij give (A+4I)d_i=−2·1. A charge-a integral field f satisfies (A+4I)f=−2a·1; in particular the charge of 1 is −9 and Σf=−11a. Let S=S+∪S− and T={p,q,r}. Define
+```
+a = D_S+2·1,          h=(a−D_T−n−d_p)/2 .
+```
+Here a is neutral. Since S induces 2e+(18+2e)=18+4e edges, a²=378−56e. Also D_T²=39, a·D_T=42 (a is 2 on T), n·a=n·D_T=n·d_p=0, D_T·d_p=13, and a·d_p=14. Therefore h has charge −2 and squared norm (333−56e+53−2)/4=96−14e, equal to 26 at e=5.
+
+The following values verify integrality and show *which* 226 has been obtained. At p,q,r the values of h are −1,+1,+1. On the twelve signed X-neighbors it is +1 exactly on the n-negative ones, 0 otherwise. For a gateway put g=min(b_v,c_v), with c_v its S− count; then h=1−g=0. On a same-sign-parent distant zero, h is 0 since its total S-contact is 2. On a mixed-parent distant zero it is 1−m∈{0,1}. Finally on S+ it is 1−d(v), on S− it is 2−d(v). To check the last two formulas, the S-neighbor total is 2+2d(v), and n(v)=±1. All entries are in {−1,0,+1}. Thus z=−h is an actual charge-two norm-26 unit field whose only positives are p and the unique degree-two vertex s of S+.
+
+The negative neighbors of p in z are q,r and the six original n-negative X-neighbors; only the edge q–r joins any two of these eight (the X-mates all have opposite n-sign). The two parents of s are precisely two of those six X-neighbors. Take one, c. It is negative in z and sees both positives p,s. Since (A+4I)z=−4·1, at every negative vertex the counts of positive and negative neighbors agree. Thus c has two negative neighbors. A negative that sees neither p nor s has no negative neighbors at all, so both of c's negative neighbors lie in N(p)∪N(s). Now c is isolated among the negatives in N(p). Hence both of its negative neighbors lie in N(s). But c∈N(s) and N(s) induces a matching; it cannot contain two neighbors of c. This contradiction excludes e=5. No earlier inverse-counting bound on 226 is needed.
