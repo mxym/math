@@ -1,0 +1,27 @@
+# At most five common isolated roots when a raw 129 is nonunit
+
+Zhang, Yongxian.
+
+This is conditional only on the raw-129 classification used in the seven-family 129 census: no 228 (and the background global minima). It complements, not replaces, the separate genuine/genuine common-root theorem. A common root means both fields have +1 there and agree on its entire closed star, with six neighboring negatives and eight zeros.
+
+A nonunit source is f=y+d_z, y a true 020 with two independent shores of size ten and y(z)=−1. The site z sees four y-positive neighbors forming four different axes of N(z), no negative neighbor, and ten original zeros; f has unique +2 at z, six positive singletons S0 (the other six y-positive stations), and nineteen negative sites. Let S be any subset of m common roots; S⊂S0 and z is remote from all these roots. Nine f-negatives are the old negative sites other than z, and are not adjacent to z. At each of these, Af=2 and the only positive contributions come from the six singletons; hence the vertex sees at least two members of S0. The other ten f-negatives are the old zero neighbors of z. Of these, six have a zero mate on their axis at z (the four positive neighbors of z are on four different axes). Such a zero sees the old negative z, so the 020 equation Ay=0 there forces at least one positive neighbor. No one of the four y-positive neighbors of z can supply it because the only possible such vertex is the axis mate, which is zero. Therefore each of the six sees a member of S0.
+
+Let U be the negative sites of f invisible from all of S (nonadjacent to every root). Thus if m=6 then k=|U|≤4. If m=5, nine old negatives still see S and each root in S0 minus S has only two common neighbors with z, so k≤4+2=6. On N[S] the two sources f,g agree. Therefore if g is nonunit its unseen negative set V has size k; if g is genuine then |V|=k+1, as its negative shore has size 20. The sets U,V are NOT assumed disjoint. Their overlap always decreases the norm estimates below. A distinct-source difference h=f−g is a nonzero integral neutral field of norm at least 14. Any coordinate with |h(x)|≥2 forces ||h||²≥26, and |h(x)|≥3 forces ||h||²≥40, since after choosing h(x)<0, the charge-one field h+d_x has norm ||h||²+23−14|h(x)| and charge-one minimum is 21. At norm 26, h cannot have two same-sign doubles: orient both negative and add d_x at one; the other remains at most −2 in the resulting norm-21 charge-one field, but a further station shift to charge two would give ≤20, below its minimum. Equivalently all raw 121s are unit.
+
+## Six roots are impossible
+
+If both are nonunit, their single positives must be exactly S. Let w denote the doubled site of g. Outside the common star (and zero on it), h=2e_z−2e_w−1_U+1_V. For z=w it has norm at most 2k≤8. Otherwise its norm squared is 8+2k+4[z∈V]+4[w∈U]−2|U∩V|≤24. A cross event z∈V or w∈U would give a triple and hence norm at least 40. Without either event h has a double but norm ≤16. Both are contradictions.
+
+If g is genuine, let T be its three positive sites outside S. All lie outside the common star, and T∩V is empty. Then h=2e_z−1_U−1_T+1_V, with squared norm
+    8+2k +4[z∈V]−4[z∈T]+2|U∩T|−2|U∩V|.
+This is at most 26 (k≤4), so z∈V, which produces a triple, is impossible. If z is not in T, h(z)=2 but the cost is ≤8+2k+2·min(k,3)≤22. If z∈T, the cost is at most 4+2k+2·min(k,2)≤16, so no double, forcing U∩T empty (z is not in U). The cost is then at most 4+2k≤12. This too is impossible.
+
+Thus the root multiplicity for a pair with at least one nongenuine source is at most five. With the independent true/true result all raw pairs have multiplicity at most five. In particular the two-source bounds 311,596 and 32,753 imply at least **62,320** and **6,551** distinct source pairs respectively, not distinct output fields.
+
+## In fact five common roots of two nongenuine sources require a genuine 014 difference
+
+Now m=5 and both fields are nongenuine. Let a,b be their unique positive singleton outside S, and z,w their doubled stations, respectively. Then
+    h=2e_z+e_a−2e_w−e_b−1_U+1_V,   |U|=|V|=k≤6.
+With z=w the norm is at most 2+2k+4≤18 (the only increasing overlaps are a∈V and b∈U). Hence the difference is unit and these two overlaps are absent, giving cost ≤2+2k≤14.
+
+For z≠w, the bare sum of squared coefficients is 10+2k≤22; the four possible same-sign cross overlaps z∈V, w∈U, a∈V, b∈U add at most 4,4,2,2 respectively. Hence any triple is impossible (norm ≤34<40), eliminating the first two events. If neither positive double is cancelled by the other's singleton, the norm is ≤10+2k+4≤26. To allow its two remaining opposite doubles one must meet equality throughout (in particular a∈V and b∈U). This would produce a second double of each sign at a and b in a cost-26 neutral field, which was just ruled out. If exactly one double cancels to a singleton, the bare norm drops by 4, and at most one extra-single overlap can increase it by 2, so the norm is ≤10+2k−4+2≤20 although the uncancelled double requires ≥26. The only remaining case is a=w and b=z. Now h=e_z−e_w−1_U+1_V has norm ≤2+2k≤14. In either possible case the norm is exactly 14 by the nonzero neutral minimum; it is genuinely unit. In particular at five common roots, the two nongenuine doubles must either coincide or be mutual extra singletons. No existence is claimed.
