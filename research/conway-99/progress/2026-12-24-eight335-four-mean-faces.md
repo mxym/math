@@ -1,0 +1,10 @@
+# Four physical root-word inequalities for the complete M48/Y8 inventory
+
+Let h_0,…,h_7 be the eight singleton 335 fields in the order (1,0),(2,2),(0,1),(5,2),(6,0),(5,5),(0,6),(2,5). Write μ_j=(Σ_i h_i·h_{i+j})/8 for cyclic offsets. All means are over actual fields; no graph rotation is posited. The previously established alternating vector sum is zero, so its dot product with h_i is zero for every i, and 35−2μ_1+2μ_2−2μ_3+μ_4=0. A normalized charge-a field in grade r obeys 9n−11a²≡6||r||² (mod 7), n≡a (mod 2), n≥11|a|. Here the face excludes (0,16) and (3,37).
+
+1. For z=−h_i+h_{i−1}+h_{i+1}, charge 3 and grade a rotation of (3,0) force n≡3 mod 7, hence odd n≥45. In the exact norm 105−2(h_i·h_{i−1}+h_i·h_{i+1})+2h_{i−1}·h_{i+1}, this is a pointwise inequality. Average to get **2μ_1−μ_2≤30**.
+2. With i±3 instead of i±1 the grade is a rotation of (2,0), so odd n≡2 mod 7. The first possible 37 is absent; n≥51. The two outside fields are at distance 2. This gives **2μ_3−μ_2≤27**.
+3. For z=−h_i+h_{i+1}−h_{i+2}+h_{i+3}, the charge is zero and the grade is a rotation of (6,3), whose squared grade is 3 mod 7; n is even and congruent to 2 mod 7. Norm 2 is impossible, 16 absent, hence n≥30. Its average norm is 140−2(3μ_1+μ_3)+4μ_2, giving **3μ_1−2μ_2+μ_3≤55**.
+4. For the even quartet E=h_0+h_2+h_4+h_6 the normalized E+1 has native grade and charge 3, hence norm≥39 (odd n≡4 mod 7; n≥33). It also equals the normalized odd quartet by the alternating relation. Its average norm is −25+8μ_2+4μ_4: ΣE=−132, ||1||²=99, and average four pairs at distance 2 and two pairs at distance 4 across the two parities. Therefore 2μ_2+μ_4≥16, or by the obligatory alternating equality **2(μ_1+μ_3)≥51**.
+
+The first three inequalities actually hold for each displayed local word before averaging. For example, if both opposite distance-3 neighbors at a given root have angle 19 to that root, those two neighbors' mutual angle must be at least 11. These are necessary conditions throughout the specified palette, not exclusions of either remaining W522 ticket.
