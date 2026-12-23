@@ -29,3 +29,4 @@ Consequently, fixing an actual unordered distance-eleven coclique pair or its si
 
 Fresh independent V8 replay reproduced all six complete integer histograms with PASS.
 
+**Improvement.** [Unconditional fixed-hole uniqueness](../2026-12-24-extremal-third-hoffman-hole.md#unconditional-uniqueness-of-the-extremal-third-coclique-in-a-fixed-022-hole) now gives at most four such extremal third cocliques per actual distance-eleven exchange line without any absent marking type. The former at-most-eight bound is superseded.
