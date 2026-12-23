@@ -14,3 +14,5 @@ Every realized host supplies nonnegative integer multiplicities of at most 72 co
 
 
 Verification status: original whole base search 49,381→65 complete; independent fresh terminal replay returned `PASS K1 all 65, [direct,physical tree,price leaves,impossible cores]: [14, 51, 152, 80]`. Independent full base replay remains in progress, not stated complete. This and the other three signed classes cover the stated (2,2) 12+24 branch, not connected/mixed wings or the graph.
+
+Independent full replay update: `PASS K1 entire parent catalogue, 49381 -> 65; 1948 integer prices`. All K1 base and terminal stages are now independently reproduced.
