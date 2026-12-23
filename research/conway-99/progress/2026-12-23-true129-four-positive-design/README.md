@@ -1,0 +1,23 @@
+# Exact design reduction at the four-positive-edge boundary of a true 129
+
+Zhang, Yongxian.
+
+Let P,N,Z denote the 9 positive, 20 negative and 70 zero sites of a true 129. No mod-seven rank or shell absences are needed. By the negative-forest theorem and the resolvent bound already published on main, e(P)≤4. Assume equality. Then e(N)=11, so the forest N has nine components. Let d(v) denote the degree in the shore containing v for v in P or N, write W_P=Σ_{x∈P} binom(d(x),2), and similarly W_N. For z in Z write k(z)=|N(z)∩P|. The 36 positive pairs have 72−4 common-neighbor slots. Negative vertices consume Σ_{n∈N} binom(2+d(n),2)=64+W_N of these; P consumes W_P. Thus Σ_z binom(k(z),2)=4−W_N−W_P.
+
+A negative isolate x would have two positive neighbors p,q and 12 zero neighbors, with Σ_{z~x}k(z)=16−d(p)−d(q), by counting common neighbors against the nine positives. Since k≤1+binom(k,2) for each nonnegative k, this gives d(p)+d(q)≥W_N+W_P. On the other hand W_N≥Σ_{n:d(n)>0}(d(n)−1)≥22−19=3, hence W_P≤1. For W_P=0, all positive degrees are at most one and the sum d(p)+d(q)≤2. For W_P=1, at most one positive has degree two, and their sum is ≤3. Both contradict the preceding lower bound. There is no negative isolate.
+
+Every positive p of own degree d has 6+d negative neighbors, and the common-neighbor slots for p paired with the eight other positives total 16−d. Each negative neighbor uses 1+d(n)≥2. Thus 2(6+d)≤16−d, whence d≤1 and P is a matching of four edges with a unique isolated positive p₀. For each matched positive, Σ_{n~p}(d(n)−1)≤1. A degree-three negative could therefore only be adjacent to p₀, despite needing five positives. This is impossible. Nine components, twenty vertices, no isolates or branches leave exactly 7K₂+2P₃ or 8K₂+P₄. In both cases there are two degree-two negatives, called centers, and 18 leaves. Here W_N=2 and W_P=0. Exactly two zeros have k=2, all others have k≤1; 52 are single and 16 see no positive (the sum of k is 56).
+
+If p has q center neighbors, its unfilled positive-pair budget is 16−d−[2(6+d)+q]=4−3d−q. It equals the number of double-zero witnesses adjacent to it: there are no positive wedges. At p₀ this forces q=2 and adjacency to both doubles. Each matched p has q≤1. The two centers each see p₀ and three matched sites; the two triples of matched positives seen by the centers are disjoint. The remaining two matched positives u,v each see one distinct double zero jointly with p₀. The six negative neighbors of p₀ consist of both centers and four distinct leaves. For any of the eight matched positives:
+• If center-covered, its two common neighbors with p₀ are the center and one of the four leaves.
+• If not covered, they are one double zero and one of the four leaves.
+Thus the other positive contacts of these four leaves form a perfect matching M' on the eight matched positives.
+
+Number the latter 0,…,7 and fix their original matching M=(01)(23)(45)(67). Choose disjoint triples A,B on those eight, as an unordered pair, and a perfect matching M'. The remaining 14 negative leaves, those not touching p₀, have distinct three-subsets of the eight as their positive neighborhoods, since no two host sites have three common neighbors. The required multiplicity of each pair E of the eight in these 14 triples is exactly
+  2 − [E∈M] − [E∈M'] − [E⊂A or E⊂B].
+This follows because only p₀ can share a zero witness with a matched positive, and no two positives have a positive common neighbor. The formula is necessary, not by itself sufficient.
+
+The attached finite generator uses only Node's JavaScript standard runtime. It enumerates 29,400 choices of (unordered A,B, M'); normalizes under the 384 permutations preserving M; rejects negative pair multiplicity; and covers every required edge multiplicity by a set of 14 distinct triples. At each branch it chooses an uncovered pair and takes exactly one or two distinct available triples covering it, according to its outstanding demand. Every triangle decomposition therefore follows exactly one branch. The 105 surviving seed orbits give 4,010 decompositions before quotient by each seed's stabilizer and 2,482 designs after that quotient. These are input designs, not graphs or all-rank exclusions.
+
+
+Replay: `node -e "$(cat count.js)" 0 105` and `node -e "$(cat stream.js)" 0 105 | wc -l`. Independent execution reproduced 29,400 original choices, 105 seed representatives, 4,010 decompositions and 2,482 quotient designs. See `335-bridge.md` for the switch reducing every hypothetical four-positive-edge field to a constrained 335.
