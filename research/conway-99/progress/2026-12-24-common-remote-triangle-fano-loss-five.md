@@ -1,0 +1,11 @@
+# Fano differences lose five distinct zero triangles per endpoint
+
+Zhang, Yongxian
+
+For any rank and no marking exclusions, let two distinct true 337 fields b,c share at least one positive and have r=37−b·c=7. The neutral difference δ=b−c has norm14: its two independent seven-point Fano shores are unit, and a station off its support sees at most one positive shore vertex and at most one negative shore vertex (the Fano deck). Put f(b,c) for the number of zero triangles remote from all positive roots of both. Then
+```
+ f(b,c) ≤ 26−max(a_b+t_b,a_c+t_c).
+```
+In fact the bound already holds without requiring remoteness of the common all-zero triangles being counted. Here a_b counts zero-zero mate edges at the two positive roots, t_b counts negative triangles. A true 337 has exactly 31−a_b−t_b all-zero triangles, by the triangle ledger 01c20b03.
+
+On the positive Fano shore P, each site is either b=0,c=−1 or b=1,c=0. If the same two positives occur in b,c, all seven are of the first kind and at most two of these sites can see a b-positive, by the one-parent Fano rule at the two common positives. If only one positive p is common, the other b-positive x is in P and the six remaining sites are of the first kind. They are all nonneighbors of x by independence of P, and at most one is a neighbor of p. Thus in either case there are at least five sites z in P on which b is zero, c is negative, and which are blind to the b-positives. The b-row at each such z has 6 negatives, 8 zeros in 7 mate pairs, hence there is at least one zero-zero mate pair. Its triangle containing z is a b-zero triangle and not a c-zero triangle. The five triangles are distinct since P is independent. Subtract from the b-total and repeat after reversing the direction; no rank-38 condition or absence is used. More sharply each of the indicated P-sites contributes its whole number of zero-zero mate pairs (≥1), without duplication among P-sites. The flag of the low-distance double-marked-pair count includes a distinguished common positive root p as well as S, so use multiplier one when just one positive is common and two when the positive pairs coincide. This is a component of a joint inventory, not by itself sufficient for a whole rank exclusion.
