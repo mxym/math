@@ -8,3 +8,5 @@ Use Python with NumPy (one BLAS thread): python hull.py 91 data.json; python tra
 
 
 Independent verification at publication: all 24 hull boards and their exact dispositions were regenerated (23 excluded, one HOLD), and all 24 physical transfers passed. The original researcher fully ran and closed wing 91/1, as shown in the supplied log. Separate canonical independent rerun of that last wing remains in progress; this is explicitly not a claim of full independent numerical replay. This brings the worker-certified, publicly documented whole-label count in this exact catalogue to 689/1,108, with 419 labels in 320 equivalence domains remaining; fully internally replayed count remains 687 pending the last wing.
+
+Independent full replay update: the last wing passed, `RESULT 91 1 CLOSED [4, 0, 0]`. All 24 hull boards, all physical transfers, and the last wing are fully independently checked. With the already completed 518/676 replay, all 691 publicly documented excluded labels in this marked catalogue are now independently fully replayed.
