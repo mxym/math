@@ -36,3 +36,16 @@ a contradiction.
 **m=9, k=6.** The blind bound gives |B|<=9−5e, so six blind roots imply e=0. Each Q weight <=5 (height seven alone costs 21 against the budget 18). Now ∑_B f>=12−9=3 and <Q,f><=5(3−a). By (*) one would have 6a−20>=3−5(3−a), so a>=8, impossible. This closes every six-root case.
 
 Hence at k=5 the only candidate ordinary differences are 016,018,020. In the terminal seven-type branch 018 is absent, giving 016 or 020. In particular every pair not carried by these two genuine unit difference stocks contributes at most four to the rooted lower bound.
+## Five common roots on the remaining seven-type branch require 016 alone
+
+In the five-root case use e=0 in each surviving candidate: this follows from the pair count if m<=8; for m=10 we use absence of genuine 228 as follows. If the 020 has e>0, an adjacent pair of positives yields D_edge−h of charge two, norm 36+20−28=28. Any positive double in that field would by subtraction give charge one of norm<=19; a negative double by addition would give charge three norm<=31. Thus it would be a forbidden genuine 228. The norm18 case is absent on this face.
+
+At each of the h-zero sites write c=f=g in {−1,0,+1}, d=|N(x)∩D|, u=height in h. The kernel inequality
+\[
+ du\le 3[c=1]+[c=-1]-d[c=-1]+d[c=0]+\binom d2+\binom u2-2cu-3[c=1,u=0]
+\]
+holds on the integers. Indeed its slack on negative sites is (d−u−1)(d−u−2)/2, on zero sites (d−u)(d−u+1)/2, and on positive sites (d=0) it is zero if u=0, else (u−2)(u−3)/2. The sum of du is 2mk because from each blind root in D, each of the m positive h-sites has two common neighbors. The sum of cu is 2m−8a: using independent signed shores, A1_S=4 on S and 2u outside it, so from the inner product with f we get 4(a−b)+2Σcu=−4(a−b)−4m. Moreover Σ binom(d,2)=20 and Σ binom(u,2)=m(m−7), the common negatives have total d 30 and the common zeros total d 40. At least five common positives have u=0. With 9−a common positives and 20−m+a common negatives, summing gives
+\[
+ 10m\le 62+14a+m^2-12m.
+\]
+For m=10 this requires 100<=98 even at the maximum a=4, impossible. For m=8 it forces a=4, with **exactly four units of nonnegative integer slack**. In this case the five common positives are exactly D and every one of the other positives in each field lies in one independent shore of the 016. Since D is blind, the two original 129s both have nine independent positive sites. Each has exactly four private positives and four private negatives, no sites of opposite sign. Thus any pair not satisfying these conditions contributes at most four to the sum of rooted multiplicities. This is a necessary condition and does not assert the five-root case is realized.
