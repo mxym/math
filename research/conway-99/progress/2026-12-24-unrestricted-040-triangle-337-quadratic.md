@@ -26,3 +26,15 @@ The second line uses (τ−k)(τ−k−1)≥0 for integer τ. In particular **8 
 For reference one can use strict equality terms: let Y_i count q with s=i, 1≤i≤3. Then W=Y2+3Y3, Z=Y1+2Y2+3Y3, and 3Y3≥2W−Z. Each three-triangle q also gives three distinct physical antipodal half-distance-17 receipts at rank 38, pairing g_i with b_jk for the opposite complementary indices. Their common difference b_jk−g_i=2q−1−ΣD_T and their sum plus 1=D_i−D_j−D_k has norm 81, giving half-distance 17. A fixed such pair contains T_j,T_k as two shared noncontact negative triangles and T_i as a shared zero triangle. Counting this across q still requires an inverse price: 3Y3 is not automatically a count of distinct physical pairs or lines.
 
 **Coordinates.** In the same rank-38 138-coordinate normalization as the 337 colored cover, Στ=231·344·atom3959 and Z=231·344·atom3702. The input4 raw-dictionary labels are respectively T3,W,(−3,37,1,1,1) and T3,W,(−6,70,1,1,1), obtained by the triangle-chart canonical reductions of (3,37;−1,−1,−1) and (3,37;0,0,0). Normalization is by 231 triangles and 344 ordinary sectors (no C contribution). Thus the quadratic-cut family can be inserted directly as Z−(k−1)Στ+C(k+1,2)B≥0. At B=100,000 the old 138-row relaxation admitted a numerical control Στ=1,300,000 and Z=1,800,000, giving a negative 3,700,000 margin on the k=8 cut; these numerical controls are diagnostics only and not used in the proof.
+
+**Same matching, actual zero-triangle cover.** Let D be the deleted set of size 2L, R its complement of size B−2L, T=Στ_b, T_D=Σ_D τ_b, A_D=Σ_D a_b and Z_D=Σ_D z_b. For each q with s(q)=2 or 3, the s fields g_T are distinct, mutually at native half-distance 21 in the same box. Hence at most one belongs to R. Each deleted (g_T,T) is an actual zero-triangle flag and determines q; no deleted flag is used by two different q. It follows that Y2+2Y3≤Z_D. Since 2W=2Y2+6Y3≤3(Y2+2Y3), we have the useful new residual-set pricing
+
+    2W ≤3Z_D = 3(62L−A_D−T_D).
+
+In the triangle-reflection graph τ_b is the actual degree. The induced graph on R has maximum degree three by the contact/042 argument. Thus T≤3(B−2L)+2T_D, since each edge with a deleted endpoint is counted at least once in T_D. Combining, with no assumption on the deleted population, gives
+
+    4W + 3T + 6A_D ≤ 9B + 354L,
+    354L ≥ (4k−1)T − [9+4C(k+1,2)]B   (all integers k≥0).
+
+For the last line use W≥Σ(C(τ_b,2)−τ_b) and integer convexity. For example at B=100000, T≥800000 forces L≥26837 actual vertex-disjoint native 028/042 pairs. The earlier plain degree cut would give 11905 at T=800000. This is a conditional branch, not a claim that T≥800000 is forced. The old row can remain stronger at lower T. All counts here concern the same L and are imposed simultaneously, never added as independent forest demands.
+
