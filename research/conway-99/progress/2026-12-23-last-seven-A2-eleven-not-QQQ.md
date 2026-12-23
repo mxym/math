@@ -1,0 +1,37 @@
+# Three Q shores are impossible in a 4+6 density-eleven angle-ten triangle
+
+Zhang, Yongxian
+
+Assume the last seven-palette face. Use the full-shore marks of 865455b2be73e6f6d8df2bf12eb90cfb1269df11 and the small-shore reduction 399a793ab0c45490ef35fccee7ac28a6009a6365. Three disjoint signed blocks \(S_i=1_{U_i}-1_{V_i}\) have size \(4+6\), \(e=11\), each shore independent. Within one block opposite signs join, across blocks only equal signs join, and an internal-degree-\(d\) site has \(4-d\) neighbors in each other block. Write \(Q=(1,1,2,2,2,3)\) for a large-shore degree profile. We exclude the case that all three have this profile.
+
+**Small shores.** Each is \(C=(2,3,3,3)\) or \(B=(2,2,3,4)\). If block \(i\) is B with degree-four \(p\) and degree-three \(r\) in \(U_i\), the existing mark \(v_i\) has charge \(-2\), norm 52, with values \(d-1\) on \(U_i\) and \(2-d\) on \(V_j,\ j\ne i\). Then \(v_i-d_p\) has charge \(-3\), norm \(52+23-2(21-4)=41\), and equals \(+2\) at \(r\). The degree-three sites of the other two large shores are both \(-1\) and miss \(r\). As the mass is \(33\), the sum of \(x(x-1)/2\) is four, so with the \(+2\) and the two known \(-1\)'s there can be at most one more negative unit and no negative double. The neighbor sum at \(r\) must be \(-4(2)+6=-2\), impossible. All small shores are C.
+
+**Four exterior positive sites.** Write \(p_i\) for the unique degree-three site of \(V_i\). The charge-two norm-38 mark \(n_i\) is \(-1\) on \(U_i\), zero on the other small shores, and \(1-d+[i=j]\) on \(V_j\). On each of the 69 exterior sites \(x\) put
+\[
+a_i(x)=|N(x)\cap U_i|,\quad b_i(x)=|N(x)\cap V_i|,\quad H(x)=a_i(x)-b_i(x).
+\]
+Here \(H=(A+4I)S_i\) as a global field, independent of \(i\); the displayed coordinate difference is for exterior sites. On the exterior, all three \(n_i\) have the same value \(t=\sum_i b_i+H-2\).
+
+For \(\{i,j,k\}=\{1,2,3\}\), the two \(-2\) pivots \(p_j,p_k\) in \(n_i\) cannot be adjacent since adding their two stations would give charge four norm 34, below mass 44. With the pivots nonadjacent, \(w_i=n_i+d_{p_j}+d_{p_k}\) has charge four norm 48 with values \(+1\) at the pivots; everything else is zero or \(-1\) by the defect sum. Each of the two leaves in \(V_i\), originally \(+1\), must see one of those pivots. Each pivot has only one contact in \(V_i\); the leaves are hit separately. Thus no two \(p\)'s have a core common neighbor: their \(U\) contacts are in disjoint blocks, and the only possible common \(V\) group has distinct leaf contacts. They are nonadjacent, so all six pairwise common-neighbor slots lie outside.
+
+On a common neighbor of two \(p\)'s one has \(t\ge1\) by \(w_i\ge-1\) off its pivots. The budget \(\sum n_i(x)(n_i(x)+1)/2=(38-22)/2=8\) has already spent four in the core (two \(+1\) leaves, two \(-2\) pivots). If the six slots were all distinct, the budget would fail. There is at most one common neighbor of all three \(p\)'s, since two such vertices would themselves have three common neighbors. Consequently there is exactly one triple neighbor \(c\) and distinct pair-only neighbors \(c_{12},c_{13},c_{23}\). They all have \(t=1\); all remaining exterior sites have \(t=0,-1\). Each \(p_i\) sees five core sites, the three named exterior common sites incident to it, and six private exterior neighbors. On a private neighbor of \(p_i\) the value \(t\) must be zero (use \(w_j,\ j\ne i\)).
+
+**Exact \(H\)-budget.** The SRG equation gives \(AH=3H-4\mathbf1\), \(\sum H=-36\), and \(\|H\|^2=28\cdot10-14\cdot11+2(-2)^2=134\). On the core \(H\) equals \(4-d\) at positive sites and \(-(4-d)\) at negative sites. The core totals are \(-24\) and \(3(7+31)=114\); hence on the exterior
+\[
+ \sum H=-12,\qquad \sum H^2=20,\qquad \sum H(H+1)=8.
+\]
+At any exterior station \(b_i\ge-H\), so if \(H<0\), the formula \(t=\sum b_i+H-2\le1\) gives \(H=-1\); at \(t=-1\) one must have \(H\ge0\). The positive mass of \(H\) is at most four and there are at most 16 negative exterior sites. At \(c\), each \(b_i\ge1\), so \(H(c)\le0\). At \(c_{ij}\), \(H\le1\); equality means \(b_i=b_j=1,b_k=0\), hence \(a_i=a_j=2,a_k=1\).
+
+Over the entire graph \(\sum H(A1_{V_i})=\sum_{V_i}AH=-63\). The contribution from the 30 core sites is \(13-31-31=-49\): only \(U_i\) and the two opposite large shores contribute. Thus \(\sum_{\rm ext}H b_i=-14\), and
+\[
+ \sum_{\rm ext}Ht=3(-14)+20-2(-12)=2.
+\]
+Because \(H\ge0\) on \(t=-1\), the sum of \(H\) on the four positive sites is at least two. Write \(A_+=\#\{c_{ij}:H=1\}\) and \(A_-=\#\{c,c_{12},c_{13},c_{23}:H=-1\}\). The only possibilities are \((2,0),(3,0),(3,1)\).
+
+Let \(d_i=2\) or 3 be the degree of the single \(U_i\)-point missed by \(p_i\). Its three contacts on \(U_i\) have total \(H=5-(4-d_i)=1+d_i\), and its two opposite leaf contacts give \(-6\). Since \(H(p_i)=-1\) and \(AH(p_i)=-7\), its nine exterior contacts have \(H\)-sum \(-2-d_i\). Across all three pivots these sums total \(-12-m\), where \(m=\#\{i:d_i=3\}\). In the cases \((2,0),(3,0),(3,1)\) respectively, the four common sites contribute with multiplicity \(4,6,3\) to this incidence sum. Hence the sum over the eighteen disjoint private sites is respectively \(-16-m,-18-m,-15-m\). The negative budget is at most 16 (and \(c\) uses a negative in the third case). This rules out the second case and forces \(m=0\) in both remaining cases. The private sites use exactly 16 or 15 negative units, respectively, and all their other \(H\)'s are zero.
+
+In the third case \(H(c)=-1\), so \(\sum b_i(c)=4\), and since \(c\) sees all three \(p\)'s its \(a\)-vector has exactly one 1, say at \(i\). The exterior \(a_i\)-sum on \(N(p_i)\) is **exactly five**: the four \(U_i\)-sites give \(3\cdot1+1\cdot2=5\) two-walks from \(p_i\), none through a core intermediary. But \(c\) and its two incident pair sites have already supplied \(1+2+2=5\). The six private neighbors of \(p_i\) have total \(H=-5\) (subtract \(-1+2\) from \(-4\)), thus one has \(H=0\); this private site sees \(p_i\), so \(a_i=b_i\ge1\). Contradiction.
+
+**Last case.** Relabel so \(H(c_{12})=H(c_{13})=1\), and \(H(c)=H(c_{23})=0\). The private groups of \(p_1,p_2,p_3\) contain respectively six, five and five negative \(H\)-sites; all other exterior \(H\) values are nonnegative. All three \(p_i\) miss their unique degree-two \(U_i\)-site and see all three degree-three sites. Now \(c_{12}\) sees two \(U_1\), two \(U_2\), one \(U_3\), and exactly \(p_1,p_2\) in the large shores. In each of the first two small groups, at least one of its two contacts has degree three and is a common neighbor of \(c_{12},p_i\). Since \(c_{12}\sim p_i\), it cannot have two such contacts; the other is the degree-two vertex. The sum of \(H\) on the core neighbors of \(c_{12}\) is therefore at least \(3+3+1-1-1=5\). The same uniqueness of the common neighbor means no private neighbor of \(p_1\) or \(p_2\) sees \(c_{12}\). Only the five negatives private to \(p_3\) can contribute a negative exterior value at \(c_{12}\). Hence \(AH(c_{12})\ge5-5=0\), contradicting \(3H(c_{12})-4=-1\).
+
+Thus at least one large shore is R (and no large shore is Z by eb7d42e32cd74808fe19d8a207e76ab693516dcb). The mixed R/Q and all-R configurations are not excluded here. No native condition, numerical infeasibility or finite-search certificate is used.
