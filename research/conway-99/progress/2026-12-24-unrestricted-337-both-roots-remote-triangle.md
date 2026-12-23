@@ -16,3 +16,30 @@ is the indicator of P and the remaining 71−51=20 common far-zero sites, zero e
 For a matching restricted to common (P,S) and r≤24, surviving bins have at most two fields, since any triple would have three distance-25 pairs. Thus 14M24≥7B−T_R+A_R+4B1_R−706860. There is a refinement: any I_b=1 field in the survivors is the *only* receipt at each of its (P,S) bins, since a 25-pair forces both root caps negative. Hence Σ_R f_b + Σ_(R:I_b=1) f_b ≤706860. These inequalities are necessary demands, not exclusions; at B=100000,T=0 the unconditional 7B alone does not reach this second threshold.
 
 If one instead takes the different matching of all actual common-P r≤24 pairs without requiring S, the surviving multiplicity is ≤2 at a P outside every genuine 222 independent set and ≤3 at any P. In the whole graph there are 4158 eligible nonadjacent P and each such 22-set contains C(22,2)=231 possible P, so 2M≥B−8316−min(4158,231V222), with V222 the actual number of 22-sets. This is another matching, never an additive supply.
+
+
+**Price the doubled (P,S) bins by actual charge-four cost 44, with its marked triangle.** Take the SAME maximal matching M24 of pairs with identical (P,S) and r≤24, and the remaining set R. A doubled bin has exactly two remaining fields from the preceding triple theorem. Their half-distance is exactly 25. Thus it pays the definite actual 444 field −1_H=b+c−D_P, not an undefined shell direction. Both roots belong to H; each of their two common neighbors is negative in both fields, hence is outside H because D_P=−2 there. And S is a triangle outside H, blind to both roots.
+
+For any actual −1_H the set H has 44 members and is 4-regular internally, with every exterior point seeing eight members of H (the charge-four eigen-equation). It has 88 edges, and its points are incident to 308 triangles with multiplicity. If τ=e_3 is the number of triangles with three H points and e_i the number with precisely i, then e_2=88−3τ, e_1=308−2e_2−3τ=132+3τ, e_0=231−e_1−e_2−τ=11−τ. In particular 0≤τ≤11.
+
+Given any such exterior triangle S, 24 distinct H points touch S (eight per vertex, a point outside sees at most one). Let J be the remaining twenty blind H points. Put e=e(J). A candidate P is a nonadjacent pair of J and cannot have any shared H neighbor as proved above. Count the wedges W=Σ_(x in H) C(|N(x)∩J|,2). Convex balanced summation in the two pools J,H minus J gives
+    W ≥ w(e)=β(2e,20)+β(80−2e,24)
+since J contributes 2e incidences and all H contribute 4·20. The contribution from adjacent J pairs is ≤min(e,3τ) (at most one H common neighbor per edge, and every such wedge is in an H triangle). A nonedge contributes at most two. Therefore
+    #P(S,H) ≤ 190−e−ceil(max(0,w(e)−min(e,3τ))/2).
+Maximizing over 0≤e≤40 gives, for τ=0,...,11, respectively
+    156,157,159,160,162,163,164,164,164,164,164,164.
+After multiplying by 11−τ these are
+    1716,1570,1431,1280,1134,978,820,656,492,328,164,0.
+The constant is an exact maximum of this necessary upper-bound computation, not an assertion of existence. For a direct integer replay:
+    def beta(n,k):
+        q,r=divmod(n,k)
+        return k*q*(q-1)//2+r*q
+    values=[]
+    for t in range(12):
+        values.append(max(190-e-(max(0,beta(2*e,20)+beta(80-2*e,24)-min(e,3*t))+1)//2 for e in range(41)))
+    assert values==[156,157,159,160,162,163,164,164,164,164,164,164]
+There is no per-bin external multiplicity: at most one doubled pair at its actual (P,S), with this one H. Thus the number of doubled bins is at most 1716 G444, or the sum of the individual τ-dependent prices, where G444 counts actual positive-charge 444s, not their native subset. Comparing flag totals gives a genuinely common-matching inequality
+    14M24+1716 G444 ≥ 7B−T_R+A_R+4B1_R−353430.
+In particular at B=100000,T=0, if that matching has size zero then G444≥202. This threshold does not prove G444 is that small. The separate I=1 singleton improvement remains available without adding matchings.
+
+For fixed H and P, every candidate cost-25 pair splits about (D_P−1_H)/2 with squared deviation 25/2. All such pairs share *every* exterior triangle that is blind to P: on the far complement of H the sum b+c is zero and neither field can be positive there. Thus if there is at least one such triangle, two distinct returned pairs of this kind give a common-(P,S) cross pair at r≤12 (complementary half-distances sum to 25). This also proves uniqueness of this inverse in any residual lacking such marked r≤12 pairs. It is not a global uniqueness assertion before deletion.
