@@ -1,0 +1,9 @@
+# The e=15 case of a product-ten 020 triangle must be balanced
+
+Zhang, Yongxian.
+
+On the final rank-38 seven palette consider three actual 020 lines forming a product-ten triangle. Use the three common 10-site blocks M_i and k≤5 on the smaller of their two cyclic shores U_i and V_i, and write e for their common number of internal edges, as in e31425167fad68ef1197d1691edc789657f3ea5d. The general cost bound gives e≤k+11 and 42736c9b2dff0d2fd3d6646eecd9616c05b76717 rules out e=16. The only nonbalanced candidate at e=15 is k=4: k≤3 would already give e≤4k≤12.
+
+Suppose k=4 and e=15. The four degrees on U_i are 3,4,4,4. The six degrees on V_i sum to 15, so the sum of their pair counts is at least 3·C(3,2)+3·C(2,2)=12 by integer balancing. On the other hand each pair on U_i has at most two common neighbors, so that sum is ≤2·C(4,2)=12. Equality forces the six degrees 3,3,3,2,2,2 and saturates every U_i pair with two internal common neighbors. Thus any exterior station, even an arbitrary host station outside this 30-site configuration, can see at most one vertex of each U_i.
+
+For two different blocks write S_i=1_(U_i)−1_(V_i), ξ=1_(M_i)−1_(M_j) and consider the **ordinary integer** neutral field u=(Dξ+S_i−S_j)/2 (D=3I−A), integral by the published height-field subtraction. Its exact squared norm is 180+14·4−14·15=26. At any vertex x of M_i the entries of u are 4−deg_(M_i)(x) on U_i and 3−deg_(M_i)(x) on V_i, hence zero or one by the preceding equality. On M_j these values are negated, and on M_k they vanish. For an exterior y write a_i=|N(y)∩U_i| and b_i=|N(y)∩V_i|. Because each S_i−S_j is a true neutral 020 and vanishes at y, the numbers a_i−b_i do not depend on i. Hence u(y)=[(a_j+b_j)−(a_i+b_i)]/2=a_j−a_i, also in {−1,0,1} by the saturated U_i codegrees. This actual norm26 neutral field is a genuine ordinary unit026, absent on the face. Therefore **all e15 triangles have k=5**. This does not exclude e15 at k=5 or the general cost-ten family.
