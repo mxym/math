@@ -28,3 +28,6 @@ First-stage replay (all six exited 0):
 |Total|4160|4264|104|
 
 All 60 [1,3,4] are certified; [1,4,4] has 2,806/2,910 certified. The 104 remaining classes are residual necessary relaxation classes, **not graphs**. This is a frozen partial exact exclusion; later subtrees may replace only these OPEN lines. No complete e12 or rank-38 exclusion is claimed.
+
+
+**Terminal update:** all 104 OPEN keys have now been strictly excluded. The [final addendum and independent replay](../2026-12-24-single-root-A2-e12-final/README.md) checks exact equality to these old keys and all terminal certificates. The combined 4,264 cases are complete; this original frozen first-stage dataset remains unchanged for reproducibility.
