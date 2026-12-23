@@ -1,0 +1,30 @@
+# Unrestricted four-family coloured slots: two Hoffman ends of the same 337
+Zhang, Yongxian
+
+All assertions below concern actual fields on a hypothetical SRG(99,14,1,2), without assuming any family absent, without a symmetry or a common native extension. For the accounting application choose one neutral representative per neutrally occupied slot; when there is an 016 choose it (it is unique). Let b be a true 337 with positive roots p,q at distinct nonadjacent vertices and matching neutral representatives u,v of costs 2m,2n (m,n = 8,9,13). Suppose both mixed fields have cost 22, so
+```
+u+b-d_p=-1_C,  v+b-d_q=-1_D
+```
+for actual 22-cocliques; d_x=3e_x-Ae_x. These identities need not hold for every doubly anchored b.
+
+**Exact double-end intersection.** At p,q, respectively, u has signs (+,−) and v has signs (−,+). Indeed at its own root C contains p and the other positive q must lie outside C with u(q)=−1. Similarly p is outside D. C and D differ. Write r=|C∩D|, s=m+n, k=s+r−27. Then, apart from p,q, u,v never have opposite signs and share exactly k nonzero sites. The physical field z=b+u+v has positive sites precisely p,q and their common positive sites, all of value +1. Its only nonunit coordinates are −2 at their common negative sites. All remaining entries are 0 or −1.
+
+To prove this, |u−v|²=58−2r from 1_C−1_D=d_p−d_q−u+v, (d_p−d_q)²=42, (d_p−d_q)·u=14 and (d_p−d_q)·v=−14. Thus u·v=k−2. Moreover b(C)=m−25 and b(D)=n−25: at an anchored root C contains the one positive of u and precisely m−5 of its negatives (all except four root-neighbors and the other positive q of b); sum b=d_p−u−1_C on C. Now z=−b−1_C−1_D+d_p+d_q and z²=37+2k (or expand via the two individual cost-22 equations). Its charge is three, so ∑z(x)(z(x)+1)/2=2+k. Exactly two units of this defect are already spent at the +1 roots p,q. Each other intersection with equal signs spends at least one because b=0 or −1 off its roots. If a sites have equal signs and d sites have opposing signs beyond p,q, then a−d=k. Consequently a=k,d=0 and every contributing coordinate is as stated. This proves k≥0 as well.
+
+**The intersection-15 obstruction for all families.** In the r=15 case set J=C∩D, f=1_C−1_D. The two seven-point exclusive shores induce the complement of the Fano incidence graph, with four neighbors per point across. They miss J and J is independent. Every point outside C∪D has exactly one neighbor on each exclusive shore and three in J. Indeed at most one per shore follows because every two shore points have their two common neighbors on the other shore; the 70 exterior points account for all 7×10=70 external incidences per shore, and each exterior point has four neighbors in C. Hence A1_J=3(1−1_(C∪D)). Pair with the true 337 using Ab=−4b−6·1 and its coordinate sum −33. This gives
+```
+7 b(J)=9+3(b(C)+b(D))=3(s−47).
+```
+The only allowable sum divisible as required is s=26 among 16,17,18,21,22,26. Thus r=15 cannot occur if either neutral end has cost 16 or 18. In the residual 026/026 case exactly 9 of the 15 J sites are b-negative, 6 zero. The coclique difference has no assumption of original class zero here.
+
+**Whole-graph census when both ends are 016.** In this case k=r−11. Distinct cocliques meet in at most 15 and have distance seven or at least eleven (physical coclique gap). Thus the only possibility is r=11. The second field z is another true 337 on the same two positives; the private supports of u,v are disjoint and they have only p,q in common, so z≠b. Its mixed fields using −v at p and −u at q are precisely −1_C and −1_D. Those are genuine rooted slots because the opposite shores of an 016 are independent and each supported point has four opposite neighbors; near p, b+u≡−1 so z=v−1 and analogously at q. The new slots differ from the original ones, since at p the private u− and v+ are disjoint and at q the two marked four-sets are likewise disjoint. The swap is an involution, not a cancellation in the excess count.
+
+Put J11=#unordered pairs of actual 22-cocliques meeting in eleven; N022=#oriented physical neutral norm-22 fields. The number of 337s with two 016 / cost-22 anchored hits satisfies
+```
+B_{16,16;22,22} ≤ 154 J11 ≤ 77N022 .
+```
+For fixed {C,D} order its sets once. A source then identifies p in C\D and q in D\C. At most 11(11−4)=77 pairs (p,q) are available: their exclusive sets are independent and 4-regular across and p,q are nonadjacent. For each, fix δ=d_p−d_q−(1_C−1_D)=u+(−v). Its norm squared is 36. It has at most one unordered representation as a sum of two true 016 fields: for either summand a, a·δ=18. In a different representation δ=c+d neither summand can equal a (or the other original summand); every distinct pair of norm-sixteen fields has inner product at most 8 (the ordinary raw-14 difference between two such fields is excluded unconditionally). Thus a·c+a·d≤16, a contradiction. There are just two assignments of the unique unordered summands to p and q, and for each the identities recover b. Both occur when one occurs. Finally, distinct unordered coclique pairs give distinct unoriented physical difference lines (the global coclique Sidon theorem), hence J11≤N022/2. No dot-eight partner uniqueness, higher rank condition or unjustified incidence-to-line division is needed.
+
+In Σ_s excess minus B, a b with both ends at neutrally occupied slots has at most one net unit from its two anchor incidences and the subtraction of that b itself. Thus 77N022 is an upper bound for this **one subclass of that net contribution**. The reversible second b has two incidences and a subtraction of its own, not a further negative credit. Other neutral/337 configurations and neutral excesses remain open.
+
+Public inputs: research/conway-99/unpublished-neighbor-sieve/norm16-packing.md (no raw-14 difference); research/conway-99/unpublished-neighbor-sieve/shared-norm-18/global-coclique-sidon.md (all maximum cocliques); research/conway-99/progress/2026-12-21-337-fano-switch-fibres.md (coclique distance gap).
