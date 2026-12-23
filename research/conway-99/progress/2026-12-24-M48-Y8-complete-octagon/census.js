@@ -9,7 +9,7 @@ function build(I){let es=[],as=[], cs=[];for(let i=0;i<4;i++)for(let j=0;j<i;j++
 each(Array(4).fill([-1,0,1]),t=>{if(t.find(x=>x)!=1)return;let q0=3*sum(t),k=Math.floor((q0+4)/9),q=q0-9*k,ss=q<0?-1:1,dx=mod(ss*sum(t.map((v,i)=>v*P[I[i]][0]))),dy=mod(ss*sum(t.map((v,i)=>v*P[I[i]][1])));let jtrue=q*ss==3?P.findIndex(([x,y])=>x==dx&&y==dy):-1;cs.push({t:t.slice(),q:Math.abs(q),k,ss,co:-22*k*q0+99*k*k,jtrue,xy:I.map(l=>[mod(P[l][0]*dx+P[l][1]*dy),mod(P[l][0]*dy-P[l][1]*dx)])})});
 let ok=new Uint8Array(4096);let nvalid=0;each(as,v=>{let key=0;for(let i=0;i<6;i++){let [x,y]=es[i];B[x][y]=B[y][x]=v[i];key=4*key+(v[i]-as[i][0])/7}let good=true;
 for(let {t,q,k,ss,co,jtrue,xy}of cs){let d=I.map(i=>sum(I.map((l,j)=>B[i][l]*t[j])));let n=co+sum(t.map((v,i)=>v*d[i]));if(n<11*q||q==0&&(n>0&&n<22||n==24)||q==3&&(n==33||n==37)){good=false;break}
-if(Shell.has(100*q+n)){for(let u=0;u<4;u++){let e=ss*(d[u]-33*k);if(!S.has(sig(q,n,...xy[u],e))||q==3&&n==35&&I.includes(jtrue)&&B[jtrue][I[u]]!=e){good=false;break}}if(!good)break}}
+if(n<90&&Shell.has(100*q+n)){for(let u=0;u<4;u++){let e=ss*(d[u]-33*k);if(!S.has(sig(q,n,...xy[u],e))||q==3&&n==35&&I.includes(jtrue)&&B[jtrue][I[u]]!=e){good=false;break}}if(!good)break}}
 if(good){ok[key]=1;nvalid++}});
 let meta={I,es,as,ok,nvalid,test(){let key=0;for(let i=0;i<6;i++)key=4*key+(B[es[i][0]][es[i][1]]-as[i][0])/7;return ok[key]==1}};quad.push(meta);return meta}
 for(let i=0;i<5;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<7;k++)for(let l=k+1;l<8;l++)build([i,j,k,l]);
