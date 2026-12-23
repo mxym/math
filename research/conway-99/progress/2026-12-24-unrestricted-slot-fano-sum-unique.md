@@ -1,0 +1,27 @@
+# A single Fano decomposition budget for both low-shell 026 collisions
+
+Zhang, Yongxian
+
+This is for the actual integer fields of a hypothetical SRG(99,14,1,2), at all ranks with no shell absence. All costs are squared norms. The Fano product catalogue states that distinct physical 014 lines have absolute product in {0,1,2,4}; their support induces the two independent shores of the Fano complement, and an outside vertex either sees one vertex of each shore or no support. The latter 15 blind vertices form an independent set: each blind vertex has two common neighbors with each of the seven positive Fano vertices, and its fourteen neighbors can each account for at most one, so all fourteen see the Fano. Inputs: [norm14 catalogue](2026-12-20-norm14-all-intersect-orthogonal-ten.md), [absolute distinct-016 product upper 8](2026-12-21-norm16-long-sum-and-unit028-marks.md), and [distinct norm18 vectors have squared distance at least 16](../unpublished-neighbor-sieve/short-shell-moments.md). In particular neither two 016s nor two 018s can differ by a Fano. At norms 16,18 the fields are unit and each shore is independent with every site seeing four of the opposite shore.
+
+## One decomposition, even across shell types
+
+Fix any oriented neutral integral vector v of norm 26 (at this step it need not be unit). There is at most one decomposition v=f+h with h a Fano and f of cost 16 OR 18. Otherwise write the second as f′+h′. The corresponding products v·h are 12 or 11 for cost 16 or 18. The Fanos are distinct, not negatives since both products with v are positive. Set j=h·h′, w=v−h−h′; w is nonzero, since otherwise f=h′ has the wrong norm. Its norm is respectively 6+2j for two 016s, 8+2j for a mixed pair, and 10+2j for two 018s. At two 016s only j=4 survives the floor 14, giving w Fano but w·h=−6. At a mixed pair only j=4 survives, and w and the 016 summand are two norm16 vectors differing by one Fano. At two 018s, j=2 forces w Fano with w·h=−5, while j=4 gives a norm18 w differing from one 018 summand by a Fano. This exhausts all possibilities.
+
+## Number and orientation of root slots
+
+Now v is a true unit 026. There can be no same-sign overlap between f and h. Let m be 8 or 9 and let α,β count the overlaps of f positive with h negative, and f negative with h positive. Thus α+β=m−6, from ||f+h||²=26. Write t_+,t_− for the numbers of positive and negative f-sites blind to h. A positive f-site gives a genuine common (p,Q) slot if and only if it is blind: at such p both fields agree at p and throughout its neighborhood, and f already has its four independent negative neighbors there. Conversely a common slot makes h zero on the closed star.
+
+If a denotes the number of edges between the two sets of overlaps, the number e_+ of internal positive edges in v is
+ e_+=m−α−t_+−4β+a.
+Indeed the two positive parts of v are the f-positive and h-positive sites not canceled by overlap. The m−α−t_+ active f-positives outside h each see exactly one h-positive; of these contacts, 4β−a land at a canceled h-positive (each such f-negative sees four f-positives). Similarly e_−=m−β−t_−−4α+a. The two shore edge counts agree by summing the neutral eigenrow Av=−4v over the two shores, giving t_+−t_−=3(α−β).
+
+Whenever there are at least two sites in the union of the blind f-negative sites and the β canceled h-positive sites, the t_+ blind f-positives are common nonneighbors of both. Two distinct f-negatives, each with four neighbors on the m-member f-positive shore and at most two common neighbors, can have at most m−6 common nonneighbors there. The same holds with signs reversed.
+
+For m=9, the alternatives (3,0) and (0,3) for (α,β) are impossible by the difference of the t's and t_+≤m−α and t_−≤m−β. At (2,1), t_+≥3. If t_−≥1 then the canceled h-positive and the blind f-negative would have at least four common nonneighbors on the f-positive shore (t_+≥4), more than 3. Hence (t_+,t_−)=(3,0); at (1,2) it is (0,3). In this case e_+=e_−=a≤2. Every such genuine decomposition actually contributes three positive-slot tickets across its two signs.
+
+For m=8, we appeal to the [unrestricted Fano–016 signed-sum bound](2026-12-23-fano-support-and-016-signed-mass.md) in its precise form |Σ_{supp h} f|≤1, proved at commit 1678e956f042a4fe8ccd210bef0ba7e4f192006c. Thus α−β is even and of absolute value at most one, so α=β=1. Now t_+=t_−. If this value were ≥2, two blind f-positives would miss at least three f-negatives, namely two blind old negatives and the f-negative lying in h; the maximum is 2. Therefore any actual slot forces (1,1), and then e_+=e_−=2+a (a=0 or 1). Its opposite orientation contributes the other unique slot. A decomposition with t_+=t_−=0 pays neither.
+
+Let T16,14 and T18,14 count actual oriented f,v root tickets of the indicated f cost and ||v−f||²=14; N026 counts both signs of actual true 026 fields. Each physical unoriented 026 line offers at most one decomposition up to simultaneous negation, and it cannot offer both lower types. It pays at most 2 tickets of type 16 or 3 of type 18. Consequently
+ T16,14 + (2/3) T18,14 ≤ N026.
+These tickets can be used directly for those terms in a full colored-slot collision upper. The inequality does not count larger differences and is not an exclusion of the host graph.
