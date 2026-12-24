@@ -1,0 +1,36 @@
+# Ternary rank tradeoff and the five-pair limit on equal high-root sums
+
+Zhang, Yongxian
+
+Let C be a physical 22-point Hoffman coclique in a no-Fano SRG(99,14,1,2), with actual native 22-hosts having the previously established angles 1/8 and triple intersections. Write B for the 22-by-77 exterior-neighborhood design and V for ker over F3 of B-transpose. By the [local rank theorem](2026-12-24-M48-Y4-K4-22-ternary-rank20.md), k=dim V≤2. For a partner D set U_D=1_{D∩C}, A_D=1_D, a_D=|D∩C|. Use the [actual exterior root projection](2026-12-24-M48-Y4-K4-22-local-root-code.md), denoted by w_D, with normalized Gram R=(w_D·w_E/21). A high partner means a_D=8 and its normalized root norm is two.
+
+**Rank versus collision tradeoff.** Every nonzero word in V has weight 12 or 15 and coordinate sum zero modulo three. Thus V is totally isotropic (use polarization) in the nondegenerate 21-dimensional space E=1_C-perp in F3^22. Since B 1_{D outside C}=4(1_C−U_D), we have z·U_D=0 for all z in V, including low partners. In particular every singleton intersection with C is one of the *common zero sites* of V. There are at most six such sites if k=2, and at most ten if k=1 by the known word types. Reducing the exact physical Gram formula modulo three on **all** partners gives R_DE≡a_D a_E−U_D·U_E. Consequently R modulo three is the negative Gram of U_D−a_D 1_C in V-perp inside E, and factors through its nondegenerate quotient by V. Hence rank_F3 R≤21−2k. This also applies to the high-only principal Gram 2Id+L.
+
+**From any equal root sums to actual coordinate codewords.** Partition unordered pairs of distinct high partners into classes by equality of w_a+w_b. Different pairs within one class have no common member, since all high roots are distinct (norm two, off-diagonal at most one). Unless the class is a singleton, each pair is orthogonal and the four cross-root products between any two pairs are all one: take the product with either root in the first pair; the two distinct roots in the other pair can contribute at most two in total.
+
+For a pair i=(a,b), write P_i=A_a+A_b and p_i=U_a+U_b. The entries of p_i lie in {0,1,2} and sum to 16. Its number d_i of twos is either 1 or 4: pairwise root orthogonality corresponds precisely to the physical possibilities (|a∩b|,|a∩b∩C|)=(1,1) or (8,4). The equality of root sums implies, in the 77 outside coordinates,
+
+    3(P_i−P_j)_outside=−Bᵀ(p_i−p_j).
+
+Hence p_i−p_j mod 3 is in V, and ||P_i−P_j||²=(7/3)||p_i−p_j||² by BBᵀ=12Id+2J and the equal masses of p_i,p_j. Distinct pairs have distinct p_i modulo three: equality would first give exact equality on C by the digit range, then equality everywhere by this formula, whereas P_i²≥46 and P_i·P_j≤32. In particular every induced four-cycle of the high-root link produces a nonzero projective word, not only four-cycles among mutually high hosts.
+
+The pair norms are P_i²=44+2(7d_i−4)/3 and p_i²=16+2d_i; thus P_i²−(7/3)p_i²=4. Polarizing along the equal-sum class gives
+
+    P_i·P_j=4+(7/3)p_i·p_j,
+    p_i·p_j ∈ {0,3,6,9,12}   (i≠j).
+
+Indeed P_i·P_j is the sum of four actual contacts of size one or eight. The reductions p_i occupy distinct points of an affine V-coset, so each class has size at most 1,3,9 as k=0,1,2. We sharpen the last bound to five.
+
+**A full line forces six genuine high hosts.** Suppose three paired sums correspond to a full affine line, directed by a nonzero word z. In each active coordinate their digits permute 0,1,2, so at least wt(z) twos occur among the three rows. Each pays at most four. Consequently wt(z)=12, each d_i=4, and the other ten coordinates can only be constant zeros or ones. The three rows sum to 3·1_T for a *physical* 16-subset T of C: the twelve active sites and exactly four static ones. The sum of the squared row distances over the three pairs is 12(1+1+4)=72; the sum of the full 99-site distances is (7/3)72=168. Each P_i has squared norm 60; writing h for the number of the twelve cross-group host contacts that are eight rather than one gives the full distance sum 360−2(12+7h). Hence h=12: every pair among the six native hosts meets in eight. Also all three p_i·p_j=12. The six orderings of 0,1,2 at the twelve active sites each appear exactly twice. Indeed each row has exactly four entries of each digit there, so the three cyclic-permutation counts have one common value x and the three anticyclic counts are all 4−x; a difference word of weight 12 has six + and six −, giving 3x=6.
+
+**At most five paired sums for k=2.** Suppose six reductions in the affine plane F3². Their three missing points are either collinear or form a triangle; translation changes only the per-site affine digit offsets and a change of basis just relabels generator columns. If collinear, the six point set comprises two full parallel lines. Their two physical 16-subsets T,T' both contain the same twelve active support sites. Summing the nine cross-line inequalities p_i·p_j≤12 gives 9|T∩T'|≤108: their four additional static ones must be disjoint. These eight sites are all nonzero generator columns (the values could not change between lines at a common zero column). But at least three of the ten static sites are zero columns: the k=2 Fourier count gives m_0=2+#(weight-12 projective directions), and the present line is one such direction. There are at most seven nonzero static sites, contradiction.
+
+In the triangular case index F3² as 0,...,8 via lexicographic order on (0,1,2)², taking the missing sites to be 0,1,3. The six rows contain full lines in the three directions (0,1),(1,0),(1,2), whose words all have weight 12. The remaining direction (1,1) has weight 12 or one of the two orientations of weight 15. If σ_y=0 for a low direction and ±1 for a high direction oriented as in the rank theorem, then for v≠0 its multiplicity among the 22 generator columns is
+
+    m_v=1+#{projective directions y : y·v=σ_y}.
+
+This is the two-dimensional version of the Fourier inversion: among the four directions a nonzero v has exactly one perpendicular; use the low conjugate-pair contribution −4+12[dot=0] and the high contribution −4+3[dot=0]+9[dot=σ] to 9m_v. At v=0 we have m_0=2+#low. The periodic signed histograms and the 22-point census are also explicitly checked in the companion.
+
+For each of the 27 types (v,h) with v in F3² and h in F3, let x_vh≥0 count the physical sites where row t has digit a_t=(h+t·v) mod 3 in {0,1,2}. Require Σ_h x_vh=m_v, row sum 16, number of twos at most 4, and each of the 15 distinct pair products at most 12. For the three possible fourth-direction signatures, the [standalone integer checker](2026-12-24-M48-Y4-K4-equal-root-sums.py) gives three rows of 36 integer multipliers, with upper-row multipliers nonnegative. Every priced physical column is nonnegative while the priced upper target is −12, −12 or −24. This rules out even fractional nonnegative column counts and finishes the six-point bound.
+
+Thus a class of equal high-root sums has at most **1/3/5 pairs at k=0/1/2**; these are upper bounds, not assertions of attainment. Together with the opposing rank bound 21/19/17, these constrain the full root link. No full K4, rank or graph exclusion follows by itself. Replay: `python3 -I 2026-12-24-M48-Y4-K4-equal-root-sums.py`.
