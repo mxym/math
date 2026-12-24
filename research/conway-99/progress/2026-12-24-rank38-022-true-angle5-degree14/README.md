@@ -1,0 +1,11 @@
+# The actual 5/2 angular degree on a physical 022 is at most fourteen
+
+Zhang, Yongxian. Same rank-38, raw-016/raw-026 absent hypotheses as [the 38-residue theorem](https://github.com/mxym/math/commit/394810f9803970032b6c9910e8bdc3b178fc61a4). An actual half-split at \(q_{022}\) of squared norm \(25/2\) has at most 14 *distinct projective neighbor classes* of real absolute product \(5/2\). Thus, with \(W_{20,22,30}\) the number of unordered physical pairs on all actual \(q\) at this angle,
+\[
+  2W_{20,22,30}\le14(E_7+4U_0).
+\]
+The root's chosen orientation makes the product \(+5/2\). In the normalized finite chart the other residues are \((v,3)\) with \(v^2=1-3^2=6\bmod7\), not 1. Take the standard dot product on the split four-space. A pair's finite product is \(2+v_i\cdot v_j\). For finite products \(0,1,6,3,4\), its doubled real product must respectively be \(7,-3,3,5,-5\); finite products \(2,5\) are forbidden. In particular \(-7\) at finite 0 would give the forbidden negative triangle with absolute entries \((7,5,5)\).
+
+The standalone threshold proof tests supports of at most four neighbors, optionally augmented by the center with coefficient -4 to 4. For every sign choice, add \(q/2\) when the total coefficient is odd; the physical doubled squared norm formula is in the linked proof. Any negative value, any nonzero value below 28, or a value of 32 or 52 is impossible. Necessary four-half tests on the center and three neighbors are included. Each new support is checked at the moment its last member appears. The root space is transitive on norm-six vectors; by Witt extension the signed pair type additionally distinguishes the collinear case \(v'=-v\). The six seed cases \((-5,\mathrm{no}),(7,\mathrm{no}),(5,\mathrm{yes}),(5,\mathrm{no}),(-3,\mathrm{no}),(3,\mathrm{no})\) have respectively 216473, 143417, 2861, 147248, 219963 and 333617 search nodes. The search uses a proper greedy coloring as an upper bound and sets the threshold to 14 at the outset: it proves no feasible 15-subset, **not** that any 14-set is realized. Finally apply \(2m_i m_j\le m_i^2+m_j^2\) on the graph of residue classes, using their masses and \(\sum_{q,i} m_i^2=E_7+4U_0\).
+
+Reproduce with `python -I verify.py`. All six threshold branches were independently replayed, with the listed node counts and no fifteen-element feasible neighborhood.
