@@ -1,0 +1,13 @@
+# An additional population threshold from the 86-line visible-box price
+
+Zhang, Yongxian. On the rank-38 face $G_{016}=G_{026}=B=0$, the mixed 020/024 box supply and the 018 population obey $G_{018}\ge7244$. This improves the nearest remaining level of the [double-ruling bound](https://github.com/mxym/math/commit/4ffc25cd76ab29fdab7d875b997bb1432397e289); it does not eliminate this face.
+
+Use its notation $G_{018}/2=3612+m$, $d_H=a_H-84$. Charge each native-center box weight $p=2239139/2160231$ and each other box $q=162274/2160231$. All sixteen lines of either box's grid see both axes. A native-center box has its four 018 corners visible at all sixteen: its center-axis residue is zero, while its other two axes lie in $H^\perp$. At $d=2$ there are at most 49 possible perpendicular axis pairs and at most 20 boxes with all corners visible by the [exact 86-line theorem](https://github.com/mxym/math/commit/fe4a98a6679e9475955ff58dd5029db34454efd0). The weighted supply at this line is therefore at most $20p+29q$. It is important that 20 is not applied to all nonnative boxes. At larger $d$ use $pO_H$ as before.
+
+Put $A=392/97$ and $c=59/16$. At all eligible lines the weighted resource is at most $pA d(d+c)$. For $d=2$ this follows from the two simultaneous physical costs just given; for $d=4,6,\ldots,16$ use the genuine sector bounds $95,220,375,495,740,900,1205$, respectively. For $d\ge18$ use $(d+7/4)^2\le d(d+c)$. The weighted split-grid proof now gives $pT_0+qT_1\le25pA m(m+c)$.
+
+For the matching lower bound retain the uniform surplus dropped when taking the [two original sector tangents](https://github.com/mxym/math/commit/8f7b2863ca716b0e7acec7b99475dd96496e2a73). In the proof of that price, the two pointwise tangents to the positive quadratic before averaging were at $t=76,78$: their errors in the shell price are $u(a_H-t)^2/14$ for $u=437/396$ (the exact row before removing the square has the term $[u a_H^2-21a_H]/14$). Since every $a_H\ge84$, each gains at least $36u/14$; the sum of the two nonnegative dual weights is $\mu=182255500/2160231$. Consequently on this face
+\[
+ pT_0+qT_1\ \ge\ 843941271446/71287623+36u\mu/14+281(11867800/213862869),
+\]
+where the last term simply uses the published $E_8\ge281$ price. This is a constant improvement valid throughout the face, not a price that needs two independent edge inventories. At $m=9$ the new upper bound is strictly smaller. Both the upper bound and the previously excluded range are monotone as needed; hence $m\ge10$.
