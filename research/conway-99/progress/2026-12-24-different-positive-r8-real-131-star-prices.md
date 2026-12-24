@@ -1,0 +1,45 @@
+# Different second positives at radius eight: graph-wide inverse prices from genuine 016 stars
+
+Zhang, Yongxian
+
+This concerns all physical unordered pairs of genuine 337 fields b,c in one common good slot (p,Q) with different second positives u,v and half squared distance eight. Only p can be a common positive root. No rank or shell absence is assumed. Write L16 for the number of unoriented 016 lines, N022 for the number of **oriented** true 022 fields and U131,U230 for the numbers of positive-charge unit fields. Then the total number E of these pairs, over all slots, satisfies
+```
+E ≤ 275 U131 + min(709 N022, L16*N022/2) + min(1350 U230, L16*U230).
+```
+The first term has no factor from the 016 stock. The three terms distinguish unit, positive-double-only and negative-double (including both doubles). Counts over actual stars below are preferable when available.
+
+**The reversible datum.** Use the [rooted midpoint](./2026-12-21-337-q29-rooted-midpoint.md), retaining the sign -2 which its restricted face omitted. Orient δ=b−c=1_S−1_T of norm 16; write Z,O,H for its height-zero, one and two cells of sizes 11,64,8. Its genuine support has independent four-regular shores. Put h=A1_T−3·1_S−1, g=b−h−d_p. The same incidence calculation gives charge one and cost 31 for g; swapping b,c leaves it unchanged. On S∪T, g is +1 at precisely u,v, one on either shore, and zero elsewhere. The root p is the unique negative of g on Z. Given g and the unoriented δ recover p this way, orient δ arbitrarily and recover b=g+h+d_p,c=b−δ. Reversing the orientation swaps the pair; the unique physical slot is then read at p. This also proves no loss on repeated identical fields at different seeds.
+
+Off N[p]∪S∪T, g=b+1−height; on N(p) it is 2−height on Q and 1−height off Q. Any −2 is therefore in H and away from p; adding its station gives charge-two norm 30. This field is unit: any positive double shifts to charge one of cost at most 17, and any negative double shifts to charge three of cost at most 33 with positive pivot at equality, disallowed by the pure-negative floor. Thus there is at most one negative double: if another existed it would persist or worsen after adding the first station. A positive double can only be in Q∩Z. Subtracting its station gives neutral norm 22, necessarily unit by another shift at a putative double to charge of magnitude one cost at most 17. The Q sites are independent, and two positive doubles would persist on shifting at one, hence are impossible. Larger magnitudes cannot occur from the displayed coordinates.
+
+**The physical 016 star key.** An oriented true 016 with positive station i is determined by i and its four negative neighbors D. To recall the short proof: every other positive site has one or two neighbors in D, exactly five are the exterior second-common-neighbor witnesses for five of its six pairs. This follows from the all-rank simple C8 deficiency deck (the [rank-free catalogue](./2026-12-20-rank-free-44/README.md)). If two fields occupied the same (i,D), their common positives include i and at least four witnesses; there are four common negatives. Opposite-sign disagreements are impossible, as outside positives meet D, which an old negative must miss. Their scalar product is at least nine. The [unconditional norm-16 packing result](../unpublished-neighbor-sieve/norm16-packing.md) forbids a norm-14 difference and the neutral floor forbids smaller nonzero cost. Hence the two fields agree. The same argument works after reversing a field's sign, so either of its two secondary-root anchors below reconstructs its *unoriented* line.
+
+**True 131.** For fixed g, anchor at a positive site u of g that is one of the two secondary 337 positives, orienting δ positive at u. Its opposite-shore quartet D is independent. Among the four, at most the other secondary v is g-positive and every remaining site is g-zero. A true charge-one 131 has ten positive sites. If k is the number of g-positive neighbors of u, its zero-neighbor count is 8−2k by the field equation. Therefore its candidate quartets number at most
+```
+C(8−2k,4) + k C(8−2k,3).
+```
+At k=0 the eight zeros in the seven matched pairs of N(u) include at least one complete pair. Excluding all four-sets containing that pair lowers 70 to 55. At k=1,2 the displayed expression is 35,9; at larger feasible k it is zero. Each key reconstructs at most one δ and then at most one input. Each input was anchored exactly twice, at u,v; the positive pair may be adjacent or nonadjacent. Thus at most half the sum of these local prices over the ten positives, always ≤275. For an instance-specific price, one can count only independent quartets having no positive other-pair witness and at most one negative such witness: for five of the six pairs of D the other witness lies in the same 016 shore as u and is g-zero, the sixth is exterior height two where g≤0.
+
+**Positive double only.** Write x for its unique +2, a blind neighbor of p. The true oriented 022 field F=g−d_x vanishes on the 016 support except for the same two positive singles u,v, since x is blind. It has unique negative x in Z: p is now zero and all other blind entries are nonnegative. Thus F and δ recover x and g without a pivot multiplier. Moreover in the no-negative-double case the orientation of F is pinned even if one stores only its unsigned line. To see this put d=deg_Z(p), α=|Q∩H|, o=1. The 28 common 337 negatives outside the support have height-zero and height-two numbers w0,w2 satisfying w0−w2=4 by b·h=10 in the old midpoint note. Exactly d+2 of p's neighbors are in H by the height row, so w2=d+2−α when there is no far negative double; exactly d−o of the near blinds are common negatives. This leaves 6−α+o far blind common negatives. The value sum of g on Z is 3+α (the near blind doubles count twice). Therefore sum_Z F=α+deg_Z(x)>0, as x neighbors p. An unsigned F thus has at most one eligible orientation per δ. This proves the product bound L16*N022/2.
+
+For a graph-wide bound not using L16 at all, anchor at either u,v as above for the oriented F. At a positive site of this neutral unit field, the number of zeros in its link is 10−2k for k positive neighbors. Its eligible quartets contain four zeros or a single positive and three zeros. At k=0 there are at least three disjoint mate pairs among ten zeros; excluding four-sets containing one or more of them gives 210−3·28+3=129. At k=1 the unfiltered bound is 70+56=126, at k=2 it is 15+40=55, at k=3 it is 1+12=13, and larger k cannot contribute. The field has eleven positives, giving ≤floor(11·129/2)=709 per oriented F, with actual local counts preferable. Because anchor and quartet pin δ, the unique negative x in its blind set pins g, and the preceding reconstruction finishes.
+
+**Negative double, including the simultaneous-double case.** Put W=g+d_y at its negative double y. This is a true 230 with four positive sites. For every h in H other than y, W(h)=g(h)−[h~y]≤0, whereas W(y)=1. Thus y is the unique vertex of H positive in W, without any independence condition on H. Therefore W and δ recover g without multiplying the per-axis price by four; this gives L16*U230. If g has a positive double as well its pivot x must neighbor y (unit W would otherwise retain that double), giving an actual positive edge xy in W, and an actual negative edge xy in F=g−d_x.
+
+Alternatively fix W and choose y among its four positives. Compute g=W−d_y. Only pivots y of positive degree l≤1 in W can qualify: each positive neighbor becomes +2, forbidden twice. For fixed pivot, possible secondary roots u are +1 singles of g: the 3−l other nonadjacent W-positives and the 6−2l W-zero neighbors of y. The latter count follows from the positive field row of charge two. In the link at such a u put ε=[u~y], k equal to the number of positive g-neighbors. No positive double can be adjacent to u since its pivot is blind to the 016 support. Only y can be a negative double. Hence the number of zero neighbors of u is 8+ε−2k. Once again D must consist of zeros with at most one +1 neighbor. At ε=0 the cap is 55 as for the unit case, including higher k. At ε=1 and k=0 the nine zeros in seven mate pairs contain at least two complete pairs: the upper bound is 126−2·21+1=85. At ε=1 and k=1,2 the unfiltered expressions are 35+35=70 and 5+20=25; for k≥3 they are at most three. Summing over the two anchors, the count for a fixed W is at most
+```
+floor( (1/2) * sum_{y positive, l_y≤1} [55(3−l_y)+85(6−2l_y)] ) ≤ 1350.
+```
+No claim that any cap is tight, that the full non-seven or same-positive inventory is covered, or that rank 38 is excluded, is made.
+
+```python
+from math import comb
+C=lambda n,k: comb(n,k) if n>=k>=0 else 0
+for n,maximum in ((8,55),(9,85),(10,129)):
+ for k in range(1,6):
+  assert C(n-2*k,4)+k*C(n-2*k,3)<=maximum
+assert C(8,4)-C(6,2)==55 and C(9,4)-2*C(7,2)+1==85
+assert C(10,4)-3*C(8,2)+3==129
+assert (10*55//2,11*129//2,4*(3*55+6*85)//2)==(275,709,1350)
+print("PASS true 131 and both nonunit actual-slot prices")
+```
