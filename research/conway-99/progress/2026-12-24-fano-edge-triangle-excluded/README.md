@@ -1,0 +1,49 @@
+# No triangle in the angle-two graph on a common physical edge
+
+Zhang, Yongxian
+
+**Theorem.** In a putative strongly regular graph with parameters (99,14,1,2), three true Fano lines through one edge cannot be pairwise at absolute inner product two. This holds for every rank without a shell-absence hypothesis. In particular, if m(e) actual Fano lines use an edge e, at most floor(m(e)²/4) of their pairs have angle two. Individual angle-two pairs have not been excluded by this result.
+
+The [angle-two triple transfer](https://github.com/mxym/math/commit/bb540dd929626c225a592648f712f87e1b337c33) gives a true unit 026 mark, with equally many edges on its two shores. Their number is 0, 1 or 2; [the zero case](https://github.com/mxym/math/commit/68c9c0bdc0a166e596fdb91a41072d7802c79c99) is already excluded. We complete the other two cases here. The proof uses the same 45 exact sites, but DOES allow same-sign edges among their 18 far sites.
+
+## The mates and the active far indices
+
+Orient each of the three Fanos positively at the common root p and negatively at its neighbor n. Use the [pencil notation](https://github.com/mxym/math/commit/07e8f472d90542dee13eba72c3bcbde1c9d043ec): o is their triangle mate, X,Y each consist of the twelve exclusive neighbors of p,n, and the remaining three six-cycles are disjoint and remote from p,n,o. Each near side is partitioned into four triples: T₀,T₁,T₂ selected by the respective lines and U the unused triple. The true X–Y matching pairs the corresponding triples. Write a=0 or 1 for the number of mate edges in U on this side. The receipt's shore-edge number is e=a_X+a_Y.
+
+Each pair of true triples has at least one mate edge across it. There are 3+a mate edges within the union of the three true triples. Thus if a=0 every pair of the four near triples has one mate edge. If a=1, exactly one pair of true triples has two mate edges (the doubled pair), the other two have one each. The remaining mates are one edge from the third true triple into U, and the internal edge in U. These two multigraphs determine the near-mate pattern up to independent naming of the three terminals in each group. The program chooses one explicit numbering for each, then allows the relative matching between X and Y, as explained below.
+
+Index the three positive remote sites of a line by their omitted terminal among its three X-terminals and the three negative sites by their omitted corresponding Y-terminal. Equal indices form antipodes; otherwise opposite signs in the same row are adjacent. Each negative remote site has a pair of X-neighbors; taken together its row uses each of the six endpoints on the three unused mate edges once, taking a pair from each pair of these edges. As in the previous e=0 check, this is enumerated by 8 endpoint orientations and 6 label permutations; a pair with two terminals of the same foreign true group is invalid. Interchange signs for the Y side.
+
+For each two rows, the number of *same-sign* negative far–far edges equals their X mate count minus one. Indeed their five nonblind private negatives on each side match, split three near and two far, so three-to-three minus two-to-two equals one. In particular, on the a=1 side there is exactly one negative far–far edge, between the two rows of the doubled pair; the analogous Y edge is positive. For each endpoint row choose which far negative supplies this extra contact. It may not already see a negative terminal of the other row, since an outside site cannot see two negatives of one Fano. There are three negative far sites, of which exactly two are nonblind to the other line; the one hitting a negative X-terminal is already active, and there are precisely two choices for the additional active site. No such freedom is introduced for the other row pairs. The far negative is active towards a foreign line exactly when its near X neighbors or this actual same-sign edge supplies a contact of that sign. Its positive antipode shares its blind status. Every outside point sees either one positive and one negative of a Fano, or neither.
+
+For each ordered pair of rows i,j, the two active positives of i require a bijection to the two active negatives of j, irrespective of same-sign edges: their negative near neighbors belong only to i, so they must see a negative far point in j. Enumerate the two matchings. Disallow endpoints lying in the same true independent blind set. Check the common-neighbor cap on every known far/near pair, counting only known edges. When checking a single side, omit any not-yet-known same-sign edges from the other side, which is conservative. The known opposite near contacts of the three negative far sites within a row can be included.
+
+## Completeness of the joins
+
+Let D be the set of rows whose two foreign blind antipodal pairs coincide. On an a=0 side the single-side test requires |D|=2. This is a one-sided necessity even when the other side has a=1: the opposite-sign far bijections are complete, and a same-sign edge added on the other side could only increase the used codegrees. It is also checked again by the supplied enumeration on the required mask. For an a=1 side with doubled pair {0,1}, enumeration of its three local row lists gives respectively 72/72/24 possibilities, with 12/12/0 doubly blind. In particular D is a subset of the doubled pair. The single-side accepted (row choices with cross-bijections) counts for D=empty, {0}, {1}, {0,1} are 1,728 / 4,320 / 4,320 / 7,776.
+
+For e=1 orient the two roots so X has a=0, and label the Y doubled pair {0,1}. This leaves D={0,1}. For e=2 the two doubled pairs are either equal (both {0,1}), or different (normalize them to {0,1} and {0,2}). In the former case D is empty, {0} up to exchanging the two labels, or {0,1}; in the latter it is empty or {0}. This explains why there are exactly six cases in the table.
+
+Normalize far indices by their set of active foreign colors. A doubly blind row has two tied indices; try both orders on Y, always moving the positive and the antipodal negative together. Match the full opposite-sign far adjacency, then take the union with X's negative and Y's positive same-sign edges. The relative X–Y terminal matching is fixed on the true triples by the index of the omitted neighbor; all six permutations on U are tried. The two complete mate patterns need not agree. Reject if any pair of specified vertices exceeds two common neighbors when nonadjacent, one when adjacent. No unlabeled-isomorphism assumption or identification by a spectrum is used.
+
+| e and doubled near pair(s) | D | Complete 45-site joins | Strict integer negative vectors | Residual |
+|---|---|---:|---:|---:|
+| 1, one doubled pair | both endpoints | 1,096 | 1,096 | 0 |
+| 2, same pair | empty | 57,024 | 57,024 | 0 |
+| 2, same pair | one endpoint | 240 | 240 | 0 |
+| 2, same pair | both endpoints | 45,072 | 44,496 | 576 |
+| 2, different pairs | empty | 69,696 | 69,696 | 0 |
+| 2, different pairs | common endpoint | 6,960 | 6,960 | 0 |
+| Total | | **180,088** | **179,512** | **576** |
+
+On every rejected Gram board an integer vector has strictly negative value for 27I−9A+J, where A is the true induced adjacency. This matrix must be positive semidefinite as a restriction of 63 times the −4 eigenspace projector. Floating-point Cholesky only proposes the test vector; an exact integer sign under a safe-integer bound (or with BigInt) is mandatory. The 576 remaining records collapse to 144, each with multiplicity four, by literal equality of their far-adjacency rows, X and Y far-neighbor masks and both near-mate arrays in the same labels. These determine every one of the 45×45 adjacency entries. No approximate or spectral equivalence is used.
+
+## Why the 144 cannot be extended
+
+As in the separate e=0 proof, the 54 remaining graph sites consist of twelve o-neighbors with one X and one Y neighbor, and 42 remote sites with two X and two Y neighbors. A new site sees zero, or one of each sign, in each of the three Fano supports (which are already completely present). Its neighbors in the 45-site core must form a word respecting the degree and pair allowances and the true blind sets: each blind set has 15 sites, two relevant blind sets intersect in two, and a vertex has 0 neighbors in that set when it is blind or in the Fano, otherwise 3. Subtract already realized incidences; flags of zero remaining demand cannot enter an exterior word. For every literal board the Python checker selects a pair with remaining positive common-neighbor demand, fixes both members in a trial word and enumerates every possible near pattern and completion of the three Fano sign counts. Not one such word exists. All rejections are integer comparisons and all 144 boards are checked. This uses no LP or solver.
+
+Reproduce: `node replay.js | python3 exterior.py`. The Node script emits all census lines on stderr and writes the literal 144 cores as JSON to stdout. It also accepts an optional case name (`e1`, `same0`, `same1`, `same3`, `different0`, `different1`). The Python script checks the full 144-core family. Combined with the earlier e=0 proof, all three values of e are excluded.
+
+Finally each physical angle-two pair lies on its unique common support edge, and each Fano uses 28 graph edges. Mantel gives n₂ ≤ Σ_e floor(m(e)²/4). In particular the [rank-38 edge cap eight](https://github.com/mxym/math/commit/76aeb683b917b79cb43a79c0a9900e34f26aa962) gives n₂ ≤ 56 L₀₁₄, and the [rank-40 edge cap six](https://github.com/mxym/math/commit/259d341fd608967d039d7bf461e29bb97958b70a) gives n₂ ≤ 42 L₀₁₄. Here L₀₁₄ counts unoriented physical Fano lines. These are necessary conditions, not a global nonexistence proof.
+
+**Independent cold replay.** All six census rows and 144 literal residual boards reproduced with exit code zero.
