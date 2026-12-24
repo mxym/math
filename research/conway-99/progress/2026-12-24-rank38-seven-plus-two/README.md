@@ -1,0 +1,15 @@
+# Rank 38: a seven-Fano edge has endpoint multiplicities at most eight
+
+Zhang, Yongxian
+
+Suppose seven Fano lines contain a physical edge (pn), and two further Fano lines contain (p) but not (n). The previous common-edge bound gives at most seven on (pn). Use the projection/coloring and rooted physical-flag definitions of the six/seven-plus-ten proof. The 107 triangle-free charts yield 13 admissible residue Grams, eight with physical incidence sheets, 33 sheets in total. The Gram of each sheet has full rank six. Generate all further pairs of transversal rows and test the full nine-row Gram in the square-discriminant six-space. For each such tuple enumerate all admissible pairings of the 12 free terminals. Assign one of the eight negative far triples to each row, excluding every positive label and every previously used negative label. No quotient of the remaining cases is needed: exactly 124 distinct emitted charts (four at graph 45 and 120 at graph 103) are sent to the integer verifier. The generator numbers the charts and never assumes that an additional residual zero-isotropic direction can be discarded: the pencil Gram already has rank six.
+
+Each chart specifies all signs of the nine Fano vectors on the 99 physical stations. Select a distant station (u={a,b}). Its only near-root neighbors are (a,b), and (u) is not adjacent to (p). For a second distant station (v), let (x_v) indicate (usim v), allowing even real (0le x_vle1). Set (x_u=0). Two stations of the same Fano sign cannot be adjacent, since both shores are independent. A private negative cannot be adjacent to a station with exactly one selected near terminal: that station already has a negative neighbor and, being outside the Fano supports, sees at most one of each sign. Both restrictions are applied symmetrically. For terminal (t), the number of remote neighbors of (u) containing (t) is precisely (2-[tin {a,b}]-[t^{*}in{a,b}]), by the common-neighbor law and the single near mate (t^*). For every Fano (f), the eigenvector identity gives (sum_v x_v f(v)=-4f(u)+|S_fcap {a,b}|). If (f(u)=0), at most one positive remote neighbor occurs. These are only necessary inequalities.
+
+Write them (Rxle b), replacing every equality with both signs. Each supplied row has a choice of (u), nonnegative integer multipliers (y), and an integer
+[
+  sum_j min(0,(yR)_j) - yb > 0 .
+]
+This rejects the chart on this station alone. All 124 literal charts pass an exact standard-library replay, minimum gap 1. Thus the two additional lines cannot coexist. This proves every endpoint of a seven-line edge has at most eight incident Fanos, not that seven-line edges themselves are absent.
+
+**Replay:** `set -o pipefail; python -I generate.py 7 2 | python -I replay.py prices.json`. No solver, third-party package or graph-isomorphism code is needed to evaluate the prices. The common preliminaries are in [the seven-pencil theorem](https://github.com/mxym/math/commit/f7f60cfa551177e053a9e9c40d11fe77dcfece6c) and the six/seven-plus-ten incidence proof.
