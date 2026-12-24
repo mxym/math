@@ -1,0 +1,431 @@
+
+from itertools import combinations as C,permutations as P,product
+from collections import Counter
+from functools import cache,lru_cache
+m0=[53,77,83,106,154,166,169,212];X=[[m0[i]>>j&1 for j in range(8)]for i in range(8)]
+def opt(x):
+ out=set();hits=0
+ for A in P(range(8),3):
+  # p full, q full, opposite missing diagonal in 1,2.
+  for B in P(range(8),3):
+   if not all(x[i][j]==int(k!=l or k==0)for k,i in enumerate(A)for l,j in enumerate(B)):continue
+   hits+=1;rest=list(set(range(8))-set(B));R=list(set(range(8))-set(A));best=None
+   for bb in P(rest):
+    L=tuple(sum(x[r][j]<<k for k,j in enumerate(B+bb))for r in A+tuple(R))
+    V=L[:3]+tuple(sorted(L[3:]))
+    if best is None or V<best:best=V
+   out.add(best)
+ return hits,out
+c1,a=opt(X);c2,b=opt(list(zip(*X)));mats=sorted(a|b);print('full 7edge J',c1,c2,len(a),len(b),len(mats),mats,flush=True)
+def ids(z):
+ while z:
+  t=z&-z;yield t.bit_length()-1;z-=t
+mask=lambda xx:sum(1<<z for z in xx)
+# 0:3 positives common,3:6 negatives common,6:11 f+,11:16 f-,16:21 h+,21:26 h-.
+def embed(x,i):
+ L=tuple(range(3))+tuple(range(6+10*i,11+10*i));M=tuple(range(3,6))+tuple(range(11+10*i,16+10*i));ad=[0]*26
+ for k,r in enumerate(L):
+  ad[r]|=mask(M[t]for t in ids(x[k]))
+  for t in ids(x[k]):ad[M[t]]|=1<<r
+ return ad
+@cache
+def boards(rr,cc):
+ out=[]
+ def f(i,C0,rows):
+  if i==5:
+   if max(C0)==0:out.append(tuple(rows))
+   return
+  for ys in C([j for j,v in enumerate(C0)if v],rr[i]):
+   t=list(C0)
+   for j in ys:t[j]-=1
+   f(i+1,t,rows+[tuple(ys)])
+ f(0,list(cc),[]);return tuple(out)
+def build(l,r):
+ e=[x|y for x,y in zip(embed(l,0),embed(r,1))]
+ def exc(ad):return any((ad[i]&ad[j]).bit_count()>2-(ad[i]>>j&1)for i in range(26)for j in range(i))
+ if exc(e):return
+ J=63
+ k=tuple((e[i]&J).bit_count() for i in range(26))
+ if max(k[6:])>2:return
+ for t in (0,):
+  pp=[(-1,-1,-1,-1)]if not t else product(range(5),repeat=4)
+  for x,y,u,v in pp:
+   # F+ x -- H- y and F- u -- H+ v are the only own edges of D.
+   a0=e.copy()
+   if t:
+    for i,j in [(6+x,21+y),(11+u,16+v)]:
+     a0[i]|=1<<j;a0[j]|=1<<i
+   dp=(k[6:11],k[11:16],k[16:21],k[21:26]);req=[tuple(w+int(t and i==end)for i,w in enumerate(lst))for end,lst in zip((x,u,v,y),dp)]
+   if any(max(z)>2 for z in req)or exc(a0):continue
+   def half(i,rows):
+    A=(6,11)[i];B=(16,21)[i];a=[0]*26
+    for j,yy in enumerate(rows):
+     for u0 in yy:a[A+j]|=1<<(B+u0);a[B+u0]|=1<<(A+j)
+    return a
+   good=[]
+   for i in (0,1):
+    gg=[]
+    for rows in boards(req[i],req[i+2]):
+     a=half(i,rows);z=[v|w for v,w in zip(a0,a)]
+     if not exc(z):gg.append(a)
+    good.append(gg)
+   for a,b in product(*good):
+    E=tuple(x|y|z for x,y,z in zip(a0,a,b))
+    if not exc(E):yield t,E
+tot=Counter();out=[]
+for i,l in enumerate(mats):
+ for j,r in enumerate(mats[i:],i):
+  dat=list(build(l,r));ct=Counter(t for t,E in dat)
+  print('j7',i,j,ct,flush=True);tot.update(ct)
+  out.extend((i,j,t,E)for t,E in dat)
+print('TOTAL mother26',tot,len(out),flush=True)
+
+import sys
+@cache
+def rowmask(x,B):
+ return sum((x>>j&1)<<k for k,j in enumerate(ids(B)))
+# A normalized unordered cut has its first P vertex in A.
+s5=tuple(m for m in range(1024)if m.bit_count()==5)
+As=[a for a in s5 if a&1];ls={a:tuple(ids(a))for a in s5};bb0=list(range(5))
+T=set()
+for mm in mats:
+ for pi in P(range(5)):
+  vv=tuple(sorted(sum((rr>>(c+3)&1)<<k for k,c in enumerate(pi))for rr in mm[3:]))
+  T.add(vv)
+print('private kernel templates',len(T),flush=True)
+def graph(E):
+ A=list(range(6,11))+list(range(21,26));B=list(range(11,21))
+ return tuple(sum((E[i]>>j&1)<<k for k,j in enumerate(B))for i in A)
+@cache
+def center(X):
+ XX=tuple(sum((X[i]>>j&1)<<i for i in range(10))for j in range(10));XX=tuple(XX)
+ assert all(m.bit_count()==4 for m in X+XX);cuts=[]
+ for a in As:
+  ll=tuple((a&n).bit_count()for n in XX)
+  if sum(max(0,k-2) for k in ll)!=5:continue
+  need=mask(j for j,k in enumerate(ll)if k>2);eq=[j for j,k in enumerate(ll)if k==2]
+  for ss in C(eq,5-need.bit_count()):
+   b=need|mask(ss);assert b.bit_count()==5
+   r=sorted(rowmask(X[i],b) for i in ls[a])
+   if tuple(r)not in T:continue
+   if tuple(sorted(rowmask(X[i],1023^b)for i in ls[1023^a]))not in T:continue
+   cuts.append(a|(b<<10))
+ assert cuts
+ return tuple(cuts)
+def clique(cuts):
+ A=[mask(j for j,w in enumerate(cuts)if j!=i and 4<=(w&v).bit_count()<=6)for i,v in enumerate(cuts)]
+ best=0
+ def dfs(avail,n):
+  nonlocal best
+  best=max(n,best)
+  while avail and n+avail.bit_count()>best:
+   t=avail&-avail;avail-=t;dfs(avail&A[t.bit_length()-1],n+1)
+ dfs((1<<len(cuts))-1,0);return best
+
+@cache
+def embeds():
+ result={}
+ pp=list(P(range(5)))
+ for m in mats:
+  ma=[[r>>i&1 for i in range(8)]for r in m]
+  # index map private old rows/columns in desired order.
+  for jj in pp:
+   J=tuple(3+j for j in jj)
+   h=tuple(mask(z for z,j in enumerate(J)if ma[i][j])for i in range(3))
+   raw=tuple(mask(z for z,j in enumerate(J)if ma[i][j])for i in range(3,8))
+   for ii in pp:
+    c=tuple(raw[k]for k in ii)
+    v=tuple(mask(z for z,k in enumerate(ii)if ma[3+k][j])for j in range(3))
+    result.setdefault(c,set()).add(h+v)
+ return {k:tuple(sorted(v))for k,v in result.items()}
+dd=embeds();print('private fixed 5x5 completions',len(dd),Counter(map(len,dd.values())),flush=True)
+def maked(X,cut):
+ a,b=cut&1023,cut>>10;ab=ls[a];ac=ls[1023^a];bb=ls[b];bc=ls[1023^b]
+ x=tuple(rowmask(X[i],b)for i in ab)
+ y=tuple(mask(j for j,u in enumerate(ac)if X[u]>>v&1)for v in bc)
+ oldf=dd[x];oldh=dd[y]
+ def convert(q,lib):
+  return mask(lib[j]for j in ids(q))
+ A=ab;B=tuple(v+10 for v in bb);C0=tuple(v+10 for v in bc);D=ac
+ def to(f,a,b):return tuple(convert(q,a if i>=3 else b)for i,q in enumerate(f))
+ F=[to(f,A,B)for f in oldf];H=[to(h,C0,D)for h in oldh]
+ res=set()
+ for f,h in product(F,H):
+  J=tuple(sorted(j|k for j,k in zip(f,h)))
+  res.add(J)
+ return res
+@cache
+def pairindex(q):
+ # structural D pair mask on 190 pairs, retaining multiplicity by two bit planes on rest.
+ return mask(j*(j-1)//2+i for i,j in C(list(ids(q)),2))
+def charge(J):
+ e=o=0
+ for u in J:
+  s=pairindex(u)
+  if o&e&s:return None
+  o|=e&s;e|=s
+ return e,o
+def budget(X):
+ E=tuple(x<<10 for x in X)+tuple(mask(i for i,n in enumerate(X)if n>>j&1)for j in range(10))
+ z=k=0
+ for i,j in C(range(20),2):
+  a=2-((E[i]>>j)&1)-(E[i]&E[j]).bit_count();v=1<<(j*(j-1)//2+i)
+  assert a in(0,1,2)
+  if a:z|=v
+  if a==2:k|=v
+ return z,k
+def sub(b,w):
+ o,t=b;p,q=w
+ if (p&~o or q&~t):return
+ return (o&~p)|(t&p&~q),t&~p
+def oldJ(E):
+ D=list(range(6,11))+list(range(21,26))+list(range(11,21))
+ return tuple(mask(j for j,v in enumerate(D)if E[i]>>v&1)for i in range(6))
+@cache
+def options(X,cut):
+ bud=budget(X); u=set()
+ for J in maked(X,cut):
+  w=charge(J)
+  if w is not None and sub(bud,w)is not None:u.add(w)
+ return sorted(u)
+def compatible(v,w):return 4<=(v&w).bit_count()<=6
+def rest(X,J0):
+ c0=31|31<<10;cuts=center(X);assert c0 in cuts;bd=sub(budget(X),charge(J0));assert bd is not None
+ vv=[(c,[w for w in options(X,c)if sub(bd,w)is not None])for c in cuts if compatible(c,c0)];vv=[(c,ws)for c,ws in vv if ws];top=0
+ def dfs(k,used,b):
+  nonlocal top
+  top=max(len(used),top)
+  if k==len(vv)or len(used)+len(vv)-k<=top:return
+  c,ws=vv[k]
+  if all(compatible(c,z)for z in used):
+   for w in ws:
+    u=sub(b,w)
+    if u is not None:dfs(k+1,used+(c,),u)
+  dfs(k+1,used,b)
+ dfs(0,(),bd)
+ return 1+top
+
+@cache
+def oriented(X,cut):
+ a,b=cut&1023,cut>>10;ab=ls[a];ac=ls[1023^a];bb=ls[b];bc=ls[1023^b]
+ x=tuple(rowmask(X[i],b)for i in ab)
+ y=tuple(mask(j for j,u in enumerate(ac)if X[u]>>v&1)for v in bc)
+ oldf=dd[x];oldh=dd[y]
+ def convert(q,lib):
+  return mask(lib[j]for j in ids(q))
+ A=ab;B=tuple(v+10 for v in bb);C0=tuple(v+10 for v in bc);D=ac
+ def to(f,a,b):return tuple(convert(q,a if i>=3 else b)for i,q in enumerate(f))
+ F=[to(f,A,B)for f in oldf];H=[to(h,C0,D)for h in oldh]
+ res=set()
+ for f,h in product(F,H):
+  J=tuple(j|k for j,k in zip(f,h))
+  res.add(J)
+ return res
+
+JP=7;JN=56
+LJ=tuple(sum(1<<(j+3) for j in range(3)if j!=i or i==0)for i in range(3))+tuple(sum(1<<i for i in range(3)if i!=j or i==0)for j in range(3))
+ALLD=(1<<20)-1
+
+def alternate(X,ja,jb,cA,cB):
+ s=(cA&cB).bit_count()
+ if s==5:return 0
+ assert s in (4,6)
+ # f on its owner D, old J sign +++---.  At s=4 use (−h) on complementary D, reversed J sign.
+ tt=1 if s==6 else -1
+ B0=cB if s==6 else (1<<20)-1-cB
+ delta=[]
+ for i in range(20):
+  dd=1 if i<10 else -1;delta.append(dd*(((cA>>i)&1)-((B0>>i)&1)))
+ vals=(1,1,1,-1,-1,-1)
+ for i,j in enumerate(ja):
+  if any(delta[y]==vals[i]for y in ids(j)):return None
+ for i,j in enumerate(jb):
+  if any(delta[y]==-tt*vals[i]for y in ids(j)):return None
+ for i in range(10):
+  if delta[i]and any(delta[j+10]==delta[i]for j in ids(X[i])):return None
+ return tt
+
+def node32(X,cA,ja,cB,jb):
+ flag=alternate(X,ja,jb,cA,cB)
+ if flag is None:return
+ dd=tuple(x<<10 for x in X)+tuple(mask(i for i,n in enumerate(X)if n>>j&1)for j in range(10))
+ groups=[]
+ for c in (cA,cB):
+  A=c&1023;B=c&~1023
+  groups.append(((A,B),((1023<<10)^B,1023^A)))
+ def rows(j,k,group):
+  out=[]
+  for i,nei in enumerate(j):
+   al=[]
+   for w in range(64):
+    if flag==1 and w&(JN if i<3 else JP):continue
+    if flag==-1 and w&(JP if i<3 else JN):continue
+    u=(w&JP).bit_count();v=(w&JN).bit_count()
+    if any((nei&p).bit_count()+u!=(nei&n).bit_count()+v or (nei&p).bit_count()+u>2 for p,n in group):continue
+    if any((nei&dd[d]).bit_count()+sum((j[x]>>d)&1 for x in ids(LJ[i]))+sum((k[x]>>d)&1 for x in ids(w))>2-((nei>>d)&1) for d in range(20)):continue
+    if any((nei&k[x]).bit_count()+(LJ[x]&w).bit_count()>2-((w>>x)&1) for x in range(6)):continue
+    al.append(w)
+   if not al:return
+   out.append(al)
+  return out
+ rows0=rows(ja,jb,groups[1]);cols0=rows(jb,ja,groups[0])
+ if not rows0 or not cols0:return
+ # Reserve literal pre-existing D and within-kernel common neighbors.
+ rat=[[2-((LJ[i]>>j)&1)-(ja[i]&ja[j]).bit_count()-(LJ[i]&LJ[j]).bit_count()for j in range(6)]for i in range(6)]
+ cat=[[2-((LJ[i]>>j)&1)-(jb[i]&jb[j]).bit_count()-(LJ[i]&LJ[j]).bit_count()for j in range(6)]for i in range(6)]
+ ddpair=[[2-(ja[i]&jb[j]).bit_count() for j in range(6)]for i in range(6)]
+ from functools import cache
+ @cache
+ def prefixes(j,i,word):return any((w&((1<<i)-1))==word for w in cols0[j])
+ def dfs(words,col):
+  i=len(words)
+  if i==6:
+   if any((col[i]&col[j]).bit_count()>cat[i][j]for i,j in C(range(6),2)):return
+   if any((LJ[i]&col[j]).bit_count()+(LJ[j]&words[i]).bit_count()+((words[i]>>j)&1)>ddpair[i][j] for j in range(6)for i in range(6)):return
+   yield words;return
+  for v in rows0[i]:
+   if any((v&w).bit_count()>rat[i][j]for j,w in enumerate(words)):continue
+   nex=tuple(c|(((v>>j)&1)<<i)for j,c in enumerate(col))
+   if all(prefixes(j,i+1,word)for j,word in enumerate(nex)):
+    yield from dfs(words+(v,),nex)
+ yield from dfs((),(0,)*6)
+
+def physically32(X,c0,ja,c1,jb,w):
+ # D = ten positive then ten negative. Actual (f,h) signs agree on cancelled J.
+ base=[x<<10 for x in X]+[mask(i for i,n in enumerate(X)if n>>j&1)for j in range(10)]
+ e=base+[ja[i]|(LJ[i]<<20)|(w[i]<<26) for i in range(6)]+[jb[j]|(LJ[j]<<26)|(mask(i for i in range(6)if w[i]>>j&1)<<20)for j in range(6)]
+ for i in range(20):
+  e[i]|=mask(20+j for j in range(6)if ja[j]>>i&1)|mask(26+j for j in range(6)if jb[j]>>i&1)
+ pos=1023;neg=1023<<10;allD=pos|neg
+ fs=[]
+ for c,z in ((c0,20),(c1,26)):
+  fs.extend([((c&pos)|(7<<z),(c&neg)|(56<<z)),((neg&~c)|(7<<z),(pos&~c)|(56<<z))])
+ for pp,nn in fs:
+  ss=pp|nn;zero=high=0;ht=[]
+  for i in range(32):
+   if 1<<i&ss:ht.append(-1);continue
+   x=(e[i]&pp).bit_count()
+   if x!=(e[i]&nn).bit_count() or x>2:return False
+   ht.append(x)
+   if x==2:high|=1<<i
+   if x==0:zero|=1<<i
+  if high.bit_count()>8 or zero.bit_count()>11 or any(e[i]&high for i in ids(high)):return False
+  if sum((e[i]&zero).bit_count()for i in ids(zero))>10:return False
+  rem=zero
+  while rem:
+   g=rem&-rem;f=g
+   while f:
+    v=f&-f;f-=v;j=v.bit_length()-1;h=e[j]&zero&~g;g|=h;f|=h
+   if sum((e[j]&g).bit_count()for j in ids(g))!=2*g.bit_count()-2:return False
+   rem&=~g
+  for i,h in enumerate(ht):
+   if h<0:continue
+   # n_Z−n_H=3h−2 in the full graph at each zero.
+   z=(e[i]&zero).bit_count();hh=(e[i]&high).bit_count();dd=3*h-2
+   if z-hh>dd+8-high.bit_count() or z-hh<dd-11+zero.bit_count():return False
+ # Both other axes from the four actual 016 lines have two decompositions.
+ p0,m0=fs[0]
+ for p,m in (fs[2],fs[3][::-1]):
+  if (p0&m)|(m0&p):return False # cross-differences are signed unit
+  pp=((p0&~p)|(m&~m0));nn=((m0&~m)|(p&~p0))
+  s=pp.bit_count();assert s==nn.bit_count() and s in (10,11,12)
+  deP=[(e[i]&pp).bit_count()for i in ids(pp)];deN=[(e[i]&nn).bit_count()for i in ids(nn)]
+  if sum(deP)!=sum(deN) or sum(deP)%2:return False
+  en=sum(deP)//2
+  if en>{10:0,11:1,12:3}[s]:return False
+  dd=sum(x*(x-1)//2 for x in deP+deN)
+  budget=s*(s-1)-6*s-9*en-dd; above=s*s-19*s+99-5*en-dd
+  for j in ids(((1<<32)-1)^(pp|nn)):
+   own=e[j]&pp;opp=e[j]&nn;h=own.bit_count()
+   if h!=opp.bit_count():return False
+   budget-=h*(h-1)//2;above-=1 if h==0 else (h-1)*(h-2)//2 if h>=3 else 0
+   if h==4 and s==10:return False
+   if h==4 and s==11 and en==0 and all((e[k]&opp).bit_count()==1 for k in ids(own)) and all((e[k]&own).bit_count()==1 for k in ids(opp)):return False
+  if budget<0 or above<0:return False
+ return True
+
+@cache
+def alive2(X,cA,ja,cB,jb):return any(physically32(X,cA,ja,cB,jb,w)for w in node32(X,cA,ja,cB,jb))
+
+def secondSignature(X,c,d):
+ # positive side of signed d is P on ten first sites; compare both simultaneous owner choices.
+ s=(c&d).bit_count()
+ if s==5:return True
+ if s==4:d^=(1<<20)-1;s=6
+ assert s==6
+ def J7(z):
+  p=z&1023;n=z>>10
+  if p.bit_count()!=3 or n.bit_count()!=3:return False
+  rd=sorted((X[i]&n).bit_count()for i in ids(p));cd=sorted(sum((X[i]>>j)&1 for i in ids(p))for j in ids(n))
+  return rd==cd==[2,2,3]
+ return J7(c&d)and J7(((1<<20)-1)^(c|d))
+
+def paircap(X,J0,goal=2):
+ c0=31|(31<<10);bd=sub(budget(X),charge(J0));vv=[]
+ for c in center(X):
+  if not compatible(c,c0) or not secondSignature(X,c0,c):continue
+  o=[]
+  for j in oriented(X,c):
+   w=charge(j)
+   if w is None or sub(bd,w)is None:continue
+   if alive2(X,c0,J0,c,j):o.append((j,w))
+  if o:vv.append((c,o))
+ vv.sort(key=lambda q:len(q[1]));maxseen=1
+ def dfs(k,L,b):
+  nonlocal maxseen
+  maxseen=max(maxseen,1+len(L))
+  if k>=len(vv)or 1+len(L)+len(vv)-k<=maxseen:return
+  c,opts=vv[k]
+  if all(compatible(c,d)and secondSignature(X,c,d)for d,_,_ in L):
+   for j,w in opts:
+    b2=sub(b,w)
+    if b2 is not None and all(alive2(X,d,h,c,j)for d,h,_ in L):dfs(k+1,L+[(c,j,w)],b2)
+  dfs(k+1,L,b)
+ dfs(0,[],bd);return maxseen
+
+
+from collections import defaultdict
+ren=lambda v,p:mask(i for i,j in enumerate(p)if v>>j&1)
+
+# Canonical colored graph word; individualize a tie and refine exhaustively.
+def canon(E,sp):
+ a=8-sp;sn=6-sp;groups=(tuple(range(sp)),tuple(range(sp,6)),tuple(range(6,6+a)),tuple(range(6+a,16)),tuple(range(16,16+a)),tuple(range(16+a,26)))
+ def atom(G):
+  while True:
+   H=[];bs=[mask(x)for x in G]
+   for g in G:
+    if len(g)==1:H.append(g);continue
+    t={}
+    for v in g:t.setdefault(tuple((b&E[v]).bit_count()for b in bs),[]).append(v)
+    H.extend(tuple(t[k])for k in sorted(t))
+   if len(H)==len(G):break
+   G=tuple(H)
+  if len(G)==26:
+   p=tuple(x[0]for x in G)
+   return tuple(ren(E[v],p)for v in p),p
+  i=min((i for i in range(len(G)) if len(G[i])>1),key=lambda j:len(G[j]))
+  return min(atom(G[:i]+((v,),tuple(w for w in G[i] if w!=v))+G[i+1:]) for v in G[i])
+ a0=[]
+ for arr in ((0,1,2,3,4,5),(0,1,4,5,2,3),(1,0,3,2,5,4),(1,0,5,4,3,2)):
+  # all nonempty current mothers balanced 3+3; general unbalanced orientations should keep split consistent.
+  if sp!=sn and arr[0]!=0:continue
+  k,p=atom(tuple(groups[i]for i in arr))
+  a0.append(k)
+ return min(a0)
+
+hard=defaultdict(list);hist=Counter()
+for i,(_,_,_,E) in enumerate(out):
+ n=rest(graph(E),oldJ(E));hist[n]+=1
+ if n>=4:hard[n].append(i)
+assert dict(hist)=={1:38972,2:16536,3:1770,4:612,5:30}
+ref=Counter();named=Counter()
+for s,L in sorted(hard.items()):
+ cls={}
+ for i in L:cls.setdefault(canon(out[i][-1],3),[]).append(i)
+ assert len(cls)==({4:119,5:6}[s])
+ for ed,idx in sorted(cls.items()):
+  E=out[idx[0]][-1];m=paircap(graph(E),oldJ(E));assert m<=3
+  ref[m]+=1;named[m]+=len(idx)
+ print('covered',len(L),'actual rooted J7 boards by',len(cls),'physical classes',flush=True)
+assert ref==Counter({1:24,2:77,3:24})and named==Counter({1:106,2:418,3:118})
+print('PASS original 57920 roots; all 642 hard roots cap three on one physical 020 axis.')
