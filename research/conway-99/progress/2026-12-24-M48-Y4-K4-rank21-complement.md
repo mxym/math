@@ -1,0 +1,38 @@
+# A second missing high-root dimension on the selected rank-42 face
+
+Zhang, Yongxian
+
+On the rank-42 selected no-Fano face with no 018, 020 or 024 and no neutral 016 (in particular the specified {026,125,230} palette), every true 22-host C with **at least 32** high partners has a rooted high span of real dimension **at most 20**. Thus each original host in the four-high M48/Y4 face has at least two linearly independent integral neutral −4 fields that vanish on C and have zero sum on every one of its high partners. This does not say that the four planes are identical, or that they annihilate the low hosts.
+
+Use the [77-station lattice and first missing dimension](2026-12-24-M48-Y4-K4-station-lattice.md). The even rank-22 station lattice U has determinant 49·3^(1+2k), level dividing 21 in the sense 21U*⊂U; here k≤2 is the local ternary nullity. Its actual vectors have integral physical exterior evaluations w(v)=√21 v, extended by zero to C. In particular w(v)_x=v·u_x on its generating stations. The high hosts generate an ADE root lattice H⊂U and we already know rank H≤21. Here we eliminate rank 21 at the 32-host threshold. Let s_p count deficient elementary directions of H modulo p; at p=3 or 7 each deficient ADE factor has exactly one. At 3 the ambient nonsingular quotient (negative dot form on V-perp/V in the 21-dimensional space) has dimension 21−2k; at 7 the quotient of U mod 7 has dimension 20. A₂ forces a nonzero radical image at three by the forbidden true norm 14, and A₆ does the same at seven by the forbidden true norm 18. Thus putatively
+
+    21−s₃ ≤ 21−2k−2[A₂ occurs],     21−s₇ ≤ 20−2[A₆ occurs].
+
+These refer to the radical of the high Gram, not an assumption that all roots survive reduction as linearly independent vectors. We use repeatedly that if a radical vector has zero image in the nonsingular quotient, then its physical coordinates are divisible by the prime. At 7 this is precisely divisibility of all of its station pairings. At 3 the physical residue of a high-root combination is Bᵀ times its ternary contact vector, and vanishes if that vector belongs to V.
+
+**If A₆ occurs**, at least three seven-defective components are needed. They must be three copies of A₆, leaving rank three, as the other seven-defective types cost ≥13 each. The 3-bound forces k=0. The no-equal-root-sum bound of seven per A₆ and the remaining dimension-three A types give at most 25 high partners (in fact the exact survivors of the prime-rank tests can be checked independently). This cannot reach 32.
+
+**If A₂₀ occurs without A₆**, the only complement is A₁ and k=0. Write its 21 regular simplex vertices in physical normalization as q_i; they sum to zero, q_i−q_j are physical integer fields representing roots, and ||q_i||²=21(20/21)=20. The high Gram ranks are twenty at both 3 and 7, leaving respectively ambient dimensions 21 and 20. No nonzero radical image is possible at either prime, since a nonzero radical requires room for two further dimensions. In standard zero-sum coordinates of A₂₀ the vectors 1−3·1_I (|I|=7) and 1−7·1_J (|J|=3) pair with all its roots by multiples of three and seven respectively. Their evaluations are −3Σ_{i∈I}q_i and −7Σ_{j∈J}q_j. Thus both sums are integral. The q_i all have the same fractional part at each physical site, and both 3 and 7 times it vanish modulo one, so q_i itself is integral. This yields a forbidden real neutral norm-20 field. This part is special to the no-020 face.
+
+**The remaining type must be A₁₃+R, with rank R=8.** There is at least one seven-defective component; without A₆ or A₂₀ it must be A₁₃. The ternary rank test already excludes k=2: either the required ≥4 deficient factors without A₂ cost at least twenty dimensions in R, or with A₂ at least six are required, costing at least twelve. For k=1 the only surviving R is 4A₂. Below one calculation covers k=0 and k=1 together.
+
+Let H' be the saturation of H in U and let f be primitive in U on the one-dimensional orthogonal complement to H'. With d=gcd{f·u:u∈U}, primitivity and 21U*⊂U give d|21. The quotient U/(H'⊕Zf) is cyclic of order f²/d by pairing with f. It injects into (H')*/H' by orthogonal projection, since U meets the rational line of f in Zf. The finite discriminant group of an integral overlattice H' is an isotropic subgroup's perp modulo that subgroup in H*/H; in particular its exponent divides exp(H*/H). The determinant-index identity, and the fact that det H'/det H is a rational square, now give
+
+    f² divides 21·lcm(14,exp(R*/R)),
+    f² has the rational square class 42·det R.
+
+The congruence class of f is in the radical of U mod 7: the nondegenerate quotient has dimension twenty, exactly the seven-rank contributed by H, whereas f is orthogonal to it. Thus F=w(f)/7 is a true integral neutral physical field with squared norm 3f²/7. No seven-divisible ADE type occurs in R, and the exponent bound and square class imply v₇(f²)=1. Consequently F² is a seven-unit with square class 2·det R modulo seven.
+
+Inside A₁₃ use the standard 14 zero-sum simplex coordinates, and take 1−7·1_J for a two-subset J. This is radical at seven; the same rank equality says its physical evaluation is divisible by seven. Dividing gives a genuine neutral field g of norm 21·84/49=36. The fields F and g are orthogonal, with nonzero norm residues. Their reductions in the **global physical** rank-42 anisotropic plane are therefore nonzero perpendicular vectors. A diagonal binary form with coefficients a,b over F7 is anisotropic iff −ab is nonsquare. Since −1 is nonsquare and 36≡1, F² is a square mod 7. Hence det R must be square mod 7. A second test in the case s₃=0 comes from the full 21-dimensional nonsingular ternary quotient (necessarily k=0). The determinant of the negative dot form on 1_C-perp is −1 mod squares: 1_C has norm 22≡1 in the full dot space. The Gram of A₁₃+R therefore has determinant 14 det R≡−1 mod 3 up to square, i.e. det R≡1 mod 3.
+
+Use these tests on all 39 unordered rank-eight ADE decompositions, every positive divisor from the f² bound and the squared-norm lower bounds of the selected face. Norms below 14 are impossible; 14,16,18,20,24 are absent here. The needed neutral short-shell descriptions are the same native ones used in the [selected rank-42 proof](../2026-12-22-rank42-integer-middle/README.md) and [018 support characterization](../../norm18-extremal-stars/README.md). In particular for k=1,R=4A₂ the exponent is 42 and the only candidate f² is 42, with F²=18, excluded. The three remaining R possibilities all have k=0:
+
+| R | necessary F² | upper bound on all high roots |
+|---|---:|---:|
+| A₁+2A₂+A₃ | 36 | 29 |
+| A₁+A₇ | 72 | 31 |
+| A₈ | 162 | 31 |
+
+At k=0 every type-A root component on n simple-coordinate labels gives a bipartite graph without four-cycles as in the first missing-dimension proof. With bipartition a+b=n each pair of vertices on either side has at most one common neighbor. For m edges both sums of binomial degrees are minimized by splitting m as evenly as possible on each side. Checking the two inequalities Σ_right binom(deg,2)≤binom(a,2) and Σ_left binom(deg,2)≤binom(b,2) gives high-count caps 21 for A₁₃; 8,10,10 for the three entire respective remainders. None reaches 32.
+
+The [integer checker](2026-12-24-M48-Y4-K4-rank21-complement.py) covers all 4,177 rank-21 ADE lists, all 39 rank-eight tails, both rank defects, possible divisors, residue predicates, the three remaining norms and all bipartite edge bounds. It uses the standard ADE group exponents: A_n=n+1, D_n=2 for n even and 4 for n odd, and E₆,E₇,E₈=3,2,1. Run `python3 -I 2026-12-24-M48-Y4-K4-rank21-complement.py`. The result still permits rank-at-most-20 actual high-root configurations.
