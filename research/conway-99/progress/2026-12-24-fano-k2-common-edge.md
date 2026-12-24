@@ -1,0 +1,11 @@
+# Physical Fano lines at absolute product two cannot share a nonedge
+
+Zhang, Yongxian
+
+In any hypothetical SRG(99,14,1,2), if two distinct integral Fano field lines have absolute product two, their two shared sites are **adjacent**. This is a statement at all ranks; no computation or special extension is required.
+
+Orient the two fields to have positive product two. By the [unrestricted contact table](./2026-12-20-norm14-all-intersect-orthogonal-ten.md), their supports share exactly one common positive p and one common negative n. That same table gives |F1∩W2|=2, where W2 is the 15-set invisible to F2. These two sites comprise one positive a and one negative b of F1 (the [even-pairing signed invisible-set counts](./2026-12-20-norm14-support-and-zero-set.md)). In particular a≠p and b≠n. The set W2 is independent and sees no site of F2.
+
+Identify the shores of F1 with the seven nonzero binary points and the seven nonzero binary functionals, with cross-edge incidence given by evaluation **one**. If p and n were not adjacent then n(p)=0. Also n(a)=0 and b(p)=0 since a,b are blind to F2. The two distinct nonzero points p,a form a basis of the kernel plane of n. The only nonzero functional vanishing on both is n, whereas b≠n. Hence b(a)=1, making a,b adjacent, contrary to independence of W2. This proves the claim.
+
+In the notation of the [physical nonedge ledger](./2026-12-21-fano-nonedge-337/README.md), h is identically zero. Together with the [absence of any perpendicular pair](./2026-12-24-no-orthogonal-fano/README.md), this gives b_P≤1 and a_P b_P=0 on every nonedge P, where a_P≤3 counts same-shore and b_P opposite-shore uses. The zero h removes the entire Fano-source family in that ledger, not the ambient shell of actual 018 or 127 fields. Equivalently, in any family of distinct Fanos through a common site, a common second site is on the opposite shore and adjacent to the first at product two; at product four the four common sites form a square. At product one there is no other common site.
