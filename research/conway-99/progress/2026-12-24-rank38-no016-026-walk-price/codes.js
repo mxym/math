@@ -1,0 +1,8 @@
+let V=[];for(let k=0;k<16807;k++){let z=k;let a=[];for(let j=0;j<5;j++){a.push(z%7);z=Math.floor(z/7)} if(a.find(x=>x)!=null&&a.find(x=>x)<=3&&((a[0]*a[0]+a[1]*a[1]+a[2]*a[2]+a[3]*a[3]+3*a[4]*a[4])%7===1))V.push(a)}
+function dot(x,y){return (x[0]*y[0]+x[1]*y[1]+x[2]*y[2]+x[3]*y[3]+3*x[4]*y[4])%7}function ab(x,y){let t=dot(x,y);return Math.min(t,7-t)}const ok=(i,j)=>ab(V[i],V[j])>=2;let N=V.length;if(N!==1176)throw Error('shell');
+function test(lab,goal,edge,flag,allwant){let i0=0,i1=V.findIndex(v=>ab(V[0],v)===lab);let good=(i,j)=>edge<0?ok(i,j):ab(V[i],V[j])===edge;let vs=[...Array(N).keys()].filter(i=>good(i0,i)&&good(i1,i)&&(flag===0||(ab(V[i0],V[i])===3&&ab(V[i1],V[i])===3)));let deg=vs.map(u=>vs.reduce((s,v)=>s+(good(u,v)?1:0),0));vs=vs.map((u,i)=>[u,deg[i]]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(a=>a[0]);let n=vs.length,mask=(1n<<BigInt(n))-1n,pow=vs.map((_,i)=>1n<<BigInt(i)),idx=new Map(pow.map((u,i)=>[u,i]));let adj=vs.map(u=>vs.reduce((s,v,j)=>good(u,v)?s|pow[j]:s,0n));let nodes=0,depth=0;function search(P,k,path){nodes++;if(k>depth)depth=k;if(k===goal){return true}let rem=P,ord=[],cols=[],c=0;while(rem){++c;let z=rem;while(z){let bit=z&-z;let v=idx.get(bit);ord.push(v);cols.push(c);rem^=bit;z=(z^bit)&~adj[v]}}for(let i=ord.length-1;i>=0;i--){if(k+cols[i]<goal)return false;let v=ord[i];if(search(P&adj[v],k+1,path.concat(v)))return true;P^=pow[v]}return false}let found=search(mask,2,[]);if(found!==allwant)throw Error('wrong outcome');console.log('PASS',lab,goal,edge,flag,n,nodes,found)}
+
+test(2,25,-1,0,false);test(3,25,-1,0,false);
+test(2,24,-1,0,true);
+test(2,9,2,0,false);test(2,8,2,0,true);test(3,7,3,0,false);test(3,6,3,0,true);
+test(2,15,-1,1,false);test(2,14,-1,1,true);test(3,11,-1,1,false);test(3,10,-1,1,true);
