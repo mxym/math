@@ -1,0 +1,29 @@
+# Zero complementary edges: twenty-two all-large, and the four-single / all-small branch cannot saturate five two-small channels
+
+Zhang, Yongxian
+
+**Scope.** The selected rank-42 no-Fano M48/Y4 four-high old K4, with no edge between complementary doubles. We continue the [nine-host physical incidence proof](2026-12-24-M48-Y4-K4-nine-high-clique.md) and its doubled-B exclusion. For the actual 44 outside hosts, write n_l for the number with l single-point contacts against the old four C_i. We prove **n₀≥22**, hence at least thirteen nine-host extensions by the previously established clique recurrence (22 all-large give at least 153 edges, 398 triangles, 311 four-cliques, 13 five-cliques). With a doubled one-small color the stronger bound 30 stands. The result does not resolve the zero-edge case.
+
+**Case being sharpened.** The only indispensable previous 21 boundary had four one-small hosts in distinct colors and one all-small H. In fact in this entire four-single-plus-H subbranch, **n₂≤16 and n₀≥23**, not just n₂<18. For a given two-small channel {i,j}, call it saturated if three actual hosts realize it. Each of the six channels has capacity three. We prove at most four channels can saturate simultaneously in this subbranch.
+
+One one-small host in each color has actual type A or B. Relabel old colors so these four binary choices are sorted, and normalize each A's omitted S seat to the first in its triple. From the named all-small profile, H contains no I, exactly four O, and among the doubles a partial matching (at most one incident to each old label). In X_i it takes one point if label i is unmatched, zero if matched; E fills its remaining slots. In particular every B meets H in eight by the far-E argument in the nine-host proof. Every A meets H in **one**: outside O all possible shared points belong to the union of the three old colors different from A's small color (A's three doubles and three private pools), so there are at most three by the all-small condition. Inside O there are at most four, summing to at most seven. As all four one-small hosts contain p, no three may have all three pairwise contacts one (the native no-low-triangle-through-a-common-point theorem). This is only used among the one-small hosts.
+
+**Exact joint test.** The companion standard-library checker retains the *same* five true indicators and the same 25 old station columns throughout. For two profiles with named occupied sets M,N, their total overlap starts with |M∩N|. In each remaining pool of size b with occupancies u,v, further overlap is in [max(0,u+v−b),min(u,v)]. When the tested pair and old C_k are mutually eight-intersecting, the overlap in X_k is additionally in [3−|M∩N∩C_k|,4−|M∩N∩C_k|]. These are only necessary bounds, applied separately to each possible contact 1 or 8. The true five-host Gram minus its projection onto the 25 old stations must be PSD. Named S seats are kept separate; no projection onto a guessed graph is used.
+
+Of the five choices of number of B profiles and ten partial matchings for H, only the following five-host contact matrices survive; all have no H double. Counts with 0,1,2,3,4 B's are respectively 1,2,2,12,10, giving 27 matrices in total. They are named local angle matrices, not graphs.
+
+Now keep one of these matrices fixed. For every pair {i,j} add three actual candidate two-small profiles in that channel. Their complete named choices are triples of pairs of S_i / S_j labels. The established 407/4+14>114 argument requires at least two distinct seats in **each** S group. Enumerate all such triples, with repetitions allowed, modulo the permutations of the added three hosts and independent permutations of each S triple preserving the old A omission if present. In particular double ties in the same two hosts are retained. Test all mutual 1/8 choices for the added true indicators, using the same bin and Gram conditions. Every matrix test is fraction-free integer Schur elimination; a pivot zero is allowed only with its remaining row zero. The inverse old Gram is computed once over the rationals. There is no optimizer and no floating-point rejection.
+
+| One-small B count | Number of channels admitting a joint triple | Number of five-host matrices |
+|---:|---:|---:|
+| 0 | 0 | 1 |
+| 1 | 0 / 3 | 1 / 1 |
+| 2 | 2 | 2 |
+| 3 | 1 / 3 | 6 / 6 |
+| 4 | 4 / 6 | 9 / 1 |
+
+Thus 26 matrices already allow at most four saturated channels. In the one last matrix all five base indicators pairwise meet in eight. In each of its six channels **the only surviving S occupancy orbit is (0,0),(1,1),(2,2)**; its 84 contact fillings are all in that orbit. Consequently a saturated channel forces **all three** S_i seats and all three S_j seats to occur.
+
+If five of the six channels were saturated, some label i would have all three incident channels saturated (in fact at least two labels do). Choose the nonzero real-design ternary word v on C_i guaranteed by the 32-high theorem. Its lone contact with the one-small host small at i gives v(p)=0; its single contacts with the three saturated channels give v=0 on every S_j in C_i. Pairing with each other original C_j forces all v(Q_ij)=0. Only nine private sites remain; a nonzero word must have weight twelve or fifteen. Contradiction. This rules out five saturated channels also for the last matrix.
+
+Therefore n₂≤4·3+2·2=16 in this branch. In all other cases, doubled colors give n₀≥30; if n₄=0 and no doubled color there are at most four one-small and eighteen two-small; if n₄=1 but at most three one-small there are again at most 22 non-all-large outsiders. Therefore n₀≥22 throughout this mask. The remaining inventory classes at equality are (n₁,n₂,n₃,n₄)=(4,18,0,0) or (3,18,0,1), not the four-single-plus-H subbranch. No eight-by-eight angle-matrix survivor is asserted realizable.
