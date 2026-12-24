@@ -1,0 +1,34 @@
+# Crossing-twelve repetitions pay signed-unit 026 pairs, never nonunit pairs
+
+Zhang, Yongxian
+
+In any SRG(99,14,1,2), the two neutral integral cost-26 fields obtained from a repeat at the true 016 crossing-twelve half are **both signed-unit**. Therefore in [the earlier inverse theorem](https://github.com/mxym/math/commit/f70f880a22f45a7e1e0092536b3f45bb6a384ea1) the raw pair shelf can now be restricted:
+```
+K = Σ_q binom(n_q,2) ≤ 3 A^unit_(26,16).
+η = Σ_q (d_q−17)_+ ≤ min(2D,3 A^unit_(26,16)).
+E10 ≤ 17D + η.
+```
+Here n_q is the number at the crossing-twelve half of the actual unoriented 016 axis q, d_q counts all of its 018 splits, D the number of such axes, and A^unit the number of unordered pairs of actual **signed-unit unoriented** 026 axes at absolute inner product 16. In particular **absence of signed-unit 026 alone now gives η=0 and E10≤17D**, even in the presence of one- or two-double norm-26 fields. No rank, Fano, 337 or symmetry assumption. This is an upgrade to the earlier inverse, which was correct with the raw stock and did not prove this restricted source.
+
+**Private data and two fields.** Use the full [crossing-twelve private geometry](https://github.com/mxym/math/commit/1a7c69dcfecb08aa4517a148947d6c4199d439fb). In each of two private blocks i,j the independent five-sets C_k,D_k have one blind apiece p_k∈C_k, s_k∈D_k. The blinds are nonadjacent. Each is adjacent to the four nonblind vertices in the other shore; the eight nonblinds form a single alternating 8-cycle. Across blocks there is a perfect matching between the four nonblind C vertices and another between the four nonblind D vertices, with no other edges. Put C=1_(C_i)−1_(C_j), D′=1_(D_i)−1_(D_j), and, writing M for adjacency,
+```
+r=C−D′,       a=3D′−MC,       b=3C−MD′.
+```
+The earlier inverse derives a−b=r, a²=b²=26, a·b=16. Off these twenty private vertices a=b. On the twenty, exactly one of a,b is ±1 at each vertex and the other is 0. For example a is +1 on the nonblind C_i and s_j, −1 on the nonblind C_j and s_i, zero otherwise; b=a−r. Consequently nonunit coordinates occur in both fields at exactly the same places with the same signs. A magnitude three or larger is impossible by the station shift. Suppose a(p)=b(p)=2 outside the twenty; a negative double is switched to this case by exchanging the two blocks.
+
+**First exclude two doubles.** The [full 026/121 station inverse](https://github.com/mxym/math/commit/5f21abfdbdc2d6eb9e20c8302c4f9a57eabd22f2) shows that a second double must be −2, at a neighbor t of p. Then g=d_p−a and h=d_p−b are two positive-charge 121 fields with the *same unique positive edge* pt. Write z_g=g−(d_p+d_t)/2 and z_h similarly. On that fixed edge the centered vectors have length squared 12, and two distinct projective directions are [necessarily orthogonal](../2026-12-21-all-rank-two-direction-cap/README.md); the remaining different signed possibility is z_h=−z_g. Also v=(d_p−d_t)/2 has squared norm 14 and is perpendicular to both z because each 121 has value +1 on both roots. Since a=v−z_g and b=v−z_h, two different such fields have product 2 or 14, never 16.
+
+**One double, with its four forced neighbors.** At a single positive double p the station fields g=d_p−a and h=d_p−b are again true 121 and p is an isolated positive in both. To have a(p)=b(p)=2 the site p must see at least two C_j and two D_j vertices. Any pair on C_j involving its blind shares two neighbors in D_j already, and the same holds for two nonblind, nonantipodal C_j sites (the D_j blind and a cycle site). Neither pair could also see p. It follows that p sees *exactly* two antipodal nonblinds in C_j; similarly in D_j. From the two differences equal to 2 it sees nothing in block i. Call these two chosen pairs the selected C and selected D; each opposite-shore nonblind of the 8-cycle has precisely one neighbor in each applicable selected pair.
+
+In the twenty private sites, the three g-positive vertices U are s_i and the two **unselected C_j**; the three h-positive vertices V are p_i and the two **unselected D_j**. Each group is independent and has no edge to p. The fields coincide off the twenty; they have exactly five positives, so there is precisely one further common positive w besides p. Each 121 has exactly one positive edge, so these are w–u and w–v for u∈U and v∈V. Also p and w are nonadjacent. The two oriented 121 fields have, respectively, seven negatives among the private sites; these negative sets are disjoint. All the remaining nine negatives are common. Denote them by Z. Other sites off the twenty, p and w have value zero in both. At a 121 negative site there are exactly two positive neighbors, and no negative neighbor.
+
+**A blind cannot be a mate.** All four nonblind C_i are g-negative. Each already sees s_i, and sees one matched C_j nonblind. For exactly two of them the mate in C_j is selected and hence not g-positive, leaving exactly one of the required two g-positive neighbors among the twenty and p. The missing one must be w. Therefore w and s_i have at least these two common C_i neighbors; w cannot be adjacent to s_i. Swapping C and D shows w cannot be adjacent to p_i. Both u and v are unselected nonblinds of block j.
+
+**The same two negative neighbors.** In a 121 a positive site has six negative neighbors if isolated, seven if on the positive edge. The point p sees precisely two of the seven private g-negatives (selected nonblind D_j), so sees four in Z. Among U, the blind already sees four private g-negatives; each of its two unselected C_j sees three (the D_j blind, its one selected D_j cycle neighbor, and its nonblind match in C_i). Thus in total U sees (6−4)+2(6−3)+1=9 incidences with Z; the extra one is for the unique edge mate. Each of the nine members of Z sees exactly two g-positives. Subtracting the four incidences to p and nine to U leaves five to w. In particular
+```
+|Z not adjacent to either p or w| = 9−4−5+|Z adjacent to both|
+                                  = |Z adjacent to both| ≤ 2.
+```
+The g-edge mate u has exactly four Z neighbors (seven minus three). At most one of these sees p, since p and u already have a common neighbor on the j-block 8-cycle, outside Z. At most one sees w since u and w are adjacent. Hence at least two Z neighbors of u see neither p nor w. Identically, in the h field, v needs at least two neighbors from this same set of at most two. The distinct vertices u,v now share these two vertices **and w**, impossible even for nonadjacent vertices. This closes the last nonunit possibility.
+
+The proof is direct. The accompanying standard-library check also rebuilds all 4!² labelled matchings and all four antipodal selections in the j cycle, checking the signed-field table and the exact old-neighbor counts without taking any isomorphism quotient. The bound of three in the original inverse is not changed or incurred twice.
