@@ -26,14 +26,16 @@ The second relation follows by subtracting the products with b_i and using ||b_i
 ```
 4·18 + 4d − 8·10.
 ```
-For D=11 this is 20, so the cocliques are distinct at forbidden distance 10. Thus μ_11≤3. For D=10 this is 24, so μ_10≤4 and every fourfold receipt really produces two distinct Hoffman sets at distance 12, both containing p. This last fact alone gives no single-use bound on the set pair.
+For D=11 this is 20, so the cocliques are distinct at forbidden distance 10. Thus μ_11≤3. For D=10 that square would be 24, an allowed distance 12 by the preceding bound alone. Nevertheless a second, independent argument excludes four sources, so μ_10≤3 too (superseding the original μ_10≤4). For clarity, two actual 337s of the same positive pair at distance r=8 cannot share a good slot at either positive: their signed difference vanishes on N[p], so p is blind to both exchange shores. But the unconditional [exchange-eight unit-230 midpoint](2026-12-20-conway-337-common-pair-midpoint/README.md#exchange-eight) proves that neither of the old positives can be blind, since its midpoint value there would be +2.
+
+In the putative D=10 four-cycle, let q_i be the secondary positive of b_i. Its non-ten diagonal partner j yields h_ij of grade zero, so f_j(q_i)=-1 as above. Since opposite overlaps are impossible for any two same-slot 018s, f_k(q_i) is 0 or −1 for *every* k. Now c(q_i)=1−f_i(q_i) is 1 or 2. If it were 2, the bound b_k(q_i)≤1 would force f_k(q_i)=−1 and therefore b_k(q_i)=1 for all k. Then a ten edge would supply a same-positive-pair exchange eight at the common good slot, already impossible. Thus c(q_i)=1, and b_k(q_i)=1+f_k(q_i): in particular f_k(q_i)=0 exactly when q_k=q_i. A diagonal pair must have different q's since its grade-zero partner takes −1; a ten pair also must have different q's by the exchange-eight obstruction. Hence all four q_i are distinct. The two 018s on any ten edge now have the other two q sites both negative, in addition to the four Q, contradicting the exact **five negative and five positive** common sites for a true product-ten pair (90b87ad4). This contradiction does not rely on any general scarcity of Hoffman pairs of distance 12.
 * D=12: μ_12≤7. In the ordinary square six-space mod seven used in 5a273012, center the charge-three c as C=c+(1/3)1. For every source f_i, C·f_i=D−26=−14, and C²=(71−2D)−11=60−2D=36 (c has signed sum −33). The image of C thus has nonzero square norm 1 and f_i lies in its five-dimensional square-determinant perpendicular. No product 7 can occur among these sources since r=11 would require grade 1. Their physical two-color 8/10 subfamily in the square five-space has cap 7 from the full three-orbit no-seven verification of 381be485. Its assumptions depend only on this five-space and true same-slot 018s, not on where C came from. No finite candidate is asserted to be attained as source.
 
 **Global per-shell rows.** Accordingly
 ```
        D  0  2  3  4  5  6  7  8  9 10 11 12
        T 54 50 48 46 44 42 40 38 36 34 32 30
-    μ_D ≤ 1  1  1  1  1  1  1  2  1  4  3  7
+    μ_D ≤ 1  1  1  1  1  1  1  2  1  3  3  7
 ```
 For each listed D, A_D≤μ_D j_T (and A_1=0). More precisely, if weighting each individual occurrence by the inverse of its physical preimage size or a proved upper bound thereon, take the strongest valid weight for that occurrence; do not add the weights for two overlapping counts. For any combination of grades use their disjoint cost shells. In particular incidences with D≤3 all pay individually in j_54+j_50+j_48. A nonnegative linear objective or additional physical-cap constraint can be combined with these rows before projection.
 
