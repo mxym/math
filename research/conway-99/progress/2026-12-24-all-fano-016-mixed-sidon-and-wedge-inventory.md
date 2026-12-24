@@ -1,0 +1,43 @@
+# Genuine 014 and 016 have unique mixed sums: a global count for mixed 337 wedges
+
+Zhang, Yongxian
+
+Let F be an oriented physical signed Fano field of cost 14, D an oriented physical 016 field. Across **all** such fields, at every rank, the vector F−D determines **both ordered summands**. Equivalently no nonzero vector is simultaneously a difference of two genuine 014 fields and a difference of two genuine 016 fields. The assertion includes obtuse, perpendicular and acute signs. It gives an actual counting inequality across the full 337 layer, not merely a cap for triangles.
+
+**Mixed uniqueness.** Recall the proved absolute products |F·D|≤6 with 5 absent, and for distinct Fano lines |F·F'|∈{0,1,2,4}. The [mixed rooted inverse](../2026-12-21-mixed-fano016-injects-018/README.md), [Fano support table](2026-12-20-norm14-all-intersect-orthogonal-ten.md) and [signed mass bounds](https://github.com/mxym/math/commit/1678e956f042a4fe8ccd210bef0ba7e4f192006c) suffice. In fact the maximum acute angle 6 **always** has the rooted flag required by that inverse: F−D then has cost 18 and is signed unit (a double would shift by a station below the charge-one floor 21). Thus all six shared sites agree in sign, three positive and three negative by the signed mass bound. The three common positives need twelve D-negative neighbors counted with multiplicity. The five private D negatives meet at most one F positive each by Fano exterior height one. At least seven incidences are internal to the common three-by-three block, so some common positive has three common negative neighbors. The published rooted inverse now proves uniqueness for this oriented difference. It is not necessary to count additional rooted choices.
+
+Suppose F−D=F'−D'=w. Write a=F·D=F'·D', determined by the norm of w. For a≤3, F'·F=F'·w+F'·D≥14−a−6≥5, hence F'=F by the Fano table (opposite signs are excluded by this bound). If a=4 and F'≠F, this bound forces F'·F=4, F'·D=−6 and by symmetry F·D'=−6. But F'+D=F+D' then has two acute-six difference presentations, just excluded. The already discussed a=6 finishes; D follows by subtraction. No shell absence is used.
+
+**Physical wedge price.** In any family V of genuine 337 fields, use all actual radius-seven and radius-eight edges within V; call their degrees d7,d8. One may choose the whole graph-wide layer, or separately the sources in one physical good slot. Mixed wedges are unordered endpoint pairs with a specified intermediate and one edge of each radius; W=Σ_v d7(v)d8(v). In a walk with first edge of radius seven and then of radius eight, the oriented endpoint difference is explicitly F+D. By uniqueness there is at most one such intermediate for each ordered pair of endpoints. If *both* orders occur for one unordered pair, the four actual 337 sites in field space form the unique additive parallelogram with its two directions F,D. Each has the same squared norm; subtracting the four squared norms with alternating signs forces F·D=0. The two diagonals consequently have half squared distance 15. Put
+```
+ J={9,11,12,13,14,15,16,17,18,19,21},
+ W = (# distinct unordered endpoint pairs of mixed wedges) + 2·(# actual mixed parallelograms)
+   ≤ ∑_{r∈J} E_r(V) + E_15(V).
+```
+Here E_r counts different actual unordered pairs in the *same* chosen V, not an independent sum of slot flags. The distance list follows from r=15+F·D and the angular spectrum. Each pair at r≠15 pays **only once** and both diagonals of each actual parallelogram pay for the two repeats. Conversely when both intermediates occur they are exactly the other corners, so the identity counts every repeat. This statement also holds for any single fixed-norm population whose two relevant steps are genuine 014 and 016 changes. In a single good slot the [parallel-edge exclusion](https://github.com/mxym/math/commit/473b8f322dc1f6b41667a3e6387b868e162f1dfb) forces each rooted 337 parallelogram to have the two secondary changes; its four crossing directions obey the [actual low-shell price](https://github.com/mxym/math/commit/f27bf4f5cffdb7caf67d3e81d8a1da3a198e9653). The 014 step vanishes on the whole fixed root star, so a parallel change there requires an actual 026 by the [blind 135 inverse](https://github.com/mxym/math/commit/fcb4caa3). The same rectangle may not be purchased separately a second time from a different estimate.
+
+## The low-shell, sign-resolved distribution of the *same* direction pairs
+
+L_t denotes the number of unoriented physical signed-unit neutral lines of cost t. For fixed positive charge, U_1,c counts signed-unit physical fields of cost c and charge +1. For a unit field P let i(P) be the number of isolated positive vertices and e_*(P) the number of isolated positive edges whose unique common neighbor is negative. Sums below range over actual fields rather than multiplicities of a native relaxation.
+
+**Whole perpendicular class.** A neutral field w of cost at most 30 has at most one positive double at any two nonadjacent sites carrying +2, and by negation the same for −2. Indeed d_x+d_y−w has charge +2, cost at most 24 and value +1 at both nonadjacent sites; its sum of v(v+1) is at most 24−22=2, already exceeded by the two positive ones. In applying this argument to the two common-positive sites of a Fano and a signed 016, nonadjacency is automatic. For F·D=0, applying it to F±D bounds each of the four sign cells by one. The signed-mass Fano theorem gives zero D-sum on each Fano side. Consequently the intersection size is only 0,2,4. A two-site intersection lies on one Fano side with opposite D signs. A four-site intersection always has exactly one site per sign cell, hence is precisely the entire case considered in the [four-crossing note](https://github.com/mxym/math/commit/f27bf4f5cffdb7caf67d3e81d8a1da3a198e9653).
+
+Write A0,A2,A41,A42 for the unoriented perpendicular line pairs with respectively zero, two, or four shared sites with one or two physical edges. Then
+```
+ 2 A0 ≤ L30,
+ 2 A2 ≤ ∑_{125} i(P),               A41+2A42 ≤ ∑_{125} e_*(P),
+ 2 A2 +2A41+4A42 ≤ 7 U_(1,25).
+```
+For disjoint support both F+D, F−D are unit 030s on distinct unoriented lines; uniqueness says no such line pays twice over all these pairs and choices. For two shared sites x,y orient F positive on both and D positive at x. The sole double of F+D is +2 at x. Now P=d_x−F−D is unit 125, and x is isolated in its positive graph: no positive of F+D is adjacent to x, and all its negative coordinates are unit. At y use F−D in place of F+D, producing a second anchored invoice. Each (P,designated positive x) recovers F+D and both directions by the mixed uniqueness. These isolated vertices are disjoint resources from the endpoints in the four-site case. A 125 has only seven positives in total.
+
+**Acute near differences.** For an unordered pair of unoriented lines with |F·D|=a>0, orient both acutely and call the number of opposite-sign coincidences k. Let B_{a,k} count the actual direction pairs at the specified a,k. Physical support overlap is a+2k. If k=0 the near difference is a signed unit; the mixed theorem shows
+```
+ B_(a,0) ≤ L_(30−2a)   for a=1,2,3,4,6 .
+```
+For a≥3 a double of w=F−D, of cost at most 24, shifted by its station would yield charge of absolute value one and cost at most 19<21. Thus k=0 for all these angles. For a=1 or 2, the same two-same-sign-double bound used at 30 applies to the near difference, so k≤2. If k=2 the two opposite doubles +2 at x, −2 at y must be adjacent. Otherwise g=w−d_x+d_y is neutral of cost 16−2a. At a=2 this is 12, below the nonzero minimum 14 (g(x)=−1). At a=1 it would be a Fano meeting the original Fano in at least x and y, with g·F=(14−a)−14=−1; the actual Fano angle-one table has intersection **one**, contradiction. For each canceled x, orient the pair with F(x)=+1,D(x)=−1, and set P=d_x−(F−D). It is unit of cost 25−2a: x is a positive of both F and −D so no positive single of w neighbors x, and its only possible negative double y must be adjacent. With k=1 this gives an isolated positive x. With k=2 the sign-reversed invoice at y is Q=d_y+w, also unit; the same proof as in the four-crossing note gives the isolated positive edge xy and its negative common neighbor. Mixed uniqueness makes each anchored inverse unique. Therefore, for a=1,2 separately,
+```
+ B_(a,1) ≤ ∑_{P at (1,25−2a)} i(P),
+ B_(a,2) ≤ ∑_{P at (1,25−2a)} e_*(P),
+ B_(a,1)+2B_(a,2) ≤ (7−a) U_(1,25−2a).
+```
+These direction-level budgets cover every actual 014/016 angle, distinguishing unit shelves from genuine double-pivot receipts. They do not identify a direction pair with a 337 realization or prove the final rank-38 exclusion.
