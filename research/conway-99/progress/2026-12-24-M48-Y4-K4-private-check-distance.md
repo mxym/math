@@ -1,0 +1,19 @@
+# Private nine-site words and the only possible singleton mechanism
+
+Zhang, Yongxian
+
+In the selected rank-42 no-Fano M48/Y4 four-high face every old private projection is injective. A private weight-one word is in fact impossible when the number of complementary-double edges is zero, one, or three. Only the two-edge case remains possible by the following argument, and there the signs and the singleton's two double neighbors are forced. This concerns ternary checks on the same 48 actual hosts, not a nonexistence proof.
+
+**Some exact common equations.** Extend any local ternary word v on C_i by zero. One has Av=0 and Σv=0 in F3. Any integral field y with (A+4I)y a multiple of the constant is orthogonal to v modulo three. In particular the signed 444 pair differences and the known f=1_I−1_O give true equations. Since C_i avoids O, Σ_I v=0. Summing v·1_{C_j}=0 for the other three old labels gives 2Σ_{j≠i}Σ_{S_j}v+Σ_{j≠i}v(Q_ij)=0. Hence, in F3,
+
+    Σ_{j≠i} v(Q_ij) = −v(p),         Σ_{x∈X_i} v(x) = v(p).
+
+Write the four physical X colors according to which set in each opposite 444 pair contains the point. Since every old C_i meets all four 444 sets in 16, and ten of its points lie in I, both opposite splits divide its twelve Q/X points into six against six. Each of the four six-point restrictions has signed sum zero: it is the restriction of a 444 support with Σ_I v subtracted. Equivalently the four individual color sums of v on C_i∩X occur in the pattern (h,−h,−h,h), for some h in F3. These conditions use a common physical coloring, not new independent random colors for the different hosts.
+
+**The singleton test.** Suppose x is the only private point carrying a nonzero value. Negate v to make v(x)=1. Then v(p)=1, and x has no neighbor among S_i (each S_i site has all four of its C_i neighbors in X_i). In particular x sees no site of I: other I-sites are in C_i and independent. The field f gives exactly two O-neighbors at x. Let b count the neighbors of x among the three doubles Q_kl whose two old labels differ from i; no other double can be adjacent to x. For j≠i, the four neighbors of x in the old C_j can only be these doubles through j or members of X_j. Thus the total number of neighbors of x in the three X_j pools is 12−2b. Its degree 14 now leaves exactly b neighbors in the old empty X pool.
+
+For each of the four distinct sites p and S_i, its two common neighbors with x must lie in Y=N(x)∩(O ∪ old empty pool). No such common neighbor is in I or at a double, and S_i has no singleton neighbor except in X_i, inaccessible to x. Each of the four sites determines a two-subset of Y. No two can determine the same pair: those two members of Y would have three distinct common neighbors, the two sites and x. Consequently binom(b+2,2)≥4, so b≥2.
+
+At the double complementary to Q_it, evaluating Av=0 shows that x is adjacent there exactly when that double is joined to Q_it and v(Q_it)=−1. If they are not joined, x cannot be adjacent there; if joined, v(Q_it) must be zero or −1. Therefore with zero or one complementary edge b≥2 is impossible. With all three complementary edges the three Q values are zero or −1, and their sum is −v(p)=−1 in F3. This gives b=1 rather than b≥2. With exactly two edges the two participating Q values must both be −1 and the third must be +1; x is adjacent to the two corresponding complementary doubles and none other, with exactly two neighbors each in O and the empty pool. This final signature is necessary, not known to be realized.
+
+In particular in the zero-edge case, each of the four local check spaces embeds in its private nine seats **with minimum Hamming distance at least two**, while all four equations jointly hold on ≥17 all-large outsiders. No finite search is required for these statements.
