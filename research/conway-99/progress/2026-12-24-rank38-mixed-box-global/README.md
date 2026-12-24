@@ -1,0 +1,33 @@
+# Rank 38 forces thousands of physical mixed boxes without 016, 026 and 337
+
+Zhang, Yongxian
+
+Assume throughout that the **raw** neutral G016=G026=0. There is no absence assumption on 020, 024, 018, B=G337, or the native 028 shelf. E_6,E_8 count actual unordered, distinct unoriented 018-line pairs of absolute ordinary product six and eight. A *box* consists of an unoriented physical 028 h and two of its different unordered splits h=x+y=u+v into genuine oriented 018 summands, with complementary cross products six and eight for one summand. Fix one sign of h and do not order either split or the two splits; x·y=u·v=−4. Let T0 and T1 count boxes with zero and nonzero original mod-7 residue of h, respectively. All eleven possible local palettes are recorded in the [four-color sieve](https://github.com/mxym/math/commit/76825cf335627393d2b5699b4a7d0d49203ab066).
+
+**A simultaneous price.** The following single inequality holds:
+[
+ B + (2239139T0+162274T1)/2160231
+          - (11867800/213862869) E_8 \ \ge\ 843941271446/71287623.
+]
+Consequently, if also B=0 then T0+T1 ≥11437. If there is no native box in addition, T1 ≥157806. These numbers concern actual boxes, not merely palette labels, hypothetical assemblies, or candidate full graphs. They do not establish impossibility. The 281 lower bound on E_8 used in the rounding is the [global defect-cover price](https://github.com/mxym/math/commit/d4cc2a46700662e07d0129f18044b5fa4f3de997).
+
+**The single geometric object on three shelves.** Order the cross pair inside a box so that x·u=6,x·v=8. Write q=x−u=v−y and r=x−v=u−y. These have costs 24,20. The axes h,q,r are pairwise orthogonal: h has product 14 with each individual summand and q·r=18−6−8−4=0. Conversely (h±q±r)/2 are four actual 018s (up to sign). On either orientation of the single q-axis, the two splits are x+(−u) and v+(−y); they have complementary cross products 4 and 8. Every such 4+8 split pair on a q produces a unique box by the reverse construction, because the pair of absolute products 4 and 8 specifies the diagonals and signs up to reversal and swaps. Likewise the two splits at r are x+(−v) and u+(−y), with cross products 4 and 6. The same physical box is counted once on each shelf, not additionally on each.
+
+In fact any two of its unoriented axes determine at most one box. For instance fix q,r, choose their signs arbitrarily and let z=h/2. The four actual lines have representatives z±q/2±r/2. A different h up to sign gives z'≠±z, both orthogonal to q,r. Every member of the second family is then different and nonantipodal to every member of the first (compare the projections onto q,r and the orthogonal component). Among the products there are z·z'±(24+20)/4=z·z'±11. The interval has length 22 and cannot fit within the full [−10,10] bound on distinct nonantipodal 018s. The same proof holds for either other pair of axes: the half-widths are (28+20)/4=12 and (28+24)/4=13. Once all axes are fixed, the half-sum formulas specify the four lines and their two splits uniquely. Thus T0+T1 is at most the number of actual perpendicular 020/024 unoriented pairs, and the analogous two bounds with 028 also hold.
+
+**028 upper price allowing both small shelves.** At a fixed h with nonempty split set, any two splits give two complementary products summing to 14, as in the [original argument](https://github.com/mxym/math/commit/fd33df8d7eaaf23e442cc1645ef252b7f9384f5a). Distinct nonantipodal ordinary products do not have absolute value 5 or 10. Thus the only splits are 7+7 or 6+8. Form a graph on the splits, joining two splits exactly in the second case; every edge is one of the T0 or T1 boxes. Delete a vertex of degree at least two as long as one exists. At most half as many vertices as there originally were edges have been removed. On the remainder take one summand of each split. Their mod-7 Gram is block diagonal: isolated blocks are square-norm four, paired blocks have diagonals four and off-diagonal ±1. All blocks are nonsingular of square determinant (the paired determinant 16−1 is 1 modulo seven). For native h they occupy at most six dimensions; for nonnative h the four-space h-perp/<h> has nonsquare determinant so they occupy at most three. This proves that in each fibre the old inverse estimate is exceeded by at most half its physical box count. Each actual split is eligible in at most 400 planes for native h or eight through its point for nonnative h as previously. Summing and dividing by 17200 gives
+[
+ \operatorname{mean}(e_H)\le K + T0/86+T1/4300,\qquad K=(3G028+297C028)/4300.
+]
+Here e_H counts the real angle-four pairs inside the four oriented 018 sectors of H. There is no second factor of two on these box counts; T0,T1 already used unoriented h.
+
+**024 upper price and exact sign gains.** For a fixed 024 q its split sums now have cross possibilities 3+9, 4+8 or 6+6. Delete one split per bad 4+8 pair (or a vertex cover in that graph). In the remaining split family the signed finite five-space theorem from the [axis-24 certificate](https://github.com/mxym/math/commit/1f77d29ce162858340c5b3339159c18dbd5a8802) applies; at most nine splits survive. Since a 4+8 pair corresponds to precisely one box, summing globally gives E_6 ≤ 9G024/2+T0+T1. For each E_6 and each E_8 pair the two residues span an anisotropic binary plane, and it is seen at exactly 16 maximal H; these are always cross-block pairs with the Hadamard-prescribed sign. The basic cross identity therefore has the signed **difference** E_6−E_8 rather than only E_6: magnitude six is a deficit of seven in the signed sum and magnitude eight is a gain of seven. All other products seen across the blocks have the prescribed magnitude-one value. Thus
+[
+ \operatorname{mean}(e_H) + \frac{16}{17200\sqrt2}(E_6-E_8)
+   \ge \frac{(2At-21)G018/86-At^2}{14},\quad A=437/396.
+]
+Use 70/99<1/sqrt(2)<99/140 with E_6,E_8 nonnegative individually. The two previous geometric rows (t=76,78) remain valid after adding
+[
+ (3599T0+169T1)/150500-T0/86-T1/4300 -14E_8/21285 .
+]
+Equivalently the coefficients are 1/86+16·99/(17200·140) and 1/4300+16·99/(17200·140). In the former printed display, 3599/150500 and 169/150500 equal the *unhalved* capacities plus the same positive cross correction, so subtracting the half capacities is essential. Both rows have the same correction, and the other global rows in the published certificate are unchanged; only zero-shell equalities G016 and G026 were used. Their positive dual weights total 182255500/2160231, giving exactly the first displayed price. The companion standard-library checker verifies every conversion and the two integer lower bounds.
