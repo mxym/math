@@ -1,0 +1,31 @@
+# The four ternary checks have independent physical supports
+
+Zhang, Yongxian
+
+**Scope.** Take the four-high K4 on the selected no-Fano rank-42 M48/Y4 face, with no edge between complementary old double seats. For i=0,1,2,3 let V_i be the ternary kernel of the genuine exterior 22-by-77 incidence of C_i, extended by zero off C_i. The [35-high theorem](2026-12-24-M48-Y4-K4-four-ternary-checks.md) gives dim V_i≥1. We prove:
+
+* The natural sum of the four V_i in the actual 99-site ternary space is **direct**. Thus the 48 true host indicators, including at least 17 all-large outsiders, lie in a single subspace cut out by at least **four linearly independent** true equations.
+* In at least two of the four colors, restriction V_i→F3^(X_i) to the nine genuinely private points is injective. At any one of the remaining colors the kernel of this restriction has dimension at most one.
+* More precisely, each nonzero projective word supported entirely on the old common anchors consumes at least one of the two true neighborhood defects, and two different old colors cannot consume the same pool. This does not rule out the whole edge-mask-zero face.
+
+### Paying for a word with no private coordinate
+
+Write X_i for the nine points in C_i alone, Q_ij for the unique point in exactly old hosts i,j, p for the common point, and S_j for the three independent points in every old host except j. Of C_i's 22 points, the remaining 13 after removing X_i are p, three of the S triples, and three double points. By the [local word classification](2026-12-24-M48-Y4-K4-22-local-root-code.md), every nonzero word has weight 12 or 15. Thus a word vanishing on X_i consists of six positive and six negative signs on these 13 actual anchors with exactly one missing anchor z. There cannot be two independent such words in one color: the four projective directions of their two-space would have total Hamming weight ≥48, but every nonzero coordinate on a two-space of ternary words is nonzero on precisely three of its four directions, for a maximum of 3·13=39.
+
+Fix j≠i. The anchors in C_i not in C_j are exactly the three S_j points and the two Q_ik, Q_iℓ with {k,ℓ} the other two old labels. Call the pool X_j triggered if all five of those anchors carry signs. Each of the five has four neighbors in X_j: each is outside the Hoffman coclique C_j, and has no neighbor at any named anchor inside C_j. For the double points this last statement uses the empty complementary-double edge mask. Conversely a point of X_j has precisely four neighbors in C_i. Its signed sum over the five anchors is zero modulo three, since the word vanishes on X_i, the rest of the anchors lie in C_j, and C_j is independent.
+
+Summing over X_j shows that the five signs sum to zero modulo three. Up to sign these are four majority positives and one minority negative. On any one seat of X_j the only possible subsets of the five are empty, a triple of positives, or a positive paired with the negative: no seat can see five anchors of C_i. The four minority incidences use four distinct paired seats. The 16 majority incidences then leave twelve occurrences in four positive triples. These triples consume 12 same-side common neighbors counted with pairs, exactly the six positive pairs' global cap of two each. Each majority therefore occurs in exactly three triples; the four triples omit the four different majority anchors once each. The four remaining pairs involve the minority paired once with each majority. There is exactly one empty seat.
+
+No point of X_j is adjacent to all three members of S_j by the [two-defect theorem](2026-12-24-M48-Y4-K4-two-defects.md). The minority is therefore in S_j; call it M, and call its two majority partners in S_j A and B. The two doubles P,Q have the majority sign. The entire incidence pattern in X_j now consists of
+
+    ABP, ABQ, APQ, BPQ, AM, BM, PM, QM, and the empty set.
+
+In particular the pair (A,B) is the unique pair in S_j with two common X_j neighbors, and the other two pairs have one each. Thus A,B up to interchange, and M, are specified by the *physical* neighborhoods, independently of the word. Also there is exactly one A-only and exactly one B-only seat relative to the three S_j anchors. Every contributing double P or Q neighbors both such seats and one of the two AB seats. No third distinct double can satisfy the same rule: two of the three would use the same AB seat and already have the other two common neighbors, violating the SRG cap of two. Two different source labels i≠i' triggering X_j would use three distinct doubles among the three pairs on the other old labels. This is impossible.
+
+The empty seat has no I-neighbor (I is p and the four S triples; on X_j only S_j neighbors are possible). Such a seat uses one of the at most two genuine exceptions of the two-defect theorem. If z=p the word would trigger three different private pools, impossible. If z belongs to S_t it triggers the two pools indexed outside {i,t}; if z=Q_it it triggers exactly X_t. Every such word costs at least one actual defect, and different source colors must trigger different pools. Thus at most two colors have a word with zero private part; if there are two, each has its unique missing point at a double, and the two target pools are distinct.
+
+### Direct sum
+
+In any relation v_0+v_1+v_2+v_3=0, restriction to X_i forces the private part of v_i to vanish. So at most two summands are nonzero. Any two distinct C_i,C_j have just eight common points, fewer than the minimum word weight 12. Hence no two nonzero words on different C's can cancel. The direct sum has dimension Σ_i dim V_i≥4 (and the projection to the union of private pools has rank at least that number minus two). Every true host is orthogonal to each word by the ternary contact theorem. This assertion concerns actual physical indicator vectors, not independently chosen contact lists.
+
+The optional standard-library checker enumerates the nine-seat witness and tests every third-double possibility. The counting proof needs no numerical search.
