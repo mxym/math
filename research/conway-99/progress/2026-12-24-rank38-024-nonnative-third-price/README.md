@@ -1,0 +1,21 @@
+# A third charge for nonnative 024 boxes
+
+Zhang, Yongxian
+
+On the rank-38 face G016=G026=0, with the actual axes, signs and split conventions of the [half-price proof](https://github.com/mxym/math/commit/f55c9a0dc833af3bd6861b4a99df18bee1aa8558), the following improves its nonnative coefficient once more:
+```
+E6 <= 9 G024/2 + T0 + T1/3,
+B + (2239139/2160231) T0 + (82348/2160231) T1
+  - (11867800/213862869) E8 >= 843941271446/71287623.
+```
+If B=T0=0 this forces **330,614 distinct nonnative boxes** (not graphs), using E8≥T1/24. If each physically splittable nonnative 028 line furnishes at most twenty, this means at least 16,531 such unoriented lines, or 33,062 signed fields. This is a stronger necessary stock condition, not an exclusion.
+
+**Local graph.** Fix one actual norm-24 axis; as in the preceding proof discard at most one split per native box by removing projective duplicates. On the remaining distinct projective norm-one lines of the standard five-space over F7 the allowed products are 0,±1,±2. Join two at product ±1 (each edge a nonnative box). Every all-nonzero ±2 triangle must have negative sign product, by the actual no-A3 theorem. We prove n−e/3≤9 in this finite signed relaxation; no assumption that every resulting signed set can be realized is needed.
+
+Delete any vertex of degree at least three. This cannot decrease n−e/3. In the graph of maximum degree two that remains, choose a maximum independent set B of size l. If l≤4 there is nothing to enumerate: a disjoint union of paths and cycles has n−e/3≤2l, directly by each component's independence number. By the preceding five-space independent bound l≤9. For 5≤l≤9 the checker does the following:
+
+* Generate the same independent bases as in the preceding proof, now down to size five. For maximum orthogonal subfamily size alpha from 2 to 5, its norm-one vectors can be moved to standard coordinate axes. The generator's signed triangle and orthogonal-exchange pruning concerns only B. Alpha=1 is also handled: sign every point so that all off-diagonal products are −2 (forced by the triangle signs). The Gram 3I−2J has rank at least l−1; at l=6 it has full rank six, impossible. At l=5 its rank is four. The span in the nondegenerate five-space is exactly four: a five-element basis would have nonsingular Gram, and rank gives the lower bound. The restriction is nonsingular of rank four. Hence its sole dependency is determined by the Gram and all realizations are Witt-equivalent; the checker finds one concrete example.
+* Reduce bases using **actual isometries** only: coordinate sign changes, permutations within the selected coordinate blocks and explicit nonsingular reflections in the other block. Breadth-first traversal of the finite list proves coverage. These need not generate the entire isometry group; fewer identifications just mean more representatives. We obtain 6, 8, 15, 63 and 1 representatives at alpha=5,4,3,2,1.
+* Each possible extra point, drawn from all 1,225 projective norm-one lines, must have one or two tangent edges into B (by maximality of B and degree≤2). All its remaining base products are nonedges and all the signed triangles are checked. Recursively include all compatible distinct points in increasing order. Remove candidates incompatible by absolute product or triangle signs. Reject a selected subgraph once some degree exceeds two, or its independence number exceeds l; the latter is computed exactly by the elementary path/cycle formula. These are hereditary necessary tests. At every node compute 3n−e, not just at maximal cliques or a favorable basis.
+
+The five stages visit 6, 4,196, 44,549, 87,629, 22,205 exact augmentation nodes, totaling 158,585. The largest price is 27, attained in the relaxation at an independent 9-set. Replace the half charge by a third in the same two geometric rows of the old 138-coordinate price; both use the same positive extra E6 coefficient. The final coefficient and the displayed rounding are independently checked by exact rational arithmetic. Run `python -I verify.py`; only the standard library is used.
