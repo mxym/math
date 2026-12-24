@@ -1,0 +1,17 @@
+# Every old ternary kernel injects into the nine private coordinates
+
+Zhang, Yongxian
+
+This strengthens the [32-high theorem and physical sum](2026-12-24-M48-Y4-K4-32-high-ternary.md), on precisely the same selected rank-42 face.
+
+### In fact every private projection is injective, including zero and one edges
+
+Suppose a nonzero word of V_i vanishes on X_i. It has six positive and six negative signs, with one missing site z among the thirteen anchors. If z=p, the three exceptional singleton pools already contradict the total of two. If there are at least two complementary-double edges, two missing double entries are necessary, again impossible. If there is one edge its incident old double is the forced unique missing anchor. It remains to treat z in a triple (possible only in the empty mask) and z at a double.
+
+If z∈S_t, let j,k be the two labels other than i,t. Both X_j and X_k are triggered. Their five signed anchors each have a majority of four, including both of their active doubles and exactly two of the three S sites. The two majority pairs of doubles have a common member Q_it. Their majority signs must therefore agree. All three doubles through i and two sites in each of S_j,S_k have this same sign. There are at least seven sites of one sign, contrary to six.
+
+If z=Q_it, the triggered X_t has a zero-I-neighbor exception. For either other label j≠i,t, the nonzero old anchors outside C_j now consist of the three S_j sites and a single active double. All four have four X_j neighbors: in the one-edge case only the *missing* double has an edge to its complement. Every X_j seat sees a zero signed sum modulo three on the four active anchors. Summing over the pool shows that the four signs are balanced two against two. Thus the active double has the same sign as the unique minority M in S_j. Each of the four X_j neighbors of M must also see one of the majority S_j sites: otherwise its sum is a single or a double copy of the minority sign, neither zero modulo three. Consequently the sum of the three S_j pair common-neighbor counts within X_j is at least four. On X_j one has d=|N∩S_j|≤2, |X_j|=9, Σd=12, so Σ binom(d,2)=3+|{d=0}|. This gives another genuine d=0 exception in each of the two different X_j pools, in addition to the exception in X_t. Three cost units cannot be paid from two.
+
+These alternatives exhaust the only potential private-kernel words. Hence each of the four true V_i embeds into the nine private coordinates X_i, for **every** complementary-double edge mask. On any of the selected K4 faces, the constraints from different C_i are independent for the stronger reason that each nonzero equation is nonzero on its *own* private coordinates, disjoint from the supports of all the other old colors' equations.
+
+A first size bound follows without additional census. If a word is nonzero on exactly one private site x of X_i, none of the three S_i points can be adjacent to x, since their four neighbors in C_i all lie in X_i. Thus d_I(x)=0 and x is one of at most two genuine exceptions. Across all four colors the total number of distinct private coordinate positions supporting a word of private weight one is at most two. This bound concerns coordinate positions, not the number of choices of sign.
