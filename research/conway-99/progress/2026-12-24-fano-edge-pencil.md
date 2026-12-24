@@ -1,0 +1,27 @@
+# Edge pencils of actual Fano fields and their independent 034/036 receipts
+
+Zhang, Yongxian
+
+All assertions concern an arbitrary putative SRG(99,14,1,2), without a modular rank or missing-shell hypothesis. Let L count unoriented physical Fano lines. Let n2,n40,n42 count unordered pairs: inner-product magnitudes 2 and 4, the latter split by u=|S_g∩W_f|=0 or 2. In the older ordered convention z_i=2n_i. W_f is the independent set of 15 vertices anticomplete to the signed 7+7 support S_f.
+
+Fix an edge pn. For any Fano containing both endpoints choose its sign so p is positive, n negative. Let o be their common neighbor. In the physical Fano, the two independent shores are the seven nonzero vectors and seven nonzero functionals of F2^3, with incidence phi(v)=1. In particular o is outside S_f, and sees just p,n there: any nonblind site outside a Fano has exactly one neighbor on each shore. Write X,Y,Z for the exclusive neighbors of p,n,o, respectively, after removing the triangle. These are disjoint 12-sets (lambda=1); the remaining R has 60 sites. Each v in Z sees just o on the triangle, so has exactly one neighbor in each of X,Y, as follows by counting its two common neighbors with p or n. Each v in R sees two vertices of each of X,Y,Z, by mu=2.
+
+In S_f apart from p,n there are three negative sites in X, three positive in Y, none in Z, and six in R. Normalize n(p)=1: the latter six are the three nonzero elements of ker n and the three nonzero functionals vanishing on p. Restricted to ker n these functionals are the full dual minus zero, so the induced graph is C6 (the incidence relation is evaluation 1). A vertex of W_f cannot be in X or Y or the triangle. To count W_f in Z: the 14 neighbors of o already include p,n and meet S_f nowhere else. Among the other twelve, let w be blind. Every nonblind such vertex has one neighbor on each shore; the total edges into S_f from N(o) is 2(1)+12(2)=26, by lambda at p,n and mu at all other support sites. The two support neighbors p,n contribute four such edges each. Thus 2(12−w)=26−8=18, giving w=3. Consequently precisely 12 of W_f lie in R.
+
+Two distinct Fanos through pn have intersection exactly pn or the four vertices of a single K2,2 inside their supports: the exact physical pair table and absence of orthogonality are used here; the remaining two vertices of the square are necessarily one in X and one in Y. Their C6s in R are therefore disjoint. If m=m(pn) this gives 6m≤60. When u=2 the two W_f vertices in S_g belong to the private C6 of g: no vertex in X or Y is blind to f. They are of opposite signs and are nonadjacent, since W_f is independent, hence opposite vertices of that cycle. Both the angle-two and the (4,2) type use two such seats; type (4,0) uses none. Thus for every f incident to pn, at most six of its other incident lines are of types 2 or (4,2). With n40(pn) unordered, m(m−7)≤2n40(pn). In particular an edge supports at most seven lines if it carries no (4,0) pair. If m=10 all 60 remote sites are used, and for every incident f exactly six partners use its twelve remote blinds and the other three partners are (4,0).
+
+Finally sum the budget of six over all actual flags (f,e) with e an internal edge of f. Each f has 28 such edges. Each unordered pair of type 2 contributes twice, once from each endpoint line at its one common edge; type (4,2) contributes eight times from its four common edges. Therefore
+     
+    n2 + 4 n42 ≤ 84L.
+
+It is not an upper bound on the number of edges in an arbitrary graph, nor does it yet exclude type two.
+
+## Additional stock for the remaining type two
+
+For an unordered type-two pair take the four pairs of actual Hoffman cocliques from W_f united with either shore of f, and W_g united with either shore of g. For this type the exact table gives |W_f∩W_g|=2, one blind on each of the other's shores, and one common point of each aligned sign. The intersection sizes are therefore 5,5 on aligned pairs and 4,4 across opposite pairs. All four differences are true neutral unit fields with independent positive and negative shores. The two orientations of each give four oriented norm34 and four oriented norm36 labels per unordered pair. Distinct ordered Hoffman differences never coincide; each Hoffman coclique is the endpoint of at most one Fano. Hence, with N^ind counting actual oriented independent-shore fields,    
+     
+    2 z2 ≤ N034^ind,     2 z2 ≤ N036^ind.
+
+The signed norm36 labels in the matching attached to extreme Fano–018 events cannot be these labels: their negative shore contains two independent edges, whereas here it is independent. Thus, if I counts those extreme incidences in the convention of the signed 036-image theorem, 2z2+2I≤N036, with N036 counting both orientations. This last inequality does not charge the unrelated 034/226/230 inventories a second time.
+
+References in this repository: [pair table](./2026-12-20-norm14-all-intersect-orthogonal-ten.md); [endpoint normalization and matching](./2026-12-21-fano-endpoint-injections/README.md); [Hoffman difference uniqueness](../unpublished-neighbor-sieve/shared-norm-18/global-coclique-sidon.md). Newer inputs: full orthogonality exclusion 0cf4967f4a3d44bd4e749cb6d6ade0d9d06f6394; angle two shares an edge 070deb2f082a755dd3ac874e8966baa045cccfd6; signed 036 inverse 021ed552d2de680ad5eb5544f241828a8301f14f.
