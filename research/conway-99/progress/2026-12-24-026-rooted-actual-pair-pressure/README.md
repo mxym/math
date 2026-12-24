@@ -1,0 +1,35 @@
+# Short comparisons of true 026s at a common complete positive root
+
+Zhang, Yongxian
+
+Let U count oriented signed-unit neutral 026 fields of a hypothetical SRG(99,14,1,2), with 13 positive and 13 negative sites. A root flag consists of an unordered pair of different **oriented fields** agreeing on the whole closed star of a common positive p with no positive neighbor. The four negative neighbors give the same literal Q for both fields. Let F_d count such flags of half squared distance r=26−u·v≤d; let L_d count the different unordered oriented-field pairs realizing at least one such flag. Neither identifies a pair with its negative, and a pair recovered at several roots is counted once in L_d.
+
+At any rank, F_19≥5U−514899. At rank 38, without any absences,
+```
+F_19 ≥ 5U−459459;      F_18 ≥ 5U−667359;      F_d ≤ 7 L_d .
+```
+In particular the [published no018/no337 sector](../2026-12-21-rank38-no018-no337-force026/README.md), where U≥138160, needs at least **231341 rooted flags and 33049 distinct actual pairs** with r≤19; of these at least **23441 flags and 3349 distinct pairs** have r≤18. The second set is inside the first, not an extra stock. These are demands, not an exclusion. All-rank seed caps at r≤19 already give 175901 flags and 25129 pairs under that same lower bound for U.
+
+## Projection at a physical star
+
+Put K=3I−A+J/9; K/7 is the orthogonal projector onto the real −4 eigenspace. Let N be the 14 neighbors of p; their induced edges make seven matched pairs, and each of the 84 far sites corresponds uniquely to two distinct unmatched members i,j of N, since every such pair has precisely one more common neighbor besides p. Near coordinates v=-1_Q on N force the value +1 at p by the row equation there. The least-norm real field with these coordinates is z=K[:,N] a, where a solves (3I−mate+J/9)a=v. Thus every source u has the same projection z, and u−z is orthogonal to z. At far ij the value is sum(a)/9−a_i−a_j. Label mates i,i xor 1; sum(a)=−9/8 and a_i=(3v_i+v_(i xor 1)+1/2)/8. In particular 8z is an **integral** neutral field (all far values have denominator dividing eight). For k=0,1,2 complete matching pairs in Q the projection squared norms C=7 v·a are 35/4,21/2,49/4, and residual squared radii R=26−C are 69/4,31/2,55/4. A family of m sources with all r≥t must satisfy
+```
+||sum_i u_i−m z||² = m²R−2 sum_(i<j) r_ij ≤ m²R−m(m−1)t .
+```
+This residual is at least the sum, on the 84 far labels, of the squared distances of m z_ij to the nearest integer.
+
+At t=20, the maximum sizes allowed for k=0,1,2 are respectively 7,3,1. For clean k=0 even the real squared radius excludes eight. For k=1,m=4 the residual ceiling 8 is below the integer floor 10; for k=2,m=2 the ceiling 15 is below 21. If seven clean fields do occur with all distances at least 20, f=8z−sum_i u_i is an integral neutral field with f(p)=1 and squared norm C+residual≤14. The nonzero neutral minimum is 14, so every distance equals 20 and f is a true Fano with this same star. Also f·u_i=8C−(26+6·6)=8; the seven distinct differences u_i−f are actual signed-unit 024s with the whole root star blind (norm≤24 implies unit by the charge-one lower bound after shifting at a double). Do not treat these as seven charges on globally different axes across different source families. At rank 38 this seven-family cannot occur: its actual Gram matrix is 20I+6J, nonsingular in dimension seven modulo seven. The physical neutral residue pairing lives in **six** dimensions; see [the corrected native six-space](../2026-12-24-rank38-projective26-pool.md). Thus the clean cap is six there.
+
+At t=19 the rank-38 caps are 9,4,1. For k=2 the same rounding excludes two. For k=1,m=5, the residual ceiling and rounded floor both equal 15/2, so every far value of the sum would be nearest to 5z. There is only one tie. For Q={0,1,2,4}, the far row of station 0 in either rounding sums to 18, not the forced 20. The verifier gives the entire rational calculation.
+
+For clean k=0,m=10 set w=sum_i u_i−8z. It has w(p)=2 and w|_N=−2·1_Q. The orthogonal identity gives ||w||²≤50. Write x_ij for its integer values at the far sites, b_i=sum_j x_ij. Because Q is clean, b_i=6 on Q, 0 on their four mates, −2 on the other six neighbors. Set l_i=3/2 on Q and −1/2 elsewhere. Each far integer satisfies x²≥(l_i+l_j)x−2·1_(i,j both in Q), by testing coefficients 3,1,−1. Hence sum x²≥sum_i l_i b_i−12=30. The near squared mass is 20, giving equality throughout. Thus all 45 half distances are exactly 19; the Gram 19I+7J is nonsingular modulo seven, again impossible at rank 38.
+
+## Counts, physical multiplicity, and short-difference price
+
+The actual numbers of clean, singly and doubly paired seeds over all p are 55440,41580,2079. At each seed, connect a pair if its distance meets the cutoff. Deleting at most one vertex per edge leaves an independent set, so the number of edges is at least occupancy minus the corresponding cap (and of course is nonnegative). Each oriented 026 supplies at least five isolated positive seeds, since there are at most four positive-shore edges by the [rank-free transfers](../2026-12-20-unit-26-37-transport.md). Summing gives the displayed bounds, with no multiplicity assumption on a difference axis.
+
+For a counted pair let j be the number of common isolated positive roots with identical closed stars, n the number of common negatives, a the number of common positives (a≥j), and c the total number of opposite-sign overlaps. A private negative of u misses every one of these j roots, but sees at least four positives of u by its row equation. For j≥8 two private negatives would share at least three of the remaining at most five positives. Hence each field has at most one private negative, n≥12 and c≤2. Then r=26−a−n+c≤8. Every neutral difference of norm ≤16 is unit, so c=0; now r≤6 contradicts the nonzero neutral minimum. This proves j≤7.
+
+The seventh flag can only use a difference of true signed-unit type 014,016 or 018. If j=7, each private negative sees at least four among the remaining six positives; the contact sets of any two meet in at most two. If there are at least two, each sees exactly four there, and their complementary two-sets are pairwise disjoint. Thus there are at most three private negatives, n≥10 and c≤6, whence r≤15. For any neutral field d of norm ≤30, three negative doubles cannot occur: if S is those three sites, ||d+D_S||²≤27−14e(S)<33, the absolute charge-three floor. Similarly the positives, so c≤4 and r≤13. At norm≤26 two negative doubles cannot occur: for the corresponding two-site set S, adding D_S gives charge two and squared norm at most 26+50−56−14e(S)=20−14e(S), below its absolute coordinate sum 22. Likewise use the opposite shift for two positive doubles, thus c≤2 and r≤11. At norm≤22 the field is unit, so c=0 and r≤9. Thus with no018 only Fano/016 differences can use seven flags. In particular F_d≤6L_d+L_min(9,d) for d≥0 (interpreting the latter as zero below its cutoff when empty). This is a single nested inventory, not a claim of distinct axes.
+
+Run `python3 -I verify.py` (standard library).
