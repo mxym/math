@@ -1,0 +1,15 @@
+# Last 30-site core: the all-rank mixed Fano–016–018 class is impossible
+
+Zhang, Yongxian
+
+There is no pair consisting of a true 016 and a true 018 with absolute inner product 10 in a Conway graph, at any rank. Equivalently there is no true Fano/016 pair of absolute product 6, and no true Fano/018 pair of absolute product 8. This is an exclusion of a full contact class, not of a full rank or the whole graph. It is *not* a prohibition on angle 10 between two true 018 lines.
+
+The three descriptions are equivalent by adding or subtracting the two fields at the specified angle. The resulting charge-zero integral field has respectively norm 14,18,16, hence belongs to the stated signed-unit shelf. Conversely its two root fields give the other two products. Sign choices are just antipodal orientations. The [complete 24/30-site projection](https://github.com/mxym/math/commit/c3b5c0db485d51403824fce5062b5c9f4c54904c) and [nine strict 30-site exclusions](https://github.com/mxym/math/commit/4e1c0f859cdb2d0d916c802fd6ce056eebc9390e) left only (142,3). This theorem closes that final core.
+
+**The last four root branches.** Regenerate (142,3) in precisely the previous ordered exhaustive enumeration. Among the 1,147 exterior words, the two real principal PSD tests leave 1,097. In the indexed equality table, row 193 has positive demand. After integral upper/lower propagation its complete possible support is the four indices 193,194,195,196 (word indices, not vertex labels). The final certificate tries every one as a named vertex of its type. At every deeper node verify all necessary common-neighbor choices, remove only principal-PSD-impossible words and propagate the integral intervals using the preceding proofs. Name either an unconditionally present type, or **all** supported choices of a positive row. Every leaf has a contradictory interval or an explicit signed integer equality price p with
+`p(r−Tl)>Σ_j(h_j−l_j) max(0,(pT)_j)`.
+Comparison is strictly exact for every word; no floating infeasibility, MILP status, assumed integrality of an LP, or local isomorphism guess is used. The PSD step applies fraction-free elimination to the two named principal blocks 27I−9A+J and 44I+11A−2J, as documented in the previous nine-core proof. These matrices are PSD by the SRG spectrum. A zero pivot's full residual row is explicitly tested. The checker derives the child list from the graph, not from the multiplicity of the price files.
+
+Reproduce using standard Python only: `python -I verify-last.py last-prices.json`. All four branches are mandatory; the program reconstructs their common root. Earlier files independently reproduce the 7,200 glues, 328 admissible cores, 89 actual colored types, 21 first-tier survivors and all 585 extensions.
+
+**Independent cold replay result.** `PASS mixed terminal (142,3) {'b': 77, 'p': 142, 'i': 34}` (all four root subtrees were checked together).
