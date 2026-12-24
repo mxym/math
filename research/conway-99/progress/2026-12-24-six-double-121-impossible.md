@@ -23,3 +23,6 @@ Write K=max(0,G121−1386), L26 for selected unit r=26 long 337 tickets, and N_i
 W=3G024−E24−G121+1386 .
 ```
 This also forces W≥(N₀+2N₁+N₂)/4 whether or not any long 337 tickets are selected. The integrality argument limits a real-graph supply; it does not exclude rank 38.
+
+
+**Prior stronger result.** On checking the existing repository, the [independent 024 companion uniqueness theorem](https://github.com/mxym/math/commit/dafb84f516f950034066e0b7d043719d2a689d7e), together with the established all-rank two-direction cap, already gives k≤1 for these precise orthogonal opposite-parity companion axes. Thus the elementary divisibility proof here is an alternative weaker argument, not an improvement of the prior best supply bound. Use the stronger k≤1 for further joint counts; the earlier k≤5-based bounds remain valid but weaker.
