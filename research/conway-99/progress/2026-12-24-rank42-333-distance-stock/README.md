@@ -1,0 +1,32 @@
+# Distance of the whole rank-42 equitable stock and the real low-mode floor
+
+Zhang, Yongxian
+
+Assume seven-rank 42 and selected signed-unit support contained in {026,228,230}. The restrictions below concern complete stocks on this face only, not rank 42 as a whole. The residual plane is the original anisotropic plane in this rank, so all the actual equitable 33-sets can be compared in one common plane. Positive-charge 333 counts represent sets T, with field −1_T and A1_T=6−4·1_T.
+
+## Pairwise overlap on the entire face
+
+For any two different actual T,U,
+$$
+ |T\cap U|\ \in\ \{3,4,5,6,9,10,11,12,13,16,17,18,19,20\}.
+$$
+
+In particular all the actual 333 indicators have pairwise squared distance at least 26, whether there is a Fano or not. Write j=|T∩U|. Their signed residues c,d satisfy c²=d²=5 and 6c·d=9j−99 mod 7, by [the signed sector identities](https://github.com/mxym/math/commit/4e9f2e1081a3a3d8e1e36f8f0980f466936a93fb). For c=(1,2) the eight d have products 5,4,4,0,0,3,3,2; the other rows are permutations. Hence j mod 7 belongs to {2,3,4,5,6}. The neutral ternary field 1_T−1_U has squared norm 66−2j. Norms below 14 cannot occur for a nonzero neutral integral field. At j=26 it would be a genuine Fano: degree at least four across each seven-point shore forces the complement of the Fano incidence design. At rank 42 [there is at most one actual Fano line](https://github.com/mxym/math/commit/0cf4967f4a3d44bd4e749cb6d6ade0d9d06f6394). If there is one, every actual 333 field is perpendicular to it by [the endpoint-mode theorem](../2026-12-24-eligible-fano-333-geometry.md), so their difference cannot be its nonzero representative. Without a Fano the same cost is directly impossible. At j=25,24,23 or 21 the difference would be a 016,018,020 or 024, all absent on this face. In particular j≤20, since j=22 is disallowed modulo seven. Finally j=2 would give the positive-charge field 1_T+1_U−1, with exactly two +1 and 35 −1, of forbidden type 337. The [full-shell normalization](https://github.com/mxym/math/commit/6ad3a9280a5985dbae804b68117bade9b9cf786c) explains why the indicated absences are actual raw-shell absences and not just exclusions of some unit representatives.
+
+## Entire-stock bounds when one Fano is present
+
+Let M be the number of actual 22-point Hoffman cocliques. For the unique Fano let P,N be its two shores and W the independent fifteen sites missing both. Call a 333 set low if it meets P and N at two sites each and W at three, high if it selects 3,3,9. These are the only two modes. Then
+$$
+ 2\le M\le 28,\qquad \#\{T:\ T\text{ is low}\}\ \ge 75 .
+$$
+These latter two upper/lower estimates require a real Fano. In particular a low-mode marked T to use for subsequent analysis is guaranteed to exist. There are in fact at least **524** actual equitable sets in the one-Fano case. By the [whole-stock identity](https://github.com/mxym/math/commit/6a9814da67cfe52718c59cab7a0d556af8be5821) their number is 500+8p+h/2, with p=M+S≥2, S the nonnegative surplus of 123 fields over the 99 canonical and 14 Fano translates, and h=A+D the total actual 335 and 444 stock. If p=2 then M=2,S=0. For h even from 0 through 16 inclusive the companion checker tests all signed inputs using the [published rank-42 signed-sector maps](https://github.com/mxym/math/commit/6ad3a9280a5985dbae804b68117bade9b9cf786c). In that inventory the 444,230,228,129 totals supplied to those maps are D, 1900+A+2D, 896+h, 7760+5A−D. There is no simultaneous integral nonnegative output for any of the nine h values. Consequently at p=2 the total exceeds 524, while equality at 524 could only come from p=3 and h=0. No such endpoint has been constructed.
+
+Mark the physical Hoffman endpoints W∪P and W∪N, whose intersection has size 15. The companion checker regenerates the [two-Hoffman polar harmonic and graph-incidence chart](https://github.com/mxym/math/tree/2b6a274df0a988b4701d0367b72dd661968ee9f5/research/conway-99/progress/2026-12-22-rank42-one-fano-rich) using exactly the alternative raw palette above; it does not import the M-range or any numerical output for the old palette. Briefly, the label coordinates are charge a, squared norm n, and the two real inner products with the endpoints. Simultaneous integer translates by both marked fields and global sign give orbit equalities. Interchanging the *names* of the two endpoints averages the chart and does not assume a graph automorphism: all reported objectives are invariant under this interchange. The axial support for every 333 is restricted to (5,5) or (12,12). For the 026,230,222 rows the single-axis restrictions in the source use the squared length of differences with a true endpoint and the coclique-intersection theorem; none requires the old palette. Every nonendpoint true 22-set has footprint (1,1,0) on the two endpoints and their intersection; the two named endpoints have footprints (22,15,15) and (15,22,15). The mandatory physical station, edge, triangle and coclique-incidence inequalities are the independent graph counts derived in that source. Replace the old assumptions on M by exactly two oriented Fano fields and otherwise no M interval: M≥2 follows from the two actual marks.
+
+There are 179 orbit/triple variables. The checker selects 158 native equalities by modular elimination and then solves that selected system exactly over the rationals. Using any subset of necessary equations here is valid; the modular calculation does not certify an infeasibility or suppress a candidate. Nonnegative populations and physical incidence surpluses give the inequality rows. Two positive rational prices of 21 rows each certify, in the source normalization,
+$$
+ -M\ \ge -793483/27790,\qquad K_{333}(5,5)\ge2976/319.
+$$
+Here M is already literal. The 333 residue is nonisotropic and K counts one eighth of the actual low-mode population, giving the stated integer bounds. The certificate is an exact row identity in all 21 free coordinates, not a numerical linear-programming status.
+
+Run the companion checker with Python 3, NumPy, SymPy and the SHA-pinned source archive named above. No optimizer is required. The proof is a distance restriction and a conditional stock bound, not exclusion of this face or construction of a graph.
