@@ -1,0 +1,15 @@
+# All incident root edges and the 123 reservoir for physical 121 pairs
+Zhang, Yongxian. Supplement to 83ae52c521ba55bd627c018efae6ff2755c99b27.
+
+Let T count actual unordered pairs of oriented cost-21 fields b,c with distinct positive edges {p,q},{p,r} sharing p, not requiring q,r adjacent, and b.c=-3. The edge at each field is its unique positive graph edge. Then
+```
+T <= sum_{nontrivial 123 fields w} sum_{p:w_p=-1} binom(|N(p) intersect {w>0}|,2)
+  <= 30 (G123-99).
+```
+Here 'nontrivial' excludes the 99 distinct d_x. Indeed w=b+c-d_p has charge one, cost 21+21+23+2(-3)-2(9+9)=23 since b_p=c_p=1 gives d_p.b=d_p.c=9. At p,q,r the values are -1,2+c_q,2+b_r. At q and r these are >=1 by the genuine unit-121 classification. Therefore w is not d_x. Inverting from (w,p,{q,r}), set M_{uv}=(d_u+d_v)/2 and y=w-M_{qr}=z+t for the two centered directions. Both have norm squared 12. Since M_qr has norm squared 9 for adjacent and 25/2 for nonadjacent q,r, y is nonzero. Hence y.z=y.t=y²/2>0 fixes the sign of each projective candidate. If there were two choices for z then the two t would also differ projectively, and z1-z2=t2-t1 would be a single actual 024 companion belonging to two distinct double edges, impossible by dafb84f5. This proves injectivity for (w,p,{q,r}), with the two root mates unordered; each unordered mate pair has at most two common neighbors p. A charge-one field of cost 23 has at most 6 positive entries, giving the crude ceiling 2*binom(6,2)=30. This is a single inventory for the whole incident-edge family. The narrower angular-5 cost of the earlier triangle theorem is not additive.
+ 
+At pure B=89680 the price of 83ae52c5 gives G123=99, and all 693 graph edges are double. Each edge has four actual fields, two orientations of each of two projective directions. All 99*binom(14,2)*4*4=144144 genuine oriented comparisons across two distinct incident edges avoid product -3.
+
+Separately, even when the marked shared positive p is isolated in one or both fields, the same formula constructs w when b.c=-3. On the pure lowest face w=d_x would require b+c=d_p+d_x. Its norm squared is 36. Since d_p.d_x equals 23,-5,2 according as x=p, x adjacent to p, or x a nonneighbor, this forces x adjacent p. Evaluating at x gives b_x+c_x=2, so their positive edges must both be px and they are the two reflections at that edge in one projective centered direction. Hence no other common-positive product -3 pairs survive at this layer. This larger family does not have the above single-inverse tariff without the incident-edge condition.
+
+More generally any cost-23 field w with w_x=+2 yields w-d_x of norm 14 and charge zero, a signed Fano in the raw 014 shell. With w_x=-2, w+d_x has charge two and norm 22 and is a negative Hoffman set. A +3 forces w=d_x by the same norm-zero translation; a -3 would give charge two and squared cost 8 below its absolute total 22, and larger coordinates are impossible already from sum w_i(w_i+1)=12 or the same translation. Thus, if H=F=0, every nontrivial cost-23 field is actually a six-positive, seventeen-negative signed unit field. None of these consequences itself excludes B=89680 or any graph.
