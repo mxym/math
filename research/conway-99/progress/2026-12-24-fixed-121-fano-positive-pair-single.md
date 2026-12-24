@@ -1,0 +1,22 @@
+# One same-positive Fano exchange per labelled 121 when 026 is absent
+
+Zhang, Yongxian.
+
+This theorem is rank-free and needs only absence of actual unit neutral 026. Its numerical application additionally assumes rank 38, the pure 337 face, and T=0. Charge-one and charge-three fields below are counted physically at their given sign.
+
+A same-positive half-distance-seven edge of two unit 337 fields b,c has a unit Fano difference, whose two uniquely determined Hoffman 22-cocliques C,C′ meet on the fifteen Fano-blind stations. The common lift f=b+1_C=c+1_C′ is a unit 121 with five positives and sixteen independent negatives. Write P for the two common positives of b,c, Z for the remaining three positives of f. Both C and C′ contain Z and contain no negative point of f; both avoid P. The positive graph of f has one edge, necessarily from P to Z, so P contains exactly one endpoint and one of the three isolated positives. There are six candidate P per f. One fixed f and one actual Fano line already determine the unordered input edge. This is the common-pair midpoint theorem `research/conway-99/progress/2026-12-20-conway-337-common-pair-midpoint/README.md`.
+
+Let i be the isolated positive in P. It has six negative and eight zero neighbors in f, since (A+4I)f=−2·1 and no positive meets i. For each of the two other isolated positives j there is exactly one zero common neighbor W_ij; the two sites so obtained are distinct. Indeed each negative sees exactly two positives, both main endpoints exhaust their pair codegrees (one mutual cap and two for each isolate), and this leaves each pair of isolated positives with exactly one negative common neighbor. Every zero has at most two positive neighbors since 10−t two-walks toward the five positives must supply ≥2(t+2) via its negative neighbors. These are also the near facts of `2026-12-20-cost21-six-exceptional-dark-witnesses.md`.
+
+The two W_ij are barred from any C or C′ by their adjacency to members of Z. The six remaining zero neighbors of i form one fixed pool. Since i is outside each of the 22-cocliques it sees four points of each; all four must be in this pool: i has no positive neighbor, and no negative can belong to the coclique.
+
+Suppose two different input edges had the same (f,P). Their Fano lines must be different. Between the two pairs of Hoffman cocliques, every one of the four cross-intersections contains Z, and also at least 4+4−6=2 neighbors of i in the pool, outside Z. All four cross-intersections would have size at least 5. But the rank-free cross-intersection table for two distinct Fano lines (a72f90bc) shows that every table without a true 026 has a cell of size at most 4: its sorted possibilities are (0,0,2,2), (1,1,1,1), (3,6,6,10), and (4,4,5,5). The two other physical necessary tables each include intersection 9, whose two Hoffman indicators give a genuine neutral norm-26 difference. This is the desired contradiction.
+
+**Price.** The total H of actual same-positive r=7 edges in any subgraph of the 337 graph satisfies H≤min(floor(B/2),6G121). The first bound is the rank-free matching theorem (998773d7; already available previously on the no026 face); the second is the injection just proved. The all-rank two-direction cap a31cbdae gives G121≤2772, hence H≤16632.
+
+**Application to the same truncated flag graph.** For rank 38, pure 337, T=0, fix any fourteen actual remote zero triangles per field (≥14 exist). In the 13,860 root/triangle bins the physical-moment certificate 722a19bb / 2798927e forces weighted flag pairs ≥ W=ceil(8700*((28B)^2/(124*13860)−28B)). Let E count distinct actual short pairs in this graph, with r≤19. They carry weights (20−r)(29−r)(30−r) per actual marked root and triangle. Each same-positive r7 pair receives at most 28·6578=184184; every other pair receives at most 106400, since single-root r7 has at most 14·6578 and the other allowable lengths start at 10. Thus throughout this face
+```
+106400E + 77784 min(floor(B/2),6G121) ≥ W,
+106400(E−H) + 184184 min(floor(B/2),6G121) ≥ W.
+```
+At B=89608, W=10038695771 and H≤16632, hence E≥82190, E−H≥65558, and the number of two-edge wedges is at least 2E−B≥74772. The absolute bounds persist at larger B in this face since the derivative of the unrounded W exceeds 106400 throughout the interval. No edge count is added to a different matching. No Fano-absence assumption is used.
