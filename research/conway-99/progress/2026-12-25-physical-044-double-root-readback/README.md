@@ -1,0 +1,27 @@
+# Detecting the red and square double-exchange roots from their actual 444 difference
+
+Zhang, Yongxian
+
+Every rank and palette. For a genuine double unsigned 337 exchange let its two actual 444 ends be Q_P and Q_R. They determine the support injectively as an unordered pair, by the [two-444 inverse](https://github.com/mxym/math/commit/0b2ae31348f359a8f2f646d26448052e72528402). When their intersection is 22, write z=Q_P−Q_R. This is a true signed-unit neutral axis of norm 44. **The unsigned support graph of z detects the root structure and the sign of z recovers the partition: its four vertices of induced degree at least ten are exactly the four roots.** They span either an independent set of degrees (10,10,10,10) or (10,10,12,12), or a four-cycle of degrees (12,12,12,12) with every other nonzero site of degree at most six. Thus one actual physical 044 axis cannot be used by both root classes or by multiple distinct root partitions, even across different choices of 444 ends. The unordered 444 decomposition along a fixed line need not be unique.
+
+## Independent red roots
+
+Use [W and the actual 018 residual f](https://github.com/mxym/math/commit/7835d0707c65caf07df2e449432fc7b2a740ec23). Set S=P∪R, v=1_P−1_R, D=3I−A, orienting f positive on P. The actual 444 formulas Q_P=1−W+D_P−f and Q_R=1−W+D_R+f give
+
+    z = Dv−2f.
+
+The root values are σ=+1 at P and −1 at R. The two pure hats vanish. Each exclusive i-wing site is nonzero: it has value +σ on the three chosen sites of f and −σ on the others. A mixed triple site, if present, has value −v(N(x)), and hence is nonzero; all balanced multi-root sites vanish. Every other coordinate is zero. For shape (4,2,2) this is exactly 4 roots and forty wings; every root has ten supported neighbors. For shape (3,3,2) this is 4 roots, 38 wings and the two triple sites. Each of the two nine-wing roots belongs to one triple, and each of the two ten-wing roots to both (count distinct root common neighbors, or use the two triples' distinct omitted roots). The resulting degrees are 10,10,12,12. Both low roots and both high roots have opposite signs to their partner of equal degree.
+
+For an exclusive-wing site y, the sum of codegrees with the four independent roots is seven. Any nonroot z-support neighbor is seen by at least one root and uses at least one unit from that budget. Adding the one immediate root neighbor gives at most eight supported neighbors in total. At a signed triple station the sum of the four codegrees is five and there are three immediate root neighbors, giving again at most eight. It follows that z recovers the four marked sites as claimed, then P and R up to swapping by their signs, and then f=(Dv−z)/2. In particular the [four-source bound](https://github.com/mxym/math/commit/51511ad3fdfdbfef4f1c2e723a41c0f81ccaf829) even bounds the number of distinct such f for one fixed root partition **across different W fields**: the proof uses only the geometric root neighborhoods, the pure hats (unique on each side since the other common neighbor meets the opposite roots), and the two possible mixed triple patterns, all fixed by the four actual roots and partition.
+
+For clarity, every genuine physical 018 line f can give only a limited number of such root partitions across the graph, regardless of W. Orient f once, so P is on its nine-point positive shore, R on its nine-point negative shore. The pair P consists of two positive sites isolated in that shore, each with four neighbors across, with exactly one shared opposite-signed neighbor. These rows cover seven negative sites; the remaining two are forced to be R. Write e for the edge count on each signed shore (equal by the signed equation) and a_x for the negative same-sign degree at x. Over all positive pairs the maximum total count of negative-common-neighbor incidences is 2 C(9,2)=72. Its actual value is
+
+    Σ_{x negative} C(4+a_x,2)=54+8e+Σ_{x negative} C(a_x,2).
+
+Each eligible positive pair consumes at least one unit of the difference 72 minus this actual value. Therefore the number of partitions supplied by the line is at most 18−8e−Σ C(a_x,2) and so at most 18,10,2 for e=0,1,2 respectively. Reversing f just reverses the description of the same partition, so the other shore's bound can also be taken. These counts concern distinct root-partition/residual pairs, not all 444 decompositions along a fixed z.
+
+## Square roots
+
+For a genuine square let U=U_P be its on-diagonal 226 and U_R=D_T−U. The same 444 identities now give z=2U−D_T. Its support is just the four roots and all forty exclusive wings; it vanishes on the caps and the 51 far sites. Each root has two root and ten wing neighbors there, hence degree twelve; each wing site has just its own root and at most five wing neighbors. Consequently z recovers T and its two diagonals, and U=(D_T+z)/2. The all-rank [fixed-square uniqueness](https://github.com/mxym/math/commit/5700b89cef449b4d47e4360e3f151571d0acd8ee) also shows that each T contributes at most one physical axis z in this square class.
+
+If h_444(z) denotes the number of actual unordered 444 decompositions with unsigned difference line z, the sum of h_444 only over physical lines of the indicated red and square types already bounds all actual red and square double supports. This refines using every 444 pair with intersection 22. It does not replace h_444(z) by one and does not count arbitrary norm-44 shell vectors as realized marks.
