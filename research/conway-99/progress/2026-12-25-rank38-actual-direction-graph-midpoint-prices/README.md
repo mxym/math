@@ -1,0 +1,58 @@
+# Actual parallel-axis graph and bounded reverse charges through short and middle 337 diagonals
+
+Zhang, Yongxian
+
+Assume rank 38 and the seven genuine types 016,020,121,125,127,226,337. Fix two physical positive roots P; all vertices below are actual charge-three 337 fields with precisely those positive roots. Let E_w count unordered pairs at negative exchange half-width w, summed over physical P. A rectangle has four such fields b,b+f,b+g,b+f+g. Its independent legs f,g have disjoint supports, and both diagonals have width w=s+t for leg widths s,t. Let R_(s,t) count these actual unordered rectangles (each once), not formal pairs of directions. Necessary conditions newly obtained:
+~~~
+2 R_(7,10) <= E_17,          2 R_(7,11) <= E_18,
+R_(10,10) <= E_20,           R_(10,11) <= E_21,          R_(11,11) <= E_22.
+~~~
+In the first two rows each physical diagonal can occur at most once; in the last three at most twice. In particular the 20/21/22 bounds use one combined inventory of genuine physical diagonals of the indicated width, not a separate count for each root or each short line. These inequalities do **not** say every E_w pair participates in a rectangle. The original seven-type face and rank 38 remain open.
+
+### All parallel axes in one graph per P
+
+A vertex of this auxiliary graph is an actual unoriented short difference line f (half-width 7 through 18) between fields at P. Write n_f for its number of distinct source pairs at that P. Orient f once and write the pairs b_i,b_i+f, with uniquely selected start negative on its positive shore. Every i,j supplies the aligned rectangle and a second true line g. The latter is supported away from f, because all starts coincide on both its shores. The physical [no-three-cube and pair-packing proof](https://github.com/mxym/math/commit/541307c5df7be12b09d22f91287972dc88efca0d) gives s+t <=25, thus g is short. It also shows the same g cannot be charged twice for this f,P. In detail overlapping start pairs cannot use one g twice since an actual binary start fixes the possible orientation of g. Disjoint start pairs using the same g give two f,g rectangles; orient them alike and take their base difference h, nonzero and off both supports. All eight corners then supply the forbidden actual three-cube. Conversely, interchanging the roles of f,g in an actual rectangle yields precisely two parallel g-edges. The resulting graph is simple, and its **exact** vertex degree is binom(n_f,2), with one edge per actual rectangle. Different P have separate graphs. This result concerns all genuine short pairs, regardless of the number and location of high sites.
+
+The [midpoint](https://github.com/mxym/math/tree/main/research/conway-99/progress/2026-12-20-conway-337-common-pair-midpoint) and seven-type exclusions leave short widths 7,10,11,14,15,16,17,18; neither a virtual 016 nor a nonunit field can substitute for a genuine width-eight 337 switch. Distinct Fano supports cannot be disjoint. A [physical Fano rectangle](https://github.com/mxym/math/blob/main/research/conway-99/progress/2026-12-21-337-fano-rectangle-width.md) has complementary width at most thirteen. Thus the only possible unordered leg-width pairs are
+~~~
+(7,10), (7,11), (10,10), (10,11), (10,14), (10,15), (11,11), (11,14).
+~~~
+For example the sum of binom(n_f,2) at width 10 is R_(7,10)+2R_(10,10)+R_(10,11)+R_(10,14)+R_(10,15) after summing over P. Widths 16,17,18 have no neighbors and n_f=1 when present.
+
+### Long diagonals: exact midpoints and no repeated leg in a single bucket
+
+Group actual diagonal pairs by (P,exact vector midpoint m). The midpoint determines its switching support U: exactly its nonintegral sites. Its size is 2w, and its value on U is -1/2. Each pair is m ± v_i/2 for a signed-unit neutral field taking values ±1 throughout U and zero elsewhere. Choose either sign for each line. Two distinct antipodal pairs give a rectangle whose two legs are (v_i+v_j)/2 and (v_i-v_j)/2. Both are nonzero signed-unit differences of actual fields, supported on the two complementary blocks of agreement/disagreement; their widths sum to w. If w<=25, each of its nontrivial components has width at least 7, so both are short. Both diagonals in that rectangle, and no other diagonal in it, have midpoint m. Thus a bucket of k antipodal pairs gives exactly binom(k,2) rectangles; one particular diagonal occurs k-1 times.
+
+Nor can any two unordered pairs in the same bucket use the same leg line f. Having fixed a representative f, write the two sign-lines in the first pair as f±g, those in the second as f±h. This orientation is possible by normalizing their common restriction to supp(f). Both g,h are ±1 on the same complementary support, and h != ±g since the unordered pairs differ. In particular the pairs cannot share a sign-line: f+g fixes g on the complementary support. Put k=(g+h)/2, l=(g-h)/2. These are nonzero with disjoint supports off f. The eight actual endpoints are exactly m+(±f±k±l)/2 with all sign choices. Their consecutive differences are signed-unit and they form the actual three-cube already excluded in this palette. Hence the two legs from each pair in a bucket are different from every other pair's legs there; this need not hold across different midpoints.
+
+At w=17,18 every pair therefore spends a **distinct physical Fano**, by the list above. The [seven-type Fano count is at most two](https://github.com/mxym/math/commit/1bf7a88f52e855fb005ea6c49d6eb1b370de6cb7); binom(k,2)<=2 implies k<=2. At w=20,21,22 the only leg widths are respectively (10,10),(10,11),(11,11). Consequently any two sign-lines have ordinary product 0, ±2, 0, respectively. Both legs have independent positive and independent negative shores: for a neutral signed-unit leg f of square 2s, adjacent positive sites x,y give f-d_x-d_y of charge -2 and square 2s+36-28=2s+8. At s=10,11 this would give a true 228 or true 230 by the [short-shell criterion](https://github.com/mxym/math/blob/main/research/conway-99/unpublished-neighbor-sieve/short-shell-moments.md), absent here. The negative shore follows by reversing f.
+
+### Four actual midpoint diagonals are impossible at each of widths 20,21,22
+
+Assume four and assign each site in U its four-bit sign vector z. Each v_i is neutral, A v_i=-4v_i. If two sites agree in bits i,j, they lie in the same signed shore of either (v_i+v_j)/2 or (v_i-v_j)/2, depending on the two common bit values. As both shores are independent, adjacent sites of U agree in **at most one bit**. At any site of degree d in U, the eigenvalue equation gives exactly (d-4)/2 neighbors agreeing with each given bit. These four sets are disjoint, so 4<=d<=8 and d=4,6,8. Put a_z,b_z,c_z for the populations of these three degrees and n_z=a_z+b_z+c_z. For each coordinate i there are precisely b_z+2c_z edges from z to the label obtained by complementing all bits except i. Edge balance forces b_z+2c_z=t independent of z: the four three-bit flips generate all four-bit words over F2 (their matrix is I+J with J²=0). The number of edges from z to the *complete* complement -z is 4a_z+2b_z=4n_z-2t. In particular n_z=n_(-z).
+
+If t=0 all internal neighbors are in the complementary class; all components are 4-regular bipartite and every signing is constant up to the bipartition sign on each component. A vertex on one side supplies twelve length-two walks to other points in that side, with at most two hitting any one of them, so both shores have at least seven vertices. There are at most three such components in 2w<=44 sites. This is impossible for four linearly independent real signings, since their Gram is strictly diagonally dominant (diagonal 40 to 44, at most three absolute off-diagonal terms each at most two). Hence t>=1, all sixteen populations are positive, and t<=2 min n_z.
+
+Take one representative per sign-pair of labels (e.g. z_1=+1). The eight populations have total w. For each pair i,j their moment is the original v_i·v_j divided by 2. Thus the six moments are zero at widths 20,22, and can each be ±1 at 21. Fourier inversion on the three free bits leaves only the last integer h:
+~~~
+8 n_z = w + sum_(i<j) m_ij z_i z_j + h z_1 z_2 z_3 z_4,   |h|<=w .
+~~~
+Here the seven displayed characters including the constant, and the fourfold product, are all eight characters. At 22 no positive integer table exists: equivalently the signings divided into antipodal site pairs would give pairwise orthogonal ±1 columns of length 22, while three such columns require a multiple of four (normalize the first to 1 and count the four cells of the next two). At 20/21 enumerate the displayed six moments and the 2w+1 possible h, retaining only positive integer n. Coordinate permutations and flips merely reorder labels and give respectively 2 and 4 classes. four.py tries all of them.
+
+For a candidate t the local degrees are exactly the integer choices
+~~~
+max(0,t-n_z) <= c_z <= floor(t/2),      b_z=t-2c_z,    a_z=n_z-t+c_z .
+~~~
+All distinct neighbor counts must fit into the indicated label population. Write q_i(z)=-flip_i(z), where flip_i changes just one bit. Count pairs of equal labels and pairs one or two bits apart through all internal common neighbors; no pair of distinct sites has more than two. This yields the following necessary rows:
+~~~
+6a_(-z)+b_(-z)+sum_i c_(q_i(z)) <= 2 binom(n_z,2),
+b_(-z)+b_(-flip_i(z)) <= n_z n_(flip_i(z)),
+t+c_(q_i(z))+c_(q_j(z)) <= n_z n_(flip_i flip_j(z)).
+~~~
+For the middle row the only two intermediate labels have degree-six contributions 2 per vertex from (2 complete-complement neighbors) times (one almost-complement neighbor), after which both sides divide by two. In the last row each intermediate label contributes b+4c=t+2c, again dividing by two. At width 20 all tables die; at 21 exactly one degree table survives up to the named symmetry. It has t=3, a complementary label-pair of size two on both sides, each with one degree-eight and one degree-six site. The latter needs **two distinct** complete-complement neighbors but a degree-eight site has none; only one eligible target exists. Thus the last table dies as well. This proves the k<=3 bound on every such midpoint and all five inverse-count rows above.
+
+### Reusing the two applicable real 022 inventories
+
+For the adjacent H3-H2 class A and the nonadjacent double-H3 double-root class B of the [no-cube source proof](https://github.com/mxym/math/commit/541307c5df7be12b09d22f91287972dc88efca0d), use the [two-sphere physical caps](https://github.com/mxym/math/commit/b48b1e0a62e52e51afec9210b064d633a87d9b57) and the [all-short demand](https://github.com/mxym/math/commit/370028d0a0198c81d44cec4abd8ad7a69cfeb109) in their matching branches. S counts the extra genuine native 123s. If S=0, the bounds are L022<=337 and at least 17,441 true short sources; hence A<=10,110 and at least **7,331 outside A, 1,989 outside both A and B**. If S=1, use L022<=227 and at least 18,052 short sources; A<=6,810 and at least **11,242 outside A, 3,558 outside both**. The older exact histogram and no-cube DP are reproduced with D(P)<=the actual branch limit; 31 is still a valid per-group clipping cutoff since T(31)=384 exceeds either limit. At the last excluded and first admitted sizes the doubled supply ceilings are respectively 34,879/34,887 versus 34,882, and 36,101/36,105 versus 36,104. These are necessary inequalities, not second populations constructed at those endpoints.
+
+Run python3 -I -B verify.py in this directory, no dependencies. It tests the unordered width list, all four-signature integer tables, and both independent stock budgets. No finite candidate graph is inferred from a permitted population.
