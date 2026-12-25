@@ -1,0 +1,47 @@
+# Genuine prism-free native 339 splittings: six physical root boxes and complementary square-48 receipts
+
+Zhang, Yongxian
+
+In a rank-38 SRG(99,14,1,2) without raw neutral 016 or 026, fix any genuine **nonliteral original-native signed-unit 339** g which splits as g=-1-b-c into actual 337s. In particular g need not have any prism representation, and neither endpoint is assumed to have a negative triangle or a zero prism. An **actual physical box** fixes g and the unordered pair of disjoint two-element positive sets A and B of the two endpoints, not a finite residue. Orient towards the endpoint positive on A so each unordered splitting is counted once. Each two-set is independent. The six possible bipartite cross-graphs A:B and the resulting rigorous maximum number of distinct splittings **in this particular box** are:
+
+|cross edges|none|one|two sharing a vertex|two disjoint|three|four|
+|---|---:|---:|---:|---:|---:|---:|
+|all signed original-seven bins together|29|116|198|234|357|584|
+|if this box has no pair at distance 18|19|53|89|113|180|287|
+|one signed bin|2|4|6|7|10|23|
+
+The other physical choices must not be silently omitted; these bounds are not per entire 339 axis. The no-18 row is a local condition, not an assumption that all graph 018s are absent. The earlier [last-six estimate](../2026-12-21-native339-box-third-moment-cap.md) and the [two-prism result](../2026-12-25-native339-prism-fractional-cover/README.md) have different hypotheses. We also give physical stock prices with no factor for residue bins.
+
+## Four actual roots and their integral shifts
+
+Write D=3I-A_graph. The usual charge-c raw fields p satisfy sum p=-11c and Dp=7p+2c1. For a station vector D e_v the charge is one and D²=21I-7 A_graph+2J. [The exact native partner identities](../2026-12-21-native339-low-angle-partners.md) imply g is negative single on the four roots. Its three positives T are negative in both endpoints. On the 60 g-zeros Z, b,c split the negative sites 30+30. On the 36 g-negatives they vanish outside the four roots; on these roots they take opposite signs. Thus y_i=(b_i-c_i)/2 is a genuine -4 eigenvector, has values w=(1,1,-1,-1) on A,B, zero on the other nonzero sites of g, and +/-1/2 on Z. It has square 19. Differences have square d equal to Hamming distance on Z, even. Distinct sources in one box share positive roots; distance 14 gives an actual 121 by the [common-positive midpoint](../2026-12-21-337-fano-switch-fibres.md), impossible because shifting a positive site of a 121 gives raw026. Distance 16 and 26 are absent by hypothesis, so d>=18.
+
+For any sources i,j the crossed neutral f=b_i-c_j has square 76-d because f=y_i+y_j. On the four roots f=2w. Subtract D l for any integral vector l supported on the four roots (no expenditure or assumed shell). The new charge is c=-sum l, the four remaining coordinates are p=2w-3l+A_cross l, and its raw squared length is
+```
+n = 76-d+21||l||²-7 lᵀ A_cross l+2c²-28 w.l.
+```
+Thus n>=||p||²+|11c+sum p| by integer mass outside these four sites. If c=0, strictly positive lengths below 14 are impossible and 16,26 are absent. Taking l=(1,1,0,0) already gives 70-d>=22, hence d<=48. All 81 marks l in {-1,0,1}^4 give the complete *necessary* distance lists printed by verify.py; it does not claim all such d occur.
+
+The projector Pi=(3I-A_graph+J/9)/7 has rank 44. With M=Pi restricted to the four roots, the projection cost of their prescribed values is wᵀ M^{-1} w. Thus after removing the common affine offset the radius squared is at most R=19-wᵀ M^{-1}w. In the six columns R is 29/3,65/6,2743/235,12,139/11,67/5. All differences are also supported on Z and killed by (A_Z+4I); the [nonliteral third-moment rank proof](../2026-12-21-native339-box-third-moment-cap.md) gives nullity <=15, using only the nonliteral 339 and its positive-edge count 0 or 1 for this rank estimate, not the last-six distance restrictions. The points lie on a sphere of radius at most sqrt(R) in that affine hull (project the origin to it). Pad with a constant coordinate to obtain a sphere of square R in dimension <=16. Within one directed source residue, d>=28 by the nonzero native minimum; as R<14 this bounds its size by floor(14/(14-R)). In the edgeless box any three would have distance sum at least 84, impossible by the next paragraph.
+
+## A triple bound valid for all six topologies
+
+Let e count cross edges, s=A_graph w on all 99 sites, and sigma_i=-2y_i on Z. From A_graph y_i=-4y_i and its known values off Z, sigma_i.s_Z =32-4e. By A_graph²=12I-A_graph+2J, ||s||²=48+2e, and exactly sum_v d_cross(v)^2 of this norm is already spent on the four roots. For three signs, X=sum_i sigma_i, exactly 60-(d12+d23+d31)/2 sites have |X|=3. The integer entrywise inequality X_v s_v <= s_v²+2[|X_v|=3] gives
+```
+ d12+d23+d31 <= 72+14e-sum_v d_cross(v)^2,
+```
+namely 72,84,94,96,104,112. In particular those distances d for which 2d+dmin exceeds this bound together form a matching (not one matching per distance).
+
+The last step sums positive spherical addition kernels, multiplied by the exact nine [original finite sphere projectors](../2026-12-25-rank38-joint-native337-census/README.md). For physical distance d the real argument after projection is 1-d/(2R). The original finite pairing of the centered sources is 26-d/2 modulo 7, since both centered sources have squared length 26. Allow all compatible independent finite pairs; allow coincident residues at finite product 5 if d>=28 and opposite residues at product 2 if 76-d>=28 (the crossed difference would be native). The rational weights in dual.json have denominator 10000000, and fee, when used, pays the single matching above. Every off-diagonal weighted coefficient is at most -1 plus fee on a matching edge. Summing gives n<=1+sum weights+fee. The verifier constructs the 16856 signed finite points, checks the nine symmetric idempotents up to positive scale using the radial intersection algebra, then tests all 144 joint inequalities in Q(sqrt(2)) with a certified rational enclosure. No optimizer or network is required.
+
+## Edgeless physical receipts: the two partners do not double charge a short axis
+
+With no cross edge the only allowed d are 18,20,24,28,30. Put v=b_i-b_j and z=b_i-c_j-D(1_A-1_B) for an unordered pair of distinct box sources, orienting the sign of v arbitrarily. The first is a genuine signed-unit neutral difference entirely on Z. The second is the symmetric crossed field b_i+b_j+g+1-D(1_A-1_B), negative at both A sites and positive at both B sites. They are orthogonal: v is perpendicular to y_i+y_j, and to the four station shifts since it vanishes on the roots. Their squared lengths are d and 48-d by the station formula.
+
+All difference lines are distinct inside this physical box. A repeated nonzero difference with four different endpoints would give a rectangle of equal-radius sources; one diagonal squared is the sum of the squared sides, at least 36, above the diameter squared 30. A three-term progression of equal-radius distinct sources is impossible. The same argument proves that different unordered pairs have different sums, hence different z. Signs of z are fixed by the roots, and no difference line agrees with a z-line because of their opposite root behavior. Thus, writing E_d for the number of unordered source pairs at distance d and L_j for **actual unoriented raw neutral lines** of cost j,
+```
+E18+E30 <= L18,       E20+E28 <= L20,       2E24 <= L24.
+```
+The first two recipient stocks are actually signed-unit: a double at neutral cost 18/20 would shift to cost 13/15 of charge of magnitude one. Neither raw charge-one cost 13 nor 15 occurs: any double would shift below the charge-two mass or to a neutral cost below 14 (a zero output would be a single station of cost 23). A unit field at those costs has at most two positives and at least twelve negatives; at every negative its eigen-row demands two more positive than negative neighbours. With at most one positive this is impossible; with two, all negatives would be common neighbours of that pair, again impossible. The 024 crossed recipient is only claimed raw. These tickets also separate the substock vanishing on all g nonzeros (direct difference) from the one signed at the four named roots (crossed shift). The same independence argument applies across all axes **in a different fixed-source setting**: for one b any two distinct original-native 339s h_i used by b have centered product 7 or 14, using the [short-shell proof](../2026-12-21-native339-337-angle-compatibility.md) which needs no 026 and nonzero native neutral minimum 28. The squared distances in that used set are 28/42; a rectangle is impossible since 28+28>42. At a fixed positive root z which is the negative double of such h_i,h_j, their difference is moreover signed-unit: it vanishes at z, both axes take only 0/+1 on N(z), and only 0/-1 elsewhere away from z. It vanishes at the other positive and the four zero neighbours of b at z. Consequently the binomial number of pairs of those used axes injects into physical native **unit** 028/042 lines with these named zeros perpendicular to the centered b. This is a sourcewise constraint with no assumed count of single-double axes, not a claim that these global stocks are small.
+
+Reproduce with `python -I verify.py`. Neither these local cardinalities nor these actual-stock inequalities exclude rank 38 or bound the total number of prism-free 339 axes.
