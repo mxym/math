@@ -1,5 +1,7 @@
 # True 339 zero-sum triples count six-covers exactly; their unbalanced splittings number at most four
 
+**Audit correction (2026-12-25): this package's global two-table-dependent splitting bounds, identities and 676 cap are withdrawn pending correction of the upstream six-cover certificate.** The deductions conditional on tables A/B remain conditional; those tables are no longer established as exhaustive. The earlier exact physical 339 inverse bounds that do not depend on A/B are unaffected. No graph realization is claimed.
+
 Zhang, Yongxian
 
 Assume the selected rank-42 determinant-49 no-Fano N=412 endpoint and (M,S)=(0,1) as in the [339 inventory theorem](https://github.com/mxym/math/commit/85840752be65cf4ca0b5b79464e69ef840c971af). There are 1,026 genuine positively charged 339 fields. Write v=g+⅓1 for their centred representatives (square 28); a splitting of v is an unordered pair of true centred 333 marks r_T=⅓1−1_T with r_T+r_U=−v. Each such pair meets at three sites. Write p_v for the number of splittings, at most 13, and J3=Σ p_v. All counts below are physical and unordered unless signs are explicitly printed.
