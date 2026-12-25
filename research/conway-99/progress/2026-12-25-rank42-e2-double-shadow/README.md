@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Scope clarification.** In this determinant-49 endpoint the existing [anisotropic residual-plane argument](https://github.com/mxym/math/commit/1028e5e7a0436cc2499331d116bc52a230aa6dbe) already makes the absolute-product-nine graph of all 022 axes bipartite: the four unoriented norm-one directions over F7 split as {(1,0),(0,1)} and {(2,2),(2,-2)}. Within a side the inner product is 0 or ±1 mod 7, never ±9=±2. Thus the family calculations for m≥3 have empty hypothesis on this endpoint; they do not exclude additional cases. The 34-site construction and exact two-axis formulas, including the p=12,13,14 budget, are unaffected.
+
 Work in the [selected rank-42, no-Fano, determinant-49 endpoint with 412 genuine 333s and one extra 123](https://github.com/mxym/math/commit/ba3316cdac81b4405acae1c5889dda0530384fac). Write A for the adjacency matrix, so A²=12I−A+2·11ᵀ, A1=14·1. The proof gives an actual 34-point set for each two-edge 022, its exact intersection and edge budgets for pairs, and a strict four-axis prohibition. It does not exclude the entire 4/5 interface, the endpoint, rank 42, or the graph.
 
 ## One axis
