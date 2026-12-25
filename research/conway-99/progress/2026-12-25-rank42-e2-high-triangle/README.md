@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Status clarification.** This note gives an alternative native-field calculation, not a new endpoint exclusion. The existing [anisotropic residual-plane bipartition](https://github.com/mxym/math/commit/1028e5e7a0436cc2499331d116bc52a230aa6dbe) already excludes every triangle of absolute-product-nine 022 axes, even at different centers or with p<14. Consequently the P=41 configuration is also empty here; no new 458 restriction on an actually surviving family results. See the [34-site shadow note](https://github.com/mxym/math/commit/ab2358729ca123f4ec90912bcfce8361df387d4c) for the nonvacuous individual and two-axis conclusions.
+
 Work on the same selected rank-42, determinant-49, no-Fano, G333=412, unique-extra-123 endpoint as the [34-point shadow theorem](https://github.com/mxym/math/commit/ab2358729ca123f4ec90912bcfce8361df387d4c). At any vertex x form a graph on **all** the genuine, unoriented two-edge 022 axes with blank center x. Join axes if their absolute product is 9 and their 4/5 directed positive-shore incidence is p=14 (the larger of the three possible p values). **This graph is triangle-free.** Thus even if other pairs have arbitrary angles, among n such axes there are at most floor(n²/4) top-incidence pairs. This is an obstruction on groups, not an exclusion of a single p=14 pair or of the whole 4/5 or 412 interface.
 
 ## Simultaneous signs and signed shadows
