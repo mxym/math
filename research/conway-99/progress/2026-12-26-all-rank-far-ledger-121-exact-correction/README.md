@@ -1,0 +1,20 @@
+# Exact 121 correction in the full no-026 far-edge ledger
+
+Zhang, Yongxian
+
+In the [full no-true-026 far-edge ledger](https://github.com/mxym/math/commit/224f78595fee48cc5f31bd229be676fbb6ff8c02), let V=G121, U135 and U234 be the genuine signed-unit oriented shell counts, B=G337 and E00 the +1/+1 edge count in unit 135 fields. Keep E,W,Tcap and c(b) as in that theorem. There is no rank assumption, no absence of 121s and no requirement that a graph-wide count be substituted for a fixed closed eligible extension. Then
+
+    Σ_b e(F_b)=2W−E+Tcap+B+E00+33V,                (1)
+    2W−E+Tcap+E00+33V ≤ 6B,
+    2W−E+E00+45V ≤ 5B,                           (2)
+    E−2W−Tcap−33V ≤ 6U135.                       (3)
+
+The first two pricing inequalities may drop E00. Equation (3) uses the physical lower e(F_b)≥1. The [old exact cell stock](../2026-12-21-135-raw-positive-edge-budget.md) gives U135=W135−6W234+36V+3B, enabling all three prices to use only the raw atlas and the three indicated actual +1 atoms. They are necessary prices, not assertions of separation of an entire feasible domain.
+
+**Exact inverse of the missed-end correction.** A missed-end object is a marked +1 edge e={x,y} of a raw 135 f whose unique negative double p misses both ends. Then q=D_e−f−d_p is neutral of square 26 with q(x)=q(y)=1 and q(p)=−1. The previous full ledger proves q=s−d_u, where s is a genuine 121 and u one of its isolated positives, uniquely specified as q's only negative double. Conversely choose such a signed q, any +1 edge e in it, and a negative-single p avoiding both ends. The field f=D_e−q−d_p has norm 35 and charge one: h=D_e−q first has norm 34, charge two and h(p)=1, so h−d_p has the prescribed cost. It is +1 on e and −2 at p. There cannot be a second negative double, since at m=2 every +1 edge of the corresponding good 337 companion has an endpoint adjacent to each of its two negative doubles. Thus every allowed q,e,p is realized as one and only one missed-end object, with no extra eligibility assumption.
+
+The [negative-only raw 026 enumeration and its four-edge tally](../2026-12-21-135-raw-positive-edge-budget.md) are exact physical counts, not a raw-shell surrogate: each true 121 has three isolated positives. Each such q has ten negative singles, an independent set missing u, and exactly four +1 edges. One is the edge of two old zero sites in the matched link at u; one is the positive edge of s; the other two link a different isolated s-positive to its common zero neighbor with u. The numbers of eligible p missing the respective edge are 4,1,3,3. Therefore **X=3V(4+1+3+3)=33V**. The m=0 negative-double class with actual +1 edges is precisely the unit-135 contribution, since E01=0 and no other positive-double cell with zero negative doubles occurs in the no-026 census. This proves (1).
+
+**An additional 12V of genuine caps.** The same source's E11=33V is accounted for by f'=q+d_p, with its unique positive double at p and its original negative double at u. Each retained +1 edge is an edge of q missing p. Exactly the zero-zero link edge described above is capped by u, and its four p choices all survive; the two cross edges touch only one end at u, and the old positive edge touches neither. Thus the 11 cell alone contributes exactly 12V marked Tcap objects. They are distinct from all the m=2 cap objects, of which there are Σ_b c(b). Hence Σ c(b)≤Tcap−12V. Substitute this in the physical bound Σe(F_b)≤6B+Σc(b) to obtain the coefficient **45**, not merely 33, in the second line (2). The first line uses the earlier sharper [all-good seven-far-edge theorem](../2026-12-22-337-far-negative-seven-edges.md): if e(F_b)≥8 then K has at least seven edges, and 2(b−D_P)−D_K−1 has charge one but squared norm 113−14e(K)≤15, below its actual floor 21. Thus e(F_b)≤7; (3) from E00≤6U135. No 121 uplift is being counted twice in (1): X and the cap are different marking conditions.
+
+Run `python3 -B verify.py` for marked-shell costs, the exact disjoint cell subtotals and all coefficients.
