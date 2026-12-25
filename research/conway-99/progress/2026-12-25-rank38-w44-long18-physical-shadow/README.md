@@ -1,0 +1,54 @@
+# An extreme 18-long fiber has one physical sum per square, with a 151-out-of-153 unique two-deletion shadow
+
+Zhang, Yongxian
+
+Throughout, assume the rank-38 seven genuine markers {016,020,121,125,127,226,337}. At a fixed positive pair P take any set of 18 genuine 337 sources with all negative exchanges long (radius 19 through 25). Define W as the sum of r−19 over its 153 pairs. We study the **extreme W=44** population, not all long sets or all 337s.
+
+* At a fixed P **every such set has the same physical sum**. Its residual is a single signed 016, not just a common residue.
+* Of its 153 ways to delete two sources, at least 151 resulting 16-sets have **no second W=44 completion** at that P. A shared 16-set has at most three completions. Any collision is a real same-P 337 rectangle of leg widths ten and fourteen, the latter being **original-native, genuinely signed-unit 028**. In particular the extreme shadow does not demand spurious 11-by-11 rectangles.
+* In one positive fiber let L count W=44 long 18-sets, V count all long 16-sets, and L* count the only potentially colliding profile (the split-axis row below). Then **459 L−4 L*≤3V**, hence 455 L≤3V. We also give a conditional lower bound on actual 020-by-native-028 rectangles. No positive lower bound for L is asserted.
+
+## One physical boundary sum on the entire positive fiber
+
+The opposite nonedge H consists of the two common neighbors of P. Both are negative in each source. The four caps M of the square edges, the twenty A-sites meeting P but not H, the twenty B-sites meeting H but not P, and the 51 dark sites D give the [physical four-block ledger](https://github.com/mxym/math/blob/main/research/conway-99/progress/2026-12-21-opposite-square-337-overlap-matching.md). If n_x is the number of the 18 sources negative at x and t=Σ_M n_x, the four block sums are t,288−t,144−t,162+t. Twice-counting pair intersections gives W=14 binom(18,2)−Σ binom(n_x,2) on the four exterior blocks. (The two always-negative H were already deducted.) The balanced integer minima of these four sums give maximum 44 **only at t=48**. Equality forces n=12 on M and A, on B four 4s and sixteen 5s, and on D six 5s and forty-five 4s.
+
+Write D_X=(3I−A_graph)1_X for native station sums. The genuine field
+~~~
+ X=Σb−8D_P−D_H+4·1
+~~~
+is neutral with square 104−2W, vanishing on P and equal to −1 on H. These assertions use D_P²=D_H²=50, D_P·D_H=−20, b·D_P=26, b·D_H=−2 and ||Σb||²=18·18²+19·18−2W. Thus W=40/43 would force neutral 024/018, impossible (cost ≤24 excludes doubles by the charge-one minimum 21). At W=44 the residual is a genuine 016 whose positive shore comprises M and the four exceptional B-sites; its negative shore comprises H and the six exceptional D-sites.
+
+Suppose two possible residuals at P are distinct. Their physical product is 6+a+b, with a,b their numbers of common exceptional B and D sites. Nonzero neutral differences have square ≥14, so the product is ≤9. Nine is the [forbidden actual 016 product](https://github.com/mxym/math/tree/main/research/conway-99/progress/2026-12-21-rank38-337-collision9), and seven would give genuine 018. Eight is also impossible **in this marked position**. By the [real dot-eight cube theorem](https://github.com/mxym/math/tree/main/research/conway-99/progress/2026-12-20-dot-eight-cube) two 016s of product eight are differences of signed vectors of three disjoint induced 8-cubes sharing their signed cube. Its four positive sites must be the four common positive M-sites, and the two common negative H-sites must belong to its negative side. But each H sees only its two incident caps of M, not three as in that cube.
+
+The product is therefore six, with both exceptional sets disjoint between distinct witnesses. Each cap is positive on one 016, sees exactly four negative neighbors on that 016 (its shores are independent), and precisely one of them is in H. Hence the six D-sites take twelve cap contacts. They spend at least six common-neighbor incidences on pairs of caps, by integer balancing on six sites. The four pairs of caps sharing a square corner each have at most one remaining common neighbor, and the two opposite pairs at most two, a total of at most eight dark incidences. Two disjoint D-witness sets would consume at least twelve. This proves uniqueness of X and of the 18-source sum at P. It also gives a separate stock bound: for a signed 016 and one choice of its negative H corners, the two H have disjoint sets of four positive neighbors (their only common neighbors are P). Among eight negatives each has 12 two-walks to the seven others through positives, with at most two per partner, so the pairs with zero such overlap form a matching of size at most four. Opposite corners determine P, yielding at most eight positive pairs per unoriented true 016 that could realize any boundary set.
+
+## Five possible six-frame distance profiles, none asserted realized
+
+The [long-eighteen native frame theorem](https://github.com/mxym/math/commit/7d888dce551ff207a700e282b1e69178c2f18013) supplies six orthogonal norm-five residue directions with at most one off-frame source. Orient each to its majority, let n_i be its total and v_i the minority. Off-diagonal least weights r−19 between different lines are zero; equal orientations cost two (an original-native 042; the root pair is actually long) and opposite orientations on one line cost five. The on-frame cost is Σ n_i(n_i−1)+3Σv_i(n_i−v_i). If an outsider occurs put a_i=−b·e_i mod 7 as least digits. Then Σa_i²=4 mod7, and its exact cost is Σ(n_i−v_i)a_i+v_i(−a_i mod7). At least two digits are nonzero off-frame. Trying all six positive multiplicities summing to 17 or 18, all sign counts and the needed six digits gives just these histograms at W=44:
+|# r19|# r20|# r21 (all native)|# r22|# r24|
+|---:|---:|---:|---:|---:|
+|125|12|16|0|0|
+|126|10|17|0|0|
+|129|6|16|2|0|
+|131|0|22|0|0|
+|134|0|17|0|2|
+
+Whenever 20 or 22 occurs, there is exactly one outsider, **no on-frame minority**, every frame line has at least two sources, and the pair uses that outsider and one on-frame source. When 24 occurs the entire set is on-frame, the line populations are (2,3,3,3,3,4), and one size-three line has a 2+1 split. Its two opposite-orientation pairs alone have radius 24. The finite check omits no large layer: n_i≤13 trivially; even if an off-frame source is present, convexity gives base≥32 and all majority multiplicities are positive, so Σa_i≤44−base≤14 is safe.
+
+## Frozen 16-set: what two possible completions would actually buy
+
+Fix 16 sources left by deleting a pair, and suppose two distinct W=44 completions at P exist. Their two source pairs have one common **ordinary vector sum**, by uniqueness of X. They are four distinct sources, hence are the diagonals of a genuine same-positive rectangle with the same swapping support and radius. The [physical direction theorem](https://github.com/mxym/math/commit/961092d2b74c42d80b89a2a85a007bc12068b427) makes the only feasible double-signing diagonal radii 17,18,20,21,22,24,25; the relevant decompositions at 20,21,22,24 are respectively 10+10,10+11,11+11,10+14. Radius 19 is therefore isolated. An original-native 21 is also isolated: the two physical diagonal difference vectors in a 10+11 rectangle would have product ±(22−20)=±2, impossible modulo seven with a native diagonal.
+
+In the 20 or 22 alternatives, deleting the outsider and its partner leaves sources on **all six oriented frame lines**, at least five with multiplicity two or more. Any alternative six-frame with at most one outsider must retain those five physical residue lines. Their orthogonal complement is the sixth line in the nondegenerate six-space, so it retains that one too. In both completed families the on-frame orientations have no minority, hence the orientations of all on-frame endpoints are fixed by the 16 common sources. In each completion the deleted on-frame endpoints of the two diagonals would then be either on distinct orthogonal lines or in the same directed residue. Their cross-leg radius would be 10 at 20, or 11 at 22. Orthogonality requires radius 19 modulo seven, and equal directed residues require zero modulo seven. Neither permits 10 or 11.
+
+Only 24 remains. Deleting an opposite pair from the size-three split line leaves every line represented, and five represented at least twice. The common six-frame is again forced. Endpoints of different completions cannot use different frame lines, since their between-diagonal distances are 10 or 14, neither congruent to 19 modulo seven. Align the majority-oriented endpoints. Each difference between two such endpoints is original-native, necessarily the width-14, square-28 leg. The other leg is a true 020. For k possible completions orient their diagonal signings h_i (42 is not their norm: **each has square 48**) consistently by the common orientation of the majority endpoint. Aligned endpoints have radius 14, so h_i·h_j=48−4·14=−8. If k≥4 then (h_1+h_2+h_3+h_4)/2 is a genuine integral neutral field (all signings have exactly the same 48-site support) of square [4·48+12(−8)]/4=24, forbidden. Thus **k≤3**.
+
+At least 151 of the 153 deletions of an individual boundary set are strictly isolated; all 153 are if it does not have the last table row. Give each occupied 16-anchor a unit of mass split equally among its k≤3 completions. A last-row set receives at least 151+2/3; any other receives 153. This proves the stated inequality against V. Also two distinct sets at W=44 never share 17 sites, simply by their equal total.
+
+For clarity one can retain the actual rectangle demand instead of the relaxation by V. Write R_P for the actual physical width-10 by **native**-width-14 rectangles at this P, counted without an anchor. For m≥20 actual sources at P,
+~~~
+max(0,153L−V) ≤ Σ_anchor binom(k,2) ≤ R_P floor(binom(m−4,14)/120).
+~~~
+Indeed every collision uses just one real rectangle. Fix that rectangle and its four sources. All eligible 16-anchors have the same vector sum (subtract a fixed diagonal sum from the unique boundary total). For any such anchor, every pair of its sources lies on different orthogonal or equal directed lines of the fixed frame of *its own* completion: after deleting the radius-24 diagonal it has no minority. Thus all its internal pair radii are 19 or original-native 21, neither admitting another same-midpoint signing. Two distinct such anchors cannot share 15 sources by equal sums, nor 14 since the two removed pairs would supply just such a rectangle. Their 120-element families of 14-subsets are disjoint among the other m−4 available sources. The lower bound is conditional; if 153L≤V it supplies no rectangle.
+
+Run `python3 -I -B verify.py` (standard library). The verifier replays the full four-block equality histogram and every six-frame weighted profile; it does not substitute a sample subgraph for any physical argument.
