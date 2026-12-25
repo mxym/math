@@ -1,5 +1,7 @@
 # Six equitable 333 sets: 37 of 39 double-cover tables excluded, and a two-sided triple-sum obstruction
 
+**Audit correction (2026-12-25): the stated 37/39 exclusion and five-shell conclusion are withdrawn pending corrected certificates.** The previous symmetry reduction used an unsymmetrized two-step adjacency row and checked only representative root cells. A direct symmetric recomputation admits an earlier rejected table at the relaxation level. The exact mother-domain enumeration and the separate 4/5-core independence lemma do not rely on that reduction. No graph realization is claimed.
+
 Zhang, Yongxian
 
 Scope: the [selected rank-42 determinant-49 three-type face and its signed 333 distance spectrum](https://github.com/mxym/math/commit/81df9236fd992ac2fcceac867f91ac3cab0d3abd). The argument need not assume N=412 or exclude a Fano beyond the restrictions in that source.
