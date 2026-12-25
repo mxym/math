@@ -1,0 +1,20 @@
+#include <bits/stdc++.h>
+using namespace std;
+int pc(int m){return __builtin_popcount(m);}
+int E[11],T[11];
+struct S{int mask,d,flag[11];}; vector<S> av[3],bv[3];
+void mk(int n,vector<S> v[3]){for(int m=0;m<2048;m++)if(pc(m)==n){S a{};a.mask=m;a.d=((m&3)==3)+((m&12)==12);if(pc(m&15)!=2+a.d)continue;for(int i=0;i<11;i++)a.flag[i]=m>>i&1;v[a.d].push_back(a);}}
+using U=uint64_t;struct R{int j,s,A,B;array<unsigned char,9> ord;array<unsigned char,36> ex;U ex1,ex2;};static long long records0[3][3][23]; map<U,vector<R>> bank;int ibo,sg,sm[22];int Alo=0,Blo=0,Ptr=12;
+struct Core{U id;vector<array<unsigned char,9>> orders;};
+unordered_map<U,Core> cachex;
+Core&canon9(int A,int B){int phys[9],nn=0;for(int i=0;i<11;i++)if(A>>i&1)phys[nn++]=i;for(int j=0;j<11;j++)if(B>>j&1)phys[nn++]=j+11;U key=0;for(int i=0;i<9;i++)for(int j=0;j<i;j++)key=2*key+(sm[phys[i]]>>phys[j]&1);auto it=cachex.find(key);if(it!=cachex.end())return it->second;
+ Core co;co.id=~U(0);int ar[]={0,1,2,3},br[]={4,5,6,7,8};do{do{int o[9];copy(ar,ar+4,o);copy(br,br+5,o+4);U val=0;for(int i=0;i<9;i++)for(int j=0;j<i;j++)val=2*val+(sm[phys[o[i]]]>>phys[o[j]]&1);if(val>co.id)continue;if(val<co.id){co.id=val;co.orders.clear();}array<unsigned char,9> rx;copy(o,o+9,rx.begin());co.orders.push_back(rx);}while(next_permutation(br,br+5));}while(next_permutation(ar,ar+4));return cachex.emplace(key,co).first->second;}
+void collect(){for(int da=Alo;da<=Alo;da++)for(auto &a:av[da]){int A=a.mask,vs[11],req=0;for(int i=0;i<11;i++){vs[i]=pc(T[i]&A);if(vs[i]<1||vs[i]>2)req|=1<<i;}int db=Blo;for(auto& b:bv[db]){if(req&~b.mask)continue;int B=b.mask,C=0;for(int j=0;j<11;j++)if(b.flag[j])C+=vs[j];int p=24+da+db-C;if(p!=Ptr)continue;int mask=A|(B<<11),sa=0,sb=0;bool ok=true;for(int i=0;i<11;i++){if(!a.flag[i]){int t=pc(E[i]&B);if(t<1||t>2){ok=false;break;}sa+=t;}if(!b.flag[i])sb+=vs[i];}if(!ok||sa!=p-2-da||sb!=p-6-db)continue;records0[da][db][p]++;
+ int phys[9],np=0;for(int i=0;i<22;i++)if(mask>>i&1)phys[np++]=i;
+ Core& co=canon9(A,B);for(auto& o:co.orders){R r{};r.j=ibo;r.s=sg;r.A=A;r.B=B;for(int i=0;i<9;i++)r.ord[i]=phys[o[i]];int n=0;for(int i=0;i<9;i++)for(int j=0;j<i;j++,n++){
+ int val=pc(sm[r.ord[i]]&sm[r.ord[j]]&~mask);r.ex[n]=val;if(val>=1)r.ex1|=U(1)<<n;if(val>=2)r.ex2|=U(1)<<n;}bank[co.id].push_back(r);}
+ }}}
+struct HP{U a,b;bool operator<(const HP&o)const{return a<o.a||a==o.a&&b<o.b;}};
+int main(int argc,char**argv){mk(4,::av);mk(5,bv);Alo=atoi(argv[2]);Blo=atoi(argv[3]);Ptr=atoi(argv[4]);ifstream src("pair45boards");int n;src>>n;int nboard=min(n,atoi(argv[1]));vector<array<int,22>> all;for(int i=0;i<nboard;i++){array<int,22> v;for(int&j:v)src>>j;all.push_back(v);ibo=i;for(sg=0;sg<2;sg++){for(int j=0;j<22;j++){int k=(j+11*sg)%22;sm[j]=sg?((v[k]&2047)<<11|v[k]>>11):v[k];}for(int j=0;j<11;j++)E[j]=sm[j]>>11,T[j]=sm[j+11]&2047;collect();}if(i%400==399)cerr<<"board "<<i<<" "<<records0[Alo][Blo][Ptr]<<" "<<bank.size()<<endl;}
+ long long total=0,bins=0,pairs=0,pass=0,pp=0;for(auto&[mask,vs]:bank){bool A[9][9]{};int n=0;for(int i=0;i<9;i++)for(int j=0;j<i;j++,n++)A[i][j]=A[j][i]=mask>>(35-n)&1;U ca1=0,ca2=0;for(int i=0,k=0;i<9;i++)for(int j=0;j<i;j++,k++){int co=0;for(int u=0;u<9;u++)co+=A[i][u]&&A[j][u];int rem=2-A[i][j]-co;assert(rem>=0);if(rem>=1)ca1|=U(1)<<k;if(rem>=2)ca2|=U(1)<<k;}map<HP,long long> groups;for(auto&r:vs){assert(!(r.ex1&~ca1)&&!(r.ex2&~ca2));groups[{r.ex1,r.ex2}]++;}long long ok=0;for(auto [x,nx]:groups)for(auto[y,ny]:groups){if(x.a&y.a&~ca2||x.b&y.a||x.a&y.b)continue;ok+=nx*ny;}cout<<mask<<" "<<vs.size()<<" "<<groups.size()<<" "<<ok<<'\n';map<vector<int>,int>cc;for(auto &q:vs){vector<int>F;auto&Z=all[q.j];int mask0=q.A|(q.B<<11);for(int j=0;j<22;j++)if(!(mask0>>j&1)){int qj=(j+q.s*11)%22;int m=0;for(int k=0;k<9;k++){int v=(q.ord[k]+11*q.s)%22;m|=(Z[qj]>>v&1)<<k;}F.push_back(m+512*(j>=11));}sort(F.begin(),F.end());cc[F]++;}for(auto&ob:cc){cout<<"RTYPE "<<ob.second;for(int m:ob.first)cout<<" "<<m;cout<<'\n';}total+=vs.size();bins+=groups.size();pairs+=(long long)vs.size()*vs.size();pass+=ok;pp+=ok>0;}
+ cerr<<"FINAL "<<records0[Alo][Blo][Ptr]<<" "<<total<<" "<<bank.size()<<" "<<bins<<" "<<pairs<<" "<<pass<<" "<<pp<<endl;}
