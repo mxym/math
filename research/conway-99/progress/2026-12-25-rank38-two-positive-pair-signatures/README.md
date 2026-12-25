@@ -1,0 +1,33 @@
+# Two positive pairs already bound the unsigned-support signing classes
+
+Zhang, Yongxian.
+
+Work on the last rank-38 seven-color palette. For each used 50-site co-positive exchange support U, let m be the number of positive pairs, s the number of neutral signing lines, s_rho its counts by projective norm-one residue, and a_U the number of unordered signing pairs of the 020+030 type. All other signing pairs are 022+028. The [general two-type and one-side-injectivity theorem](https://github.com/mxym/math/commit/751547e7ea217672432a4fe361229d87ee9a7bf4) is rank-free under the requisite absences.
+
+If m>=2, then
+```
+      s <= 8 + a_U + sum_rho binom(s_rho,3).
+```
+If a_U=0 then s<=15. In fact either all signs can be oriented to have every real product -6 (in which case s<=8), or there are at most four projective residue classes, and at most eight sign-lines in any two classes combined. A 15-signing instance of the latter type would have sizes 3,4,4,4 and contain a physical 016 matched three-cube frame on U; existence is not asserted. This covers the previously small-m regime, not just hypothetical high-m supports. As [already proved](../2026-12-25-050-at-most-three-positive-pairs/), the only actual m>=2 are 2 and 3 on the face.
+
+For actual three-pair supports there is another option: put R=M1+M2+M3 in the original residue space, where the M_i are the physical midpoints defined below. If R!=0, there are NO 020+030 pairs, s<=8, all signings can be oriented to have the same image modulo the single line spanned by R, and their 028 half-differences reduce into that line (not necessarily zero). Thus any three-pair, 020+030 support requires R=0.
+
+## Proof on two physical midpoints
+
+Choose two actual positive pairs on U. Their [centered physical midpoints](https://github.com/mxym/math/commit/1f3ed6a8b1e21216b0a1e7858724f8488959e4f1) are independent of the signing and perpendicular to every signing on U. Their Gram inside the original six-dimensional square-determinant residue space has diagonal 3 and off-diagonal 2, so determinant 5 is nonsquare in F7. The orthogonal complement W in which all signings live is four-dimensional and has nonsquare determinant.
+
+First consider a subfamily of sign-lines whose pairs are all of type 022+028. Pick representatives. Their finite products are +/-1; the actual products are -6 and +6 respectively. If the product of the three finite edge signs on each triangle is positive, orient from any one vertex to make all signs positive, hence all actual products -6. A nine-member sum would then have squared norm 9(56-6*9)=18 yet be odd on all fifty sites, impossible.
+
+Otherwise the three members of a negative-sign triangle can be oriented to all finite products -1. Their three-dimensional Gram G=2I-J has determinant -4, nonsquare. Their perpendicular space in W is a nondegenerate one-dimensional line of square determinant. For any other signing choose the vector of products v=(+/-1,+/-1,+/-1) with these anchors. Since G inverse=(I-J)/2, its projection to their span has square (3-(sum v)^2)/2. When the signs are not all equal this is one; the remaining line has no nonzero vector of norm zero. The signing then belongs to one of the three anchor projective classes (their vectors and negatives give all six such patterns). For three equal signs orient v=(1,1,1); the squared projection is four, so residual square is four modulo seven. There are only two opposite residual choices in the line. The corresponding two vectors have mutual finite product 4-4=0, so cannot both occur in this subfamily. There are at most four projective classes. The three anchors, and the fourth class after reversing the (1,1,1) orientation, have pairwise finite product -1. Group members oriented to their common class thus have real products -6 within and +6 across groups. In any two groups, reversing one of them makes all real products -6, proving their combined limit eight. Their total can only reach sixteen with four groups of four. Write t_i for half the sum of all four signs in each such group: these are integral (though not asserted signed-unit); t_i^2=32, t_i.t_j=24, and all t_i-t_j are genuine 016s. Four such equidistant t_i are impossible by the [two oriented +8 partners](../2026-12-21-norm16-long-sum-and-unit028-marks.md), exactly as at the physical positive-pair bound. At total 15 the pairwise limit forces three groups of four and one of three; the same t_i differences at the three full groups are a real matched-cube triple by the [dot-eight theorem](../2026-12-20-dot-eight-cube/).
+
+In a general signing family delete at most one vertex per 020+030 pair so that none of these pairs survive. A balanced surviving family has size at most eight; in the other case there are at most four classes and in each class k<=2+binom(k,3). This proves the displayed estimate using the original class sizes as upper bounds.
+
+## Three-pair radical and the two real receipts
+
+With three midpoints their Gram is I+2J. R is perpendicular to all three, and to every signing. If R is nonzero it is an isotropic point of W. Quotienting R-perp in W by R leaves a nondegenerate anisotropic plane (removing a hyperbolic plane of nonsquare determinant from the four-dimensional nonsquare space leaves square determinant). A 020+030 split would give two nondegenerate orthogonal vectors in this plane with determinant 6*2=5 nonsquare, impossible. For a 022+028 split the isotropic side has zero image in the quotient, so the two signing vectors have equal or opposite images there. All norm-one images can therefore be oriented to the same image, with actual product -6 and s<=8. The difference of their actual signed representatives divided by two is the 028 and has residue in the radical.
+
+These payments have physical global meanings. Summing over all used U, the 020+030 rectangles count
+```
+    sum_U m_U a_U = sum_(P,h) binom(k_(P,h),2) <= sum_(P,h) k_(P,h).
+```
+Here h is a genuine 030 unoriented line and k counts actual pairs of 337s with these positive roots and precisely that difference; the last sum is the actual same-pair radius-15 edge count. The [three-realization theorem](https://github.com/mxym/math/commit/8fc5fd32fec30917ac6030ad5f3c096c6482a583) gives k<=3 and any two of them differ on disjoint ten-token sets, thus producing exactly one 10+15 rectangle on their union. Conversely each rectangle uses two distinct h-pairs. This does NOT identify the right side with the number of 030 lines. The remaining signing triples in the first displayed bound are all globally charged together in the [same-residue extension](../2026-12-25-050-at-most-three-positive-pairs/), not independently for every support or class.
