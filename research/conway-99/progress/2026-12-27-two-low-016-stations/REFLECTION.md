@@ -1,0 +1,11 @@
+# Native reflection under the two-station tariff
+
+Zhang, Yongxian
+
+## A native positive edge cannot coexist with illumination once D ≥ 375
+
+A useful exact feature of the affine constants above is that both bounds are strictly below 375 when d_p+d_q=23; the adjacent bound is precisely 375−1/640. Therefore, if D≥375 and a point s has 016-degree 2, **every distinct point has degree at least 22**.
+
+Now work on either fourth no-125 support. Suppose there is a lit native Y. There is at most one, with its unique lit point s of degree 2; exactly its two 016 through s are nonorthogonal to Y. Suppose some native field has a positive edge ab. The [positive-edge reflection](https://github.com/mxym/math/commit/27b9ecc9127b093e8b10e6c2860baf81aa4dd832) pairs that field and its different native partner, both positive on a,b, with sum d_a^{station}+d_b^{station}, where the superscript denotes station vectors, not 016-population. Against a 016 field f their sum has inner product 7(f(a)+f(b)). If both a,b are in the 016 they have opposite signs because they are adjacent. Thus the fields counted by the symmetric difference of the 016 sets at the two ends are exactly those with nonzero product with this sum. Since at most one native is lit and it has only two exceptional 016s, this symmetric difference has size at most 2. Write r for their through-edge population. The four-tip triple capacity gives r≤20, so d_a+d_b≤2r+2≤42.
+
+If s is neither endpoint, both a and b then have degree ≥22, contradicting that last sum. If s=a, then r≤2 and d_b≤2r+2−d_a≤4, also impossible, and similarly if s=b. This proves: at D≥375 the existence of a native positive edge forces all genuine native 123s dark. Any such reflection pair now has empty symmetric difference at its endpoints, hence is a true lock. The [universal lock tariff](https://github.com/mxym/math/commit/88626ffb63597556f86ed41f888d4d39b026af92) then gives D≤377. In particular **D≥378 forces E=0** on both no-125 supports (old sufficient threshold 387), and throughout N=3 any remaining E>0 has D=376 or 377, with all three natives dark. If this happens then the affine lock tariff also requires every positive-edge lock to carry at least 19 or 20 true 016 respectively. No graph or entire N layer is excluded by these conditions alone.
