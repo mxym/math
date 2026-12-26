@@ -1,0 +1,21 @@
+# Radial 198 at true price 212: five signed station histograms remain
+
+Zhang, Yongxian
+
+On the selected rank-42 det-49 no-Fano N333=412, (M,S)=(0,1) face, any graph with **E=212 and C=198** must have u=33 nonzero stations. All 33 then have radial label cost six. Here we reduce every such genuine signed station histogram, up to orthogonal equivalence, from **134 to at most five**. The pure histogram assertion applies at radial C=198,u=33, even if the physical E is higher. None of the five is claimed realizable, and neither the whole intersection nor rank 42 is excluded.
+
+Indeed the [physical support bound](https://github.com/mxym/math/commit/33b34b6a09ec2ba053653aa906b2e8046defbf6f) gives n≤u+m+1 here, where m≤2 and u≤33. All E=212 supports have [at least 35 sites](https://github.com/mxym/math/commit/bbcb44fa670baada9167668f1896300b4ac46a71). With m≤1 this forces u=33. With m=2, rank five cannot have 35 or fewer sites by [its repeated-pair obstruction](https://github.com/mxym/math/commit/58e4a23897315abf4079ea4a4214d076e40bfafe); ranks six and seven contain a [true native station difference](https://github.com/mxym/math/commit/0b8776526dbc2dcd99cb02db0c7647b98f14d489) and need at least 36 and 38 sites respectively. Thus n≥36 and again u=33.
+
+The four antipodal color pairs of squared norm six are represented by (2,3),(2,4),(3,2),(3,5) over F₇. Enumerate the four unoriented multiplicities summing to 33 and require the aggregate mod-seven Gram I, with all weight 16/17 exact scalar restrictions. There are **52** labelled histograms, **11** classes modulo O₂(F₇). Orient each multiplicity, require zero total color sum and the [strict scalar exclusions](https://github.com/mxym/math/commit/1b0c07f6f256d866e063ad2b587a865c6b1ff456); the 966 surviving orientation tests before the extra small scalar database become 444 after, hence **134** signed O₂ classes. The scalar histogram key uses base 64, which exceeds 33. Reuse the previously published [signed two-step neighborhood model](https://github.com/mxym/math/commit/2da9b9047b2864545748a0919a253a5f143d1225): every actual center has degree 14, each full neighbor-color row sums to three times its center color modulo seven, and all real edge reciprocity/common-neighbor moments hold. Its rooted pruning is valid here too: every zero-color neighbor of a nonzero point meets at least one other nonzero point; a zero-color neighbor meeting just two must use an opposite color, and each such pair has at most two common neighbors.
+
+Of the 134 boards, **126** have exact strictly separating prices on the basic or enhanced row system (or empty necessary center domain). The supplied signed integer price is nonnegative on inequality coordinates and has price ≤0 on each station column but positive on its true prescribed total. Three further boards, 104,114,128, are excluded by branching on complete physical values of the lifted −4 norm of selected scalar projections (5,5,23 nodes). For a centered representative w, a=∑w/7, the two integral fields y=(3I−A)w/7 and z=(A+4I)w/7 have total square ||w||²+4a², with the previously proved permitted lower bounds, mod-14 steps, and one-station translated bounds. For each norm value, discard only individual rows violating either translated bound and impose its actual y² total. Every terminal is an absent required center or a literal exact integer separating price. Integer reconstruction is not an assumption: final prices are checked directly on all columns, switching to Python's arbitrary-precision integers when needed.
+
+With the explicit indexing in verify.py, only labels **129,130,131,132,133** remain. In signed order (2,3),(2,4),(3,2),(3,5),(4,2),(4,5),(5,3),(5,4), their site multiplicities are
+```
+129  2 3 7 4 2 7 4 4
+130  2 3 9 2 5 4 3 5
+131  2 4 4 4 7 5 5 2
+132  2 4 6 2 3 5 9 2
+133  3 3 3 5 8 4 4 3
+```
+Pass the earlier two exact-checker directories as arguments: `python3 -I -B verify.py PATH_TO_1b0c07_PRICE156 PATH_TO_2da9b90_RADIAL170ENDS`. They supply the unchanged scalar inventory and neighborhood generators; no external numerical solver or candidate board list is required.
