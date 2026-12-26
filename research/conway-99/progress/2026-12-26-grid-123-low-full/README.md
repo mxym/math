@@ -1,5 +1,7 @@
 # At the 123-grid endpoint three or four full lines force a genuine triple-full grid
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 At every rank, let G be the number of actual induced nine-vertex rook grids and n the number of full triangles (triangles on six grids). If G=123 and n=3 or 4, three of the full triangles are the parallel rows of a physical grid Q. Moreover every site of Q is on exactly 13 grids and every other site is on exactly 11. For n=4 the fourth full triangle meets Q, but need not be assumed to be contained in it. This excludes five endpoint inventories and is not an exclusion of G=123.
