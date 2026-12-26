@@ -1,5 +1,7 @@
 # Unpaired row and far-cap prices in the 180-edge budget: at most 109 physical grids
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 Every hypothetical SRG(99,14,1,2) has at most **109** physical induced nine-point rook grids, at every rank. This bound counts actual grids; it is not a proof of nonexistence or of attainability. The proof charges explicit failures of the 180-edge budget even away from equality.
