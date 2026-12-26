@@ -1,0 +1,27 @@
+# Nine unmarked Fanos force at least eight heavy pairs; three fourth-branch host graphs remain
+
+Zhang, Yongxian
+
+**Theorem.** In Seidel rank 38 over F7, any nine ordinary unoriented Fano lines in the absence of a true 026 have at least eight heavy pairs (absolute product four). Thus at least sixteen actual 228 are necessary by the two-per-heavy-pair injection of e4d5c6681c67476530941cb9ad4f59f7ca11a138. No native 123 or payment assumption is made. With both 018 and 125 also absent, the signed nine-line pattern is switching-equivalent to one of the three balanced graphs below. This is not an exclusion of nine Fanos.
+
+## Exhaustive signed catalogue
+
+Use the signed (diagonal seven, off-diagonal ±1 or ±2) half Gram of actual Fanos. The 35/−1/−10 unsigned support Gram from the no-026 inventory implies at most 13 heavy edges on nine roots by testing the all-ones vector. Some five vertices span at most three heavy edges, since their average is at most 13·10/36 < 4. Enumerate these five-anchor unlabelled graphs with all signings, switching one row nonnegative and taking anchor permutations. An incoherent triangle with exactly one heavy edge forces true 026, as proved in 9d02c84c56f0b55fabde690c186d2289bd8c14ae, and is forbidden. The rank-38 six-dimensional residue form and its determinant class are the same as the published unmarked enumeration in 546cd4709999add46fa1e7688df8dbf2ffce3453. For each nonsingular anchor enumerate all allowed products with its four further isotropic lines in the orthogonal complement; for a singular anchor take a nonsingular four-subanchor, considering zero as well as every residual norm orbit for the fifth vector. Enforce the two necessary real Gram semidefiniteness tests with fraction-free integer elimination. The exhaustive labelled terminals, before any payment test, have 254, 852, 1616, 2065, 2008, 414 words with respectively 8, 9, 10, 11, 12, 13 heavy edges; none have fewer. Multiplicities reflect the enumeration, not numbers of graphs.
+
+If 018 is absent, delete every negative-sign triangle with three heavy edges: choose signs so every paired product is −4, then its sum has neutral square 18 and is unit (otherwise subtract a suitable signed station to get charge ±1 below its minimum). Canonicalize under all choices of first-positive anchor and color-refined permutations. Exactly 2,299 distinct words represent 18 switching classes. These include all nine-line systems, not just those permitting eight simultaneous payments.
+
+## Compare real squares on each actual Fano
+
+Inside one Fano, use its real 7×7 bipartite design: the seven translates of {0,1,2,4}. Each pair of the seven positive sites has exactly two common negative sites, so gives one of 21 squares. The heavy neighbors of a Fano occupy distinct squares, by the no-026 triple-square theorem. The first square is fixed without loss: the Fano-plane automorphism group is transitive on unordered pairs of points. For two heavy neighbors whose triangle with the center has negative product, no common supported point is possible (support signs must agree pairwise after switching). If that triangle is positive and the two neighbors are light to each other, the light/heavy closure of 04d01cdc67d95297935ac8d2ab40fe9caa1a5c8a forces their actual common edge into the center, so the squares intersect on both shores. Three pairwise light neighbors may not intersect at both a common positive and a common negative, since this gives an actual edge of their squares carried by three mutually light Fanos (62087727d3defe0f97a1a197fc66db167ff6aa4f). Enumerate all allowed assignments and retain the sorted lists of the seven heavy-neighbor membership masks on the positive and negative shores. A root with no possible such pair of lists precludes the host. Thirteen of eighteen hosts fail here.
+
+## Couple all nine local choices on the same graph
+
+For each surviving host a true graph would choose one pair of local lists for each root. Introduce a nonnegative multiplicity for each pair of lists with total one at that root. For every root, shore and heavy-neighbor mask, equate the total number of its physical sites of this type with the sum of those local lists' recorded multiplicities. The graph's 99 physical sites must also have the signed and blind-layer one- and two-root inventories and satisfy the individual signed and unsigned Bessel bound, as in ba3f1d2905ecd641b9358cf27555ebbf79dfe4ee. The verifier reconstructs the exact two inverse Grams, the station masks and the square-profile columns. Two further hosts have exact prices nonnegative on every column with the required total negative: host 15 has 699 station columns plus 15 profiles with total −82; host 16 has 1,791 plus 11 with total −32.
+
+Hosts 0, 2, 7 survive these tests. All are balanced; choose orientations making products positive. Their heavy graphs on vertices 0 through 8 have the following edge lists (ab means the pair a,b):
+
+- 0: 08,18,26,27,35,37,45,46 (P3 plus a six-cycle).
+- 2: 17,18,26,28,35,37,45,46,58,67.
+- 7: 17,26,28,34,36,45,57,58,67.
+
+Run `node catalogue.js` then `python3 verify.py` with no external data or LP solver. The first enumerates every signed mother; the second verifies both stages of the physical reduction. None of the three survivors is claimed realizable.
