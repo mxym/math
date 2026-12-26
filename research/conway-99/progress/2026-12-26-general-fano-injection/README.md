@@ -1,0 +1,13 @@
+# Native 123 against a genuine Fano: an unrestricted injection
+
+Zhang, Yongxian.
+
+In an SRG(99,14,1,2), let N denote the number of genuine positive-charge original-native 123 fields. Let U denote the number of all genuine positive-charge 123 fields. Form the pairs (Y,{±F}) with Y counted by N and the physical Fano line nonnative and not perpendicular to Y. Then their number R satisfies **R ≤ U−N**, with no hypothesis on 016 abundance, on signs or edges in the shore of Y, on forbidden marker types, or on Seidel rank. If the native Fano shelf is empty (in particular for rank 38), this counts all the nonorthogonal pairs.
+
+We use the [rank-free nonorthogonality of distinct physical Fano lines](../2026-12-24-no-orthogonal-fano/README.md), specifically its section “From eligible roots to all physical Fano fields”. There the classes of two perpendicular integral Fano fields span a totally isotropic space in the discriminant form; a single maximal extension containing both is impossible by the proven two-root theorem. Consequently the only absolute pairings between distinct lines are 1, 2, 4.
+
+The station identity and original integrality imply Y·F is divisible by seven. In the acute orientation its nonzero value must be 7: if it were at least 14, Y−F would be an integral charge-one field of squared norm at most 23+14−28=9, impossible since the coordinate sum has magnitude 11. Set Z=Y−F. This nonnative field has charge one and square 23. A literal station is native. By the [full ordinary 123 decomposition](../2026-12-22-123-ordinary-edge-stock/README.md), if Z is not unit it equals d_p+F′ for a Fano with F′(p)=−1. Taking the product of Y−F=d_p+F′ with F gives F′·F=−7(1+F(p)), a multiple of seven. Distinct physical lines are impossible. F′=−F would give Y=d_p; F′=F would require F(p)=−3. Thus Z is a genuine nonnative unit 123.
+
+If Z coincides for two inputs, then F1·F2 = F1·Y2−F1·Z = F1·Y2+7 is a multiple of seven. Again the lines are the same. Equal signs give identical inputs; opposite signs would give Y2=Y1−2F1 of squared norm 23+56−28=51, impossible. This proves the injection.
+
+In particular, whenever U=N and the native Fano shelf is empty, every physical Fano is perpendicular to every true native 123, even if some native 123 has a positive edge or is illuminated by a true 016. The previously proved N=5 exclusion remains valid, without needing any 016 coverage assumption for this particular map. This alone does not prove exclusion of N=4 or of the graph.
