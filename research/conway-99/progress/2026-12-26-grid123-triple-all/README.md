@@ -1,5 +1,7 @@
 # A triple-full grid fixes the entire pointwise 123-grid excess
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 Let a hypothetical SRG(99,14,1,2) contain exactly 123 nine-site rook grids. If it contains any grid Q with three parallel full lines, then at every site x the number of grids is exactly 11+2*1_Q(x). This covers *all* full-line inventories on that branch, including n=5,6. In particular s=2(f-1_Q) pointwise; the odd support is empty. The result does not assert that Q or this endpoint exists.
