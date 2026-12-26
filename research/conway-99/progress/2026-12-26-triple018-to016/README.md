@@ -1,0 +1,30 @@
+# Three genuine 018 axes summing to a genuine 016: the five circuits and injective short-pair invoice
+
+Zhang, Yongxian
+
+This applies at every rank and under every marker support. It counts actual physical vectors in the ordinary real inner product, not residues. Let q be a genuine 016 field and y1,y2,y3 genuine 018s such that, after choosing signs, q=y1+y2+y3. Count a signed triple up to simultaneous negation and permutation. Equality or opposition among the y lines is impossible: opposites would imply q is an 018; two copies up to sign would give q.yr=36+yj.yr≥26 for the repeated signed source, above even Cauchy's bound. We may thus use the ordinary distinct 018 product spectrum {0,1,2,3,4,5,6,7,8,10} in absolute value ([source](../2026-12-25-all-rank-018-slot-and-support/README.md)). Mixed 016×018 absolute products are at most 8: the mixed-terminal theorem bounds them by nine, and at nine the shorter difference would be another true 016 of forbidden ordinary product seven with the original 016. Distinct 016 products are at most four ([all-rank high angles](https://github.com/mxym/math/commit/8e5c77ac438d7e63e1415fdaba262452f091ddf0) and references there).
+
+The three ordinary signed products of the y's sum to (16−54)/2=−19, and the product of y_i with q is 18 plus its two incident signed products. Filtering the exact spectrum by the mixed bound eight leaves just five rows:
+    
+    three signed y-products    sorted costs of w_i=q-y_i
+    −8,−8,−3                  20,20,30
+    −8,−7,−4                  20,22,28
+    −8,−6,−5                  20,24,26
+    −7,−7,−5                  22,22,26
+    −7,−6,−6                  22,24,24
+
+All w_i are physical neutral fields. A cost 20/22/24 axis is genuinely signed-unit by the [short charge-one exclusion](https://github.com/mxym/math/commit/ba69a283963d8aea7207c3e5cfe822d77ca3f33e); the longer axis in the first four rows need not be unit. Direct substitution gives w_i.w_j=−1 for each pair. The three underlying axes are distinct.
+
+**Unique recovery from any two of the axes.** Choose the signs of a given pair u,v to have ordinary product −1, unique up to simultaneous negation. Put z=u+v; its cost is at least 20+20−2=38. In the required circuit z=q+y_k. Any mixed split z=q+y into a signed 016 and signed 018 is unique whenever z has cost at least 28: z.q=(z²−2)/2≥13, whereas for a different 016 q' in z=q'+y' one has q.q'+q.y'≤4+8=12. An opposite coincidence q'=−q gives the wrong sign of z.q'. Thus z reconstructs q and y_k uniquely, and the third w is exactly 2q−u−v. This is uniqueness of actual physical circuits, not a surjectivity assertion.
+
+**Medium-shell shared-axis invoice.** For s=26,28,30, count I_s: pairs of one actual mixed (016,018) split and one actual (018,018) split of the same unoriented physical s-axis. Choose an orientation W=q+y=y1+y2. The equality gives the above signed triple with y3=−y, and w3=W. Conversely each triple of the first four rows has exactly one medium axis, and it gives just that one incidence. The two other w axes are a pair of actual cost 20/22/24 of absolute product 1, and no two incidences, even at different s, can use the same unordered short pair by unique recovery. In particular
+    
+    I26 ≤ A20,24 + A22,22;  I28 ≤ A20,22;  I30 ≤ A20,20,
+
+where A_st is the number of actual distinct unoriented s,t axes at ordinary absolute product 1. The last table row (only small axes) is NOT a medium receipt. More precisely each of its occurrences uses three different pairs (one 24,24 and two 22,24); these pairs are disjoint from those of every other circuit by the same inverse. The statements do not say these candidate triples exist. They apply even when raw nonunit 026 occurs.
+
+**Independent rectangular count.** For a physical 018 rectangle with nonparallel common-sum splits x1+x2=x3+x4, form the three pairwise orthogonal axes w=x1+x2, u=x1−x4, v=x1−x3. One has w²+u²+v²=72, and all four (w±u±v)/2 are genuine 018s. Fix now *any* two of the three unoriented axes u,v, of costs s,t with s+t>40. At most one third unoriented axis h can complete this rectangle. In two nonequivalent completions h,h', choose their signs so h.h'≥0 and align the u,v signs in the two sets of halves. The product of the aligned genuine 018s is (s+t+|h.h'|)/4>10. Since h,h' have equal norm and are different as lines, it is also strictly less than (s+t+h²)/4=18. This is impossible by the ordinary spectrum. Therefore in particular a fixed pair of orthogonal cost-22 fields pays at most one (22,22,28) rectangle. Its cost-22 pair cannot also be used in a circuit above (dot zero versus absolute dot one). No automorphism, graph enumeration, integer nonlinear solver, or rank assumption is involved.
+
+The rectangular inverse improves to s+t≥38 for even integral costs. For s+t=38 the two actual products obtained by changing the sign of h' add to 19. Both lie in the ordinary distinct-018 spectrum above and are at most ten (neither can be ±18 for different completing lines), so this is impossible. For s+t=40 both equal ten, and h.h'=0. The four lines (u+v±h)/2, (u+v±h')/2 are all distinct and give a K2,2 of angle-ten pairs. This contradicts the [all-rank ten-angle graph's no-four-cycle theorem](../2026-12-24-true018-no-fourcycle/README.md). Thus *any* fixed pair of genuine 020/022/024 axes can pay at most one physical 018 rectangle, including (20,20,32).
+
+At s+t=36 the two products for distinct completing lines must be 8 and 10 (sum 18, no nine), so completing vectors have pair products of magnitude four. If a triple of completion signs has positive product, orient them to have all positive ordinary products; this makes the three aligned half-fields an angle-ten triangle, impossible by the same source. Otherwise fix one completion; switching signs makes all its products negative, and absence of a positive triple then makes all remaining products negative. Four completions would now yield a forbidden ten-angle K2,2 by using the + halves of the first two and the − halves of the last two. There are therefore at most three completions for s+t=36.
