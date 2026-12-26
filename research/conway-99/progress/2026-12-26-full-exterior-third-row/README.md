@@ -1,5 +1,7 @@
 # A full triangle cannot hit a paired grid's third row from outside; five full lines are impossible at 123 grids
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 **All-rank theorem, with no grid-count hypothesis.** In a hypothetical SRG(99,14,1,2), let Q be a genuine nine-point rook grid with two full parallel rows X₁,X₂, and let C be its third row (it need not be full). Every full triangle T meeting C is contained in Q. In particular, any grid with three full parallel rows contains **all** full triangles. At 123 grids **the whole n=5 inventory is impossible**; the only remaining full-line inventories for that endpoint are a triple, a triple plus a transverse full column on the same support, and three matching pairs. This does not exclude G=123 or the graph.
