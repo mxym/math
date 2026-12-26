@@ -1,0 +1,26 @@
+# Paired-tip parity and a triangle-wide locked-edge price of 750
+
+Zhang, Yongxian
+
+This strengthens the [preceding 630-deficit edge argument](https://github.com/mxym/math/commit/27b9ecc9127b093e8b10e6c2860baf81aa4dd832), using the same notation and [published rank-38 four-tip packing](https://github.com/mxym/math/commit/ceae8f6324428911b5020e01a2813294abbaddca). Write S=6930−16D, d_x=016 population at x, s_x=70−d_x and ell_ab=20−r_ab. Deficits are nonnegative, ell_xy≤min(s_x,s_y) and their sum at x is 4s_x.
+
+**Sharpening both tips of a matched axis.** At a root x, fix two partner tips i,j. For each, record the other two tips of its missing transversal triples as a set A or B of pairs; |A|=3ell_xi, |B|=3ell_xj. A pair in exactly one of A and B must be in one more missing triple, avoiding both i,j, since its ten possible transversal triples have an even number of covered members. Each such additional triple covers at most three pairs. Hence 4s_x≥|A|+|B|+|A△B|/3≥4max(ell_xi,ell_xj)+2min(ell_xi,ell_xj). Thus 2s_x≥2ell_xi+ell_xj and vice versa. In the [two-shell argument](https://github.com/mxym/math/commit/75cdcc903aaa95cf265e02983de38c081d939560), write T=sum_{a~x}s_a≥4s_x and let a′ be a's partner in N(x). Then 4s_a−ell_ax−ell_aa′≥2s_a+ell_ax. The 84 outer nonneighbors have exactly two links each into N(x); their total deficit is at least T+2s_x. In particular S≥3s_x+2T≥11s_x, for any station x.
+
+**Average deficit at a locked edge.** For a locked edge pq, p,q support the same d≤20 axes, and their cap c supports no axis through either. Put s=70−d≥50, t=s_c. In the link of c the tips p and q are paired and both have deficit 20, so t≥30. Each triangle vertex has twelve private neighbors. Write A1,A2,A3 for the twelve wings of p,q,c respectively. They are disjoint; the other sixty vertices F see none of p,q,c. Each wing has a unique mate in its own group and one neighbor from each other wing group (from the common-neighbor numbers). Thus a wing has ten links to F. A far vertex has exactly two links to each of A1,A2,A3 and eight links inside F.
+
+All following variables are simple **averages**, not equitable-partition hypotheses; symmetry between the p,q labels is only averaging. Put u=mean s_a on the 24 wings A1,A2; v=mean on A3; r=mean on F. Let w,z be mean deficits on spokes from p,q to their wings, or from c to its wings. Let a,c0 be average edge deficits on the wing-mate edges within A1,A2 or within A3, respectively. Put b on the A1–A2 matching, g on the two matchings A1/A2–A3, A on A1/A2–F, C on A3–F, X on F–F. Then S=2s+t+24u+12v+60r. The basic edge sums give
+```
+4w−s=10;              3z−t=−10;
+4u=w+a+b+g+10A;       4v=z+c0+2g+10C;
+4r=4A+2C+8X.
+```
+From endpoint bounds and the paired tips consisting of the spoke and mate: u≥w, u≥b, v≥g, 2u≥2w+a, 2v≥2z+c0; c0≥0. For any far vertex only four of its tips return to A1 or A2. At most four distinct missing triples lie entirely in those four tips; all other missing triples meet at least one of the two tips to A3 or the eight tips to F, with exactly 3ell incidence cost at each such tip. On averaging this gives 4r≤4+6C+24X. The standard-library implementation combines the five equalities and these nine nonnegative rows by a displayed list of exact integer/half-integer multipliers to obtain **S≥750** at any locked edge. Run `python -IB verify.py` for this part standalone. No LP solver or numerical tolerance is used.
+
+**Application to both fourth no-125 supports.** If D≥387 then S≤738. As in the preceding 630 paper an illuminated native Y can have only h=1 or 2 illuminated sites. When h=1 its unique site has d_x=2, so S≥11·68=748, impossible. When h=2 the sites p,q are adjacent and the projections of d_p and d_q onto the 016 span are opposite [(delta_q−delta_p)/2 and its negative], making the edge locked. This also contradicts 750. Hence every native Y is orthogonal to every 016. Any positive edge of Y would then itself lock by the ordinary edge reflection, as in the cited paper; therefore E=0.
+
+The attached conditional certificate uses only N=5 and the previous unrestricted no-125 rows, *not* E=0. Its exact lower bound D≥172478239/446184>386 gives D≥387. Thus the entire N=5 layer also obeys these two geometric conclusions. This is not its nonexistence. Run the full exact check using the original four artifacts, the verified [H0 baseline](https://github.com/mxym/math/commit/bb1475e104ceace035e297e54a303cd353d8f1d8), and the [published N-layer verifier](https://github.com/mxym/math/commit/d248be7dbd0306cb2e57b7a76a648d500af5b9b5):
+```
+python -IB verify.py source.zip base.py replay.tar.gz joint.b64 H0-directory nine-layer/verify.py
+```
+The upstream source and inputs are hash-checked. It uses all 221 coordinates and requires zero residual.
+The signed equality N=5 appears with multiplier 3718523/446184. Removing the specialization by moving this term to the objective yields the same whole-face affine price D≥[172478239+3718523(N−5)]/446184. In particular N5/6/7/8 force D≥387/395/404/412. Hence N≥5 throughout both supports has zero contact and E=0. Independent cold replay PASS: exact 14-coordinate locked-edge bound 750 and exact 221-coordinate D price with 33 positive and 30 signed rows. Exit status 0.
