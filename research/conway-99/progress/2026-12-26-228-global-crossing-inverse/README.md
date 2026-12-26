@@ -1,0 +1,18 @@
+# Each genuine 228 pays at most 36 two-adverse crossings, jointly over all native 028 marks
+
+Zhang, Yongxian
+
+This bounds the physical cost in the larger +228,+230 support, rather than applying the exclusion [when 228 is absent](https://github.com/mxym/math/commit/df15c1ed9a69dfdea611a2ae3a0788addb791a94). Orient a matching native 028 w and an ordinary 121 crossing f as in that theorem, with p the zero and P the positive-w endpoint of its principal edge E. Suppose f has its two adverse positives x,y in the negative w-shore T. By the [internal-r2 inverse](https://github.com/mxym/math/commit/2bd97db37f78d2706d57c03ae6524b6821b536ab), the fifth positive u is in S, the positive w-shore. All three x,y,u are isolated positives of f; f has no negatives in S. Both x,y have negative T-mates. Take g=D_E−f and h=w+D_xy−f. The field V=h+g is a true 228. Here is a single graph-wide inverse toll:
+[
+ #\{(w\text{ unoriented},\ \text{ordinary }r=2\text{ ray})\}
+  le 2sum_{V\ \text{true }228}sum_{P\ \text{isolated positive}}
+     #\{p\sim P: V(p)=0,\ N(p)\cap V^+=\{P\}\}
+  le 36G_{228}.
+]
+The two signed crossings of one unoriented 028 are already covered, since the nonzero principal endpoint fixes its orientation. A zero-cost field, a numerical allowance, and the raw average over extensions do not enter the count.
+
+At p and P, h has values −1 and 0, so V is respectively 0 and +1. At x,y the two constituent fields take +1 (h) and −1 (g), hence V=0. At u, because it is in S and misses x,y, h=0 and g=−1, hence V=−1. To identify the other two V-positive sites, recall that the three g-positives other than p,P are precisely the three dark f-negatives: one actual negative gate for each unordered pair of the original isolated positives x,y,u. Denote them by b_xy,b_xu,b_yu. Every such gate misses E. The first b_xy is in Z: it sees both x and y so cannot belong to the T matching; S contains no f-negatives. Hence h(b_xy)=0−2+1=−1, so V(b_xy)=0. On b_xu,b_yu, h=0 in Z and −1 in T. Thus those of these last two gates that are in Z give other V positives. At least one is in Z: u already sees in T the four negative gates for pairs (P,u) and (p,u) counted with their multiplicities two, and its total opposite-shore degree is 4+δ_u≤5. The gates are distinct since every f-negative sees exactly two f-positives.
+
+Any remaining V-positive point must be among the h-positives of S (the other h-positives x,y were disposed of). These S points miss both x,y and are f-zero: on a true h-positive S site this follows directly from h=w+D_xy−f, with f nonnegative throughout S. Thus for V to be positive there, g must be zero, which means it misses both endpoints of E. This proves that **both** other V-positives miss p and P, and at least one is a known g-dark isolated positive. In particular P is isolated on the positive shore of V. At an isolated positive of a true charge-two 228 the eigen-equation gives eight negative neighbors and six zeros. The zero p sees precisely P of its three positives.
+
+Conversely choose V, an isolated positive P, such a private zero neighbor p, and one of the other two V-positives as the marked g-isolate. At the real edge pP, the at most four signed 121 fields have pairwise disjoint sets of isolated positives (opposite signs on one dark six-cycle and disjoint dark six-cycles on its two directions). Therefore this choice determines g and f if they exist. Among the three f-isolates the V-values 0,0,−1 identify x,y without ordering. Now w=V+2f−D_E−D_xy. This verifies the upper bounds without assuming uniqueness of the mark when two other V positives both qualify. In fact records for which both qualify consume two slots rather than one. The argument does not assert that any true 228 admits such a record.
