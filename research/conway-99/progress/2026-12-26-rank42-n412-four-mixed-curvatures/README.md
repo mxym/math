@@ -1,0 +1,56 @@
+# Exact four-shell collision ledger for true 022/333 exchanges
+
+Zhang, Yongxian
+
+Use the selected rank-42, determinant-49, no-Fano N333=412, (M,S)=(0,1) face and its [real signed-sector and short-shell hypotheses](../2026-12-25-rank42-n412-022-333-sector-transfer/README.md). Write D_j for unordered pairs of the 110 actual unoriented norm-22 axes at absolute product j, C_h for actual mixed 022×333 pairs at absolute product h, J_k for unordered pairs of the 412 genuine 333 sets at intersection k. For each h=5,6,7,8 and each positive charge-three field g of square 55−2h let m_g count its physical representations g=q−1_U (q an oriented true 022, U a true 333). Each such mixed pair has a unique sign producing this g, so Σm_g=C_h. Put B_h=Σ_g binom(m_g,2). The following relates all four collision counts to actual **same-axis** incidences, not products of independent global marginal counts. In particular it gives a new necessary W-dependent upper price for C8; no entire endpoint exclusion is claimed.
+
+## The exact ledger
+
+For each neutral axis w of square 2s, orient it just once. Put k_w equal to the number of unordered pairs of unoriented 022 lines whose representatives, oriented to have positive product 22−s, have difference equal to ±w. Put l_w equal to the number of unordered 333 pairs with centered difference ±w (thus intersection 33−s). A nonunit w cannot carry such a 333 pair and has l_w=0. For s=13 through 17 let R_(2s)=Σ_w k_w l_w, with squared length as subscript. At s=14 decompose R28 into R28_same and R28_perp depending on the projective directions of the two physical edges: w has zero residue, so both endpoints of each edge have the same projective direction. Then
+```
+B5 = R26,
+B6 = R28_same,
+B7 = 2 R28_perp + R30,
+B8 = R26 + R28_same + R30 + 2 R32,
+R34 = 0.
+```
+In particular B7≡B8−B5−B6 (mod 2); 0≤B8−B5−B6≤7D7+8D6. Actual 034s carrying 022 angle-five pairs and those carrying 333 intersection-16 pairs are disjoint. Do not assert that either type alone has been excluded.
+
+**Proof and uniqueness.** For one chosen pair of each kind, let the actual endpoints be q_±=t±w/2 (choose signs on the 022 axes) and r_±=v±w/2 with r_U=1/3−1_U. Replacing the two signed 022 endpoints by (−q_−,−q_+) reverses t but does not create another edge. Both t,v are orthogonal to w. The four mixed products take the two values d+s/2 and d−s/2, each twice, where d=t·v. Both have magnitude ≤8 by the true mixed-angle theorem. In particular s≤16. Distinct 333s have overlap at most 20, hence s≥13; there are no missing exchanges of other sizes. On this interval d+s/2>0 and d−s/2<0. The first two mixed contacts, on the corresponding corners, therefore give one repeated father centered at v−t; the other two give a repeated father centered at v+t. These are distinct since t has squared length 22−s/2>0. For a given father its two chosen representations determine uniquely both unordered pairs and their difference axis: subtracting the two 333 fields recovers ±w, and the 022s then follow from the two representations. The same 022 line cannot serve twice in such a father, since the 333 difference is unit whereas twice an oriented 022 is not. Hence the fathers at the two corners are not double-counted. This also shows that shells h≤4 cannot have two mixed representations of the indicated kind (at h=0 the two signs conventionally give different fathers).
+
+For completeness let δ be the residue of w in the anisotropic 7-plane, with normalized product 3c·e in the archive chart. Both positive endpoints have norm-one residues c,e with c−δ,e−δ also norm one. Thus 2d≡2(c−δ/2)·(e−δ/2), using the physical product, while 2d≡s mod 2 and |2d±s|≤16. Enumerating the 49 actual plane labels gives respectively the following ordered-by-size corner magnitudes on each w:
+```
+s=13: (5,8).     s=14: (6,8) if the lines agree; (7,7) if perpendicular.
+s=15: (7,8).     s=16: (8,8).     s=17: impossible.
+```
+For s=14 no other projective relation is allowed: δ=0, |d|≤1, and the other directions give ±2 mod seven. The eponymous subscripts in B refer to mixed angle, not exchange norm: B8 prices true 339 fathers, B7/6/5 price 341/343/345. Summing the two actual fathers per edge-pair gives the ledger.
+
+## Real 028 sharing changes the 333 capacity
+
+If a unit w of square 28 supports at least one 022 exchange, every one of its 333 decomposition directions must lie in the unique perpendicular pair containing that 022 direction. If there is at least one of each kind then **every** 022 and every 333 decomposition lies in that same perpendicular pair. Let e be the internal edge count in one 14-point shore of w. For e=0,…,5 the number l_w is then at most **8,5,4,2,1,1**, in place of the [pure capacities 12,8,5,2,1,1](https://github.com/mxym/math/commit/359885c92466a10708763d41c51faf3403c35af9).
+
+Here is a complete true-site proof of the improved numbers. Let P,Q be the two shores (14 each), outside population 71. Each exchange has sets P∪K_j and Q∪K_j, |K_j|=19. For distinct j,k, the two intersections are 14+|K_j∩K_k| and |K_j∩K_k|. The spectrum leaves 3,4,5,6 for the latter. Six would give same-side centered product nine, thus residue +2, impossible inside a perpendicular pair. Consequently all overlaps ≤5. This is where the presence of a 022 is essential.
+
+For an outside vertex y let b_y be its equal numbers of P- and Q-neighbors. The old physical height argument gives Σb=140−4e and Σ binom(b,2)=98−9e−w' with w'=Σ_(x∈P∪Q) binom(d_own(x),2); here each shore induces maximum degree two and 0≤w'≤2e. In particular 29−5e−w'=Σ binom(b−1,2)≥0. At an outside site the number of two-step walks to P is 28−b, and its b neighboring Q-sites each contribute at least four, so b≤5. Only sites of b≤2 can belong to any K. For m chosen exchanges let A_i sum the memberships over all sites of height i. Then A0+A1+A2=19m and A1+2A2=(28−2e)m by the degree-two condition at P. With n_i sites of height i the minimum of Σ_y binom(m_y,2) is bounded below by balancing the A_i integral memberships in each of the three classes. Yet Σ_y binom(m_y,2)=Σ_{j<k}|K_j∩K_k|≤5 binom(m,2). The verifier enumerates every n_0,…,n_5 from the two displayed height moments, then every integral A_i. It rules out m=9,6,5,3,2,2 respectively, hence all larger l_w by taking a subfamily. This also proves the aggregate tariff J19+4A₀+3A₁+A₂≤Σ cap_e U_e, where U_e is the number of genuine unit 028 axes of edge count e and A_e the number of these actually used by 022 pairs; cap_e is the old pure capacity (zero above five). Axes admitting no 333 exchange contribute zero on the J19 side; for e>5 no subtraction is made.
+
+## W-dependent upper price for mixed angle eight
+
+There are 1,026 positively charged 339 fields; [all 231 triangular ones have no mixed parents](../2026-12-25-rank42-339-joint-triples/README.md), since the positive triangle would be inside a matching shore of a 022. Thus at most 795 physical fathers can pay C8; this is not an assumption that 795 fathers are actually occupied. For any integer h≥0, summing binom(m,2)≥hm−binom(h+1,2) over these (padding empty slots) gives
+```
+h C8 − 795 binom(h+1,2) ≤ B8 ≤ 10D9+8D8+7D7+8D6.
+```
+Indeed every D9,8,7,6 pair has its unique positive-angle signed difference axis of norm 26,28,30,32 respectively; only the unit ones with genuine 333 incidence carry any product. The 026/030 capacities are 10/7, shared 028 capacity is at most eight, and [the improved 032 capacity](../2026-12-25-rank42-j3-real-rectangle-prices/README.md) is four, paid twice. This is not a claim D6≤4 or that all 032 fields give four.
+
+Let u=ab, a+b=55, W=3D5+5D6+7D7+9D8+11D9. The last upper bound H is at most 8W/5. It also satisfies
+```
+21H ≤ 24W + 73760−64u −40D5−21D7−86D9.
+```
+To see this, the real [signed transfer](../2026-12-25-rank42-n412-022-333-sector-transfer/README.md) gives Z8−Z6=9818−24u+24(D8−D6)+16(D5−D9). Here Z8≥0; Z6=J5+J17≤(13428−4u)+(13634−4u), the budgets of equal and opposite signed-sector pairs, respectively. Thus 24(D6−D8)≤36880−32u+16(D5−D9). Combining this with the definition of H gives the claimed inequality. In particular, if a,b=27,28 and E=212, then W=3934 from the true frame identity; using h=4 gives C8≤3413. This is a **conditional bound**, not a proof that the endpoint occurs, or that C8 is globally at most 3413. To obtain exclusion one would still need a conflicting physical lower demand; none is asserted.
+
+## An independent bound on the J19 triangle side
+
+Fix three genuine unoriented 028 lines forming the differences of an intersection-19 equilateral triple of true 333 marks. These differences are unit, so precisely 42 sites distinguish the three membership indicators: the three squared differences sum to 84, and each differing coordinate contributes two. For one orientation the three indicator patterns on these 42 sites are fixed, since for 0/1 coordinates any nonzero triple of differences fixes the memberships. Up to permuting the marks the three lines of an A₂ give only two orientations: choose ordered positive differences u,v of product 14, the third being u−v; all six cyclic labelings/reversals give either the translated triangle {0,u,v} or its point reflection. Candidate triples of the same orientation are thus distinguished by the common t-set K on the 57 remaining sites. The [full eight-cell theorem](../2026-12-25-rank-free-333-inter19-triangles/README.md) gives 10≤t≤17. On each of the three symmetric arms, the singleton and double membership populations are t−5 and 19−t, so reversing the orientation changes t to 24−t.
+
+For two different candidate triples on this fixed orientation let k=|K∩K'|. Same-label cross marks intersect in 33−t+k; different-label cross marks intersect in p=19−t+k. The marks are distinct in both comparisons, and the rank-42 actual intersection spectrum permits only p=3,4,5,6 with p+14 also in the spectrum. In each triple all three signed residues agree (product eight, residue +1), so at p=6 the two triples have signed product +2. These maximum-overlap pairs are triangle-free: the 3×3 Gram with diagonal 1, all off-diagonals 2, has determinant 5 modulo seven, hence cannot lie in this binary plane. For m completions the sum of pairwise K-intersections is at most (t−14) binom(m,2)+floor(m²/4) by Mantel. It is at least the balanced integral pair sum obtained by putting mt memberships on 57 sites. These necessary inequalities give per-orientation maxima 1,1,1,2,4,4,6,7 for t=10,…,17; m≤412 already follows by assigning a single correspondingly labelled true mark per completion, or one can use the quadratic comparison directly. Accounting for the complementary orientation gives **at most seven actual equilateral J19 triangles per physical 028 A₂**, without multiplying by 412. Thus 21 times the number of actual A₂s used must be at least 7J19−44·412+the low-opposite wedge count of the cited eight-cell theorem. This too is a necessary actual-stock price, not an existence assertion.
+
+Run `python3 -I -B verify.py` (standard library, exact integers). It checks every normalized 7-plane exchange orientation, the complete 028 height bounds, the integer triangle capacities and the whole-face price eliminations.
