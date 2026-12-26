@@ -1,0 +1,23 @@
+# Three nonmatched full lines have spectral radius at most three
+
+Zhang, Yongxian
+
+In every SRG(99,14,1,2), take three full triangles no two of which are perfectly matched. The subgraph induced on their union has spectral radius at most 3. Equality is possible in the local inventory only for three disjoint triangles in which each has one designated hub and the three hubs form another triangle. This statement has no rank, grid-count or external-line hypothesis.
+
+A global application: if the whole graph has 123 true nine-site grids and the full matching components consist of three individual lines and one pair, the pair's unique grid Q has the exact point profile 13/11: every Q site is on 13 grids and every other site is on 11. In particular the ordinary third row of Q meets all three individual full lines, one at each of its three points. The argument allows all real triangle intersections, not just disjoint full lines. It does not exclude this inventory.
+
+## Complete small geometry, exact arithmetic
+
+Label the three sites in each of the three lines. By the [no-far and no-two-cross rules](https://github.com/mxym/math/commit/bd10cd46f3ff327d945d3d133a7e6ed134d1304c), a pair of nonmatched full lines either has precisely one cross edge between disjoint lines (9 choices) or meets at one vertex (9 choices). In the latter case its other four sites have no further cross edge, since the common point has disjoint cap-pairs in its neighbourhood. These alternatives specify every edge among the named sites after identifying common points. Enumerate all 18^3 records. Respect at most two full lines per point, triangle sizes, exact pair intersections and cross counts, and the upper bounds on common neighbours inside the union. No assumption on unknown exterior sites is needed.
+
+Of 5,832 records, 1,944 survive those necessary tests. For their induced adjacency C, compute exact leading principal minors of 3I-C by division-exact Bareiss elimination. For 1,917 records every minor is strictly positive, hence the spectral radius is strictly below 3 (C is nonnegative symmetric). For the other 27, all leading minors except the last are strictly positive and the determinant is zero. They are connected nine-site graphs with exactly the hub shape stated above; assigning weight 2 to a hub and 1 elsewhere gives the positive eigenvector of eigenvalue 3 by direct adjacency. This proves the all-rank bound without using floating-point eigenvalues.
+
+## The (3,1,0) full-component endpoint
+
+Let f count full lines through a site, s be the nonnegative integer [whole-grid excess](https://github.com/mxym/math/commit/79510ea3bed8a2ed47446c205d0e804de5d5cce4), and q=11+2f-s the number of grids there. At G=123, h=f-s/2 is at most 1 everywhere and (A-3I)h=1. Write Q for the true grid of the matched full pair and set z=h-1_Q. Grid equitability gives Az=3z and sum(z)=0. Its positive part b lies entirely on the union U of the three individual full triangles, since off Q only their sites can have f>0 and h<=1 on Q.
+
+If z were nonzero, b would be nonzero. On the positive support its neighbour sum from b alone is at least that from z. Hence 3||b||^2 <= b^T A_U b <= 3||b||^2, by the union theorem. Equality forces the critical connected nine-site graph, b its positive eigenvector at *all* nine sites, and no negative neighbour of any such positive site. In particular all three isolated full lines are disjoint from Q. For each such line F, its cross count to each member of the full pair is exactly one (it belongs to a distinct matching component). Each of its three sites has just one Q-anchor, so the third anchor must be on the ordinary third row of Q. That row is untouched by any full triangle now that all three individual fulls are disjoint from Q. Thus h<=0 and z<=-1 there. This gives an edge from a positive site to a negative site, the contradiction. Consequently z=0 and q=11+2*1_Q.
+
+Every site of Q now has f>=1. Its ordinary third row is not full or it would complete a triple matching component. Each of the three remaining full lines can cover at most one of its sites, and together they must cover all three, proving the claimed incidence. If none of the three lies entirely in Q, each crosses that third row and spans a different further grid on it. Distinctness follows because parallel full lines in that further grid would be matched. In that subcase the third row is on exactly four grids (including Q), since a nonfull line cannot be on five.
+
+Run python3 -I -B verify.py to reconstruct every adjacency and all exact integer pivots. No external data, linear solver or floating-point assessment is required.
