@@ -1,0 +1,19 @@
+# No 35-site support of seven real −4 modes can have exactly 114 internal edges
+
+Zhang, Yongxian
+
+This extends the [all-rank e−T≥114, e≤119 theorem](https://github.com/mxym/math/commit/6f0a29b7feabeef250583bca15b8663e4cc6a8af) for the fixed Conway graph. Consequently **115≤e≤119** on every 35-site container of at least seven real −4 modes, without any marker assumption. The bounds do not exclude the other five edge counts or seven-dimensional containers themselves.
+
+At e=114 the preceding theorem forces T=0. With the same integer two-shore moment and walk checks at mesh 128, there are 19 rows (M,c,r), with M the sum of squared degrees, c the internal four-cycle count, and r=(M−2e)/2−4c. The [two-shore parity-degree cut](https://github.com/mxym/math/commit/c0fe6fcebbdf39e748ff21b2f5270a08248b6055) leaves nine degree-histogram rows. Their needed properties are checked directly in the program: all nine have one even-degree vertex u; in five r=1 and deg(u)=2, in four r=3 and deg(u)=4. Every row has at most one vertex of degree one; each r=3 row has fewer than four vertices of degree at most three.
+
+Here is a graph contradiction for all nine, not an integer-relaxation conclusion. Let A be the induced adjacency matrix, d its degree vector modulo two, and P the zero-diagonal symmetric matrix with P_xy=1 when x,y have an odd number of internal common neighbors. In this triangle-free induced graph each nonadjacent pair can have 0,1 or 2 common neighbors. Then A²=diag(d)+P mod two and P has exactly r edges. Indeed each unordered internal two-path contributes once to (M−2e)/2, while a pair with two common neighbors contributes two paths and belongs opposite one four-cycle; every such cycle has two opposite pairs.
+
+As d=1+e_u modulo two, P1=Ad+d=Ae_u. Thus the odd-degree set of P is **exactly** the actual neighborhood N(u). Also A commutes with P+diag(d) and therefore with P+e_u e_uᵀ modulo two. For each z outside {u}∪supp(P), the row recording its adjacencies to supp(P) lies in the binary kernel of P: this follows by taking the z-row in the commutator and restricting to supp(P) away from u. More explicitly for j≠u it yields (A_z P)_j=0; if j=u is also in supp(P), then it yields (A_z P)_u=A_zu=0 as every neighbor of u is an odd-degree vertex in supp(P). This treats the possible overlap of u with the middle of the P₃.
+
+If r=1, P is the single edge between the two actual neighbors of u. Its two-by-two matrix is invertible, so no outside vertex can be adjacent to either endpoint. As N(u) is independent (T=0), both have degree one, impossible.
+
+If r=3, a simple graph with three edges and four odd vertices is either a three-star or a two-edge path plus a disjoint edge. In the star case its four vertices are N(u). Outside {u} and the star, no vertex can meet the center, and an outside vertex meets zero or two of the three leaves by the kernel equation. Each leaf pair already shares u and can have at most one further common neighbor, so each leaf has at most two additional neighbors. Together with independence of N(u), all four neighbors have degree at most three, forbidden by every remaining histogram.
+
+In the path-plus-edge case the two endpoints of the disjoint edge lie in N(u). Both are inaccessible to external vertices because the edge block is invertible. N(u) is independent, so they can meet only u and possibly the middle of the path. Their degrees are odd, hence both exactly one, impossible.
+
+Run `python3 -I -B verify.py PATH_TO_RANK33`, pointing to the directory of the previously published six-dimensional-support verifier. Pure Python standard library; all moment, degree and parity counts are integer-exact.
