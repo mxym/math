@@ -1,5 +1,7 @@
 # A unique physical support for triple-full grids, and the double marking bound
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 In every SRG(99,14,1,2) all full matching components of size three, if any, have the **same physical nine-vertex rook grid**. If there are two such components, they are the two parallel classes of this one grid Q. In this exceptional case Q contains all six full triangles, no grid meets Q in exactly one vertex, and the entire graph contains at most **71** rook grids. This is a restriction, not a nonexistence proof.
