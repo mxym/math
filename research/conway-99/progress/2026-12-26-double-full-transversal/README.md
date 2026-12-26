@@ -1,5 +1,7 @@
 # No common transverse line of distinct grids with two full parallels; the coincident-support price
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 In any SRG(99,14,1,2), two **different physical nine-site rook grids** each marked with a parallel class containing at least **two** full triangles cannot share a line transverse to both marked directions. This extends the [three-full theorem](https://github.com/mxym/math/commit/af0ca5b8c584d4bcf0248b992afd5f2bd72ed522). A distinct case is one and the same grid with at least two full rows and at least two full columns: no other grid meets it at just one vertex, and its nine sites cost at least 36 units of the global excess. Such coincident support is impossible at 122 or 123 whole-graph grids. These conclusions have no rank or symmetry hypothesis.
