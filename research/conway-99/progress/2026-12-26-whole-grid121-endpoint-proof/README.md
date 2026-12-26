@@ -1,5 +1,7 @@
 # An independent endpoint proof of the 121-grid bound
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 In any hypothetical SRG(99,14,1,2) the number G of induced nine-vertex rook grids is at most **121**, at every rank. We exclude the entire 122 endpoint, including the previously open no-triple-full cases. This is a whole-graph bound on grids, **not** an exclusion of the 99-vertex graph.
