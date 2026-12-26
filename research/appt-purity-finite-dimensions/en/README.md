@@ -8,6 +8,12 @@ The central question is whether APPT implies AS for every spectrum. These drafts
 
 For background see [Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum), [Hildebrand's APPT criterion](https://arxiv.org/abs/quant-ph/0502170) and [Johnston's theorem for two rows](https://arxiv.org/abs/1309.2006).
 
+### New proofs for particular orientations and centered spectra
+
+* [Standard ququart Weyl–Bell basis](../weyl-four.md). Six inequalities in the ordered coefficients guarantee separability. In particular APPT implies separability in this basis. The [finite proof](../weyl-four-check.py) uses only integer operations for the comparisons. The conclusion allows all coefficient permutations within the basis.
+* [Centered cubic comparison](../cubic-center.md). The sharp APPT radius for perturbations measured modulo a scalar extends through $q=3/2$. At that endpoint it is $(36/5)^{1/3}$. The AS radius in the additional interval is open here for $m\ge3$.
+* [Local symmetry](../local-symmetry.md). One spectral inequality suffices for separability if all nonzero invariant subspaces on the larger factor have dimension at least $m^2$. Irreducibility on either side suffices for the centered bounds through $q=3/2$.
+
 ## 1. Three choices of starting point
 
 ### How many eigenvalues can move independently?

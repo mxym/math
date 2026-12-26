@@ -19,7 +19,7 @@ $$
  2,&q=1 .
  \end{array}} \tag{1}
 $$
-The range $4/3<q<2$ is left open here for $m\ge3$. For two rows see Section 7. For a positive definite matrix $Y$ the sufficient condition is $d_q(Y)\le L\lambda_{\min}(Y)$ by rescaling. At $q=2$ this recovers the [variance condition including its boundary spectrum](compatible-minors.md#5-all-boundary-spectra-of-the-variance-criterion).
+For $m\ge3$ the [later cubic argument](cubic-center.md) extends the APPT radius through $q=3/2$. The common-radius question on $4/3<q<2$ remains open here. For two rows see Section 7. For a positive definite matrix $Y$ the sufficient condition is $d_q(Y)\le L\lambda_{\min}(Y)$ by rescaling. At $q=2$ this recovers the [variance condition including its boundary spectrum](compatible-minors.md#5-all-boundary-spectra-of-the-variance-criterion).
 
 **Theorem 2.** Let $a,b\ge0$ and consider the family $I+X_+-X_-$ with $X_\pm\succeq0$ and
 $\|X_+\|_{q_+}\le a$, $\|X_-\|_{q_-}\le b$. One may impose orthogonal supports or leave the supports unrestricted. Suppose $2\le q_+,q_-\le\infty$ with conjugates $p_+,p_-$. If
