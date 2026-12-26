@@ -1,0 +1,9 @@
+const n=65536,R=[53,77,83,106,154,166,169,212],N=R.map(x=>x<<8).concat(R.map((x,j)=>R.reduce((t,y,i)=>t|(((y>>j)&1)<<i),0)));
+const pc=new Uint8Array(n), ed=new Uint8Array(n),dm=new Uint8Array(n),df=new Uint8Array(n);const bc=x=>pc[x],id=x=>31-Math.clz32(x&-x);
+for(let s=1;s<n;s++){let k=id(s),a=s&(s-1);pc[s]=pc[a]+1;ed[s]=ed[a]+bc(N[k]&a);dm[s]=Math.max(dm[a],bc(N[k]&a));for(let z=N[k]&a;z;z&=z-1)dm[s]=Math.max(dm[s],bc(s&N[id(z)]));}
+for(let s=1;s<n;s++){let k=id(s),a=s&(s-1);df[s]=df[a];for(let z=a;z;z&=z-1)df[s]+=bc(N[k]&N[id(z)])==1}function shape(P,M,t){let F=255;let C=[P&F,P&(65280),M&F,M&(65280)],a=pc[C[0]],d=pc[C[1]],c=pc[C[2]],b=pc[C[3]];if(a+b-c-d!=t)return;if(t==7&&(!d||c))return;if(t==-7&&(!a||b))return;let e=0;for(let i=0;i<4;i++){let X=C[i],pos=i<2,opp=pos?M:P;let same=pos?P:M, need=(pos?6:2)*pc[X];for(let z=X;z;z&=z-1){let j=id(z),r=bc(opp&N[j]);if(r>(pos?7:3))return;need+=bc(same&N[j])-r;if(pos)e+=r}let U=(pos?17:6)-pc[opp];if(need>U+Math.min(U,df[X]))return}
+return [a,b,c,d,e]}
+let T={},ct=0;for(let P=0;P<n;P++)if(pc[P]<=6&&dm[P]<=1&&ed[P]<=1){let sub=65535^P;for(let M=sub;;M=(M-1)&sub){if(dm[M]<=1&&ed[M]<=2){for(let t of [0,7,-7]){let v=shape(P,M,t);if(v){ct++;let [a,b,c,d,e]=v,k=([t,a,d,ed[P]]).join(',');T[k]=Math.max(T[k]??-10,e)}}}if(!M)break}}
+let zero=new Map(),delta=0;
+for (const [key,e] of Object.entries(T)){const [t,a,d]=key.split(',').map(Number);if(t==0){if(a>2||d>2||e>2*(a+d)-(a-d)**2)throw Error(key);zero.set(a+','+d,Math.max(zero.get(a+','+d)||0,e));}else {if(e-(a+d)-2*a*d>1)throw Error(key);delta=Math.max(delta,e-(a+d)-2*a*d);}}
+if(ct!==66065||zero.size!==9||delta!==1)throw Error('total');console.log('PASS',ct,'necessary signed core colorings;', [...zero].sort(),'exceptional excess',delta);
