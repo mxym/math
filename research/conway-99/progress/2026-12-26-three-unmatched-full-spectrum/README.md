@@ -1,5 +1,7 @@
 # Three nonmatched full lines have spectral radius at most three
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 In every SRG(99,14,1,2), take three full triangles no two of which are perfectly matched. The subgraph induced on their union has spectral radius at most 3. Equality is possible in the local inventory only for three disjoint triangles in which each has one designated hub and the three hubs form another triangle. This statement has no rank, grid-count or external-line hypothesis.
