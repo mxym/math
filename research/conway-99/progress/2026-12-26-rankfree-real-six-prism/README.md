@@ -1,0 +1,31 @@
+# A six-point sign shore for a real +3 field is a prism, and its opposite shore cannot have seven or eight points
+
+Zhang, Yongxian
+
+Let A have the parameters of a Conway 99 graph. Every nonzero **real** +3 eigenfield has at least six sites of each sign. If there are exactly six on one side, that side is a triangular prism on which the weights are constant. The opposite side either is another anticomplete constant-weight six-point prism or has at least nine sites. Consequently weight 12 is exactly the difference of two anticomplete prisms up to a real scalar; weight 13 is impossible; and any real +3 field of weight 14 has seven sites on each shore. There is no bound on the opposite coefficients. This strengthens the earlier [signed-unit weight-12 statement](../2026-12-26-rankfree-mod7-support16/), and differs from the [real −4 seven-shore theorem](https://github.com/mxym/math/commit/e36b50c4ae8841513d9ad3de51a5a3bc40d3035a).
+
+## The spectral opening on one shore
+
+For positive support P and positive amplitudes a, the +3 equation gives A_P a ≥ 3a coordinatewise: the subtracted contributions from the negative shore have been moved to the other side. Thus some component of P has spectral radius at least 3.
+
+Among induced graphs on at most six vertices the only possibility is the six-vertex triangular prism. Here are also the nonregular cases, since a bound on unit eigenvectors alone would not suffice. If some component has a degree-five vertex, it consists of this center and its five neighbors. The neighborhood induces a matching plus isolated points. The vector with value 2 on the center and 1 on each neighbor has adjacency image at most three times itself, strictly at the center. By connectedness its spectral radius is strictly below 3. If the maximum degree is four, take a degree-four vertex x, its four neighbors, and possibly a remaining vertex y not adjacent to x. At most two of the four neighbors see y, since x and y have two common neighbors. Give x weight 4, its four neighbors weight 3, and y (if present) weight 2. The adjacency image is again at most three times these weights: at a neighbor at most 4+3+2, and at y at most 6. The inequality is strict at a neighbor not seeing y. For maximum degree at most three, equality forces an entire connected cubic component. A cubic component on at most six vertices must have four or six vertices, has no K4 by the common-neighbor restriction, and on six has complement a 6-cycle or two disjoint triangles. The latter gives the forbidden K3,3; the former is the prism.
+
+Thus if |P|=6 it is the prism. Summing A_P a−3a over P gives zero (the prism is cubic), so no edge goes to a negative site. The positive Perron vector is constant on the connected prism. Scale that constant to 1. The negative magnitudes β now sum to 6 since a nonprincipal eigenvector sums to zero.
+
+## The prism interface forces a gap of two opposite sizes
+
+In a prism the two same-triangle neighbors already have their unique common neighbor, and every nonadjacent pair has its two common neighbors inside. The only pairs which could share an exterior neighbor are the three matching edges between the triangles. Each has exactly one such neighbor, its cap. These three caps are distinct (no exterior point could see another pair). All other exterior sites see either one prism point (single-parent sites, 60 in total) or none (blind sites, 30 in total). All negative sites must be blind.
+
+For a blind site y let c_y be the number of caps adjacent to y. The six nonadjacent pairs (y,p) with p in the prism have twelve common-neighbor incidences. A cap adjacent to y is counted twice, a single-parent neighbor once. Thus y has exactly **12−2c_y** single-parent neighbors, with c_y≤3. At any single-parent site x the eigenfield is zero; exactly one positive site of weight 1 is adjacent. The sum of the negative magnitudes adjacent to x is therefore exactly 1. In particular 0<β_y≤1 at every negative site y.
+
+Let n be the number of negative sites. The total weight deficit from all ones is Σ_y(1−β_y)=n−6. Fix a site y with β_y<1. At each of its 12−2c_y single-parent neighbors there is another negative site z with β_z≤1−β_y. Each z can serve at most two such neighbors, by the common-neighbor bound. Thus at least 6−c_y distinct other sites have deficit at least β_y, giving the pointwise bound
+```
+ n−6 ≥ (1−β_y)+(6−c_y)β_y = 1+(5−c_y)β_y.                       (1)
+```
+For n=7 there would be at least one fractional site, immediately contradicting (1). For n=8, (1) gives β_y≤1/2 at every fractional site. There are at most four such sites because their deficits sum to 2. There are also at least four: a fractional site requires at least 6−c_y≥3 other fractional sites. Hence all four have magnitude exactly 1/2; and every one must be adjacent to all three caps, since it has only three fractional partners. Four vertices common to any two fixed caps contradict λ,μ≤2. This excludes n=8.
+
+For n=6 all negative magnitudes equal one, the opposite shore is likewise a prism by the opening argument, and the two prisms are anticomplete. Conversely, the signed difference of two anticomplete prisms has sum zero and Rayleigh quotient 3. This is the largest eigenvalue in the sum-zero space, so its zero extension is a genuine eigenfield on the whole graph.
+
+More generally, for a fixed prism the induced blind graph has spectral radius at most 3: subtract from any vector on its blind sites a suitable constant on the prism to make its sum zero; as the sets are anticomplete and the prism is cubic, the quadratic form of A−3I does not change. A nonempty negative shore is a union of complete connected components of this blind graph (a zero blind site adjacent to a negative would have uncompensated negative sum). On each such component β is its strictly positive Perron vector of spectral radius 3. This is a characterization, not the assertion that every prism necessarily has such a component.
+
+Run `python3 -I -B verify.py` for an exact independent enumeration of all graphs on at most six sites, using integer positive-definiteness of 3I−A, and the prism interface / deficit endpoint arithmetic. No graph solver or numerical eigenvalue is used.
