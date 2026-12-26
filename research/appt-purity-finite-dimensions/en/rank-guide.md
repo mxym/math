@@ -77,4 +77,4 @@ From the parent directory, run the [standard-library test suite](../verify-spect
 python3 -I -B verify-spectral-families.py
 ~~~
 
-The suite runs 30 programs in fresh interpreters and stops at a failed check. The two groups in [the coupled rank verifier](../coupled-rank-check.py) test 10,780 coefficient matrices for ranks seven and eight and 37,260 for the rank-four interval. A successful run verifies finite computations. The implications between the estimates and the analytic parts of the proofs still require mathematical review.
+The suite runs 31 programs in fresh interpreters and stops at a failed check. The two groups in [the coupled rank verifier](../coupled-rank-check.py) test 10,780 coefficient matrices for ranks seven and eight and 37,260 for the rank-four interval. A successful run verifies finite computations. The implications between the estimates and the analytic parts of the proofs still require mathematical review.

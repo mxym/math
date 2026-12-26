@@ -64,6 +64,12 @@ For two levels the [current coverage](rank-guide.md#2-two-levels-and-ordered-ext
 
 ## 2. Uniform bounds in all dimensions
 
+* **Free scalar center.** For $X\succeq0$ set $d_q(X)=\min_c\|X-cI\|_q$. The [sharp common APPT and AS radii](../centered-schatten.md) for $I+X$ are obtained for $1\le q\le4/3$ and $2\le q\le\infty$, and for every exponent in two rows. The same note gives a test with independent positive and negative norm budgets. At $q=2$, for a positive matrix with decreasing spectrum $\lambda$ the sharp sufficient condition is
+$$
+ \sum_i(\lambda_i-\bar\lambda)^2\le\frac{m+1}{m-1}\lambda_N^2 .
+$$
+The [boundary classification](../compatible-minors.md#5-all-boundary-spectra-of-the-variance-criterion) gives the unique nonzero ordered contact spectrum up to scaling. The [shared-decomposition theorem](../compatible-minors.md) handles all two-by-two minors across a specified partition of the rows at once under stated spectral conditions.
+
 * **Sharp inertia bound.** Let $p$ and $q$ count strictly positive and strictly negative eigenvalues of a bipartite entanglement witness. Then $q\le\lfloor(p-1)^2/4\rfloor$. The [proof and sharp examples](../bilinear-inertia.md) determine the entire local support at equality. No witness with $p\le4$ detects PPT. A [witness with $p=5$ detecting APPT](../five-positive.md) must itself be supported on a $3\times3$ tensor product. The case inside those supports remains open here. See also the [convex spectral compression](../local-spectral-compression.md) to local dimensions at most $\lfloor\sqrt{2pq+1}\rfloor$.
 
 * **Single quadratic tests.** A state admits a pure-state decomposition on each individual linear combination of the two-by-two minors, in every global orientation, exactly when $\lambda_1\le\lambda_{N-1}+2\sqrt{\lambda_N\lambda_{N-2}}$. The [proof](../single-quadric.md) includes a weighted singular-value bound. The decomposition can depend on the chosen equation. A common decomposition for all equations would give separability. The [optional NumPy diagnostics](../bilinear-check.py) for these results check finite examples only.
@@ -75,7 +81,7 @@ For two levels the [current coverage](rank-guide.md#2-two-levels-and-ordered-ext
 
 ## 3. Reproducing the finite checks
 
-Run all 30 arithmetic checks from the parent directory with Python 3.10 or newer. They use only the standard library.
+Run all 31 arithmetic checks from the parent directory with Python 3.10 or newer. They use only the standard library.
 
 ~~~sh
 python3 -I -B verify-spectral-families.py

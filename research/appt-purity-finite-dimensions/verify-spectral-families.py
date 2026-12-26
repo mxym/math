@@ -34,6 +34,7 @@ TESTS = [
     ("alternating-compression-check", []),
     ("joint-compression-check", []),
     ("two-modes-check", []),
+    ("centered-schatten-check", []),
 ]
 
 

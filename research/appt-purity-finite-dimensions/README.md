@@ -14,6 +14,12 @@ $$
 $$
 例如 $(a,b,c,d)=(11/10,1,4/5,3/\sqrt{28})$ 在 APPT 边界上，且不属于任何秩四 Schatten 保证球。见[给定权重的证明与两个边界例子](weighted-spectra.md)和[有理数计算器](weighted-spectra.md#testing-rational-examples)。范围外尚不能据此推出 AS。
 
+**允许自由平移的谱扰动。** 对 $X\succeq0$，以 $d_q(X)=\min_c\|X-cI\|_q$ 度量它偏离标量的程度。[平移后的 Schatten 半径](centered-schatten.md)给出 $I+X$ 在 $1\le q\le4/3$ 和 $2\le q\le\infty$ 两段的 APPT、AS 共同最优保证半径，并处理两个符号有不同范数预算的情形。$m=2$ 时所有指数都覆盖。特别地，当
+$$
+ \sum_i(\lambda_i-\bar\lambda)^2\le\frac{m+1}{m-1}\lambda_N^2
+$$
+时，绝对可分。常数对每个 $m\times n$ 都最优，在非零谱上这个判据和 AS 边界的接触谱在缩放下唯一。见[共同分解和方差判据](compatible-minors.md)，其中也有跨两组行的一整批二阶子式同时为零的分解条件。
+
 **见证的正负特征值数。** 设双体纠缠见证有 $p$ 个严格正特征值和 $q$ 个严格负特征值。[双线性映射的证明](bilinear-inertia.md)给出锐界
 $$
  q\le\left\lfloor\frac{(p-1)^2}{4}\right\rfloor .
@@ -179,7 +185,7 @@ $$
 
 ## 6. 复算
 
-在本目录下执行 `python3 -I -B verify-spectral-families.py` 可依次运行[谱族证明的 30 项算术检查](verify-spectral-families.py)。需要 Python 3.10 或更新版本，仅使用标准库。各项计算验证有限不等式或程序输出，解析推导仍需独立审阅。另见[英文索引](en/rank-guide.md#4-reproducibility)。
+在本目录下执行 `python3 -I -B verify-spectral-families.py` 可依次运行[谱族证明的 31 项算术检查](verify-spectral-families.py)。需要 Python 3.10 或更新版本，仅使用标准库。各项计算验证有限不等式或程序输出，解析推导仍需独立审阅。另见[英文索引](en/rank-guide.md#4-reproducibility)。
 
 每个含计算证书的子目录给出入口、依赖关系和运行记录。保留目录结构，在相应目录中用 Python 3.10 或更高版本或 C++20 编译器执行稿内命令。本轮的检查只需 Python 3.10 以上标准库，在本目录执行下列命令即可。
 
