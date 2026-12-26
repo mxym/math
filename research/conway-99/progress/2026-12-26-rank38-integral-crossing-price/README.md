@@ -1,0 +1,15 @@
+# An integral shared-crossing-edge price for native 028s, and the exceptional root edges
+
+Zhang, Yongxian
+
+Use the rank-38 fourth-entry no-125, H=0 setting of the [global crossing bill](https://github.com/mxym/math/commit/9c49c54982ca9db8ef651435429d9a18a006c258). Write U for the physical unoriented native unit 028 count, b for the sum over those U axes of the edge counts on one shore, I for the native 339s with three independent positives, and N for the number of actual native unit 123s (not the station fields). Then the global signed bill T in that note satisfies
+
+    T >= 70224 + 616(U-303) + 22b.
+
+In particular its part on genuine 14-angles and on 7-angles with both opposite cells of size at most two is at least 25256, or, before specializing, 70224+616(U-303)+22b-616I. These are weighted sums over physical edges, not counts of distinct pairs. The branch is not excluded.
+
+For each actual edge xy let t be its number of transverse 028 axes and orient all of them w(x)=1, w(y)=-1. Set W=sum w, d=d_x-d_y. Thus d(x)=4, d(y)=-4, d squared=56, W.d=14t. The contribution P=(W squared-28t)/14 is integral. By the real projection P>=t(t-8)/4, which is at least 11t-168 unless 24<t<28. For t=25,27 the ceiling of the projection suffices. For t=26, R=W-6d is an original integral neutral field; R(x)=2, R(y)=-2. Native 014 is absent, so R squared>=28. Expanding gives P=116+R squared/14>=118=11t-168. Summing, since sum t=56U+2b, there are exactly 693 physical edges, and U>=303, proves the stated bounds. Use the prior rigorous exceptional payment 616I with I<=73.
+
+There is further per-edge structure in equality. At t=25 use W-6d, at t=27 use W-7d; each is nonzero at the two roots. Its square is at least 28, so in both cases P>=11t-167. At t=26 equality requires R squared=28. Then f=d_x-R is original charge one of square 23 with f(x)=f(y)=1. An original nongenuine 123 is a literal station because the native 014 shell is absent, and a station cannot have +1 at two sites. Thus f is a genuine native unit 123 whose positive shore contains actual edge xy. Every genuine 123 has at most one positive edge. Consequently across the graph at most N edges at t=26 can attain equality, without asserting these witnesses are all present. In particular the first global bound increases by at least n25+n27+max(0,n26-N), where nt counts physical edges with that occupancy. If t is 24 or 28, equality requires W=(t/4)d by equality in the real projection.
+
+For any subfamily of three oriented axes on an edge, R=d-sum w is nonzero at x,y. Its square equals 56+2 sum_{i<j} w_i.w_j, so the sum of its pair angles is at least -14. In particular the graph of obtuse pairs among all axes through the same oriented edge is triangle-free. For any four such axes, if their pair sum is below -14, the same native norm floor forces the exact zero identity d=sum w and the pair sum is -28. These local statements do not require equality in the global estimate.
