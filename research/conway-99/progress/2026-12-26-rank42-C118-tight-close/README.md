@@ -1,3 +1,5 @@
+> **CORRECTION — nonadjacent exclusion withdrawn (2026-12-26).** The stored 179 linear prices have the inequality sign reversed: the model defines `I x <= c`, but `replay` stacks `-I,-c` with nonnegative multipliers and a lower column bound. That does not certify infeasibility of the stated necessary system. The 144 empty-center cases and the separate [adjacent-syndrome exclusion](https://github.com/mxym/math/commit/af57a08cf28308b27510f5dfa797416779b39520) are unaffected; the 179 priced cases and the claimed closure of both mixtures are **not established**. Correct-sign prices are being regenerated. The original text and files are retained below for traceable correction, not as a valid theorem.
+
 # Entire two tight degree-mixing arrays excluded in radial family C at 118 edges/two triangles
 
 Zhang, Yongxian
