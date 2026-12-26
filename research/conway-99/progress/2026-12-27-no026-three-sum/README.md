@@ -1,0 +1,41 @@
+# A physical three-sum injection for Fanos without a true 026
+
+Zhang, Yongxian
+
+This concerns the full ordinary field inventory of a hypothetical SRG(99,14,1,2), in any rank, with only the absence of genuine signed-unit 026 assumed. Write L_s for the number of genuine unoriented neutral unit fields of square s. Directions counted below are physical, not merely residues modulo seven. The [pair table](../2026-12-21-fano-endpoint-injections/no026-fano-small.md) and [nonorthogonality theorem](../2026-12-24-no-orthogonal-fano/README.md) leave only absolute products 2 (light) and 4 (heavy, zero-blind type) for distinct integral Fano lines, whose squared norm is 14. In an oriented pair every site of their common support contributes the same sign to the product. An oriented light pair of positive product shares one positive and one negative site; the two sites form an [actual edge](https://github.com/mxym/math/commit/070deb2f082a755dd3ac874e8966baa045cccfd6) by the physical light-edge theorem.
+
+## Six-root obstruction
+
+Six Fanos lying on six distinct physical lines cannot sum to zero in any orientations. If they did, each row of the off-diagonal signed Gram would sum to −14. The five entries are therefore either (−4,−4,−2,−2,−2) or (−4,−4,−4,−4,+2). Positive pairs form a matching. If there are none, every vertex of the heavy graph has degree two. The endpoints of a chosen heavy edge can see at most two other vertices in heavy edges. Choose one of the remaining four joined to neither; its triangle is all-negative with exactly one heavy. The three signed Fano fields on this triangle sum to an actual unit 026: no site can carry three mutually opposite nonzero signs, and on every two-line site the signs cancel. Their square is 42+2(−4−2−2)=26, impossible. This is the known [negative one-heavy triangle](https://github.com/mxym/math/commit/9d02c84c56f0b55fabde690c186d2289bd8c14ae).
+
+If there is exactly one positive pair, take its common positive site. Vanishing of the six-field sum there requires at least two of the four remaining fields to be negative at this site. Their physical pair then has a matching-sign intersection, forcing positive product, a contradiction. If there are two positive pairs, each row of either other vertex has four −4 entries against the paired vertices, so both must pair with each other. If there are three pairs then twelve of the fifteen pairs are heavy. The [real support-projection inequality](../2026-12-21-fano-endpoint-injections/no026-fano-small.md), applied just to these six physical lines, bounds the number of heavy pairs by floor(6(36−6)/18)=10. These exhaust the cases.
+
+**Consequent three-sum uniqueness.** In any zero sum of at most six directed Fanos, cancel opposite copies of the same line. If the residual sum includes a repeated direction with no opposite copy, its dot with that repeated field is at least 28−4·4>0. If the remaining lines are all distinct, one and two cannot sum to zero; three and four are impossible by the bound 14−3·4>0 at one line. In a five-line putative sum each row would have exactly one −2 and three −4, impossible on an odd number of vertices. The six-line case has just been proved. Hence *all* such relations reduce to canceling pairs. In particular two signed sums of three distinct lines can agree only by permuting the same oriented lines. Agreement up to sign identifies only simultaneous reversal as well. Nor can such a three-term sum equal a signed sum of one or two physical Fanos: an unpaired term would remain. No comparison to arbitrary sources other than sums of ≤3 Fanos is implicit.
+
+## Global genuine-unit stock
+
+A negative triangle means that the product of the three pairwise products is negative, independent of initial orientations. Orient its three Fanos so all products are negative; there are exactly two simultaneous reversals. Let T_j count physical unordered negative triangles with j heavy pairs. Their signed sum is always genuine unit: all overlapping pairs cancel at every shared coordinate, and no three supports can meet by pairwise opposite signs. The square is 30−4j. By three-sum uniqueness each triangle contributes a *different* physical unoriented field, across the entire graph. Thus
+```
+T_1=0,         L_30 ≥ T_0,         L_22 ≥ T_2,         L_18 ≥ T_3.
+```
+In particular if also true 018 is absent then T_3=0. Here L_30 is **genuine signed-unit stock**, not the larger raw norm-30 shell. These outputs can be added to any independently established receipts that are literal signed sums of one or two Fanos in the same inventory (or shown disjoint another way). They cannot simply be added to general Hoffman, translated, or other three-term receipts without a separate noncollision proof.
+
+There is also a mixed-sign gain at an actual shared edge. Let E_{244} count physical unordered triples using a single common physical graph edge whose pair magnitudes are 2,4,4; likewise E_{224} for 2,2,4. The common edge is unique in either case by its light pair. Orient all fields positive at one endpoint so every product is positive. Choose either light pair and negate the remaining Fano. The light pair's only two overlap sites (opposite endpoints) are each canceled once by the third field. All other pair intersections have opposite signs, hence the sum is true unit everywhere. With the light pair of product +2, the other two products are either −4,−4 or −2,−4, yielding square 30 or 34. Three-sum uniqueness separates all marked choices and the previous negative triangles. Consequently
+```
+L_30 ≥ T_0 + E_{244},               L_34 ≥ 2 E_{224}.
+```
+
+## Three-step paths and residual stock
+
+Retain the [ordinary 123 Fano graph](https://github.com/mxym/math/commit/b25cef7c4578835dc9ce37965ae22bb71ab6fa81) joining any genuine 123 fields differing by a single Fano. Each vertex on a directed step Y→Y−F has Y·F=7. Every three-step nonbacktracking path has three distinct lines: a return along the same direction after one different step would force a zero product if the two repeated steps have opposite signs, or a product of −14 if their signs coincide. Adjacent repeats would either backtrack or violate the equal-norm step condition.
+
+If two such paths have the same endpoints, three-sum uniqueness gives the *same directed three-step multiset*. For a fixed choice of first step, interchanging the remaining two requires orthogonality between those two (both would be available immediately and one would still be available after subtracting the other); thus it is impossible. Similarly the last step fixes the whole path. More explicitly, take one order ABC. The starting products with (A,B,C) are (7,7+A·B,7+A·C+B·C), so only A or C could start another order. If C starts, A cannot be second because A was already available at the start and A·C≠0. Hence CBA is the only possible second order; if it exists then A·B=B·C=−A·C and the initial product with B is 7−h for h=A·C. The [charge-one minimum 21](../2026-12-26-all-rank-short-charged-pair/README.md) implies |Y·F|≤8 for every Fano F; hence h=2 or 4. In particular every actual six-cycle is this skew hexagon on three Fano directions, not a cycle on six independent labels.
+
+For any root vertex v of any subgraph let d be degree *in that subgraph*. A three-step nonbacktracking path ends at distance exactly three by the proved girth. Its endpoint occurs at most twice, including in the full graph. Thus, writing W for the stock of vertices of the chosen subgraph,
+```
+W ≥ 1 + sum_{u~v} d(u)
+      + ceil( sum_{u~v} sum_{w~u, w!=v} (d(w)−1) / 2 ).
+```
+If its minimum degree is δ≥2, W≥1+δ²+ceil[δ(δ−1)²/2]. For δ=2,3,4,5 these are 6,16,35,66. In rank 38 the entire graph outside the native isolated stars has W=U−N−P, where U is total genuine positive-charge 123, N original-native and P total native Fano payments. The older unconditional girth-six edge bound remains available without the no-026 hypothesis. No existence/nonexistence conclusion for the whole rank follows solely from these inequalities.
+
+Run `python3 -IB verify.py` for an independent exact enumeration of all 100 labeled six-root row-sum matrices and a short exhaustive check of the two path orders. The physical contradictions (overlap signs, forbidden unit 026 and the real support bound) are proved above, not inferred from numerical tests.
