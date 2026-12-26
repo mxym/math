@@ -16,6 +16,8 @@ $$
 $$
 with equality exactly at positive multiples of partial transposes of projectors onto pure states with two equal nonzero Schmidt coefficients.
 
+**Update.** The [bilinear argument](bilinear-inertia.md) improves the negative count to $\lfloor(p-1)^2/4\rfloor$ and excludes all witnesses with $p\le4$ from detecting PPT. The [five-positive case](five-positive.md) reduces APPT detection to two qutrits.
+
 ## 1. Loss of one dimension in every local compression
 
 For a vector $g$ on the second factor put $U_g=I\otimes g^*$ and $A_g=U_g A U_g^*$ for any bipartite operator $A$.

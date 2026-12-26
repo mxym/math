@@ -14,7 +14,17 @@ $$
 $$
 例如 $(a,b,c,d)=(11/10,1,4/5,3/\sqrt{28})$ 在 APPT 边界上，且不属于任何秩四 Schatten 保证球。见[给定权重的证明与两个边界例子](weighted-spectra.md)和[有理数计算器](weighted-spectra.md#testing-rational-examples)。范围外尚不能据此推出 AS。
 
-**见证的正特征值数与总秩。** 若双体纠缠见证有 $p$ 个严格正特征值，则总秩至多为 $(p-1)^2$，进一步有负特征值数至多为 $(p-2)^2$，可在保留正负惯性指数的同时将两侧分别压缩到至多 $p-1$ 维。当 $p=3$ 时，它必支撑在 $2\times2$ 的局部子空间上，不能检测任何 PPT 态。见[秩界和支撑证明](positive-inertia.md)。其中 $p\ge3$ 是 [Feng 等人的已知结论](https://arxiv.org/pdf/2204.09252#page=8)。
+**见证的正负特征值数。** 设双体纠缠见证有 $p$ 个严格正特征值和 $q$ 个严格负特征值。[双线性映射的证明](bilinear-inertia.md)给出锐界
+$$
+ q\le\left\lfloor\frac{(p-1)^2}{4}\right\rfloor .
+$$
+等号时见证的值域恰为两个局部子空间的张量积，两维数之和为 $p+1$，相差至多一。每个 $p\ge3$ 都能构造取等例子。当 $p\le4$ 时，见证不能检测任何 PPT 态。当 $p=5$ 时，若能检测 APPT 态，[见证本身必支撑在三行三列](five-positive.md)。这将正特征值恰有五个的反例搜索归约到 $3\times3$，仍须解决该尺寸内的问题。另见[保留谱的凸比较的局部压缩](local-spectral-compression.md)和[早期秩界](positive-inertia.md)。
+
+**单个二次方程能检验到哪里。** 每个乘积向量的系数矩阵的二阶子式都为零。对这些子式的任意一个复线性组合，允许单独选择纯态分解，要求每一项都满足这个方程。对所有整体酉方向、所有这样的方程都能做到，当且仅当
+$$
+ \lambda_1\le\lambda_{N-1}+2\sqrt{\lambda_N\lambda_{N-2}} .
+$$
+[证明与反例](single-quadric.md)说明了为何单个方程只能探测到这条界。APPT 满足它，AS 则要求同一个分解同时满足全部子式。以上证明为解析推导，可另用安装了 NumPy 的 Python 运行 [bilinear-check.py](bilinear-check.py) 检查有限例子。
 
 **秩受限半径与二值谱。** 设 $X\succeq0$，$\mathrm{rank}\,X\le k$。对 $I+X$ 的 Schatten $q$ 范数扰动球，$1\le q\le18/7$ 时所有维数和所有秩上限的 APPT、AS 精确半径都相同。$18/7<q\le\infty$ 时只剩 $m\ge4,\ k=4$ 尚未判定。对高值重数 $k$、低值重数 $l=N-k$ 的二值谱，现有证明尚未覆盖 $k=4<\binom m2$ 和 $3\le l<\min(1891,\binom{m+1}2)$。见[结论、证明依赖及复算方法](en/rank-guide.md)与[有序极值计算器](two-level-extrema.py)。半径结论针对整个球，单个球外谱需要另行判断。
 
