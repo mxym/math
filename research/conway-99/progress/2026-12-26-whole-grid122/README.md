@@ -1,5 +1,7 @@
 # A single aligned-edge budget on a triple-full grid: at most 121 grids on this branch and 122 in the whole graph
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 **Theorem.** If a physical nine-point rook grid Q in an SRG(99,14,1,2) has a full parallel class, then the number of grid incidences on its nine sites is at most **99** (in fact at most **33 on each of its three full rows**). In this entire branch the whole graph has at most **121** such grids. Consequently **every** SRG(99,14,1,2) has at most **122** grids, at every rank. These bounds do not settle existence of the graph or of the 122 endpoint.
