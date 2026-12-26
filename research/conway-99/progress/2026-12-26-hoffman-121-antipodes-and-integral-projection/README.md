@@ -1,0 +1,21 @@
+# A native Hoffman coclique sees at most antipodal darks on every missed 121 edge
+
+Zhang, Yongxian
+
+Let C be an original (residue-zero) 22-coclique in a hypothetical SRG(99,14,1,2). The same statements hold for one coclique and marks coeligible in a common maximal extension. If the principal edge of a charge-one norm-21 reflection line misses C, its dark six-cycle contains at most two vertices of C. If there are two they are antipodal, one positive in each choice of reflection. In particular when there is no actual 337 this holds simultaneously for every 121 and every original C. The result neither excludes J=1 nor bounds its number of eligible edges below 385.
+
+**Proof.** For any actual 121 c its positive pentad has one edge and three isolated positives; its sixteen negative vertices are independent, each joined to two positives. Each isolate has six negative neighbors, and two distinct isolates have exactly one common *negative* neighbor. These are the exact pair counts, not the number of all common neighbors (which is two). They follow by summing the two positive neighbors at each negative: each principal endpoint contributes seven incidences, exactly saturating its capacity 1 to the other endpoint and 2 to each isolate. Each isolate consequently has two remaining incidences with the other two isolates, so the pair multiplicities there are one each. See [the six-witness theorem](../2026-12-20-cost21-six-exceptional-dark-witnesses.md).
+
+Write b for the number of marked positives in C and n for that of marked negatives. At an edge disjoint from C, the published [Hoffman reflection angles](../../unpublished-neighbor-sieve/shared-norm-18/cost21-hoffman-edge.md) give n-b=4 for both reflections. All b positives are isolates. If b>=2 their combined eleven distinct negative neighbors must lie outside the independent C, while only 16-(4+b)<=10 negatives lie outside. Thus b<=1. The two reflected positives among the six dark vertices are its two alternating triples; C contains at most one of each and cannot contain adjacent vertices. Only an antipodal pair remains. If the edge meets C then exactly one endpoint belongs, and the same arguments give the precise alternatives: at ordinary angle 4, b=1 and n=5 (with an isolate too, 7+6-2=11 exterior negatives would exceed 10). At angle -3, b>=3. With the endpoint and all three isolates the negative neighbor union would have size 7+18-6-3=16: each negative has just two positive neighbors, so no triple overlaps, but n=1 would be needed. Thus exactly b=3,n=0, and the other two positive vertices are isolates. This agrees with the fact that an edge hitting C requires a genuine 337.
+
+**Integer projection, independent of rank.** Let O be the 77 other sites, N the 22-by-77 incidence matrix from C to O, A_O the induced adjacency, and f=(u,v) an integer field of charge q: (A+4I)f=-2q 1 and sum f=-11q. Assume s=sum u is 3q mod 7 (true for every mark tested against the original C) and put a=(3q-s)/7. Then
+```
+Y=(0,3v+N^t u+a 1_O),     (A+4I)Y=0,
+||Y||^2=9||f||^2-21||u||^2-18q^2+21a^2 .
+```
+Indeed every outside site sees four C points. The SRG equations give NN^t=12I+2J, NA_O=-N+2J, A_O 1=10*1. Thus NY_O=3(-4u-2q)+12u+2s+14a=0. Also A_O v=-4v-2q-N^t u, A_O N^t u=-N^t u+2s; these identities give A_O Y_O=-4Y_O. Expanding the squared norm uses u^t Nv=-4||u||^2-2qs, sum v=-11q-s, sum N^t u=14s. Equivalently before substituting s=3q-7a the scalar remainder beside 9||f||^2-21||u||^2 is 2s^2-12qs+77a^2-66qa+22as. Y is an actual integral neutral field, not a residue vector or an arbitrary Euclidean relaxation. Also globally Y=3f-sum_{z in C}u_z d_z+a(1-1_C), so at ordinary contacts a=q and at neutral orthogonal contacts a=0 this works directly in the selected integral eigenfield chart.
+
+In particular a missed-edge c has (q,a)=(1,1), ||u||^2=4+2b; Y has square 108 or 66 as b=0 or 1. For a true neutral 024 f perpendicular to C, write r for its occupancy from either shore in C: the integer Y has squared norm 216-42r, forcing r<=4 (at five it would have norm six, below the nonzero neutral minimum fourteen). For a neutral 018 perpendicular to C, r<=3. These restrictions apply without missing a family. No upper limit on J=1's g follows from them on their own.
+
+
+Run `python3 -I -B verify.py`. Independent standard-library contact census and integer projection replay: PASS.
