@@ -1,5 +1,7 @@
 # At 123 grids the two-pair, one-single full inventory forces a third physical grid
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 In any SRG(99,14,1,2) with G=123 true nine-point rook grids, suppose the full triangles consist of two matching pairs plus one isolated full triangle T. Let P_i be the six-site prism formed by pair i, Q_i its full grid and C_i its ordinary third parallel triangle. Then C_1,C_2 intersect **at the same point p of T**, they are perpendicular lines of an actual grid Q_0, and the whole graph has the pointwise count
