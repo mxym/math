@@ -1,5 +1,7 @@
 # A direct 180-edge proof that a Conway graph has at most 121 grids, with rigidity at equality
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 Let G count physical induced 3-by-3 rook grids of an SRG(99,14,1,2), and q(x) their number through point x. **For every grid Q, Σ_{x∈Q}q(x)≤99. Hence G≤121.** No rank, saturation, full-line classification, numerical computation or previous endpoint enumeration is needed for this bound. If G=121, all 99 points lie on exactly eleven grids; in each grid all three parallel rows have the same grid count and all three columns have the same grid count. In particular no six-grid (full) line can occur at equality. This does not exhibit a 121-grid graph or settle Conway 99.
