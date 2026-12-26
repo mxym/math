@@ -1,4 +1,8 @@
-# An unconditional simultaneous lower bound on the three short inventories
+# Short-direction stock ≥11: scope correction pending
+
+> **Scope correction (2026-12-27 JST):** The original unconditional assertion below is withdrawn pending a proof of the full scope of the native-016 contrast row `clr/1/t`. The underlying contrast argument assumes no genuine angle-3 (026) direction; the no-angle-4 (024) setting also permits a separate lifting argument. The displayed certificates verify exact arithmetic, but that alone does not establish that the contrast row holds when both angle-3 and angle-4 directions occur. Do not cite this certificate as an unconditional rank-38 result. We are recomputing the cone without the disputed constraints. The original calculations are preserved for reproducibility.
+
+Original heading: An unconditional simultaneous lower bound on the three short inventories
 
 Zhang, Yongxian
 
