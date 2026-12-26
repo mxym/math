@@ -1,0 +1,17 @@
+# Rank 38: at most eight actual 018s in any ordinary four-neighbour slot
+
+Zhang, Yongxian
+
+Rank 38 over F7; no hypothesis on the presence or absence of 016,018,026,337 or any other marking. Orient each genuine 018 in a fixed slot (p,Q) positively at p. **At most eight** different lines can occur. If there are eight, their unordered pair-angle chart must be one of only five types up to relabeling: one has three tens and four sevens, one has four tens and two sevens, and the remaining three have four tens and six sevens. All other pairs have product eight. These five are necessary field-angle types, not realized slots or graphs.
+
+The earlier [integer six-group inequality](../2026-12-24-unrestricted-six-018-without-016-in-slot.md) holds for every m and every integer h>=2:
+```
+4 t10 - 2 t7 >= (8h+13)m - 3m² - 6h(h+1) - 48,
+```
+where t_j counts unordered pairs at product j. Its proof sums the six far-coordinate types and uses physical integer coordinates. Here the only products are 7,8,10. Crucially the [all-rank star theorem](../2026-12-26-true-018-six-neighbors/README.md) makes the tens a matching, *not just triangle-free*: two 10-neighbours of the same center have aligned mutual product at most 6, whereas same-slot occupants have pair product at least 7. Thus for m=8 or 9, fix the k disjoint 10 pairs as (0,1),(2,3),... without quotienting the sevens. For m=9 take h=5 (or 6): t7 <= 2k-3. For m=8 take h=5: t7 <= 2k-2. On every nonmatched pair put seven or eight, enumerating all subsets of seven locations up to these bounds. The diagonal is 18.
+
+The [physical neutral Seidel-rank 38 residue form](../2026-12-24-rank38-six018-slot-determinant.md) has dimension six with square determinant over F7. Thus every residue Gram has rank at most six. When its rank is six, a nonsingular six-row principal Gram is the Gram of a genuine basis of that ambient residue space, hence square determinant. If the rank is below six the code keeps the chart without imposing that determinant test; no assumed independence of old residual vectors. For a symmetric matrix a maximal-rank principal minor exists (or use that these are actual vectors and a full-rank-six Gram spans the ambient space); the checker also explicitly demands such a minor whenever needed.
+
+In the nine-row case 248,878 labeled matrices (normalized matching only) are tested, and none has rank at most six. Any larger slot contains a nine-row subslot, so this also excludes all larger multiplicities. At eight, 205,680 are tested; 1,036 pass the rank check. For the class count, only the genuine stabilizer of the normalized matching is used: permute its pairs, swap either end in each, and permute the unmatched vertices. Enumeration gives 11 classes before the square-determinant test, five after. No statement about m=8 existence is made. If no actual 022 is present, seven is therefore an upper bound in any slot, since even the eight-row survivors have at least two 7-products. If no actual 020 is present, six occupants would require all their nonmatched pairs to be sevens, violating the old six-row inequality (at most three tens); then at most five can occur. If both are absent, pair products would all be ten, so at most two occur.
+
+Run `c++ -std=c++17 -O2 verify.cpp -o /tmp/conway-slot-eight && /tmp/conway-slot-eight`. The program uses integer elimination over F7 only; it generates the mother domain rather than reading cached matrix files.
