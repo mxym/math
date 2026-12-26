@@ -4,6 +4,8 @@ Zhang, Yongxian
 
 **Theorem (all ranks, no absent-family hypothesis).** For two distinct physical Fano lines of absolute inner product 2 in a putative Conway graph, their two common support vertices are adjacent.
 
+**Historical note.** The same edge conclusion was already established in the [December 24 proof](https://github.com/mxym/math/commit/070deb2f082a755dd3ac874e8966baa045cccfd6). The argument below is an independent short proof, included for the new combined native-payer inventory application, not a priority claim for the edge conclusion.
+
 **Proof.** Direct the two Fanos so that F·G=2. The rank-free physical intersection theorem [all norm-14 supports intersect](../2026-12-20-norm14-all-intersect-orthogonal-ten.md) gives (t,u,v)=(2,2,2): there is one common positive p, one common negative q, and the G-invisible set contains two F-supported vertices. By [the signed invisible-set identity and independence](../2026-12-20-norm14-support-and-zero-set.md), one is an F-positive x and the other an F-negative λ, and they are not adjacent. They are not either of the common vertices.
 
 Identify the two shores of F with the seven nonzero vectors and seven nonzero linear forms of the three-dimensional binary vector space. A form is adjacent to a vector exactly when it takes value one. Suppose p and q are nonadjacent, so q(p)=0. The G-invisible vertex x also satisfies q(x)=0 because q belongs to G. Since p and x are distinct nonzero vectors over the binary field, together they span the plane ker(q). Now λ(p)=0 by G-invisibility, and λ(x)=0 by independence of the invisible set. The nonzero form λ annihilates all of ker(q), so λ=q, contradicting that λ is invisible to G. This proves the theorem.
