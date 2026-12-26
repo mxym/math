@@ -1,0 +1,15 @@
+# Rank 38: no candidates at N=4, D=387 and four Fano lines on either fourth no-125 support
+
+Author: Zhang, Yongxian.
+
+Here the fourth branch has no true 018 or 026 and the two supports have no true 125. N counts genuine native 123, D counts unoriented real 016, L counts unoriented physical Fano lines, g counts true 121, U counts all true 123 and C=C028/2 counts all native 028 directions, including nonunit ones. This theorem does not close the entire fourth branch or the other N values.
+
+The three affine physical shelves in 29458ff86f9479e321dec888b2e9788fd233feed left exactly (U,g,C)=(4,2772,359), (4,2772,360), (5,2772,359), (6,2772,359). At these D and N, every native positive shore is independent (E=0). We prove all four cases impossible using 15 signed rational prices, each checked on all 221 original coordinates. No solver, truncated search or tolerance enters the checker.
+
+**First step.** I=98406 a1023 counts native independent-positive 339. At C=360 it is an integer strictly between 2374/2107 and 12730/8967 in the sense that it must lie in that closed interval, contained in (1,2). At C=359 the positive ledger h=G222−G014 and the two native nonnegative integer counts I,Q0=8316 a3084 have respective upper bounds 877/1844,1754/8967,1754/9163. Thus all vanish. The Fano-to-coclique injection is the published FanoCoc row (90798ce21cceb7f13e1a965d857ca51fa2583600); I and Q0 are the physical counters in d55826b68d926f5cb17cc0d91c68b659edb6ba16. No full matching-shore inequality or bound on T2 is needed for the fifteen final prices.
+
+**Integrality cut.** Put b=G226, e=G020/2, z=G333, v=G228. These are integer counts. The 17-row raw-shell congruence e96d0a294674a851b604cabcc5158392cfa83574 specializes after h=0 to
+`b ≡ c + 17e + 41z + 26v (mod 49)`, where `c=21+14·4+36·387+35·2772+35U`.
+For integer i let (B,Ei,Z,V) be the centered mod-49 residues of i(1,−17,−41,−26); then t_i=(Bb+Ei e+Zz+Vv−(ic mod 49))/49 is integral. For U=6 two prices force −703<t₁<−702. For U=4,5 they first force t₁=−703. Conditional on this equality, U=4 has −271<t₄<−270, and U=5 has 2541<e−v<2542. All are contradictions, including both the no-228 and with-228 supports.
+
+**Replay.** Run `python verify.py RAW FOURTHSTRONG H0 NINE N4SIX ORD79 NAT56` with the raw source.zip/base.py/replay.tar.gz directory and published parents. These are the same raw/affine parents as 29458ff8; the 79 ordinary three-point identities are from 882d21462870991fa80030e94c70aafc076f2b01 and the E=0 native-56 parent from ccc315d773c539eb79a0bfa6f53e5003cb662564. Both are regenerated on the original 4066 signatures. To preserve exact all-column normalization for the native E=0 slice, the checker uses the coefficient of E from the matching colored ordinary row; the corresponding three native coefficients in (N,J,1) are explicitly checked equal. SHA-256 pins the three code parents. The 15 coefficient records are individually compressed in certificates.b64.json.
