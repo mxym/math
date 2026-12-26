@@ -1,0 +1,21 @@
+# Two physical pair-matching inequalities rule out D = 389
+
+Zhang, Yongxian
+
+**Result.** In the rank-38 fourth branch with genuine 125 absent (both surviving supports), suppose a genuine native 123 field Y has independent positives and is perpendicular to every genuine 016. Write D for the number of unoriented genuine 016 fields. Then
+```
+12,000,000,000 D ≤ 4,666,971,083,616 < 389 · 12,000,000,000.
+```
+No assumption is made on Fano population L or negative-edge cap J. Hence **D ≤ 388** whenever N ≥ 1: otherwise D ≥ 389 and the [locked-edge theorem](https://github.com/mxym/math/commit/d8af5c47af2f08891b078eee1e92353bba8c3058) makes every native Y dark with independent positive shore. This does not apply to N = 0. At N = 4 the [previous five-cell table](https://github.com/mxym/math/commit/2a25bdd6ff18a372d18d3240bdb700b23a6fe34e) now leaves exactly **(D,L) = (388,3), (388,4)** as formal necessary cells. Neither is asserted feasible. This does not close either entire support, much less rank 38.
+
+**Physical matching bound.** For a root p, its fourteen neighbors come in seven triangle pairs. A genuine 016 or Fano through p marks a transversal quartet B of four neighbors. No two counts share three marked tips at the same root ([joint physical packing](https://github.com/mxym/math/commit/c80ed22f26d59c6873e2dae3a09c1e9e505ef9af)). Fix two tips i,j on different triangle pairs. Their other common neighbor is a unique q distinct from p. In a 016 or Fano containing p,i,j, if another common neighbor of i,j exists in its induced core, that vertex is necessarily the physical q. We only charge an occurrence with q certified **inside the core**; outside q's unknown color is never guessed.
+
+On the ten tips remaining after both triangle pairs of i,j are removed, each charged quartet corresponds to the two other tips k,l. They are nonmates. No two charged quartets use the same k or l, since then the same three physical tips would be reused. Therefore the completions form a matching on these ten vertices. If a prescribed list of quartet colors is required, allow only pairs k,l satisfying it together with i,j. The number of completions is at most the ordinary maximum matching of this explicit finite graph. The verifier computes it by conditioning on the least remaining tip: skip it or pair it with one of its remaining legal neighbors. This is an upper bound; no sufficiency assumption is made.
+
+Only the following two bounds are priced, in addition to all rows of the [marked-wedge model](https://github.com/mxym/math/commit/9ae751fd4fc6389878bcca4170d5c4b60788c5ea). In both, i and j have Y-color zero.
+* Root p negative; q positive or negative, known to be internal. Count quartets with **zero positive and one negative** tip.
+* Root p neutral; q positive, known to be internal. Count quartets with **no negative, and at most one positive** tip.
+
+The right side sums the matching bound over exactly those real far cells (star type at p, colors of i,j and their triangle mates, color of q). The type and mate information determine the colors on the ten remaining tips up to permuting or swapping triangle pairs. The left side is read mark by mark on the actual 16/14-point cores, at every root and each of its six marked tip pairs. Hence the new rows count physical occurrences, not just formal color distributions. Where several fields are present the no-common-triple result applies to their union.
+
+**Certificate.** Run `python verify.py PATH/TO/marked-wedge-balance/verify.py` (Python, NumPy, SciPy sparse matrices, Node). The parent source SHA-256 is checked. We impose the [two proved shore constraints](https://github.com/mxym/math/commit/35cdf5f11b6715f067d9cff7b9b3714ce1246c36) before building the 016 inventory. Quartet and internal-q pair signatures are generated on each actual core before grouping. The 2,613 signed 016 cores give 163 columns; there are 17 real root types, 51 Fano columns, 837 columns altogether. Both explicit rows are appended; no extra variable and no optimization solver is needed. On clearing denominator 12 the integer linear combination has raw upper 4,666,970,400,612, and worst residuals [768,516,36,0]. The respective population ceilings [433,99,8316,70] give the displayed corrected upper. All final column/rhs sums use exact integers.
