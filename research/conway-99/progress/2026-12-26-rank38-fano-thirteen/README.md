@@ -1,0 +1,12 @@
+# A one-heavy negative triangle forces a true 026; rank 38 has at most thirteen Fanos without 026
+
+Zhang, Yongxian
+
+Let F,G,H be distinct true Fano lines of a putative Conway graph. If their absolute ordinary inner products are 2,2,4 and their three signed inner products have negative product, a true signed-unit 026 necessarily exists. This implication has **no rank or palette assumption**.
+
+Reverse individual signs so that all three products are negative (possible exactly at negative product). The support overlap is 2 at absolute angle 2, and 4 at absolute angle 4, by the [physical Fano pair theorem](../2026-12-20-norm14-all-intersect-orthogonal-ten.md). Thus signs are opposite at *all* intersections: each pair cancels at every common site. There is no site in three supports, because three nonzero signs cannot be mutually opposite. Hence F+G+H is integral, neutral, and has only values 0,+1,−1. Its squared norm is 3·14+2(−2−2−4)=26. This is a genuine unit 026, not merely a raw norm-26 field.
+
+More generally, in any family of n signed Fano fields having all pair products −2 or −4, write m for the number of −4 pairs. Their sum is a true neutral signed-unit field (or identically zero), with squared norm 14n−4·binom(n,2)−4m. In particular a negative triangle with h heavy edges produces a true field of norm 30−4h.
+
+**Rank-38 corollary.** Without true 026 there are at most thirteen unoriented Fano fields. The earlier global Gram bound gives at most fourteen, and the companion fourteen-endpoint catalogue reduces equality to two switching/permutation classes. The representative whose heavy graph has fourteen edges has 54 forbidden triangles (one is labelled 6,5,0). The other representative has 60 (e.g. 6,4,3). Both are impossible. This does not assert the existence of a thirteen-line case. The rank-free triangle prohibition applies even on other ranks with no 026. The checker reads the two representative words verbatim and counts signs, invariant under permutation and reversal. Do not require the reader to assume no 018, no 022, or the fourth branch.
+The [global fourteen bound](https://github.com/mxym/math/commit/04ec3bc94cb23aaf316c0e86c58b8cae981f118c) and [complete two-model fourteen-line catalogue](https://github.com/mxym/math/commit/1bb044401124e06c3830ec92b4ee82f158719afe) were independently cold replayed. The present checker independently reproduces 54 and 60 forbidden one-heavy negative triangles respectively, so fourteen is impossible at rank 38 without true 026.
