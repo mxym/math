@@ -1,0 +1,21 @@
+# Whole rank 38: at least 21 real short directions by short-family second moments
+
+Zhang, Yongxian
+
+For every rank-38 candidate, with **no marking assumed absent**, L020+L022+L024≥21. These are real unoriented directions. This strengthens the [previous eleven bound and its three physical pair charges](https://github.com/mxym/math/commit/30041c2baa0c22f477a9523db458e3645ad3c8b7), without closing rank 38. We keep that notation and the unconditional signed graph geometry documented there. We describe all changes to its cone, so the six certificates under S≤20 have an independent standard-library replay.
+
+**Short-split graphs, now counting their actual exceptions.** For s=20,22,24 the total number M_s of pairs of 018 decompositions equals the number of physical rectangles weighted by their s occurrences. On an 020 consider the [physical nine-core graph](https://github.com/mxym/math/commit/2937d4fac186cec6e97bdb549b499d5420323292); its exceptional edges are exactly rectangles with a second short partner, once per distinct 020 occurrence. The independence number is at most nine. Thus on each W, n(n−9)≤18e, with e its number of exceptions (Turan on the complement). On an 022 the red-only clique bound is two, so n(n−2)≤4e with e the actual nonred edges, not the edges allowed by a hypothetical worst-case stock. On an 024 the red-only clique bound is four, giving n(n−4)≤8e. Sum over each family, using 2M_s=sum n(n−1) and sum n=a_(36−s)/2. This is the three exact 'shortMom' inequalities, independent of any bound on the inventories.
+
+**Mixed midpoint moment with separate labels.** At a fixed short W of cost s=18+2t, let p range over all m signed 016s yielding W+p of cost 18, j=(s−2)/2. For any two candidates p,r, their original oblique type has DD diagonal length d'=32−2p.r, and the two mixed companion lengths include s. Conversely every original oblique occurrence with the mixed companion length s gives exactly one candidate pair on that actual W, up to globally reversing signs. In particular I_s=sum_W binom(m,2) equals that chart count (a tie contributes two, one per distinct companion); X_s=sum_W m=x_(34−s)/2. Let E_s sum p.r−t over those pairs, directly read by weighting every s-occurrence by (32−d')/2−t. Cauchy applied to W and sum p gives
+```
+2(j²−st) I_s ≤ (16s−j²)X_s + 2s E_s .
+```
+This uses the measured signed inner product, not an upper bound or a symmetry assumption. Integer Cauchy tangents I_s≥h X_s−binom(h+1,2)L_s are valid for every nonnegative integer h. The analogous identity I_18=sum over squared-norm-18 mixed companions equals the sum of binom(d_y,2) over 018s. On a fixed actual 018 y a mixed split y=p+z (p genuine 016, z genuine 018) is equivalent to an angle-ten neighbor z; orientation is fixed by positive product with y. Conversely each ten-edge gives two incidences, so x8=2a10. These facts yield the exact ten-degree integer tangents used here.
+
+**The short-pair budget at three different angles.** In the earlier proof, on each high direction of cost h=26,28,30 with n≥4, the red K4 exclusion gave n(n−2)≤8 nonred edges. If n=3 and every edge is red, the two cost h−6 directions have signed product (12−h)/2, of absolute value 7,8 or 9 respectively. Their sum recovers the original large direction uniquely once the orientation for negative product is chosen. The charged pairs for these three different h are disjoint, not merely separately bounded. They are also disjoint from the short-pair normal and oblique accounts B0 and B2 (angles zero and two). The sum of all three exceptional payments is bounded by P−B0−B2. On one h it is additionally bounded by binom(L_(h−6),2)≤(k−1)L_(h−6)/2. In particular one can sum the three inequalities for 2M_h−a_(36−h)/2 and use the pair budget only once. Other previously proved inventory and native 028 rows retain their original validity. Empty marking classes are allowed.
+
+Each of the six attached certificates is a strictly negative identity on all 429 columns. Their boxes together cover every 0≤D≤432, 0≤N≤21560 (integer); no relaxed feasible point is taken as a graph and no gap between sampled points is ignored. Run on the same public inputs as in the linked prior note:
+```
+python3 -IB assemble.py
+python3 -IB verify.py source.zip base.py native-016-contrast/check.py rank38-three-shorts/verify.py
+```
