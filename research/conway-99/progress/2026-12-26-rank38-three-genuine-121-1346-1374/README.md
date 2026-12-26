@@ -1,0 +1,12 @@
+# On the three genuine-absence face: at least 1,346 actual 121s, or 1,374 with a native Hoffman coclique
+
+Zhang, Yongxian
+
+Suppose the Conway graph has rank 38 and *true* 016, signed-unit 026 and 337 all are absent. The raw norm-26 stock need **not** vanish: it equals four times the actual 121 count g as an unoriented count. Then g≥1346. If a native Hoffman coclique exists, g≥1374 and g≤1540. These replace the earlier lower 1088; neither case is excluded. In particular g is even, since each principal-edge reflection line has two true oriented 121s.
+
+The whole-face lower certificate actually uses no upper bound or other condition on the number J of original Hoffman blocks. The stronger certificate uses J=1; the [earlier true three-absence theorem](https://github.com/mxym/math/commit/19e06e510e9e790674f26296c268ac3338c2b384) ensures J≤1 on this face and the 1540 upper when J=1. Thus the supports J=0 and J=1 remain logically distinct.
+
+Use the [old red-free and true three-absence proof](../2026-12-24-rank38-026-redfree-22/README.md) for the exact finite 018 projectors, the missing-016 actual pair rows and red-free raw 026 pair inequality. Use only the named [unrestricted native-042 edge/spectral rows](../2026-12-26-rank38-angle-five-global-prices/README.md) rebuilt in the verifier (including the sharper 22T+73g+V charge for the actual 018 pairs at angle five). The two new measured rows used by both certificates are the even PSD square kernel of [the true 020/022 shelves](https://github.com/mxym/math/commit/4e002904a0ec40f98f701d2ccc48781f852c5dd1), not a rank transfer of a conditional enumeration. They are applied respectively to L[20] pair interactions and L[22] pair interactions. The verifier explicitly rebuilds the two rows and all native-042 charges using physical labels and contains no 123price/fprice row. Inputs are the original pinned source.zip and base.py of the [whole-rank 221 price](https://github.com/mxym/math/commit/b5849dddd4668d26c7bd545bbf6d0ad4529724d1).
+
+The 77-positive / 50-equality and 72-positive / 70-equality certificates give respectively g≥1344.39891220… and g≥1372.27837766… by exact rational equalities on all 221 original coordinates. Evenness gives the two integer bounds. The numbers here are necessary counts of actual 121 fields rather than a count of remaining graphs.
+Replay with the original pinned atlas and generator: `python -I verify.py source.zip original-221-verify.py certificates.json`. Independent cold replay: PASS, all three finite projectors and both 221-coordinate certificates.
