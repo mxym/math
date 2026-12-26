@@ -1,0 +1,19 @@
+# Closure of the last seven-family support in rank 38
+
+Zhang, Yongxian
+
+On rank 38 with neither genuine 018 nor genuine 026, the last exactly-seven support was {016,020,121,125,127,226,337}, i.e. its additional missing families are 024,228,230. The [preceding 119/120 theorem](../2026-12-22-rank38-no018-026-020-228-excluded-119-of-120.md) specifies it explicitly. We exclude it, completing 120/120 **of those exactly-seven supports**, not all larger palettes and not the whole rank.
+
+The [rank-38 seven-family inventory](../2026-12-25-rank38-seven-native123-at-most-one/README.md) rigorously requires D=G016/2≥375, the number of unoriented actual 016 lines. The [all-rank angle-six exclusion](../2026-12-26-all-rank-016-angle-six-exclusion/README.md) is used in the following new upper bound.
+
+Give any actual physical four-cycle Q values +1 on one diagonal, −1 on the other, zero elsewhere, and call this vector w. There are no chords: a chord would have both remaining cycle vertices as common neighbors whereas an adjacent pair has only one. Every 016 whose signed support contains Q can be uniquely oriented to agree with w there, by bipartiteness and sign-shore independence. In this paragraph fᵀg denotes the signed ordinary inner product, not a residue.
+
+For any two such sources through Q the orientation gives fᵀg≥0. Indeed with P the common positive diagonal, the [rank-free same-shore-pair count](../2026-12-26-all-rank-016-angle-five-independent-339/README.md) forms (3I−A)1_P−f−g: it has charge two, square 26+2 fᵀg, and both sites of P positive. The same result proves that products 1 and 2 require real unit 228 and 230 markers, respectively, absent here. Product 3 requires a genuine 026 by the [rank-free angle-three theorem](../2026-12-22-angle-three-theorem-121-targets-and-orbit42.md). Product 4 gives a signed-unit neutral 024 by the [short neutral range and inventory](../2026-12-24-rank38-016-joint-axis-and-frame.md), also absent. Five is excluded [at every rank](../2026-12-26-unrestricted-zero-edge-angular-five/README.md), six by the just-cited theorem, and seven and eight were [already excluded](../2026-12-25-rank38-no8-fourth-actual/README.md) (seven is excluded by the earlier angular theorem; the absolute ceiling is eight). Thus distinct sources through the same Q are pairwise orthogonal.
+
+Write t for their number and S for their sum, K=3I−A. From Af=−4f we have S·Kw=7 S·w=28t, and by orthogonality S²=16t. The SRG identity K²=7K+2J gives (Kw)²=7 wᵀKw=7(3·4+2·4)=140. Cauchy's inequality now says (28t)²≤140·16t, or t≤20/7 when t>0. Thus every physical four-cycle carries at most **two** such lines. No assumption about whether an orthogonal pair does exist is needed.
+
+In a (99,14,1,2) graph every nonedge has exactly two nonadjacent common neighbors, hence uniquely determines a chordless four-cycle as a diagonal. Counting both diagonals gives 99(99−1−14)/4=2079 physical cycles. The canonical [016 deck](https://github.com/mxym/math/commit/98c7b12cbd6fcc1d19203ae4d039cb0414534701) contains 20 of these cycles: count the pairs of common negative sites at every positive pair. Consequently 20D≤2·2079, so **D≤207**, contradicting D≥375. Lower and upper count the same unoriented actual lines. This proof never treats the absence of genuine 026 as absence of the entire raw norm-26 shell.
+
+A weaker, more general census bound is sometimes useful: if 024,026 are absent but one does not assume 228 or 230 absent, then signed products of distinct lines through Q are at most two once angle six is excluded. Hence S²≤16t+2t(t−1) and t≤3, giving D≤311 without using any 121 premise. Both bounds are independent of a numerical optimization.
+
+Replay `python3 -I verify.py` for the canonical squares, the four-vertex Gram arithmetic, and both exact integer caps. The links above give the independent hypotheses and the original exact rank-38 lower certificate.
