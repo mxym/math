@@ -1,5 +1,7 @@
 # The isolated full triangle is external to both paired grids at the 123-grid endpoint
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 At every rank, suppose G=123 and the full triangles form two matching pairs plus one isolated full triangle T. Write Q_i for the grid of pair i, C_i for its third row. The [global cross-core theorem](https://github.com/mxym/math/commit/f423c2a411f07236001b338c68b7ec92be648008) gives a point p on C_1,C_2,T and the genuine grid Q_0 on perpendicular axes C_1,C_2. **T cannot be contained in either Q_i.** Thus each of its other two points is exterior to both paired grids, with common anchor p. This proves the entire internal-T subcase impossible; the external-T case and G=123 remain open.
