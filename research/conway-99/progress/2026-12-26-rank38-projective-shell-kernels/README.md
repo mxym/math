@@ -1,0 +1,29 @@
+# Projective orthogonality and three finite spherical kernels for the real 016 span
+
+Zhang, Yongxian
+
+Rank 38, both no-018/026/125 supports in the fourth branch. Continue with the [real contrast decomposition](https://github.com/mxym/math/commit/3d94ed69b09ba9146060483597e3d5f4b5ce2236), the [earlier isotropic GF(7) bound](https://github.com/mxym/math/commit/cfbf482d53957049e2f0f8959b8e109fdf704f90), the [two global exact L24 prices](https://github.com/mxym/math/commit/00ab56cbfcc622d4f8b811e85f859e426bbab6ab), and the [uniform D floor](https://github.com/mxym/math/commit/d8af5c47af2f08891b078eee1e92353bba8c3058). No additional restrictions on sign classes, 228, or rank-38 graph symmetry. Write D for actual unoriented 016 population, L24 for the unoriented 024 stock, b0,b1,b2,b4 for unordered pairs of different 016 axes by absolute ordinary dot product. The previous whole-rank angle exclusions apply. When two actual 016s give the same projective GF(7) point they lie in one bucket and have absolute real product 2; z counts these unordered pairs. Put e=sum(m−1) over the nonempty projective bucket sizes, so z≤e(e+1)/2. The scaled classes are points of the standard six-dimensional finite form with representatives of norm 4; its finite polar product equals twice the signed real 016 product modulo 7, up to changing the signs of representatives.
+
+1. **A necessary number of orthogonal pairs.** On all 19,608 points of PG(5,7), form its symmetric point-hyperplane polarity matrix A (the isotropic points may have diagonal 1). Each polar has 2,801 points, the intersection of two different polars has 400, so A²=2401I+400J. On the complement to the constant vector its eigenvalues are ±49. With vector of multiplicities m at the represented norm-4 points, there is no self-orthogonality; mᵀm=D+2z and mᵀAm=2b0. Separating the constant vector gives 2b0≥(2850/19608)D²−49(D+2z). No assumption that m is a set is needed.
+
+2. **Sharpened second-moment inequalities.** Work on the 8,428 projective directions admitting a norm-4 representative, unique up to ± sign. Label relation between two directions by the absolute least residue of their polar product (0,1,2,3) if different, 4 if identical. The three relation kernels with respective entries (0,0,1,−1,48), (36,36,−50,−7,2100), (2,−2,0,1,50) are positive semidefinite. The checker verifies K²=cK for c>0 separately for each by finite counts. It suffices to fix a norm-4 vector X and any one other representative Y of each of the five relations. Indeed Witt's extension lemma provides an isometry between any two equal such ordered point pairs: orient the noncollinear representatives to give identical polar products, then use the isometry on their possibly degenerate two-dimensional spans; equality of points is treated separately. Thus every entry of K² is covered. The five valencies on the projective shell are 1225,2450,2352,2400,1. This is not an assumption that the graph itself has an automorphism. 
+
+Put C=D+2z and y=(2b0,2b4,2b1,2(b2−z)). For any of these kernels, after dividing by the last entry to get (v,1), positivity gives v·y≥−C; also sum y=D²−C. For M=sum ffᵀ the ordinary squared real frame moment is Q=tr M²=256D+8z+(0,16,1,4)·y. The published Sidon inequality b4≤L24 and the rational combinations explicitly checked in the program yield
+```
+Q ≤ 448D + 392z + min((10D²+56L24)/3, 60D²/43+32L24).
+```
+Independently, retaining the negative b0 term from the former isotropic kernel proof gives Q≤328D+5 choose(D,2)+27L24+147z−5b0, to which item 1 applies. The direct nonnegative linear combinations of the projective-shell kernels avoid requiring an enumeration of actual 99-vertex graphs.
+
+3. **Consequences.** Let k be the dimension of the kernel of M within the real 44-dimensional negative eigenspace. The e orthogonalized bucket contrasts have eigenvalue 14. Therefore Q≥196e+(16D−14e)²/(44−k−e) (D large enough that the denominator is positive). Retain the old unrestricted rational L24 bounds and D≤432. The exact finite sweep in the verifier gives:
+
+|N|0|1|2|3|4|5|6|7|8|
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+|real 016 span at least|31|32|33|33|34|35|36|37|38|
+|maximum possible e|17|16|15|14|13|12|11|9|8|
+
+At N=8 the extremal k=6 is possible in this relaxation only at D in {412,413,414}, and e=0 at each such point. D≥415 forces k≤5. At N=7, k=7 requires D≤407 and e=0. Nothing in this finite relaxation constructs these endpoint graphs, nor does it by itself close either N layer.
+
+4. **Actual ordinary 7 stocks.** Use the earlier no-seven decomposition and rank-dependent native-028 capacity. To sharpen the small-k counts one may also use t²(t²−1/4), nonpositive at all three permitted absolute projective cosines 0,1/4,1/2; the nonnegative normalized Gegenbauer coefficients checked in dimensions 2..9 give the additional bound floor(3k(k+2)/(10−k)). For k=1 the one-line bound is immediate. The old sextic bound applies as before. Among the pairs (k,e) surviving the eigenvalue calculation, the total capacity for axes with no actual ordinary angle 7 is at most 262,179,120,63,36 at N=4..8. For these same five cases there are consequently at least 35,114,168,219,239 different clean native 028 directions each admitting an actual ordinary |angle|=7 with one or more 016s. Here the earlier uniform true native population is at least 303; the earlier cleanliness bookkeeping subtracts at most choose(N,2), as in the previous forced-seven paper. No claim of distinct 016 partners across these directions is made.
+
+Run `python -IB verify.py` using the standard library. The finite convolution, rational majorants, positivity, integer thresholds, and complete (D,e,k) sweeps have no floating-point thresholds.
+Independent cold replay: positive convolution constants 147,7224,392 and all nine span/excess/kernel caps PASS. N8 k≤6, k6 D412/413/414 and e0; actual clean-seven lower table matches. Exit status 0.
