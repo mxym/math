@@ -1,5 +1,7 @@
 # A paired full component costs at least 66 on its external rows; the entire six-full 123-grid endpoint is impossible
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 In every SRG(99,14,1,2), a matching pair of full triangles costs **at least 66** ordinary deficit on its thirty physical exterior rows, or **at least 67** if its ordinary third core row is included. For a collection consisting of matching pairs these extended payments are disjoint. In particular **G=123 with six full lines is impossible**. Combined with the [external-third-row theorem](https://github.com/mxym/math/commit/3f4a08ce989154709c100b093d7be3548aa4659b), a 123-grid graph could only have exactly one triple-full grid, with three or four full lines all inside it. Its point counts would be exactly 13 inside this grid and 11 elsewhere. This does not yet exclude those two possibilities or settle Conway 99.
