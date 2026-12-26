@@ -1,0 +1,22 @@
+# An original Hoffman coclique prices the three-corner 016 deficit on +230
+
+Zhang, Yongxian
+
+On the rank-38 exact-eight +230 face suppose there is an original 22-point Hoffman coclique C. Then the global number D of unoriented true 016 lines is at most 418. This is conditional, unlike [the unconditional cap of 432](https://github.com/mxym/math/commit/f43afaf33147c2745303c7c0146a3d0286e42f72). The following combinatorial proof also applies on any support granting that triple-agreement packing and an original C.
+
+For every true 016 field U, the product of U with -1_C is divisible by seven by original native compatibility. Its magnitude is at most eight. Absolute seven would give a charge-two field of cost 22+16-14=24 by a sign choice, impossible by [the universal 224 exclusion](../2026-12-23-020-common-seven-cap-two.md). Thus C takes the same number r of U-positive and U-negative points. The two shores of the standard 8-by-8 core are 4-regular; two points on the same shore share either one or two internal neighbors. Consequently even two positive points cover at least six of the eight negatives, and C is independent: r<=2. In the r=2 case the two C-positives have at least two common negative nonneighbors (the two C-negatives), so their neighborhoods cover at most six negatives. They therefore share precisely two U-negative neighbors; these exhaust their two actual common neighbors. Similarly the two C-negatives are opposite corners of a second full 016 square. Write D2 for the number of physical 016s of this r=2 type. By the proved local cap of 70 physical lines through any vertex, **4D2<=22*70**, thus D2<=385.
+
+An exterior vertex u has exactly four neighbors in C by the Hoffman eigenfield equation; none is the mate of another in N(u). For each of the six pairs p,x among these four C-neighbors there is a unique square Q=p,u,x,w. Every 016 block at u containing p and x also contains w: choose p,x positive, so the coclique has r=2 and both actual common neighbors are U-negative as proved above. Thus the number of blocks at u containing that pair equals m_Q, the full-square occupancy. Summing this count over all 77 exterior centers u and their six C pairs gives exactly **4D2**: every contributing field has precisely two same-shore pairs in C (one per shore), each with two possible actual centers. Any such square also satisfies m_Q<=4, since a block cannot take any third C-neighbor and the two free additional tips must occupy distinct seats from the eight non-C available ones.
+
+There are ten possible third tips in transversal triples through any fixed pair p,x at a center u; each four-block containing the pair uses two of them. Therefore twice the pair deficit 5-m_Q counts precisely the missing triples containing p,x. Sum over the six C pairs at u. There are altogether 4s_u missing triples in N(u), where s_u=70-B_u and B_u counts actual 016s through u. A missing triple with exactly two C tips is counted once, and one with fewer is not counted. The four triples entirely inside the four C-neighbors are all missing and each gets counted three times instead of once. Thus
+```
+2(2310-4D2) <= 4 sum_{u outside C} s_u + 2*4*77,
+sum_v s_v >= 1001-2D2 >= 231.
+```
+Using sum_v s_v = 6930-16D gives D<=418. The exact +230 old certificate's positive price on D<=433, prior to final integer rounding, is 664367595704984584925613148181171479286334692255091232/306733642529356540964975401557142799011214897753296601; with the published constant term it can be reused directly. This conditional upper count does not assert that an original coclique exists or that the branch is closed.
+
+**Exact certificate corollary.** From the pinned published [five-source certificate](https://github.com/mxym/math/commit/903e44b5dddc3ea3dc7505807f485e5eb2433188), the lower bound before rounding is
+
+    v = 1286766140036575383677513182569454369235866183864968691743 / 613467285058713081929950803114285598022429795506593202.
+
+If `w` is the positive multiplier above, replace the old cap by `D <= 432` to get `g >= v+w > 2098`, hence `g >= 2100` by parity, even without a Hoffman coclique. If `C` exists, `D <= 418` gives `g >= v+15w > 2130`, hence `g >= 2132`. The multiplier was independently read from the published `certificates.b64` and both strict inequalities checked with exact rational arithmetic. These corollaries are on the exact-eight +230 face only.
