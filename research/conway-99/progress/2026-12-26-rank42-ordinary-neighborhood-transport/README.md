@@ -1,0 +1,27 @@
+# Physical two-neighbor caps and the positive mark of the near-involutive frame
+
+Zhang, Yongxian
+
+Work on the selected rank-42/no-Fano/det-49 N333=412, (M,S)=(0,1) face, at physical E=C=212. Let H be the nonzero residue sites, Z the sites carrying the unique extra 123, S=H∪Z the entire exceptional set, and O the ordinary sites. The [true frame](https://github.com/mxym/math/commit/bb000d298c7b027eb0dce2bca97149687f79956a) pairs O by an induced graph involution f with Δ_u=d_f(u). Here d_i=3e_i−1_{N(i)}. Distinguish S from H: for u=35 there may be zero, one or two extra s sites. This is a restriction on actual graph neighborhoods, not on arbitrary plane populations.
+
+**Transport at every ordinary site.** Put P_x=N(x)∩S for x∈O. Then |P_x|=|P_f(x)| and, as integer vectors on all 99 vertices,
+```
+Σ_{i∈P_x} Δ_i = Σ_{j∈P_f(x)} d_j .
+```
+Indeed Δd_x=7Δ_x+2·1=7d_f(x)+2·1=Dd_f(x) with D=3I−A. Expand both sides using d_x and d_f(x). Their terms from ordinary neighbors agree under f and cancel. This proof is independent of the energy. Also for K=Δ²−D², K_x=0 on O and AK=−4K; hence Σ_{i∈P_x}K_i=0, including as a genuine real equation. In the residue plane Σ_{i∈P_x} φ_i=0.
+
+**Degree two.** Suppose P_x={i,j}. At coordinate i the reverse transport gives
+```
+3−A_ij = Σ_{k∈P_f(x)} Δ_{ki}=Σ_{k∈P_f(x)} Δ_{ik}.
+```
+If at least one of Δ_i,Δ_j is everywhere ≤1 then i and j are therefore adjacent. For a nonzero residue column of energy ε, the charge-neutral difference Δ_i−d_y is nonzero and has squared norm 42+ε−14Δ_i(y), using Δ_i·d_y=7Δ_i(y)+2. The face has neutral minimum 22 and no genuine neutral 024. Hence ε=6 or 10 implies Δ_i(y)≤1; for ε=10 the candidate Δ_i(y)=2 would cost the forbidden 24. Likewise ε=8,12 gives Δ_i(y)≤2; a value 2 leaves a genuine neutral 022 or 026 field, both signed unit (a coefficient of magnitude ≥2 in a neutral 022/026 would, after one station translate, give charge-one norm ≤21, below 23). A second +2 is impossible since at any other +2 the translated coordinate is at least two. Columns equal to s are signed unit as well.
+
+When u=35 the nonzero sites have exactly 34 cost-six residues and one cost-eight point. A pair of residues summing to zero is either both zero or antipodal, with equal nonzero norms. The sole cost-eight point cannot belong to it. Two equal columns s cannot be P_x either: transport would give 2s=d_a+d_b, impossible since distinct a,b have exclusive neighbors (at least eleven), with sum coordinate −1. Thus **at all three possible m=|Z| levels on u=35, every two-neighbor ordinary site caps an actual edge joining two opposite cost-six sites**. The edge is unique to that ordinary site since λ=1. Its image under f is the cap of another such edge (possibly itself); the four entries across the two endpoint pairs are all 1 by the displayed equations and the bound 1. The two unordered edges have the same sum of internal degrees: summing the 99-vector transport on S uses Σ_S Δ_i=3−d_S(i) and Σ_S d_i=3−d_S(i), true from the ordinary pairing.
+
+**Private matching at 35 sites with seven real modes.** If |S|=35, dim im K=7 and every row is nonzero on H, a direction of the station rows K_i cannot occur at three distinct H sites: symmetry means evaluation of im K there has rank at most one, leaving at least six independent whole-graph −4 fields simultaneously zero on these three sites and supported on the other 32, excluded by the [all-rank 33-site support theorem](https://github.com/mxym/math/commit/c0fe6fcebbdf39e748ff21b2f5270a08248b6055). In particular K_i=−K_j at a two-neighbor cap, so distinct such unordered pairs cannot share an endpoint. For u=35,m=0 these are thus a matching of opposite-color edges, not merely pairs of opposite plane colors costed up to two common neighbors. In each opposite pair of colors h,−h there are at most min(N_h,N_{−h}) such caps. For the [remaining four signed boards](https://github.com/mxym/math/commit/837dfa63615c92453f368d3e0836ff7e64831767), the global caps are 16,15,16,15 respectively.
+
+**Three-neighbor caps at u=35,m=0.** Three cost-six vectors in the normalized F7² plane with sum zero do not exist. Any ordinary degree-three site therefore sees the distinguished cost-eight point z and precisely one each from a unique two-element set of different cost-six colors determined by φ_z. This follows by the finite norm-circle substitution in verify.py. In particular the set of such ordinary sites is f-invariant and all are neighbors of z. If |P_x|=3, the 3×3 block of Δ between P_x and P_f(x) has row sums 3−d_{P_x}(i), column sums 3−d_{P_f(x)}(j), by the two actual transport equations. Both triples induce matchings, with equal edge count τ by summing these identities. Off (z,z), every entry of the block is ≤1 since one of its two station columns has cost six. Therefore, whenever Δ_zz≤1 and τ=0, all nine entries are 1; when Δ_zz≤1 and τ=1, exactly two entries are 0, in different rows and different columns, all others 1. In fact existence of any such site forces Δ_zz≥0 since the two other entries of its row each are ≤1 and its sum is at least two. These are necessary footprint restrictions; neither the four residual boards nor the complete E212 price or graph is excluded.
+
+Run `python3 -IB verify.py` for the small finite circle, population and 3×3 checks. The source graph/shell arguments are analytic above.
+
+Independent cold replay passed the finite norm-circle, four root-pair cap and block checks. The matching and transport bounds are necessary physical constraints, not a claim of global infeasibility.
