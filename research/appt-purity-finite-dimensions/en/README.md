@@ -10,6 +10,7 @@ For background see [Open Quantum Problem 15](https://oqp.iqoqi.oeaw.ac.at/separa
 
 ### New proofs for particular orientations and centered spectra
 
+* [Five-dimensional Weyl–Bell basis](../weyl-five.md). Nine inequalities suffice for separability, covering every APPT diagonal state and every coefficient permutation in this basis. The [certificate](../weyl-five-check.py) uses exact arithmetic. [Examples outside the line cone](../weyl-lines.md) include three [direct reconstructions](../weyl-examples-check.py) in dimensions four and five.
 * [Standard ququart Weyl–Bell basis](../weyl-four.md). Six inequalities in the ordered coefficients guarantee separability. In particular APPT implies separability in this basis. The [finite proof](../weyl-four-check.py) uses only integer operations for the comparisons. The conclusion allows all coefficient permutations within the basis.
 * [Centered cubic comparison](../cubic-center.md). The sharp APPT radius for perturbations measured modulo a scalar extends through $q=3/2$. At that endpoint it is $(36/5)^{1/3}$. The AS radius in the additional interval is open here for $m\ge3$.
 * [Local symmetry](../local-symmetry.md). One spectral inequality suffices for separability if all nonzero invariant subspaces on the larger factor have dimension at least $m^2$. Irreducibility on either side suffices for the centered bounds through $q=3/2$.
