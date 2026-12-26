@@ -1,5 +1,7 @@
 # Three full parallel rows forbid every full transversal; the 123-grid endpoint only has its three full rows
 
+**Scope reconciliation (2026-12-26):** The pre-existing rank-independent [63-grid theorem](../../theory-2026-12-13/conway-99/grid-bound-63/README.md) is stronger numerically. This note is retained for its alternative argument and any distinct structural statements, not as a new numerical grid bound. See [reconciliation](../2026-12-26-reconciliation-grid-bounds.md).
+
 Zhang, Yongxian
 
 **Theorem.** At every rank, a physical nine-point rook grid Q with three parallel full triangles cannot have a full column. There is no assumption on G, ranks, group symmetries or other fulls. Combined with the [outside third-row obstruction](https://github.com/mxym/math/commit/3f4a08ce989154709c100b093d7be3548aa4659b), a graph containing a triple-full component has exactly **three** full triangles, the rows of Q. Combined with [the 67-per-pair tariff and endpoint reduction](https://github.com/mxym/math/commit/f29673e043d36d18fdf26aa9ce2bc6a5cb8d4817), the entire G=123 endpoint has just this one remaining possibility, with the global distribution q=11+2·1_Q. This is not yet a proof that G=123, rank 38, or the 99-graph itself is impossible.
