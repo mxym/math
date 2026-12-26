@@ -1,0 +1,37 @@
+# Four-sum uniqueness for physical Fanos, with rank-38 true 016/020/024/030 inventory
+
+Zhang, Yongxian
+
+Assume throughout the absence of a genuine signed-unit 026 in a hypothetical Conway graph. A line means a physical unoriented Fano field of square 14. The earlier [three-sum theorem](https://github.com/mxym/math/commit/584cf3b64c301b9e74eec503054dbfa4b0660387) proves that every zero sum of at most six signed Fano fields reduces entirely by canceling opposite pairs. We raise this bound to **nine terms at rank 38**, with no native, no-018, or no-125 assumption. Consequently signed four-term sums of distinct physical lines are unique up to change of order (and simultaneous reversal for unoriented outputs). The following all-rank obstruction and small exact integer check explain the improvement.
+
+## The only irreducible length eight is an eight-line simplex
+
+After canceling opposite pairs a relation has even length, since each Fano square is 2 mod 4 and twice every cross product (even for repeated Fanos) is divisible by 4. A nonempty relation of at most nine terms must thus have eight. No underlying line repeats, as its dot with an orientation occurring twice would be at least 28−6·4>0. For the eight distinct signed fields use half their Gram: diagonal 7 and off-diagonals ±1,±2. Every row sums to zero. The multiplicities of off-diagonals (−2,−1,+1,+2) can therefore only be
+```
+(0,7,0,0), (2,4,1,0), (3,3,0,1), (4,1,2,0), (5,0,1,1).
+```
+Thus the graph P of positive products has degree at most two, no two positive heavy edges sharing a vertex. Color the +1 edges of P by 1, +2 edges by 2. The required degree at a vertex in the negative-heavy graph is the sum of (color+1) over its positive incident edges. Therefore the total number of heavy pairs, positive and negative combined, is twice the total positive-edge color. The [all-rank support projection bound](../2026-12-21-fano-endpoint-injections/no026-fano-small.md) is at most floor(8(36−8)/18)=12, so positive-edge color at most 6.
+
+Enumerate P as a multiset of simple paths, isolated vertices, and simple cycles of length at least three. Canonicalize the colors of each path under reversal and each cycle under reversal and rotation; sort components to avoid repeats. This gives 93 patterns on eight vertices and total color at most six. On each fixed labeled pattern, enumerate *all* negative-heavy graphs disjoint from P with the required vertex degrees. All other pairs are negative light. With no triangle restrictions this gives 3,509 row-sum matrices. The [negative one-heavy triangle prohibition](https://github.com/mxym/math/commit/9d02c84c56f0b55fabde690c186d2289bd8c14ae) leaves exactly one: all off-diagonals −1. No rank restriction was used to reach this point. Its half-Gram 8I−J has rank seven over F7. At rank 38 all ordinary neutral fields modulo their radical lie in [a six-dimensional finite quadratic space](../2026-12-20-rank38-cross-root-sixteen.md); scaling the Gram by 1/2 has no effect on its rank. The final matrix is impossible. The no026 assumption and rank bound should not be dropped from the nine-term conclusion.
+
+## Global rank-38 inventories
+
+A negative clique is an unordered subset admitting orientations making *all* mutual products negative. If it has at least two vertices, those orientations are unique up to simultaneous reversal. All intersections have opposite signs by the physical pair table, so no site is occupied by three or more of these fields, and the sum is a **genuine unit field or zero**, not a raw label. With k roots and m heavy pairs its square is 14k−4 binom(k,2)−4m. The heavy graph on this clique cannot have an induced single-edge triple; equivalently it is complete multipartite (nonadjacency together with equality is transitive). A nonzero neutral ordinary field has squared norm at least 14, by the [short-field theorem](../2026-12-26-all-rank-short-charged-pair/README.md).
+
+For k=4 the only possible m are 0,3,4: the corresponding heavy graphs are empty, K1,3, K2,2. Values 5 and 6 have positive square below 14. Therefore every negative four-set of heavy type K2,2 gives a true 016, every K1,3 a true 020, and every empty heavy graph a true 032. The output is different for every distinct unordered four-set, by the nine-term theorem. In particular if Q_m counts those four-sets and P_j counts all unordered Fano pairs of absolute ordinary angle j,
+```
+L016 ≥ Q4,                L020 ≥ P4 + Q3,              L032 ≥ Q0.
+```
+The P4 outputs are the signed differences of an aligned heavy pair, unit of square 20; two cannot coincide by pair uniqueness, and none collides with the four-root Q3 receipts by the six-term obstruction. No such claim is made for unrelated Hoffman outputs.
+
+For k=5, m=0 gives a genuine 030. If the heavy graph is nonempty it has m≥4 (any outsider sees at least one endpoint of a heavy edge). At m=4 the square is 14, so the sum would be a Fano; the three-sum theorem would then require cancellation in the five-term sum equaling one Fano, impossible even if that Fano lies among the five. At m≥5 the square is below 14 and cannot be zero (it is 2 mod 4). Thus all negative five-sets are fully light. For k=6, m=0 gives a genuine 024; any heavy edge requires at least five heavy edges, giving square at most 4, either below the norm minimum, zero contrary to the six-root theorem, or negative. For k=7 any heavy edge forces negative square, and when all light the norm-14 sum gives one additional root closing up the forbidden eight-term relation (regardless of whether its line is already present). Thus no negative seven-set exists at rank 38.
+
+Let C5,C6 count these negative 5/6-sets. To see that **even their receipts are injective** at rank 38, note that any participating orientation F has fixed positive product with the output, 6 in the 5-set and 4 in the 6-set. Thus common lines in two decompositions of the same oriented output necessarily have the same sign. The rank-38 [ten-line upper bound](../2026-12-26-rank38-fano-ten/README.md) ensures two six-sets share at least two lines, reducing equality to a relation of length ≤8. Likewise two five-sets share at least one when there are ≤9 lines. In the ten-line equality case the [five exhaustive switching classes](../2026-12-26-rank38-ten-fano-global/README.md) have either no negative triangle or else every negative triangle contains the same distinguished edge (representative with one negative edge). Thus there cannot even be a negative four-set: on four vertices no edge lies in all four triangles. There are no five-set receipts to compare then.
+
+The earlier T0 negative-light triple and E244 actual shared-edge receipts are literal sums of three Fano fields; equality to a five-root receipt would be a forbidden relation of length eight. A six-root 024 cannot coincide with an oriented two-root 024 by the same bound. Hence for **both** no026 entries of rank 38:
+```
+L030 ≥ T0 + E244 + C5,                    L024 ≥ P2 + C6.
+```
+All L's are physical unoriented signed-unit stocks. Thus short 016 and 020 as well as 022,024,030 can now be charged to complete graph-wide Fano configurations. An inventory lower bound, even a simultaneous one, is not the exclusion of the entire rank.
+
+Run `python3 -IB verify.py` for the 93/3509/1 integer enumeration, the finite rank of the only eight-line simplex, and the negative-clique partition check.
