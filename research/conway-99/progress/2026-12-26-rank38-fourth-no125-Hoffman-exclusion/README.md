@@ -1,0 +1,13 @@
+# The whole fourth-no125 branch has no original Hoffman coclique
+
+Zhang, Yongxian
+
+**Theorem.** Assume rank 38 and no actual signed-unit 018, 026 or 125. Then there are no original-native 22-point Hoffman cocliques. This excludes the H=1 subface simultaneously in both remaining no125 palettes (exact eight-color +230 and exact nine-color +228,+230); H=0 is not excluded.
+
+The scope of the earlier transversal-triple argument is rank-free. The [rank-free triple-flag theorem](https://github.com/mxym/math/commit/af7ac969e8c13f046eed682e4e1757759b592b76) proves that two actual 016 lines repeating one slot (a vertex and an independent triple of its neighbors with prescribed signs) have absolute inner product six. The [all-rank, all-palette angle-six exclusion](https://github.com/mxym/math/commit/8e5c77ac438d7e63e1415fdaba262452f091ddf0), with independent replay of all 90 shards, rules out this pair. Thus transversal triples are disjoint on every palette, including +228. This also supplies the all-rank D≤433 used in the earlier prices. No extra absence assumption is needed for disjointness.
+
+The [Hoffman intersection theorem and deficit count](https://github.com/mxym/math/commit/7e3c56cfa487f04a741cff1d8a8e429c92451a2f) use only the native compatibility of a 22-coclique, the universally forbidden 224 shell, the canonical 016 deck, and this disjointness. In the [full transversal-triple count](https://github.com/mxym/math/commit/6d221364980edba0c86f9e0797691e13026394bf), these imply 8D0+4D1+D2≤924 and 6D1+8D2≤2541, hence D≤393 whenever an original C exists. The hypotheses are therefore independent of 125 and 228, and the earlier exact-eight stipulation can be dropped. Likewise the [deficient vertex argument](https://github.com/mxym/math/commit/f43afaf33147c2745303c7c0146a3d0286e42f72) gives the unconditional D≤432 at every rank (the separate q1 bound retains its original scope).
+
+On the specified fourth-no125 face, [the three exact stock prices](https://github.com/mxym/math/commit/f16b4dad27fd566c492f6efc5c4e187b0bae9905) give H≤1. If H=1, the [exact original 221-coordinate price](https://github.com/mxym/math/commit/23f4d2e8ef87e8bdef42187dd6cbe88141569613) gives D≥414, independently of any cap on D. This contradicts D≤393. Therefore H=0, and both palettes must have no native 22-coclique. The H=1 lower-price verifier (48 positive inequalities + 54 signed equalities, zero residual) and all preceding scope lemmas have been independently cold replayed. The g≥2592 and L≤16 prices of that package also use the now verified all-rank D≤433 and so share the whole no125 scope.
+
+No assertion of nonexistence of either full palette, the fourth entry, all rank38, or the whole graph is made.
