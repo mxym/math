@@ -1,0 +1,21 @@
+# Entire two-double cost-26 population is empty of 018 splits
+
+Zhang, Yongxian
+
+Every raw neutral cost-26 axis with **two** double entries has exactly zero decompositions into two genuine 018s. The axes themselves need not be absent. This holds for every rank and palette. It is an application of the [published physical 018 support-intersection theorem](../2026-12-25-all-rank-018-slot-and-support/README.md) to an entire class of boxes, not a new proof of the support-intersection theorem.
+
+Fix an oriented cost-26 field Q=x+y with x,y actual signed-unit 018s; x·y=−5. Let d be the number of doubles of Q and w=x−y, of square 46. Then Q has 26−4d singles and w is a sign at each of them; w=0 on Q's doubles and ±2 at 5+d exterior sites. Each exterior sign class is independent: it lies on one independent shore of x. Both sign classes have at most three members. Indeed write D=3I−A, D²=21I−7A+2J. For four independent +2 sites P, the integer vector z=D1_P−w has sum −44, equals +1 on P, and has square 46+2·4²−7·4=50 since Dw=7w. Thus Σ z_i(z_i+1)=6, but its four indicated terms already contribute 8, all others nonnegative. Replacing w by −w gives both signs. Thus seven exterior sites are impossible; six split 3:3, five split 2:3. Equivalently the intersection of the 018 supports has size d+(5+d), and at angle five the published bound is seven. Consequently all previously computed two-double conditional capacities can be replaced by **zero**, not just on a no-016 or no-unit-026 face.
+
+## Ordered second moment on genuine physical boxes
+
+Write g=G121, T the number of true unoriented signed-unit 026s, E the number of true 018 unordered decompositions at all oriented representatives of raw cost-26 lines, and K the sum of n(n−1) at those same representatives. The nonunit population is 3g one-double axes and g two-double axes. Let R,V,Y count actual boxes (16,26,30),(20,26,26),(22,24,26), respectively. Every 26-position in a genuine box contributes one unordered pair; in particular K=2R+4V+2Y. The [one-double pair theorem](https://github.com/mxym/math/commit/dafa2fca13c562132de8ba6d3eff8aa2d7109626) says every pair there is red or mixed with a *true unit* 026 companion in a V-box. A Y-box can therefore have only a true unit 026; each V-box has at least one true unit 026. Let X be the number of one-double/unit V-boxes and Z the number of unit/unit V-boxes. R=R_s+R_u by the owner of its unique 26-position. Exactly, not independently priced,
+
+    V=X+Z,     K_s/2=R_s+X,     K_u/2=R_u+Y+X+2Z.
+
+The prior mixed-box count for two-double/unit boxes is identically zero. The [short parity line argument](https://github.com/mxym/math/commit/c613e471c6f86e4e90e95169feee3473b1a619ba) also gives Z≤binom(T,2) and X≤3gT. In every rank E_non≤12g (at most four splits on each one-double axis); without true 016, E_non≤6g. These alone impose no total upper on the true-unit contribution.
+
+On the **entire** T=0 domain, with genuine 016 and 337 unrestricted, V=Y=0, K=2R. Each occupied axis contains only pairwise red splits. Four such splits are impossible. Choose differences w_i for four unordered splits; a red pair means w_i·w_j=±14. No triangle can have positive sign product, else switch its three rows to all +14: the three actual 018 endpoints (Q+w_i)/2 would form a forbidden product-ten triangle [at all ranks](../2026-12-25-all-rank-no8-global-consequences/README.md). The endpoints are distinct even as lines since their dot with Q is 13. All-negative triangle products on four indices allow switching the signs to all negative edges. But then (w_1+w_2+w_3+w_4)/2 is an integral neutral vector (all w_i have the parity of Q) of squared norm (4·46−12·14)/4=4, below the [neutral minimum fourteen](../2026-12-24-binary-three-color-support-gap.md). Hence n≤3, giving E≤9g, K≤2E, K≤18g. If in addition D016=0, R=0, K=0, E≤3g, with 337 still unrestricted.
+
+These are all-rank physical necessary conditions, not a proof of rank-38 nonexistence. Run the small arithmetic checks with `python3 -I verify.py`.
+
+Independent exact replay PASS: all three raw types, all 64 signed K4s and four multiplicities. The pure support argument does not rely on the earlier finite two-double capacity search.
