@@ -1,3 +1,7 @@
+# WITHDRAWN: the inequality signs in the original replay are reversed. See README.md.
+if __name__ == '__main__':
+    raise SystemExit('WITHDRAWN: incorrect sign convention in stored prices; do not use as a proof.')
+
 from pathlib import Path
 from importlib.util import spec_from_file_location,module_from_spec
 import sys,base64,zlib,json,numpy as np
