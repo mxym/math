@@ -1,0 +1,11 @@
+# A missing mixed inner product for a true 121 and a 016
+
+Zhang, Yongxian
+
+All ranks. If true 026 and true 125 are both absent, then a genuine natural-charge 121 field u and a signed true 016 F have |u·F|<=7 and |u·F|!=6. In particular, a mixed inner product congruent to +1 or -1 modulo 7 equals +1 or -1 respectively over the ordinary integers. No 018 or 228 absence is used. This does not eliminate a full palette.
+
+Orient F so t=u·F>=0. The charge-one field w=u-F has norm 37-2t, so the minimum charge-one norm 21 excludes t>=9. At t=8, w is another genuine 121; their difference u-w=F has norm 16, contrary to the [all-rank 121 difference prohibition](../2026-12-25-all-rank-no-016-difference-of-121/).
+
+At t=6, w has norm 25 and must be nonunit by the absence of true 125. Since both u,F are signed-unit, some coordinate has value exactly +2 or -2. If w_x=+2, necessarily u_x=+1 and F_x=-1. The neutral h=w-d_x has norm 25+23-2(14+2)=16, so is genuine 016, with h_x=-1. Consequently u=d_x+h+F and 21=23+32-28+2h·F, so h·F=-3; these are distinct actual lines, and their angle three forces a [genuine 026](../2026-12-22-angle-three-theorem-121-targets-and-orbit42.md), impossible.
+
+If w_x=-2, then h=w+d_x has charge two, norm 25+23+2(-14+2)=24 and h_x=+1. Its square plus its coordinate sum equals 2, all spent at this positive site: every remaining coordinate is therefore 0 or -1. This gives one positive x and 23 negative sites. Since Ah=-4h-4j, the root x has eight negative neighbors, and each negative station has as many negative as positive neighbors. Hence every negative outside N(x) is isolated from ALL negatives, while the eight negative neighbors of x each have exactly one negative neighbor, necessarily another among those same eight. They occupy four matched axes in the physical local graph at x. The remaining six tips at x are zero, forming three matched pairs. Each of the 23-8=15 negatives outside N(x) has two distinct common neighbors with x, both among these six zero tips. A matched tip-pair cannot be used (adjacent tips already share x), and each other tip-pair can be used by at most one such station (they share x already). There are only binom(6,2)-3=12 usable tip-pairs, contradicting 15. This excludes the negative double without importing a general 224 shell identity.
