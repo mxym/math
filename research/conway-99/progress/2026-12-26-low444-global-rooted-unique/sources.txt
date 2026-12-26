@@ -1,0 +1,557 @@
+@@@ SOURCE low444-quot.py
+from itertools import product,combinations
+import numpy as np
+A=np.array([[20,6,6,10,10],[6,20,6,11,11],[6,6,20,11,11],[10,11,11,20,6],[10,11,11,6,20]])
+V=np.array([v for v in product(range(-2,3),repeat=5) if any(v) and next(x for x in v if x)>0]); ns=(V@A*V).sum(1); W=V[ns<=24]; WN=ns[ns<=24]
+Z=np.array([t for t in product((-1,0,1),repeat=5) if np.max(np.abs(W@t))<=1]); U=Z@W.T;
+R=[53,77,83,106,154,166,169,212]
+adj=np.zeros((16,16),int)
+for i in range(8):
+ for j in range(8):adj[i,8+j]=adj[8+j,i]=int(bool(R[i]&1<<j))
+# oriented 016 F=a2+a3-b1-b2, equal to b3-a1
+f=np.array([0,1,1,-1,-1])
+r=np.array([0,1,0,-1,0]);s=np.array([0,1,0,0,-1])
+# Every label is a possible site of the 6 underlying 020 (single site or rooted)
+def pmatrix(R):
+ return [rc for rc in range(256) if rc.bit_count()==4]
+def ivec(x):return np.array([x>>i &1 for i in range(8)])
+colors=[]
+for pm in pmatrix(R):
+ for nm in pmatrix(R):
+  x=np.r_[ivec(pm),-ivec(nm)]; y=np.r_[np.ones(8),-np.ones(8)]-x
+  # crossing e 11 or 12 and every used site needs >=1 private contact
+  if sum(-x[:8]*(adj@x)[:8]) not in (11,12):continue
+  if max(abs((adj@x)*x))>=4 or max(abs((adj@y)*y))>=4:continue
+  colors.append(tuple(x))
+print('signed splits',len(colors))
+
+base=list(map(tuple,np.eye(5,dtype=int)))+[(1,1,1,-1,-1)]
+ind=np.array([n in (16,18) or tuple(w) in base for w,n in zip(W,WN)])
+basepos=np.array([tuple(w) in base for w in W])
+ZZ=[t for t in Z if abs(t@f)==1 and (-1<=sum(t[:3])<=2) and (min(t@W[basepos].T)>=0 or sum(t[:3])<=0)]
+with open('low444-core.txt','w')as out:
+ def line(*v):print(*v,file=out)
+ line(len(ZZ),len(colors),int(sum(ind)))
+ for t in ZZ:line(*t,t@f,t@r,t@s,*(t@W[ind].T))
+ for col in colors:line(*col)
+ for w in adj:line(*w)
+
+def pmperm(mask,p):return sum(1<<p[i] for i in range(8) if mask>>i&1)
+from itertools import permutations
+autos=[]
+for pr in permutations(range(8)):
+ masks=[sum(nr<<pr[i] for i,nr in enumerate(adj[:8,8+j])) for j in range(8)]
+ org=[sum(nr<<i for i,nr in enumerate(adj[:8,8+j])) for j in range(8)]
+ if set(masks)==set(org):autos.append(tuple(pr)+tuple(8+org.index(v) for v in masks))
+with open('low444-auto.txt','w')as out:
+ print(len(autos),file=out)
+ for a in autos:print(*a,file=out)
+ for sw in range(4):
+  outrow=[]
+  for t in ZZ:
+   p=list(t)
+   if sw&1:p[1],p[2]=p[2],p[1]
+   if sw&2:p[3],p[4]=p[4],p[3]
+   outrow.append(next(i for i,q in enumerate(ZZ) if list(q)==p))
+  print(*outrow,file=out)
+@@@ SOURCE low444-quot.cpp
+#include<bits/stdc++.h>
+using namespace std;
+int N,K,d;struct Z{int z[5],f,r,s,a[15];};Z z[100];int halfs[20][16],adj[16][16],cp[100][100],vals[16][4],cnt[16],used[16],vis[16];long long inputs,leaf,okpair,steps;
+int autos[64][16],zs[4][100],na;unordered_set<string> seen;ofstream reps("low444-reps.txt");long long numrep;
+void rep(){string a(16,0),b=a;for(int v=0;v<16;v++)a[v]=used[v];if(seen.count(a))return;
+ for(int j=0;j<na;j++)for(int k=0;k<4;k++){for(int v=0;v<16;v++)b[autos[j][v]]=zs[k][used[v]];seen.insert(b);}
+ for(int v=0;v<16;v++)reps<<used[v]<<(v==15?'\n':' ');numrep++;}
+void rec(int depth){
+ if(depth==16){
+ int pS[2]={},pos2=0,pos[2]={};int dp[5]={};int tgt[5]={-8,4,4,-4,-4};int sp[6][6]={},sn[6][6]={},op[6][6]={};
+ for(int v=0;v<16;v++){
+  auto &t=z[used[v]];int a[6];
+  for(int j=0;j<5;j++){dp[j]+=t.f*t.z[j];a[j]=t.z[j];}a[5]=a[0]+a[1]+a[2]-a[3]-a[4];int S=a[0]+a[1]+a[2]; if(S>0){pS[v/8]+=S;pos2+=(S==2);pos[v/8]++;}
+  for(int j=0;j<6;j++)for(int k=0;k<6;k++)if(j!=k){sp[j][k]+=a[j]==1&&a[k]==1;sn[j][k]+=a[j]==-1&&a[k]==-1;op[j][k]+=a[j]==1&&a[k]==-1;}
+ }
+ for(int j=0;j<5;j++)if(dp[j]!=tgt[j])return;if(max(pS[0],pS[1])>8||pos2>6||pS[0]>2*pos[1]||pS[1]>2*pos[0])return;
+ for(int j=0;j<6;j++)for(int k=j+1;k<6;k++){
+ if((j<3)==(k<3)){if(op[j][k]>1||op[k][j]>1||sp[j][k]+sn[j][k]>3)return;}
+ else{
+  int q=j==0?(k==5?12:10):(k==5?10:11);
+  if(sp[j][k]+sn[j][k]>q-5)return;
+ }}
+ leaf++;rep();return;
+ }
+ int best=-1;int minv=5;int w[4],bw[4];
+ for(int v=0;v<16;v++)if(!vis[v]){int n=0;
+  for(int x=0;x<cnt[v];x++){int l=vals[v][x];bool ok=true;
+    for(int v2=0;v2<16;v2++)if(vis[v2]&&adj[v][v2]&&!cp[l][used[v2]]){ok=false;break;}
+    if(ok)w[n++]=l;}
+  if(!n)return;if(n<minv){minv=n;best=v;copy(w,w+n,bw);}
+ }
+ int tgt[5]={-8,4,4,-4,-4};int lo[5]={},hi[5]={};for(int v=0;v<16;v++)for(int j=0;j<5;j++){if(vis[v]){lo[j]+=z[used[v]].f*z[used[v]].z[j];hi[j]+=z[used[v]].f*z[used[v]].z[j];}else{int mn=2,mx=-2;for(int l=0;l<cnt[v];l++){auto&t=z[vals[v][l]];mn=min(mn,t.f*t.z[j]);mx=max(mx,t.f*t.z[j]);}lo[j]+=mn;hi[j]+=mx;}}for(int j=0;j<5;j++)if(tgt[j]<lo[j]||tgt[j]>hi[j])return;vis[best]=1;
+ for(int b=0;b<minv;b++){used[best]=bw[b];rec(depth+1);}
+ vis[best]=0;
+}
+int main(){ifstream in("low444-core.txt");in>>N>>K>>d;for(int t=0;t<N;t++){auto&v=z[t];for(int &x:v.z)in>>x;in>>v.f>>v.r>>v.s;for(int a=0;a<d;a++)in>>v.a[a];}
+ for(int i=0;i<K;i++)for(int &x:halfs[i])in>>x;
+ for(auto &r:adj)for(int &x:r)in>>x;
+ for(int i=0;i<N;i++)for(int j=0;j<N;j++){cp[i][j]=1;for(int a=0;a<d;a++)if(z[i].a[a]*z[j].a[a]>0)cp[i][j]=0;}
+ ifstream au("low444-auto.txt");au>>na;for(int j=0;j<na;j++)for(int &x:autos[j])au>>x;for(int j=0;j<4;j++)for(int t=0;t<N;t++)au>>zs[j][t];for(int i=0;i<K;i++)for(int j=0;j<K;j++){
+  for(int v=0;v<16;v++){cnt[v]=0;for(int t=0;t<N;t++)if(z[t].f==(v<8?1:-1)&&z[t].r==halfs[i][v]&&z[t].s==halfs[j][v])vals[v][cnt[v]++]=t;}
+  inputs++;auto prev=leaf;rec(0);okpair+=leaf>prev;
+ }
+ cout<<inputs<<" split pairs; "<<okpair<<" occupied; "<<numrep<<" reps from "<<leaf<<" real-core relaxations\n";
+}
+@@@ SOURCE low444-hboards.py
+from triple20frame import perms
+with open('low444-hboards.txt','w') as t:
+ f=perms();print(len(f),file=t)
+ for highs,co in f:
+  s=[0]+[u+(v<<8) for u,v in highs]+[(1<<i)+(1<<(8+j)) for i in range(8)for j in range(8)if co[i][j]]
+  print(len(s),*s,file=t)
+@@@ SOURCE low444-T.cpp
+#include<bits/stdc++.h>
+using namespace std;const int BS=29;
+struct Z{int b[6],f;}; Z Zs[110];int cnt,zid[16],lo[16],hi[16],deg[16],masks[4],sks[6],adj[16][16],cap[16][16],pc[1<<16]; uint64_t valid[1<<16][BS];vector<int>univ,cand; long long res,leaves,done; 
+bool anyterm;ofstream sol("low444-tgrids.txt");
+void rec(int pos,int beg,const uint64_t*bs){
+ if(pos==4){for(int i=0;i<16;i++)if(deg[i]<lo[i])return;anyterm=true;leaves++;
+  return;}
+ for(int i=0;i<16;i++)if(deg[i]+4-pos<lo[i])return;
+ int bad=0;for(int i=0;i<16;i++)if(deg[i]>=hi[i])bad|=1<<i;
+ for(int k=beg;k<(int)cand.size();k++){int m=cand[k];if(m&bad)continue;bool ok=true;
+ for(int j=0;j<pos;j++)if(pc[m&masks[j]]>1){ok=false;break;}if(!ok)continue;
+ uint64_t nb[BS];int w=0;for(int c=0;c<BS;c++){nb[c]=bs[c]&valid[m][c];w|=nb[c]!=0;}if(!w)continue;
+ for(int i=0;i<16;i++)deg[i]+=(m>>i)&1;masks[pos]=m;rec(pos+1,k+(m!=0),nb);
+ for(int i=0;i<16;i++)deg[i]-=(m>>i)&1;
+ if(anyterm)return;
+ }}
+int main(){
+ for(int i=0;i<65536;i++)pc[i]=__builtin_popcount(i);
+ ifstream a("low444-core.txt");int N,K,d;a>>N>>K>>d;for(int t=0;t<N;t++){Z &z=Zs[t];for(int i=0;i<5;i++)a>>z.b[i];z.b[5]=z.b[0]+z.b[1]+z.b[2]-z.b[3]-z.b[4];int v;a>>z.f>>v>>v;for(int i=0;i<d;i++)a>>v;}
+ int v;for(int i=0;i<16*K;i++)a>>v;for(auto &r:adj)for(int &x:r)a>>x;
+ ifstream h("low444-hboards.txt");int L;h>>L;set<int>st;for(int t=0;t<L;t++){int n,m;h>>n;while(n--){h>>m;valid[m][t/64]|=1ull<<(t%64);st.insert(m);}}univ.assign(st.begin(),st.end());
+ ifstream p("low444-reps.txt");while(p>>zid[0]){for(int i=1;i<16;i++)p>>zid[i];int support=0;for(int i=0;i<16;i++){auto&z=Zs[zid[i]];int s=z.b[0]+z.b[1]+z.b[2];lo[i]=max(0,s);hi[i]=min(2,s+1);if(*min_element(z.b,z.b+6)<0)hi[i]=0;if(hi[i]>0)support|=1<<i;}
+ cand.clear();for(int m:univ)if(!(m & ~support)){bool ok=true;for(int j=0;j<6;j++){int n=0;for(int i=0;i<16;i++)if(m>>i&1)n+=Zs[zid[i]].b[j];if(n>3)ok=false;}if(ok)cand.push_back(m);}
+ uint64_t bs[BS];memset(bs,-1,sizeof(bs));anyterm=false;rec(0,0,bs);if(anyterm){res++;for(int v:zid)sol<<v<<" ";sol<<"\n";}done++;
+ }cout<<done<<" core orbits, "<<res<<" admit four T masks on an actual 1820-completion board relaxation.\n";
+}
+@@@ SOURCE gram.cpp
+#include <cstdint>
+#include <algorithm>
+#include <array>
+#include <vector>
+using ll=int64_t;using big=__int128_t;
+static ll det3(ll a[3][3]){return a[0][0]*(a[1][1]*a[2][2]-a[2][1]*a[1][2])-a[0][1]*(a[1][0]*a[2][2]-a[2][0]*a[1][2])+a[0][2]*(a[1][0]*a[2][1]-a[2][0]*a[1][1]);}
+extern "C" int flags(const ll*s,const ll*r,const ll*q,int n,int8_t*out){
+ ll a[4][4],z[3][3];
+ for(int i=0;i<4;i++)for(int j=0;j<4;j++){int x=0;for(int k=0;k<4;k++)if(k!=i){int y=0;for(int l=0;l<4;l++)if(l!=j)z[x][y++]=s[4*k+l];x++;}a[i][j]=((i+j)%2?-1:1)*det3(z);}
+ auto d1=s[0];auto d2=s[0]*s[5]-s[1]*s[4];auto d3=a[3][3];big d4=0;for(int j=0;j<4;j++)d4+=(big)s[j]*a[0][j];
+ if(std::min({d1,d2,d3})<0||d4<0)return -1; if(!d1||!d2||!d3||!d4)return -2;
+ for(int i=0;i<n;i++){big norm=0;for(int j=0;j<4;j++)for(int k=0;k<4;k++)norm+=(big)r[4*i+j]*a[j][k]*r[4*i+k];out[i]=(norm<=q[i]*d4);}
+ return 1;
+}
+@@@ SOURCE checkprice.py
+import numpy as np
+from collections import Counter
+from pathlib import Path
+with open('low444-core.txt')as f:
+ n,k,d=map(int,f.readline().split());V=np.array([list(map(int,f.readline().split()))[:5] for _ in range(n)])
+ for t in range(k):f.readline()
+ adj=np.array([list(map(int,f.readline().split())) for _ in range(16)])
+A=np.array([[20,6,6,10,10],[6,20,6,11,11],[6,6,20,11,11],[10,11,11,20,6],[10,11,11,6,20]])
+D=np.zeros((17,17),int);D[:16,:16]=adj
+from scipy.sparse import csr_matrix
+from itertools import product,combinations
+import sys
+WM=np.array([t for t in product(range(-2,3),repeat=5) if any(t) and next(k for k in t if k)>0]);ns=(WM@A*WM).sum(axis=1);W=WM[ns<=24];ns=ns[ns<=24]
+P=np.array([tuple(t) in ([(1,0,0,0,0),(0,1,0,0,0),(0,0,1,0,0),(0,0,0,1,0),(0,0,0,0,1),(1,1,1,-1,-1)]) for t in W])
+active=P|(ns<=18);E=W[active];cap=np.where(ns[active]==16,2,np.where(ns[active]==18,3,4))
+# Candidate outside words
+ud={}
+with open('low444-hboards.txt')as f:
+ f.readline()
+ for idx,line in enumerate(f):
+  for m in map(int,line.split()[1:]):ud[m]=ud.get(m,0)|(1<<idx)
+ms=list(ud);candT=[tuple(t) for t in product((-1,0,1),repeat=5) if max(abs(W@t))<=1 and t[1]+t[2]-t[3]-t[4]==0 and sum(t[:3]) in (-1,0,1,2)]
+tags=[(-1,)*5,(0,)*5]+candT
+n=len(tags); TV=np.array(tags);TW=TV@E.T
+C=np.array([[int(m>>i&1) for i in range(16)]+[int(t<2)] for m in ms for t in range(n)],int);tv=np.tile(TV,(len(ms),1));gt=np.tile(np.arange(n),(len(ms),))
+ib=[(i,j) for i in range(17) for j in range(i)]
+g2=[(i,j) for i in range(5) for j in range(i+1)]
+E0=np.column_stack([np.ones(len(C),dtype=np.int64),gt==0,gt==1,C,*[C[:,i]*C[:,j] for i,j in ib],tv,*[tv[:,i]*tv[:,j]for i,j in g2],(C[:,:,None]*tv[:,None,:]).reshape((len(C),-1))])
+d1=14-D.sum(1);d2=np.array([2-D[i,j]-(D[i]*D[j]).sum() for i,j in ib])
+# Exact station Gram.  G=(27I-9D+J)/63 is rational PD.
+import sympy as sy, ctypes, json
+from scipy.sparse import hstack, vstack, eye
+sys.path.insert(0,'.')
+Gint=27*sy.eye(17)-9*sy.Matrix(D)+sy.ones(17)
+Gi=(940*63*Gint.inv());assert all(e.q==1 for e in Gi);Gi=np.array(Gi,dtype=np.int64);assert (Gi@(27*np.eye(17,dtype=np.int64)-9*D+1)==63*940*np.eye(17,dtype=np.int64)).all()
+L=ctypes.CDLL(str((Path(__file__).parent/'gram.so').resolve()))
+def ptr(x):return x.ctypes.data_as(ctypes.c_void_p)
+def flags(X):
+ X4=X[:,:4];mn=1-9*C
+ ss=940*A[:4,:4]-X4.T@Gi@X4
+ M=mn@Gi;r=np.ascontiguousarray(63*940*tv[:,:4]-M@X4);q=28*63*940-(mn*M).sum(1)
+ out=np.zeros(len(q),dtype=np.int8)
+ assert max(abs(ss.ravel()))<10**5 and max(abs(r.ravel()))<10**6 and max(abs(q))<10**8
+ ss=np.ascontiguousarray(ss);status=L.flags(ptr(ss),ptr(r),ptr(q),len(q),ptr(out))
+ if status==-2:
+  # possible singular leading minor, not sufficient to reject: exact PSD on all four-dimensional minors
+  T=sy.Matrix(ss);ok=T.is_positive_semidefinite
+  assert ok is not None
+  if not ok:return None
+  raise ArithmeticError("singular retained core: extend checker")
+ if status<0:return None
+ return out.astype(bool)
+F0=np.loadtxt('low444-tgrids.txt',dtype=int)
+if len(sys.argv)>1:
+ p,k=map(int,sys.argv[1:3]);F0=F0[p::k]
+from collections import Counter
+hist=Counter()
+import gzip,hashlib
+cert={}
+with gzip.open(Path(__file__).parent/'separators.jsonl.gz','rt') as data:
+ for line in data:
+  row,margin,ys=json.loads(line);key=tuple(row);assert key not in cert
+  cert[key]=margin,ys
+leaves=set()
+if True:
+ for row in F0:
+  hist['input']+=1
+  X=np.r_[V[row],np.ones((1,5),int)] ;ps=flags(X)
+  if ps is None:hist['core-fail']+=1;continue
+  cs=X@E.T;y=TW[gt];occP=C@(cs==1);occN=C@(cs==-1)
+  ps&=np.all((occP<=np.where(y==0,cap,np.where(y==1,0,4)))&(occN<=np.where(y==0,cap,np.where(y==-1,0,4))),axis=1)
+  K=A-X.T@X;rhs=np.r_[82,4,10,d1,d2,-X.sum(0),[K[i,j] for i,j in g2],(-4*X-D@X).ravel()]
+  be=[];bh=[];M=C[ps];yy=y[ps]
+  for a in range(17):
+   for b in range(len(E)):
+    if cs[a,b]==0:
+     seen=D[a]@(cs[:,b]==1);be.append(M[:,a]*(yy[:,b]==1));bh.append(cap[b]-seen)
+  HH=csr_matrix(E0[ps].T,dtype=np.int64);BB=csr_matrix(be,dtype=np.int64);v=np.asarray(rhs,dtype=np.int64);bb=np.asarray(bh,dtype=np.int64)
+  key=tuple(row)
+  if key not in cert:
+   assert key not in leaves;leaves.add(key);hist['left']+=1;continue
+  margin,ys=cert.pop(key);y=np.zeros(len(v)+len(bb),dtype=np.int64)
+  assert len(set(i for i,a in ys))==len(ys)
+  for i,a in ys:
+   assert 0<=i<len(y) and type(a)==int and 0<abs(a)<=10**7;y[i]=a
+  z=y[len(v):];y=y[:len(v)];assert np.all(z<=0)
+  co=HH.T@y+BB.T@z
+  actual=int(v@y+bb@z-82*max(co))
+  assert margin==actual>0
+  hist['strict']+=1
+ assert not cert
+ print('replayed',hist)
+ for k in sorted(leaves):print('residual core',*k)
+ assert leaves=={(10,0,0,11,11,1,1,10,17,4,5,4,5,16,17,16),(10,12,0,11,11,1,1,10,17,18,5,4,5,16,17,16),(1,11,0,11,0,10,1,10,16,17,5,4,17,16,4,5)}
+ order=[(10,0,0,11,11,1,1,10,17,4,5,4,5,16,17,16),(10,12,0,11,11,1,1,10,17,18,5,4,5,16,17,16),(1,11,0,11,0,10,1,10,16,17,5,4,17,16,4,5)]
+ assert set(order)==leaves;np.savetxt('three.txt',order,fmt='%d')
+ print('PASS',len(leaves),'necessary 016 support labellings for rooted duplicate low444')
+@@@ SOURCE triple20frame.py
+# Diagnostic first stage: no excluded case is claimed unless exact enumeration is archived.
+import itertools as it, collections,sys
+from itertools import combinations as C
+R=[53,77,83,106,154,166,169,212];nr=[[(R[i]>>j)&1 for j in range(8)]for i in range(8)]
+row=[i for i in C(range(8),2)if (R[i[0]]&R[i[1]]).bit_count()==1]
+col=[i for i in C(range(8),2)if sum(nr[j][i[0]]*nr[j][i[1]]for j in range(8))==1]
+def chk(p):
+ for (a,b),(c,d)in zip(row,p):
+  for i in range(8):
+   if nr[i][c]+nr[i][d]+int(i in (a,b))>2:return
+   if nr[a][i]+nr[b][i]+int(i in (c,d))>2:return
+def bits(s):return sum(1<<i for i in s)
+def ints(b):return [i for i in range(8)if b>>i&1]
+def make(p):
+ for (a,b),(c,d)in zip(row,p):
+  if nr[a][c]+nr[a][d]==2 or nr[b][c]+nr[b][d]==2 or nr[a][c]+nr[b][c]==2 or nr[a][d]+nr[b][d]==2:return
+ co=[[2-v for v in r]for r in nr];hs=set()
+ for ab,cd in zip(row,p):
+  a,b=ab;c,d=cd;hs.add((bits(ab),bits(cd)))
+  for i in ab:
+   for j in cd:
+    co[i][j]-=1
+    if co[i][j]<0:return
+ return hs,co
+def perms():
+ ls=[]
+ for p in it.permutations(col):
+  v=make(p)
+  if v:ls.append(v)
+ assert len(ls)==1820
+ return ls
+@@@ SOURCE mass.py
+import numpy as np
+from scipy.sparse import coo_matrix
+from itertools import product,combinations
+from collections import Counter
+import importlib.util,json,gzip,sys
+from pathlib import Path
+cert={tuple(m):(q,x)for m,q,x in map(json.loads,gzip.open('mass-prices.jsonl.gz','rt'))}
+s=importlib.util.spec_from_file_location('S','low444-seid.py');K=importlib.util.module_from_spec(s);s.loader.exec_module(K)
+W=K.Z[(K.q0>0)&(K.q0<=24)];E=np.array([v for v,q in zip(K.Z,K.q0)if(0<q<=18 or q==20 and abs(sum(v))==1)])
+U=np.array([t for t in product((-1,0,1),repeat=5)if max(abs(W@t))<=1 and t[1]+t[2]-t[3]-t[4]==0 and sum(t[:3])in(-1,0,1,2)])
+def freqs(X):
+ # Generic integer solutions via RREF; fixed tiny 20 variable universe; 5 free axes all <=6 (the four asymmetric two-positive axes <=1).
+ import sympy as z
+ I=list(combinations(range(5),2))+[(i,i)for i in range(5)];A=K.A-X.T@X
+ H=z.Matrix(np.column_stack([np.ones(len(U),int),U,*[U[:,i]*U[:,j]for i,j in I]]).T)
+ b=z.Matrix(list(np.r_[99-len(X),-X.sum(0),[A[i,j]for i,j in I]]))
+ Q,p=z.Matrix(H.row_join(b)).rref()
+ if 20 in p:return []
+ fr=sorted(set(range(20))-set(p));V=np.array(Q.tolist(),dtype=int)[:len(p)]
+ assert z.Matrix(V)==Q[:len(p),:]
+ # No hard cap: each free count ≤ min original shore remaining for each nonzero component of its field word.
+ FF=[(10*np.ones(5,dtype=int)-(X==1).sum(0),10*np.ones(5,dtype=int)-(X==-1).sum(0))]
+ pr,mi=FF[0]
+ bd=[min([78]+[pr[j]for j in range(5)if U[i,j]==1]+[mi[j]for j in range(5)if U[i,j]==-1]) for i in fr]
+ vv=np.array(list(product(*[range(u+1)for u in bd])));pivot=V[:,-1] - vv@V[:,fr].T
+ ans=np.zeros((len(vv),20),int);ans[:,fr]=vv;ans[:,p]=pivot
+ return ans[np.min(ans,axis=1)>=0]
+def p1(X,adj,nums,U):
+ n,w=len(X),len(U);pop=np.r_[np.ones(n,dtype=int),nums];Y=np.r_[X,U];ys=Y@E.T;ns=len(Y)
+ base=np.zeros((ns,ns),int);base[:n,:n]=adj
+ vartab={};N=[]
+ for a in range(ns):
+  for b in range(max(n,a),ns):
+   if not pop[a] or not pop[b] or np.max(ys[a]*ys[b])>0:continue
+   if a==b and pop[a]<2:continue
+   lo,hi=0,int(pop[a]*(pop[b]-(a==b)))
+   if a==16 and b>=17:
+    if b==ns-1:lo=hi=4
+    elif np.any(Y[b]):hi=0
+   N.append((lo,hi));vartab[a,b]=vartab[b,a]=len(N)-1
+ hh=[[]for _ in range(ns)]
+ for (a,b),i in vartab.items():hh[a].append((b,i))
+ er=[];ec=[];ed=[];eb=[];lr=[];lc=[];ld=[];lb=[]
+ def eq(coeff,v):
+  for i,x in coeff:
+   if x:er.append(len(eb));ec.append(i);ed.append(x)
+  eb.append(v)
+ def le(coeff,v):
+  for i,x in coeff:
+   if x:lr.append(len(lb));lc.append(i);ld.append(x)
+  lb.append(v)
+ def newbound(maximum):
+  N.append((0,int(maximum)));return len(N)-1
+ for a in range(ns):
+  eq([(i,1)for b,i in hh[a]],14*pop[a]-base[a].sum())
+  for j in range(5):eq([(i,Y[b,j])for b,i in hh[a]],-4*pop[a]*Y[a,j]-base[a]@Y[:,j])
+  # Each zero point has balanced but bounded heights for all six sources, four 018 and the 016.
+  for j,ei in enumerate(E):
+   if ys[a,j]!=0:continue
+   q=ei@K.A@ei;cap=4 if q==20 else 3 if q==18 else 2
+   le([(i,1)for b,i in hh[a]if ys[b,j]>0],cap*pop[a]-sum(base[a]*(ys[:,j]>0)))
+ # Pair-common-neighbour cap, including all single and selected disjoint small groups.
+ bundles=[(i,) for i in range(ns)if 2<=pop[i]<=9]
+ bundles += [(i,j) for i,j in combinations(range(n,ns),2)if pop[i] and pop[j] and pop[i]+pop[j]<=5] 
+ for js in bundles:
+  k=sum(pop[j]for j in js);gl=[];Eint=sum(base[i,j]for i in js for j in js)//2
+  for i in js:
+   for j in js:
+    if (i,j) in vartab:gl.append((vartab[i,j],1))
+  for a in range(ns):
+   if not pop[a]:continue
+   g=[i for b,i in hh[a] if b in js];v=sum(base[a,j]for j in js)
+   if not g:
+    Eint+=v*(v-1)//2;continue
+   if k<2:continue
+   z=newbound(k*(k-1));gl.append((z,2))
+   for t in range(1,k):
+    le([(i,t)for i in g]+[(z,-1)],pop[a]*t*(t+1)//2-v*t)
+  le(gl,2*(k*(k-1)-Eint))
+ def mat(rr,cc,dd,b):return coo_matrix((dd,(rr,cc)),shape=(len(b),len(N))).tocsr()
+ HH=mat(er,ec,ed,eb);BB=mat(lr,lc,ld,lb);v=np.asarray(eb,dtype=np.int64);bv=np.asarray(lb,dtype=np.int64);bounds=np.asarray(N,dtype=np.int64)
+ key=tuple([*X[:16].ravel(),*nums])
+ def check(yy):
+  y=yy[:len(v)];z=yy[len(v):];assert np.all(z<=0)
+  g=HH.T@y + BB.T@z
+  return int(v@y+bv@z-np.maximum(bounds[:,0]*g,bounds[:,1]*g).sum())
+ if key not in cert:return 0,len(N)
+ got,ys=cert.pop(key);yy=np.zeros(len(v)+len(bv),dtype=np.int64);assert len(set(i for i,w in ys))==len(ys)
+ for i,w in ys:assert type(w)==int and 0<=i<len(yy) and 0<abs(w)<=10**7;yy[i]=w
+ assert check(yy)==got>0
+ return 2,len(N)
+if __name__=='__main__':
+ vals=np.loadtxt('three.txt',dtype=int,ndmin=2);cc=Counter();leaves=[]
+ for ri,row in enumerate(vals):
+  X,D=K.build(tuple(row)+tuple([0]*4)); R=freqs(X); print('input',ri,len(R),flush=True)
+  Ua=np.r_[U,-np.ones((1,5),dtype=int)]
+  for j,m in enumerate(R):
+   key=p1(X[:17],D[:17,:17],np.r_[m,4],Ua)[0];cc[key]+=1
+   if key!=2:leaves.append([ri,j,*map(int,m)]);print(ri,j,'residual')
+  print('totals',cc,flush=True)
+
+ assert not cert;assert cc=={0:4,2:198};assert [a[:2]for a in leaves]==[[0,74],[1,37],[2,62],[2,74]];Path('four.json').write_text(json.dumps(leaves));print('PASS 198 strict integer inventories; four sign-consistent exceptions')
+@@@ SOURCE low444-seid.py
+import numpy as n
+from itertools import combinations,product
+from collections import Counter
+Z=n.array([t for t in product(range(-2,3),repeat=5)],dtype=int); A=n.array([[20,6,6,10,10],[6,20,6,11,11],[6,6,20,11,11],[10,11,11,20,6],[10,11,11,6,20]])
+q0=(Z@A*Z).sum(1)
+with open('low444-core.txt')as f:
+ nu,kk,dd=map(int,f.readline().split());vc=n.array([list(map(int,f.readline().split()))[:5]for i in range(nu)])
+ for i in range(kk):f.readline()
+ adj=n.array([list(map(int,f.readline().split()))for i in range(16)])
+def build(row):
+ ar=n.array(row);k=len(row)+1 if len(row)>16 else 17;X=n.r_[vc[ar[:16]],[n.ones(5,dtype=int)],[-n.ones(5,dtype=int)]*4][:k] if k>17 else n.r_[vc[ar[:16]],[n.ones(5,dtype=int)]]
+ D=n.zeros((k,k),dtype=int);D[:16,:16]=adj
+ if k>17:
+  D[16,17:]=D[17:,16]=1
+  for i,m in enumerate(ar[16:]):D[:16,17+i]=D[17+i,:16]=[m>>j&1 for j in range(16)]
+ return X,D
+@@@ SOURCE domain47.py
+from mass import K,U,E,np,combinations
+from pathlib import Path
+import sys,json
+rows=np.loadtxt('three.txt',dtype=int,ndmin=2)
+case=int(sys.argv[1]);d=json.loads(Path('four.json').read_text())[case]
+X,D=K.build(tuple(rows[d[0]])+(0,0,0,0));freq=d[2:]
+ex=np.repeat(U,freq,axis=0);ex=ex[np.any(ex,axis=1)]
+Y=np.r_[X,ex]; N=len(Y);assert N==47
+extended=Y@E.T
+S=Y[:,:3].sum(1)
+print('N',N,flush=True)
+t='true';f='false'
+E0=[[f]*N for i in range(N)]
+for i,j in combinations(range(N),2):
+ if i<21 and j<21 and not (i<16 and 17<=j<21):g=t if D[i,j] else f
+ elif i==16:g=f
+ elif np.max(extended[i]*extended[j])>0:g=f
+ elif 17<=i<21 and S[j]<0:g=f
+ else:
+  g='e%d_%d'%(i,j)
+ E0[i][j]=E0[j][i]=g
+vars1={f:0,t:1}
+for rr in E0:
+ for g in rr:
+  if g not in vars1:vars1[g]=len(vars1)
+rows1=[];lex1=[]
+def pb(v,l,m):
+ l0,m0=int(l),int(m);ids=[]
+ for a,q in v:
+  if a==t:l0-=q;m0-=q
+  elif a!=f and q!=0:
+   assert abs(q)==1
+   if q<0:l0+=1;m0+=1
+   ids.append(vars1[a] * int(q))
+ rows1.append((l0,m0,ids))
+for i in range(N):
+ for k in range(5):pb([(g,int(y[k]))for y,g in zip(Y,E0[i])],-4*Y[i,k],-4*Y[i,k])
+ for j,zz in enumerate(E):
+  w=zz@K.A@zz
+  if not extended[i,j]:
+   pb([(g,int(s1>0))for s1,g in zip(extended[:,j],E0[i])],0,4 if w==20 else 3 if w==18 else 2)
+ pb([(g,1) for g in E0[i]],0,14)
+ if i!=16 and not 17<=i<21:
+  pb([(E0[i][t],1)for t in range(17,21)],int(S[i]),int(S[i]+1))
+for i in [17,18,19]+list(range(21,N-1)):
+ if np.array_equal(Y[i],Y[i+1]):lex1.append((i,i+1))
+with open('low444-47table-%d.txt'%case,'w') as out:
+ print(len(vars1),len(rows1),len(lex1),file=out)
+ for rr in E0:print(*(vars1[g]for g in rr),file=out)
+ for l,m,ss in rows1:print(l,m,len(ss),*ss,file=out)
+ for i,j in lex1:print(i,j,file=out)
+@@@ SOURCE cnf.py
+from itertools import combinations
+import sys
+def construct(src):
+ with open(src)as f:
+  M,nr,nl=map(int,f.readline().split());ed=[list(map(int,f.readline().split()))for _ in range(47)];r=[list(map(int,f.readline().split()))for _ in range(nr)];lx=[tuple(map(int,f.readline().split()))for _ in range(nl)]
+ nv=M;cla=[];cache={}
+ def add(*args):
+  if 1 in args:return
+  t=tuple(dict.fromkeys(x for x in args if x!=-1))
+  if not any(-x in t for x in t):cla.append(t)
+ def AND(a,b):
+  nonlocal nv
+  if a==-1 or b==-1 or a==-b:return -1
+  if a==1 or a==b:return b
+  if b==1:return a
+  a,b=sorted([a,b]);k=(a,b)
+  if k not in cache:
+   g=nv;nv+=1;cache[k]=g;add(-g,a);add(-g,b);add(g,-a,-b)
+  return cache[k]
+ def OR(a,b):return -AND(-a,-b)
+ def pb(z,lo,hi):
+  ntrue=z.count(1);z=[a for a in z if abs(a)>1];lo-=ntrue;hi-=ntrue
+  if lo>len(z)or hi<0:add();return
+  if hi>=len(z)and lo<=0:return
+  if hi==0:
+   for a in z:add(-a)
+   return
+  if lo==len(z):
+   for a in z:add(a)
+   return
+  if hi>=len(z):z=[-a for a in z];hi=len(z)-lo;lo=0
+  elif lo>0 and len(z)-lo<hi:z=[-a for a in z];lo,hi=len(z)-hi,len(z)-lo
+  K=min(len(z),hi+1);prev=[1]+[-1]*K
+  for a in z:
+   prev=[1]+[OR(prev[j],AND(a,prev[j-1]))for j in range(1,K+1)]
+  if lo>0:add(prev[lo])
+  if hi+1<=K:add(-prev[hi+1])
+ for lo,hi,n,*vec in r:
+  assert len(vec)==n;pb(vec,lo,hi)
+ eg=[[(-1 if q==0 else q) for q in rr]for rr in ed]
+ for i in range(47):
+  for j in range(i):
+   u=[eg[i][j]]+[AND(x,y)for x,y in zip(eg[i],eg[j])]
+   pb(u,0,2)
+ for i,j in lx:
+  eq=1
+  for a,b in zip(eg[i][:16],eg[j][:16]):
+   add(-eq,-a,b)
+   eq=AND(eq,AND(OR(-a,b),OR(a,-b)))
+ return nv-1,cla
+if __name__=='__main__':
+ k=int(sys.argv[1]);N,c=construct('low444-47table-%d.txt'%k)
+ with open('low444-47-%d.cnf'%k,'w')as out:
+  print('p cnf',N,len(c),file=out)
+  for row in c:print(*row,0,file=out)
+ print('CNF',k,N,len(c),flush=True)
+@@@ SOURCE rup.py
+from pathlib import Path
+import sys,gzip
+def readcnf(p):
+ c={}
+ with open(p)as f:
+  nv,nc=map(int,next(f).split()[2:]);i=0
+  for l in f:
+   if l.startswith('c'):continue
+   clause=tuple(map(int,l.split()));assert clause[-1]==0;i+=1;c[i]=clause[:-1]
+  assert len(c)==nc
+ return nv,c
+def replay(k):
+ nv,c=readcnf('low444-47-%d.cnf'%k);n0=len(c);last=n0;units=0;lem=0;neg=False
+ for l in gzip.open('low444-trim-%d.lrat.gz'%k,'rt'):
+  a=list(map(int,l.split()));j=a[0];p=a.index(0);assert a[-1]==0 and j>last
+  cc=a[1:p];hs=a[p+1:-1];assert all(x!=0 and abs(x)<=nv for x in cc); assert len(set(map(abs,cc)))==len(cc)
+  vv=set(-x for x in cc)
+  for h in hs:
+   assert h>0 and h in c
+   o=c[h]
+   rest=[x for x in o if -x not in vv]
+   if not rest:break
+   assert len(rest)==1 and rest[0] not in vv,(j,h,rest[:8]);vv.add(rest[0]);units+=1
+  else:raise ValueError(('no reverse-unit contradiction',j))
+  c[j]=cc;last=j;lem+=1
+  if not cc:neg=True
+ assert neg
+ print('PASS original clauses',n0,'variables',nv,'strict additions',lem,'unit implications',units,'empty',last)
+if __name__=='__main__':
+ k=int(sys.argv[1])
+ replay(k)
+@@@ SOURCE run.sh
+#!/bin/sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cd "$(dirname "$0")"
+python3 -B low444-quot.py
+c++ -O2 -std=c++17 low444-quot.cpp -o low444-quot && ./low444-quot
+python3 -B low444-hboards.py
+c++ -O2 -std=c++17 low444-T.cpp -o low444-T && ./low444-T
+c++ -O2 -std=c++17 -shared -fPIC gram.cpp -o gram.so
+python3 -B checkprice.py
+
+python3 -B mass.py
+for k in 0 1 2 3; do python3 -B domain47.py "$k"; python3 -B cnf.py "$k"; python3 -B rup.py "$k"; done
+printf '%s\n' 'PASS all ranks: at most one low triple per actual (444,root) receipt'
