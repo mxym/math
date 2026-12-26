@@ -1,0 +1,24 @@
+# A same-shore obstruction for a 016 line against an ordinary 123; D ≤ 389
+
+Zhang, Yongxian
+
+On the rank-38 fourth branch with genuine 125 absent, whenever an independent-positive genuine 123 Y is orthogonal to all the genuine 016 lines, the full number D of unoriented 016s satisfies **D ≤ 389**, independently of Fano population or other colors in the two supports. This closes the whole **N=4, D=390** layer; coupled with the [12-cell table](https://github.com/mxym/math/commit/08afba126d252369a37b2f02391446f7b817c068), what remains at N=4 is D=388 with L=3,4,5 or D=389 with L=0,1,2,3,4. These eight pairs are necessary cases, not existence claims. The other N layers, the entire fourth branch and the other rank-38 entries are not excluded by this.
+
+## Pure geometry
+
+Let Y be a true natural charge-one norm-23 field with independent positive shore. Let F be a genuine neutral 016 field with Y·F=0; its two shores are independent. Use d_x=3e_x−A e_x, so d_x·v=7 v_x+2q(v), d_x²=23, and d_x·d_y=2−7A_xy at distinct stations. Fields of charge ±1 have squared norm at least 21. A neutral norm-16 field is signed-unit (a double could be translated to charge ±1 at squared norm at most 11).
+
+Useful fact: in the absence of a true 125, any charge-one norm-25 field Z must have a +2 somewhere. Absolute entries ≥3 would translate to a charge-zero or charge-two field below its minimum. A negative double would give H=Z+d_x of charge two, norm 24, H_x=+1. The all-rank [224 obstruction](https://github.com/mxym/math/commit/62a6ba8fccc2faf5c3f18438899ff5ae33324311) excludes this: H has 23 negatives, eight at N(x) forming four matched axes; the other fifteen must use nonmate pairs of the six remaining tips, of which there are only twelve. Therefore Z not signed-unit forces a positive double, giving a genuine 016 G=Z−d_x. Only the stated elementary 224 obstruction is invoked here.
+
+1. **Each shore of F contains at most one Y-positive point.** Orient F and take a,b with F_a=F_b=Y_a=Y_b=+1. They are nonadjacent. Z=d_a+d_b−Y−F has charge one and squared norm (46+4)+(23+16)−2(9+7+9+7)=25. It has value +1 at a and b; any positive double x must satisfy Y_x=F_x=−1 and x adjacent to neither a nor b. The resulting true 016 G=Z−d_x satisfies F·G=7+7−16+7=5. The lines are distinct and this contradicts the [all-rank genuine-016 angle-five theorem](https://github.com/mxym/math/commit/c02386c65cdcf0f55eaad5355dbf1e7095578513). Taking the other orientation proves both shores. This statement needs only Y·F=0, not darkness against all other lines.
+
+2. **All aligned opposite-sign contacts are adjacent for a fully dark Y.** Suppose Y_p=F_p=+1, Y_c=F_c=−1 and p,c are nonadjacent. Z=Y+F−d_p+d_c has charge one and squared norm 39+46−32−24−4=25. Its values at p,c are −1,+1. At a positive double x, G=Z−d_x is a genuine 016, and 0=Y·G=23−9−5−(7Y_x+2) gives Y_x=1. Hence x is not adjacent to p. Then 2=Z_x=1+F_x−A_xc forces F_x=1, contradicting part 1 at p,x. Again use both orientations. This statement uses Y orthogonal to every actual 016, not just F.
+
+## Exact itinerary
+
+The unmodified reference verifier and all physical triple/far-parent row justifications are [the marked wedge balance](https://github.com/mxym/math/commit/9ae751fd4fc6389878bcca4170d5c4b60788c5ea). Run `python3 -B verify.py /path/to/that/verify.py` (NumPy, SciPy for sparse matrix representation, Node; no optimization solver is called). We pin the reference SHA256. Before aggregation, remove exactly the source masks forbidden by part 1 or by both parts. All retained core signings, local receiver stars and far columns are regenerated, with no sampling. Fano columns are not needed in either price: simply omit their nonnegative payments, i.e. apply the original root packing/receiver bounds to the 016 subfamily alone. The three global variable-group bounds are 433, 99 and 8316 (the original 016 line bound, star populations and all oriented nonedge far slots). All physical coefficients have denominator dividing 12, as in the source integer verifier; the dot products and residual correction use unbounded Python integers.
+
+* Part 1 alone: 7,829 physical markings, 484 column classes; scaled exact upper bound 46,745,253,995,700 / 120,000,000,000 < 390.
+* Parts 1 and 2: 2,613 markings, 163 classes; exact upper 46,726,824,560,436 / 120,000,000,000 < 390.
+
+For N=4, D≥387, all the relevant Y are dark and positive-independent by [the previously checked hypotheses](https://github.com/mxym/math/commit/8160929862ea9620b24093c2a871d794f6d3e4a3). In particular there is no hidden assumed Fano, extra missing 228, or fixed value of g.
