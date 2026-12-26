@@ -1,0 +1,15 @@
+# Short-axis parity makes the (20,26,26) boxes a simple properly colored graph
+
+Zhang, Yongxian
+
+At any rank, form a graph on the real unoriented neutral cost-26 axes (both signed-unit and nonunit). Each physical (20,26,26) box of four true 018 endpoint lines gives an edge between its two orthogonal cost-26 axes, colored by its actual cost-20 axis. This is a **simple graph** with a proper edge coloring: neither a second box on two fixed 026 axes nor two incident edges with the same 020 is possible. Also the (22,24,26) boxes form a linear tripartite hypergraph on their three real shells. This is not a nonexistence proof.
+
+Write b(x) for the parity support of a neutral integral field. Every parity profile of norm less than 28 determines its line. Indeed if x and y have the same profile, (x±y)/2 are both integral neutral fields. Unless x=±y, they are both nonzero, so have total squared norm at least 28 by the [rank-free neutral minimum 14](../2026-12-24-binary-three-color-support-gap.md). Their total squared norm is (x²+y²)/2<28. This argument includes intersecting profiles of *different* short norms and nonunit cost-26 axes. In the only case needed for simple edges, uniqueness of the 020 color can alternatively be checked without the general lattice minimum: two different signings of a size-20 support give two nonzero signed-unit half fields of total cost 20. In any such half field the two shores have the same size m; at least four positive neighbors of each negative give 6m ≤ 2 binom(m,2), so m≥7 and its cost is at least 14.
+
+For an actual box the four endpoint lines have orientations of the form (Q±U±A)/2. Thus b(A)=b(Q) XOR b(U), including when Q or U has a double. The parity lemma forces the color A, and the four endpoints are then determined by the three axes up to irrelevant signs. Conversely fixing A and either Q or U forces the other actual 026 (also when it is nonunit). The same parity argument applies to each of the three positions in (22,24,26). Different positions in a box are distinct nonzero axes because they are orthogonal. No interpolated parity word is asserted to give a real axis.
+
+In the previous [mixed-box census](https://github.com/mxym/math/commit/f65613ae3e2fe2bb9f951a00e4f21613e885e010), X counts only mixed edges from a true 026 to a two-double 026. If T is the true unit count, g=G121 the number of two-double axes, Z the number of true-true edges and L20 the true number of cost-20 lines, the immediate integer consequences are
+
+    X ≤ g T,   Z ≤ binom(T,2),   Z ≤ L20 floor(T/2).
+
+For one-double/true-unit edges the respective bound is 3g T. A fixed nonunit axis can have at most T mixed exceptional pairs; a fixed true axis sees at most T−1 true companions. In total V(20,26,26)≤L20 floor((T+4g)/2), and the incidence of (22,24,26) boxes is bounded by each of L22·L24, L22·(T+4g), L24·(T+4g). These use physical axes, not residue classes. They may be combined with the disjoint X/R census; for unrestricted T or g their products are integer counts, not unconditional linear prices.
