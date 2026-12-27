@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Scope update:** These discharging inequalities in fact hold at every rank. The only original rank-38 input was the disjointness of literal rooted 016 triples, which is [explicitly rank-free](https://github.com/mxym/math/commit/ceae8f6324428911b5020e01a2813294abbaddca) by the [all-rank angle-six exclusion](https://github.com/mxym/math/commit/8e5c77ac438d7e63e1415fdaba262452f091ddf0). All local core and Fano role tests are rank-free. The rank-38 application using the 221-coordinate stock prices retains its original scope.
+
 Fix **one physical unoriented Fano line** and write D for the global unoriented true 016 count. For its pairs with d running over all those 016s put a=|F·d| and k=(|supp F∩supp d|−a)/2; B(a,k) counts actual unoriented pairs, once apiece. Let A4=B(4,0). Each of the following rows is valid independently on **all rank 38**, even when true 018, 026 or 125 exist:
 ```
  t A4 + h B(6,0) + j B(2,0) + p B(0,1) + q B(0,2) ≥ s D − c .
