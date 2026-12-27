@@ -1,0 +1,29 @@
+# Three-key loose double-cap receivers cannot collect a second retained fee
+
+Zhang, Yongxian
+
+**Scope.** Work in the genuine-125, no-230 rank-38 fourth-branch retained ledger of `2026-12-27-full-path-refund`. A keyed signed square has two positive nonneighbors and their two negative gates; at least one gate has no negative neighbor. An original key is deleted when a *tight* genuine 125 at Fano difference shares it. For a source with no edges on its seven positive sites and no path on its negative sites, each key pays zero or one actual cap. Write $b'$ for the number of retained keys and $\rho'$ for their cap total. Its possible use of the one-positive-edge 341 bank is $j^\dagger=\max(0,4-2b'+\rho')$, with $b'\ge 2$.
+
+**Claim.** For each of the nine explicitly listed three-key receiver types in the checker, $j^\dagger\le1$. More precisely, no tight Fano-difference source can erase an original key while leaving two other cap-paying keys. The $125$ itself is *not* excluded: we exclude a payment, not its existence. The nine types are labeled 83, 112, 146, 147, 150, 151, 155, 157, 158 in the 202-candidate inventory. Their full $7+18$ signed support keys are provided; the numerical labels are not field norms or global populations. This theorem can be used directly for the displayed supports without relying on that larger inventory.
+
+## Why these joint extensions suffice
+
+The only way to collect two fees is $b'=\rho'=2$. Starting from three original keys, some tight Fano contact must therefore share an erasable key $w$ such that the other two keys are cap-paying. For seven listed types there is precisely one such key; for two there are three. Consider each eligible $w$, allowing the two fields' clean gates to be on different ends. The support of $Y$ has 25 signed sites; if $Z$ is the second genuine 125 and $Y-Z$ is a signed Fano field, exactly seven further labels complete the union. Write $A,B$ for its independent shores of size seven. The standard all-rank Fano/125 calculation gives two or three changed positive sites on each side. The re-used geometrical construction `Ds/FanoTiles` from the pinned sources exhausts those overlaps, the complements of Fano incidence matrices, and compatible neighborhoods of the seven new sites. Its full-source version (the `hd` splices in `fine.cjs`) does not impose the narrower restrictions special to paying tight starts. We start instead at the *loose* receiver; its anchor is the actual $25\times25$ binary adjacency of the signed support. The only use of the two key indices is to test one/two nominated keys in a call: every eligible key is supplied, with the last repeated if necessary. Both orientations of the possible gate are accepted by the old predicate. At its completed union, we replace the terminal condition by the exact assertion that the second true field has two original clean keys; the old true-unit matching/path and clean-square tests are unchanged. We preserve the complete orientation data when deduplicating $(t,a,d,G,N_{32})$; exact signed-anchor automorphisms and permutations of the new labels are then safe. The resulting numbers of rooted $32$-site diagrams in the specified order are $12,2,2,2,13,12,1,1,6$, total 51.
+
+## All the remaining 67 vertices at once
+
+For the adjacency matrix $A_G$ of a putative graph, $A_G^2=12I-A_G+2J$. The support $v=|Y-Z|$ of the Fano field has 14 sites. Each of its 14 sites has four neighbors inside the support; outside, a vertex either sees one of each sign or is blind. Let $h$ be this $0/1$ exterior height, extended as zero on the support. Then
+$
+A_G v=4v+2h,\qquad A_Gh=14\mathbf1-4v-5h,\qquad \sum h=70.
+$
+The second identity follows by substituting the first into $A_G^2v$; for the last sum, use 14 degrees and $\lVert v\rVert_1=14$.
+
+All 32 named sites have known $v,h$ and complete mutual adjacency $B$. Each remaining vertex has signed values $Y=Z=0$. Enumerate its neighborhood masks on each $25$-site support (the neighbor counts of negative sites exceed those of positive sites by two), and join them exactly on shared coordinates. Use only degree, pair-codegree, and $h\in\{0,1\}$ conditions; retaining any impossible mask gives a safe overcount. For every named vertex $i$, the number of exterior neighbors is (14-\deg_B$i$), and the total of their $h$'s is (14-4v_i-5h_i-\sum_{j\in N_B$i$}h_j). Every named pair requires $2-B_{ij}-(B^2)_{ij}$ additional common neighbors, *exactly*, since all named adjacencies are fixed. The total exterior population is 67 with precisely $70-\sum_B h$ height-one vertices. The redundant column $(h-1)(h-2)/2$ is simply the blind indicator. These form a linear system in the nonnegative populations of the actual exterior masks.
+
+For each of the 51 diagrams, the stored integer price is nonnegative on every permissible mask and strictly negative on the required totals. This directly rules out even fractional completion in these necessary equations. The checker regenerates and tests all 254,052 row costs, including equality weights of either sign; largest (weakest) required total is −2. Floating-point arithmetic was used to discover some prices, not to verify the contradictions.
+
+## Reproduction
+
+Place alongside the existing progress directories, with Node.js and the three pinned repository inputs `2026-12-27-tight125-paying-fano-receiver/verify.cjs`, `2026-12-27-paying-tight125-fano-receiver-refund/verify.cjs`, and `2026-12-27-full-path-refund/fine.cjs`. Run `node verify.cjs`, or `node verify.cjs /absolute/path/to/progress`. The hashes of all inputs are checked. No solver, network, or new random seed is needed.
+
+This removes nine candidate *types* from the possible post-refund double-fee inventory, not nine graph objects from its count. It neither caps the physical count of the remaining types nor settles either support.
