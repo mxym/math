@@ -1,0 +1,42 @@
+# One genuine 121 can fund at most 162 small 016 translations
+
+Zhang, Yongxian
+
+Work in either of the rank-38 fourth-branch supports with genuine 125 but **no genuine 230**, where the [opposite-shore nonedge cap two](https://github.com/mxym/math/commit/45acf65a21103cce468b31d2e2a4758f2f6f47eb) holds. Count unordered pairs of genuine 125s differing by an unoriented genuine 016, each replacing just two positive sites. Assign each pair one [genuine 121 receipt](cube-payments.md), prioritising a positive double of its neutral transfer if there is one. At a fixed genuine 121 field T the number of such assigned pairs is at most **36 positive-pivot plus 126 negative-only = 162**. In particular the total of this physical pair family is at most 162 times the total genuine 121 population. Even without the no-230 pencil bound, the positive-pivot account costs at most 66 under the no-026 assumptions of the original invoice. The result is not a count of all short pairs, all 016 translations, or all 125s.
+
+Let d_v=(3I−A)e_v and q be the neutral square-26 transfer of the two sources as in the preceding note. On the support of their difference D, q=1 at exactly two selected sites of either shore and zero elsewhere. The sign and pivot in a fixed (T,D) receipt recover the actual source pair. Any three physical sites in one shore fix an unoriented D: orient two putative Ds positively there. The three sites are independent, so their three station columns minus the two fields have charge three, squared norm at most 81+32+8−84=37, and value +1 at each of the three sites, which requires norm at least 39. Here the distinct genuine 016s have absolute inner product at most four ([spectrum and proof](https://github.com/mxym/math/commit/57b3f59bddea51f8540ac75eaba5f98ce3822828)).
+
+**The positive account.** Label the five positive vertices of T by A,B,c,d,e with AB its unique edge. Its independent sixteen negatives each see exactly two positive vertices, their label. Label multiplicities are one AB; two of each Ai and Bi for i=c,d,e; and one ij for i,j isolated. This is the [actual 121 core](https://github.com/mxym/math/commit/57b3f59bddea51f8540ac75eaba5f98ce3822828), not an abstract degree choice.
+
+For a positive pivot z, T=d_z−q. The only four nonzero T sites on D are the selected four, all negative in T. Their 2×2 is completely empty. Each same-shore selected pair has both of its physical common neighbors in the opposite shore, outside the four; this is true on all 20 empty selections of the ordinary board. Hence its two T-negative labels are disjoint and their union is exactly the four positive names other than z. For each z take two disjoint edges of this complementary-label graph: this gives 108 candidate slots over all five pivots. A slot determines D because its two opposite selected vertices and either old common neighbor of the first pair form an opposite-shore triple. More particularly, once a first edge is fixed, the opposite edges of distinct realized slots form a matching (both old common neighbors and any shared opposite selected vertex are a triple). A matched pivot leaves three disjoint K(1,2) components (6 edges, at most 2 opposite matched edges after one deletion); an isolated pivot leaves two K(2,2) and one K(1,1) (9 edges, at most 4 after deletion). Thus the rank-free positive bound is 2·6+3·18=66. No cap on negative-only receipts follows from that count.
+
+Here is the smaller cost on the two no-230 supports. Give **unordered pairs of actual T negatives** these integer weights:
+* weight 1 for AB paired with any Ai or Bi;
+* weight 1 for two distinct negatives carrying the same doubled label, or for Ai paired with Bi for the same i;
+* weight 2 for two different labels among cd,ce,de; zero otherwise.
+
+Total weight is 12+6+12+6=36. The four crossed pairs of every one of the 108 possible slots have total weight **exactly two**. They are independent pairs on opposite D shores: their physical cap is two. Double-counting gives at most 36 distinct positive-pivot receipts at T.
+
+**The negative-only account.** Write q=T−d_w. Its negative double is at w in the positive shore of T. If w had a positive mate, q would be +2 there, contrary to the choice of a negative-only receipt. There are only three possible w. The fourteen tips of its link form a matching. Six tips are T negatives, two for A, two for B, and one for each of the other isolated positives c,d (rename the pivot e). Their six mates are T zeros, by independence of the negatives; the two leftover T-zero tips are mates of each other. Write tips 0,1 for the A negatives, 2,3 for B, 4 for c, and 5 for d. Tips 6…11 are their mates, with 12,13 mated to one another.
+
+The other 84 physical sites beyond w and its tips are in exact bijection with the 84 nonmate tip pairs: a nonmate pair has precisely one other common neighbor besides w, and any vertex nonadjacent to w has just two neighbors in the link. Thus the four exterior T positives are represented by pairs 01,23,4i,5j, where i,j lie among the eight zero tips, i≠10 and j≠11. The original 121 label multiplicities justify the first two pairs and the single negative tip in each of the last two. The 49 choices reduce under interchanges of A,B; their two negative tips; c,d; and the two residual mated zeros to nine rows below. No external 121 negatives need to be guessed.
+
+The pivot is a height-two site of D, seeing two sites X from one shore and two Y from the other. The tips within each pair are nonmates. In the 016 core every same-shore pair has at least one internal common neighbor. Since w is an additional common neighbor, X has precisely one in the opposite D shore: the exterior site labelled X. Likewise the exterior site labelled Y belongs to the first shore. Neither can be another tip (matching link). A pair (X,Y) determines at most one D by the opposite-shore triple consisting of Y and the exterior site X. Enumerate ordered assignments to the four named tips from the unoriented 8+8 board (the smaller pair is taken first; the two shores of the unique ordinary board are isomorphic, or equivalently its transposed deck can also be run). Compatibility with one old common neighbor per shore and a matching on the tips gives 192 labelled placements: 64 with one cross-edge and 128 with two.
+
+On D the transfer q must have two +1 coordinates per shore. Among its two tips these are exactly the T-zero tips. Thus exactly as many exterior T positives must enter each shore as there are T-negative tips in it. If two exterior T positives enter the same shore they can only be c,d. Indeed a pair involving A or B is either adjacent or has both true common neighbors T-negative. An old opposite-shore common neighbor for such a pair then would have to be a T negative in D and a neighbor of w (otherwise q=-1 on D); it would see three T positives, impossible. These observations give the columns in the table. We additionally test the actual tip incidence of every named T positive admitted to D, its actual A–B adjacency, and that an exterior T positive which is the old common neighbor of X or Y has not been omitted. Anything else left undetermined is **allowed**.
+
+A column contains the distinct forced physical vertices of each D shore: its tip pair, the old opposite-pair common neighbor, and its named exterior T positives. To price columns we only need these capacities: (1) at most one for each entire tip footprint; (2) at most one for any three same-shore sites; (3) at most two for any *known nonadjacent* pair on opposite shores. In (3) nonadjacency is tested only for tips (nonmates), tip versus exterior station (the tip is not in its station label), or two known T positives other than the positive edge AB. There is no assumption about two unknown exterior sites. The verifier generates precisely the columns, and directly adds the nonnegative integer costs of all inequalities on each one.
+
+| (i,j) representative | labelled choices | columns | certified upper price |
+|---|---:|---:|---:|
+|6,6|4|527|163/4|
+|6,7|4|540|926/22|
+|6,8|8|537|254/6|
+|6,10|8|530|250/6|
+|6,12|16|508|322/8|
+|11,10|1|517|244/6|
+|11,12|4|497|316/8|
+|12,12|2|457|72/2|
+|12,13|2|482|74/2|
+
+All nine prices are strictly below 43. Thus each pivot can pay at most 42 and the three negative-only pivots together at most 126. The checked objects are a relaxation, not claimed realizations. Run `python3 verify_121_price.py` (standard library only).
