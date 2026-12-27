@@ -1,0 +1,28 @@
+# A whole-graph cube versus triangular-prism inequality
+
+Zhang, Yongxian
+
+Let K be the number of actual induced three-dimensional cubes and P the number of unordered pairs of disjoint triangles whose cross edges are a three-edge matching (ordinary induced triangular prisms). On **every** SRG(99,14,1,2), without any rank, marked-field, or symmetry assumption,
+
+    8K ≤ min(24,948, 20,790 + 9P).
+
+The first term uses 3 cubes per ordered nonedge. The actual integral unconditional bound is K≤3118. The second inequality improves it for P≤461; in particular a prism-free graph has K≤2598 rather than 3118. This bounds the graph's own cube stock, not just a sum of candidate orbits.
+
+**Vertex labels and local cubes.** At each p, its 14 neighbors fall in seven disjoint edges (unique triangle per edge). Write i* for the mate of i. The 84 nonneighbors of p are in bijection with the 84 unordered nonmate pairs {i,j} in N(p): [ij] is the unique other common neighbor. For q=[ij], record as edges of a simple graph L on N(p) all pairs identifying the neighbors of q outside N[p]. It has 12 edges. The vertices i,j have degree one by lambda=1; i*,j* have degree one because the other common neighbor of q with i* besides i is outside N[p] (and similarly for j*). The other ten vertices have degree two by mu=2. No L edge is a mate pair or {i,j}. A triangle on a,b,c in L corresponds exactly to a cube with p,q as antipodes: the vertices [ab],[ac],[bc] all see q, and none can be adjacent to another, since e.g. [ab],[ac] already have two common neighbors a and q and adjacent pairs have only one. Conversely an induced cube forces precisely these incidences. Thus there are ≤3 such cubes per ordered nonedge, and their total over ordered antipodes is 8K.
+
+**Defects at corners.** Choose at p any three neighbors a,b,c in distinct mate-pairs, with order forgotten: 280 choices. At a, the twelve neighbors [ad] with d different from a,a* form six matched pairs in N(a) (the other matched pair is p,a*). Each matched pair [ab],[ac] makes one ticket. Across all p,a there are 8316 tickets. If b,c are themselves mates at p, the two disjoint triangles pbc and a[ab][ac] induce a prism with the oriented cross edge p→a: the cross matching is forced by the pair labels. Conversely every prism gives exactly six such tickets (three cross edges, two orientations). Consequently F=8316−6P tickets concern valid corner triples and prohibit a cube on that triple. Each valid triple can have at most two tickets: three would force [ab],[ac],[bc] to form a triangle, but in the matching induced on N([ab]) the vertex [ac] is already paired to a and [bc] to b. Write D for the number of twice-ticketed rooted triples. Hence D≤F/2. For reference this also yields 8K≤27720−F/2=23562+3P, since a rooted corner triple can support at most one cube (the other common neighbor of [ab],[ac] besides a determines its antipode). The stronger count below is the one used.
+
+**Counting the rare third cube.** If L has three triangle components, nine of its ten ordinary degree-two vertices lie in them. On the remaining five vertices, the four named exceptions have degree one and the remaining ordinary vertex c has degree two. The leftover is a three-vertex path and a disjoint edge. This last edge is between the four exceptions; the only possibilities are (i,j*), (i*,j) and (i*,j*).
+
+* For (i,j*), q is adjacent to [i j*]. The two triangles p j j* and i q [i j*] are an actual prism, as in the match above. The other side case is identical. A single prism supports at most twelve such ordered (p,q): choose one of its six p and one of the two nonneighbors of p within that prism (exactly the two off-matching sites on the other triangle). This charges only ordered nonedges, never three times for the three cube choices.
+* For (i*,j*), the path necessarily has endpoints i,j and center c: q is adjacent to both [ic] and [jc]. The rooted triple (p;{i,j,c}) is therefore twice ticketed, with the tickets meeting at [ij]=q. No triple can have a third ticket, so their intersection uniquely identifies q. This sends these ordered nonedges injectively into D.
+
+Thus at most D+12P ordered nonedges can have three cubes. Giving two to every one of the 8316 ordered nonedges and one further to each exceptional pair gives 8K≤16632+D+12P≤20790+9P, as claimed.
+
+**Physical ledgers.** In the [bottom cube inventory](https://github.com/mxym/math/commit/f2983cb4f1744c6cae10cf1e975cdc30b3ce329e), the three bottom types obey B≤3K+the actual number of 228 complements when 018,230 are absent. Using the four-inverse bound B≤3K+4U where applicable, and A−4U≥15029 on the two fourth no-230 supports, the change in stock gives
+
+    A−B ≥ 15029 − 3 min(3118, floor((20790+9P)/8)).
+
+In particular at least 7235 genuine 125s are nonbottom when P=0, and at least 5675 for arbitrary P. The refinements by L022,D,g,h of the A−4U price can be retained. The prisms here are exactly the unordered triangle pairs in the [retained-source cover](https://github.com/mxym/math/commit/22d3cbc1d06f913acaa873ad3d3c5768c3d7f70a), where 2Στ′+J†≥4A−49896+nonnegative path surplus+6P. These two inequalities constrain the same graph; being a nonbottom source is **not by itself** a separate τ′ or J† payment. Neither inequality excludes a complete support.
+
+Run `node verify.js` for the local elementary incidence and arithmetic checks. The global injection and prism multiplicities are proved above.
