@@ -13,3 +13,28 @@ for(let [tt,u,v,M,A] of [...single,...double]){
 const ch=x=>x<2?0:x*(x-1)/2;
 for(let d=0;d<=6;d++)assert.equal(ch(d),d-1+(d==0)+ch(Math.max(0,d-1)));
 console.log('PASS 14070 labeled systems / 8 orbits, 28 single and 5 double boards; unique clean positive, >=2 positive caps, 6 distinct common negatives and three-unit sum arithmetic');
+
+let allBoards=single.concat(double);let capData=[];
+for(let [tt,u,v,M,A] of allBoards){
+ let cap=0,paid=new Set;
+ for(let key of [u,v]){let [x,y]=r.pair[key],g=[0,1,2,3,4,5].filter(i=>A[x][7+i]&&A[y][7+i]);
+ if(!g.length)continue;assert.equal(g.length,1);let i=g[0],e=M.find(([a,b])=>i==a||i==b),j=e[0]+e[1]-i;
+ if(A[x][7+j]||A[y][7+j]){cap++;let tag=e.join(':');assert(!paid.has(tag));paid.add(tag)}}
+ capData.push(cap);
+}
+let perms=[];function per(a,v){if(!a.length){perms.push(v);return}for(let i of a)per(a.filter(x=>x!=i),v.concat(i))}per([0,1,2,3,4,5,6],[]);
+let orbit=new Map;
+for(let j=0;j<allBoards.length;j++){let [tt,u,v,M,A]=allBoards[j],best='zz';
+ for(let p of perms){let tr=m=>p.reduce((w,k,i)=>w+((m>>i&1)<<k),0),P=[u,v].map(k=>tr(r.pair[k].reduce((w,i)=>w+(1<<i),0))).sort((a,b)=>a-b),N=M.map(([a,b])=>[tr(tt[a]),tr(tt[b])].sort((c,d)=>c-d).join(':')).sort();let c=JSON.stringify([N,P]);if(c<best)best=c}
+ if(!orbit.has(best))orbit.set(best,[]);orbit.get(best).push(j)}
+assert.equal(orbit.size,20);let h=[0,0,0];
+for(let a of orbit.values()){assert(a.every(j=>capData[j]==capData[a[0]]));h[capData[a[0]]]++}assert.deepEqual(h,[10,6,4]);
+for(let idx of [4,7]){
+ let A=allBoards[idx][4],x=idx==4?5:6,S=[1,7,8,10,11];
+ const co=(i,j)=>A[i].reduce((s,b,k)=>s+b*A[j][k],0);
+ let demand=S.reduce((s,j)=>s+2-A[x][j]-co(x,j),0);assert.equal(demand,9);
+ // One zero additional common neighbor already seeing x may never see two points of S.
+ for(let i=0;i<5;i++)for(let j=0;j<i;j++)assert.equal(2-A[S[i]][S[j]]-co(S[i],S[j]),0);
+ assert.equal(14-A[x].reduce((s,b)=>s+b,0),8)
+}
+console.log('PASS canonical 20 = 10 no-cap + 6 single-cap + 4 two-cap; two single-cap orbit price 9>8, leaving 4+4 payer types.');
