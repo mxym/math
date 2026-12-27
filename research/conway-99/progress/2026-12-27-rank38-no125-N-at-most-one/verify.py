@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Zhang, Yongxian. Replay the simultaneous N=2,3 original cone contradiction."""
+import base64,gzip,json
+from fractions import Fraction as F
+
+def check(R,K,so,eq,N,D,o,ar,E,J,L,C,U,g,I,Q):
+    boxes=json.loads(gzip.decompress(base64.b64decode('H4sIAAAAAAACA8WabW9ctxGF/4qxX+wAWly+DIekv6YpGqAIUKBA0MhGoSRqasCWDDlNigb5730O75X2riztrpwUdWBH+3KH5MyZM2eG+mWTNi9/2bzZvDw/37x4/t31u/fPz57Fs2cvtvXsWa3j5/TZZ5uzTbbSS69WY+8xhVRCzLyoVix5ca81lqlU7yXGlmNLMZp7KIHv1cqXotnm9dn5JqZ48fYtFj1k5xEeHe//8eLq+vPr7/ggupcWdp/87e0171pfvXXx4/W7iGneLywZomXs5lZTyZ60pnevoU3Jawqtpcw/OkJvZqn0FPfsFOyk5MHcrOSSK1uz3CyElsMUU2mlNg/J+NubR76697yP46TaQ0mhW+afGr0Hb62d8HwKw8E15lBbtJRbSbWFVjyX5BYsFIykWLRFdpWbVzm0xGa9p7WlrJOEniNfSnqstb77PFrX514jy3DA6rnmmlrtvZaADy17zFMtUXuIvXrLteGV2FNrteKPlbEi96fGVkvu0StBY/+cs+M8lm/evE8goKXiFc8X/OCGmwoeMSKzNjZiYLngJSHIes2xls4bLC4n1mQpjahWdtn43DC78mNyxQEDfNEIO0Hmu4V9A9gw8Wa00FsnBrzhOZm1UlbuSS385k1k4kEwiZ57DoU/OTnxqPgjBEE1lzJhugIUJ7g98wPIY5/4Oe58klJJw8ElAuuYM+uU7gW/F2J2woFSqiNEhcXwSojRAUysjgFgdAyYJI0pHQFkCJkdeOKP80Rwa70AQzB62lksy7X4L3jvxTJMoiBZhCEyu8ggoGftiIMAtw4OgVHk6w2sOjvfGfOkY+kBx4b8bNbZeW1ECjcIXA2zskcuYlthgyRISLbgmRUTMUlrk3nGTm6RlQdi2J5Q791AdSULQPlTLM7Oa10Z4vge6myuUGi/pAaR7d46JkFXi56jJ9xXIEvwBY3lBCR3FqtSJAPo3NhDI47sI2bFJB+nmdTyeB6OhqnwPPay6CECTmiEE8F6xJNgGyEKsFlV1FsZ5F4CLt2dD0Id5/PM4nXQ5Jpq+LhqNWIj4BW8GiI0E3onPkn8HPw07Ii6B3ZwMW7BoSQgrvZUM7wl0iHpiLWyFo7KIBMykn/Zu2pPiL6zBmFpYwJ3IAKAO3VOyI4MiooR26T9RIHDRY0VyCJMJaGC+CTycG1MsIFK+Up0MXMR2xAi/TVFwjhdmZzc78QMR3Bi/A8NwLfsDLiv7PVBgxkX8HcgkSNCG+SCnZDxbF0botblTlJRrvEBcYTyTbW6sJ86RTwKx+OsDrEAFBZpHYet40tR0NHIcuKes5DeIvkF/agQQUBwkeOpSqkn9CRf1bY5uSdRFoxZV1kL+gd85SZARrKOj/5xcTW9eXn+avPPN682Z682V5f6/3k6M3/Ny695Efhvm8/Ca6EgAOsSQGtUoaawE6F4EPxX11dXlz+8eP71c+mahKBpZ8+2caga0Tw1sK3Qu/f1wLfT3bfjqGi2+vLNxc+X3/9w+e3Fh0tJANbfaZR/vX9/efPlh6FdGrQ5kaeLP37++7s3V7xfo0p09tu6+mcBHUyurPzh3cW/vxpF3VpIy/uvzzaXQ7P96T+XN1qgKEytBkkvXBGhLPwN5JBgR6rWX8JbHeEGK1uUAClWktjJCl+32hEKhJLdF7CGgsoCUgWipG0XioeVb65vvo8w8DgstQrq7CEGloGcBviQLxN8BolmMWbBhYSJ8Bl04HdGWEZO2IKpouwbSQXHOqdjbWwWdgYPB7zZUUdwFqcJOk+WBFMG7syRIXnAhr2AmixI1loJBQSfpA1SP57r50jjt9c3IOL8OYDV/wcyXp89GzjZxvFKAB07lH9JLVUVQw7CLuSYEbwoOk1NSQsiiAiEj9wo9dAybW+ZOpbZ4snKc1EqTpXAIVlonJ/7BH9mij3MB0lkCJEgUCV40U5ah2U8jGXAkgofhAEsQBhiThKZxRF2URRKOsBaFDuqCByH78GcHVgm3y1DYnkcy2ChExM4xVSPAHMkX/gX4oK+xPVSw0gwSfN4wLqNmHw+W0cEL84ixXF5hYypfgh22LH/lgVGNMYKSzgoHsghkBhwS1eda8dS5ph9XviMqdhErvCpoXMCMtuRlRMVmhALYIhrpDUvC+x42Ps783v+IQNIn1IlVH0AC6GWyF6pE8gLXUT9TxSBoJqhjUCdftJC+exZics6FBWKLtmPqKR8443YeRO9QUGj6EYKFPlN+aDzQfWRkJJW7CYCsseWU1rkdZI0H+vBmaIXTFIaVCBYGfgieHAUpYtKiGijiqLyYQAVRKoKGazMxSH14Ip9vWKpy4qkO2JIyipSqyuv0icAAYs5r4FW5hNtqdIcySTm8JG4tJKDiOZjne4ji9S9Reak32bkKDWiQrmICOgKoiIjo5BBj48+LFJhReIQEiChIPLD8bG9+NQZ1+NpVBtPGyWVrpDWGa1EVkk3SmB3SgkvdRB7fAH2ntd5Y/NByJkmKaS+kyIDW9L1YIaaKzUDxKD4QqtKxmYpRwp4O7SG73mrLd7SzAMUEXEoNmftnt5t4gyoJ7SF8gW9onkCwfJ0YIV9dlm4XoSIYqSIUr/UJpQs7ZznSooQlIR1SmCHoq0+ap9EzP2WHrczhGd6wfuUwFqU4PyhoUdD01HJURQUHESuqhPjpFXpeyD371a5PYXNya/yVEgz3BClJ9m9KI04IHphM0QCq1C2QBbnZBtByhW+OHgirK/ibnMW0rap5y5qwikpkrBHxPMjxvdQuxSrLbre1Q9RfA0Rgbc+zXjdMz5vfTTEFFOc4GOYpc7qE4yXuMeHc75JkVDf0FWuoZMWCk8vgrKe1zBqc7ZhHJB2taT0OTRlQUWdV59SqvYXUa1anC+xQzWEH5TWWK/qdH6PFfocAQKQxAZdMwptHx1NfeJcKHW946gUCFAF0bqgjOT2o6uMUOjVvMrW0gJM+CcjF0abJdk2lPcJ/eIDi9nQbasjtaW+U1urWCn7oJBY2rGu4Jj1cAeqGkVAhjro1GmAS5o/nfvujN/6qZU5GuhJOA5TQJf6qRFAVdFW+ZzIioT3O1hwllSz3JQ34Lc9EBN6y494MM6e4jwLTSFPhGS1x5CHyjeywNHvVYBCXdOHoYFcAj6K6TVlzCRk1KQuHV10oapl0Tl1ZNKiXGUaXogSNUkm5ceQJAps0C/dNzB0XgYVmvRRrdrvSsJ8rNtFtkPY0DYF1wkVdeEbjWL2BPXw2EmW/ERtIdsosrgM1oUoU+Q4tHESxIQxu7WBdcGdH32MJz/CtBBhvoKbmObuLHmep81wEO04hc9xXVCbDR4c26EWDU7lWHU/zR9aY0bdF7ujjL9L3rA5aZ4srUrRJe5qrepQqKCPkkjl7ARCQxQOJTlGe5fSMtL59kMczWwSXa/uOvjgr+P9pIHb3dtXFz+++enyGxzSR50pmo7Ra+EpSqduNlTSNP2nMqDZ8yld8K1R6uswKsmDU5oqCqmTdQfQVFqgI40869SCSALH1sGE6DNEhYmAeGNtM2sqC/FHH3PEpPFu0kZQprpBAbZEhNM9wSSlTSZNk3ucDgLVitO3UUvEIYjQTlOC6CT9+FwtRFXqFVIG8szLNdNir4+7GVIU/0svqw/XUFfdLDgdaUf10As6AHglFqQ5UWmaKvZFDt4ai/PoEB8DAhRR0QC4arQRfaSvpsVHBezVNbGbxy2j2u4A8MUyztH9msX1xOir9xc3F++GWKNel3b32euzzU+blxvTaIUKRT2yza9s8tR7PZQfrSusg0MiucjBNONGaYBiS7fhefqt3ZfzvN/HLdTY1uG7PLlWaNCwslBjp0FRoa+/I2hUpRIyEnXoAwdNYOv3r/OUuhjL8yUUXJqlKGu7f+2WdIsxhlNAZe9GaiShLvOou5QeRC9UrBEH0V4NSvlsXLJ4bqNznormC7uP6xjpUpukZQVDe2jXywUJ2QnTUzoliaE4qmpbXwFARXIrBEeVJZE/ctJyN0IrrxWV0xGkjIZ0724izREzTyjNZhAxWaBRT8e/fv9eBMWgO46mcW8c49/979jYOlkDblSarMkRqdCrUE/sjg93txgNoajLD07yYHRU4RRsDexIq/TxSZcLCNp5CrOCGO55frmC0OCAnaBJymrTui4enUIUeetID0VluSxwTVdJknsm5uF/T2PYGqWf6ZCUPci2oqnp+hKDJnecu80UsW8JwTzfFdH+ZL9/leJ93NpKjpD09iB+lnH9mHKqrurqb2TeUHfkclvfgfQ2krAgKaJgTY2GCNunjMv/3xPw9fh6dMO2ppvVWBrNpl9RoIiir+6PmwGAEcieJ7pQdan3B8jedY+VJ021S7Cnj2upAqj6Fk58djWCHU+Cp9vbtycN9sbDK/+ePqzT9Y1+C2CCIFRc2lOnb8gzp+hOSt9kfvKoy5e9A1+xSNYlb3r6DMuoYLp3M2tPHBstC5NF1h+fBz02TZGaHbeot6x39Nk0esRZcJLfuocsIhKaJnOafT9wDfHYtGUrCXN8Fw828lX8ddhzjzXPmnDCbDaP70/a/sPtsbIUZTtJ6T4+ht3rEXSC3JdWB2XXYD41iV29QlErbUft3EI4lttxKwpuxSdP7iZjzbqDoVbDQhqnqSGWLG7dP6lVnHd0d316cse0RUc3KTobnTNUqt9YUCd71M7cRG4XYOk+T+0QDZWaLdNMSoLFf4+Whz5Kv+JS1eXuUfG9Lka3vA0lTz3h0WFR46uoPtDaAz1KTrryQWhong2nH3hg7kC2bci5mqT3ap7m0X0z/X7JAw0GnQjCTWPfVYHZaxsIe5plNovjsPy/awaifpurSliNt3/99b+1s6Cd6CcAAA==')))
+    assert set(boxes)=={'2','3'}
+    for n,zmax in ((2,120),(3,105)):
+        cert=boxes[str(n)];r=R.copy();k=K.copy()
+        r.update(L8=8*o-2*N-L,DmaxN=390*o-D,w_min=R['physicalW']+112*E)
+        k.update(Ezero=E,Nparam=N-n*o)
+        good=(so-{'fourFields','physicalW'})|{'L8','DmaxN','w_min'}
+        signed=(eq-{'Dfield','Nfield','LF','Edata','saturated'})|{'Ezero','Nparam'}
+        assert 'L22' not in dict(cert['i']) and 'L24' not in dict(cert['i'])
+        checks={'L8':F(8540,5667),'DmaxN':F(204802,5667),'Ezero':F(2025415,22668),'Nparam':F(18817585,22668)}
+        total=0*o
+        for tag,table,allowed in [('i',r,good),('e',k,signed)]:
+            assert len(dict(cert[tag]))==len(cert[tag])
+            for lab,val in cert[tag]:
+                mul=F(val);assert lab in allowed and (tag=='e' or mul>0),(tag,lab)
+                if lab in checks:assert mul==checks.pop(lab)
+                total+=mul*table[lab]
+        score=2*(11088+zmax//8)*o+10*U-5*N-64*D
+        price=F(cert['v'])
+        assert not checks and len(total)==221
+        assert -score-total==price*o
+        sizes=(len(cert['i']),len(cert['e']))
+        assert (price,sizes)==({2:(F(421241,11334),(41,52)),3:(F(19750739,22668),(36,35))}[n])
+        assert price>0
+        print('PASS N=%d all L,D; %d positive and %d signed original rows; necessary nonnegative score <= -%s'%
+              (n,*sizes,price))
