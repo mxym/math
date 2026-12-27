@@ -2,6 +2,8 @@
 
 Zhang, Yongxian · 2026-12-27
 
+**Prior result and scope.** The at-most-three representation threshold was already proved in [the eight-fiber cube exclusion](../../rook-array-exclusion/cube-eight-fibers.md). This package supplies an independent alternative exact checker, with a different exhaustive star-domain method and the same 160 contact systems. It is not a claim of a new threshold or first proof.
+
 In any hypothetical strongly regular graph with parameters (99,14,1,2), put (D=3I-A), (E_T=D1_T+1/3) for a physical triangle T (the constant vector is implicit). A structural unoriented 042 axis is a line ±h from an anticomplete triangle pair; orient it once and count the distinct ordered pairs with h=E_A−E_B. **Every such line has at most three representations.** No rank, Fano, signed-palette, triangle-free 337, grid-root, or automorphism assumption is imposed. This is not a proof that the graph does not exist.
 
 Let H_i count lines with exactly i physical representations, Π the total number of prisms, and p_g the number of physical prisms with a given native 339 prism image. The [host-only transfer identities](../2026-12-25-rank38-anticomplete-triangle-axis-graph/) therefore give
