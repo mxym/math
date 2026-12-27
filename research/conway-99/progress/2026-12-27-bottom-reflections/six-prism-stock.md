@@ -1,0 +1,15 @@
+# At most one physical six-cycle per pair of equal-signature prisms
+
+Zhang, Yongxian
+
+This strengthens the eight formal possibilities in [the positive-edge reflection walk theorem](reflection-walks.md). It holds at all ranks; no 230 or other palette restriction is needed.
+
+Fix an unordered physical pair of triangular prisms giving a six-cycle, and fix once the (unique up to cyclic rotation and reversal) pivot order specified by their three common vertical caps. Suppose two of the eight formal arrays were realizable in the **same** graph. For a bank whose two-by-two matching choice changes, its four sites each change by one in *every* field position: the two possible six-words differ by alternating +1 and −1, and interchanging the two diagonals reverses which word each cell uses. All unchanged banks and all other sites contribute zero. If d≥1 choices differ, the neutral difference of the first fields is a signed-unit −4 eigenvector with exactly 4d nonzero sites and equally many positive and negative sites, q=2d≤6 on each side. A positive vertex needs at least four negative neighbours. This is impossible for q<4; for q=4,5,6, counting pairs of negative neighbours of the q positive vertices gives at least q·binom(4,2)>2·binom(q,2), violating the maximum of two common neighbours. Thus at most **one actual reflection six-cycle per unordered prism pair**.
+
+Write `d_U=(3I−A)1_U` for a prism U. Its signature is −2 on its three vertical caps, −1 on its 60 singleton neighbours, and 0 on 36 sites (six prism vertices and thirty others). The [preceding theorem](reflection-walks.md) requires the two prisms of any six-cycle to have the same signature. Conversely equality of the signatures alone does not build a cycle. Let `C` be the three caps and `S` the 60 singleton sites, so `−d_U=2·1_C+1_S`. The SRG identity `A²=12I−A+2J` gives `A d_U=−4d_U−12·1`; thus at a site x in the 36-point zero set, `2c+s=12`, where c,s count neighbours in C and S. Its degree *within the zero set* is `14−c−s=2+c`. A vertex of any prism with this same signature sees exactly its own vertical cap: all other caps have just the ends of their own vertical edge as neighbours in the prism. Its degree inside the zero set is therefore three, all three neighbours already belonging to its own prism. Each equal-signature prism is an entire connected component of the same induced zero graph. Distinct ones are disjoint and anticomplete, and the group size t is at most 36/6=6.
+
+Consequently if `P` is the total number of actual (unoriented, unlabelled) triangular prisms and `C₆` is the number of actual six-cycle components of the reflection graph, then
+```
+C₆ ≤ Σ_signature binom(t,2) ≤ (5/2)P.
+```
+The left bound can be more useful than the coarser coefficient: a singleton signature contributes nothing. This is an upper bound on six-cycles, not on all 125 fields or all components. In particular other cycles or paths have not been excluded. The original verifier checks the eight arrays, and the additional verifier checks all 28 unequal unordered pairs against all six field positions.
