@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('fs'),txt=fs.readFileSync(0,'utf8'),cut=txt.indexOf('CATALOG');if(cut<0)throw Error('missing catalogue');const W=JSON.parse(txt.slice(cut+7)),N=Number(process.argv[2]);
+function run(word){const n=(1+Math.sqrt(1+8*word.length))/2, H=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i==j?14:0));let k0=0;for(let i=0;i<n;i++)for(let j=0;j<i;j++)H[i][j]=H[j][i]=[2,-2,4,-4]['abcd'.indexOf(word[k0++])];
+let ct=0, finals={},big=0,warn=0,rootct=0;let all=(1<<17)-1,eq=t=>t < -8||t>8?0:1<<(t+8);let ids=Array.from({length:n},(_,i)=>i),tri=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){if(H[i][j]*H[i][k]*H[j][k]<=0)continue;for(const sign of [1,-1])tri.push([[i,sign],[j,sign*Math.sign(H[i][j])],[k,sign*Math.sign(H[i][k])]])}
+const bound=Array.from({length:33},(_,i)=>Array.from({length:17},(_,j)=>Math.abs(j-8-(i-16))<=8?1<<j:0).reduce((s,v)=>s|v,0)),P=Array.from({length:33},(_,j)=>eq(j-16+7)),M=Array.from({length:33},(_,j)=>eq(j-16-7));
+function forbid(tt,nd,o){let [a,b,c]=tt, h=H[a[0]][b[0]]*a[1]*b[1];if(H[a[0]][c[0]]*a[1]*c[1]!=h||H[b[0]][c[0]]*b[1]*c[1]!=h)return true;
+let extra=[];for(let j=0;j<n;j++)if(!tt.some(([i])=>i==j)){let sg=a[1]*Math.sign(H[a[0]][j]);if(tt.every(([i,s])=>s*sg*H[i][j]==h)){let bit=eq(o[j]+sg*(h-7));if(bit&&(nd[j]&bit))extra.push([j,sg,bit])}}
+let clauses=[];for(let l=0;l<extra.length;l++)for(let k=0;k<l;k++){let [i,si,ii]=extra[l],[j,sj,jj]=extra[k];if(si*sj*H[i][j]==h)clauses.push([i,j,ii,jj])}let ch=true;while(ch){ch=false;for(let [i,j,ii,jj] of clauses){if(nd[i]==ii&&nd[j]&jj){nd[j]&=~jj;ch=true;if(!nd[j])return false}if(nd[j]==jj&&nd[i]&ii){nd[i]&=~ii;ch=true;if(!nd[i])return false}}}return true}
+let largest=0,maxDepth=0;
+function dfs(D,offs,known,index){ct++;if(index==offs.length){let size=offs.length;finals[size]=(finals[size]||0)+1;largest=Math.max(largest,size);if(size>=26){big++;if(big<3)console.log('BIG',word,size,D)}return}
+let o=offs[index];maxDepth=Math.max(maxDepth,o.dep||0);let bd=[],posit=0,neg=0,forced=0,poss=0;for(let i=0;i<n;i++){let k=o[i]+16;if(k<0||k>32)return;let d=D[i]&bound[k],p=d&P[k],m=d&M[k],b=d&~(p|m);if(!d)return;bd.push(d);if(p)posit|=1<<i;if(m)neg|=1<<i;if(!b)forced|=1<<i;if(p||m)poss|=1<<i}
+if(pc(forced)>3||pc(poss)<3)return;
+for(let tt of tri){let mark=tt.reduce((s,[i,sg])=>s|1<<i,0);if((forced&~mark)||(mark&~poss))continue;if(!tt.every(([i,sg])=>(sg==1?posit:neg)>>i&1))continue;let nd=bd.map((v,i)=>v&~(P[o[i]+16]|M[o[i]+16]));for(let [i,sg]of tt)nd[i]=sg==1?P[o[i]+16]:M[o[i]+16];if(!forbid(tt,nd,o))continue;let z=[],keys=[];for(let [i,sg]of tt){let oa=o.map((v,j)=>v+sg*H[i][j]),id=oa.join(',');if(!known.has(id)){oa.dep=(o.dep||0)+1;z.push(oa);keys.push(id);known.add(id)}}offs.push(...z);dfs(nd,offs,known,index+1);offs.length-=z.length;for(let id of keys)known.delete(id)
+}}
+const pc=x=>x?pc(x&(x-1))+1:0;
+let base=Array(n).fill(0);for(let tri0 of tri.filter(t=>t[0][1]==1)){let D=Array(n).fill(all&~(eq(7)|eq(-7)));for(let [i,s]of tri0)D[i]=eq(7*s);rootct++;dfs(D,[base],new Set([base.join(',')]),0)}return [n,rootct,ct,finals,big,maxDepth]}
+let h={},vis=0,completed=0;for(let w of W){let a=run(w);if(a[0]!=N)throw Error('wrong word size');vis+=a[2];completed+=Object.values(a[3]).reduce((s,v)=>s+v,0);h[a[5]]=(h[a[5]]||0)+1}
+const expected={5:[2176,27774,3],6:[666,42955,4],7:[414,97430,4],8:[82,84838,5],9:[18,56136,5],10:[3,21675,5]};let [nw,v,r]=expected[N];if(W.length!=nw||vis!=v||completed||Math.max(...Object.keys(h).map(Number))!=r)throw Error('unexpected symbolic core');console.log('PASS',N,nw,vis,'no complete cubic orbit; processed BFS depths',h);
