@@ -2,7 +2,7 @@
 
 **Author: Zhang, Yongxian.** Scope: the two rank-38 fourth-branch supports with true 125 and without true 230 (in particular no true 018,026). This is not a proof that the graph or either support is impossible.
 
-**Theorem (opposite orientations).** Consider the true 125 sources with three actual triple-positive centres and their distinguished positive hub p. The associated positive hole edge H in the link of p carries a 127 V and its reflection V'=D_H−V. The two orientations cannot both receive a source. This is stronger than bounding the inverse multiplicity of a *single* oriented receiver, but it does not eliminate two sources at that one receiver. A separate cross-dormant test is included in the software.
+**Theorem (opposite orientations).** Consider the exceptional true 125 sources of the cited 23-board family with three actual outside triple-positive centres and their distinguished positive hub p. The associated positive hole edge H in the link of p carries a 127 V and its reflection V'=D_H−V. The two orientations cannot both receive a source. This is stronger than bounding the inverse multiplicity of a *single* oriented receiver, but it does not eliminate two sources at that one receiver. A separate cross-dormant test is included in the software.
 
 ### Sources and complete first diagram list
 
