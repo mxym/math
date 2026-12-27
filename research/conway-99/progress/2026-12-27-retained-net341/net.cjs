@@ -1,0 +1,15 @@
+'use strict';const assert=require('node:assert/strict');
+function parseK(k){let [ed,x]=k.split('|'),A=Array.from({length:25},()=>Array(25).fill(0));let n=0,c=7;for(let i=0;i<7;i++)for(let j=0;j<i;j++)A[i][j]=A[j][i]=+ed[n++];for(let gr of x.split(':')){let [kind,...ms]=gr.split('.');kind=+kind;let st=c;for(let s of ms){let mask=parseInt(s,16);for(let i=0;i<7;i++)A[c][i]=A[i][c]=mask>>i&1;c++;}if(kind>1){A[st][st+1]=A[st+1][st]=1;if(kind===3)A[st][st+2]=A[st+2][st]=1;}}if(c!==25||n!==21)throw Error('broken');let pay={};for(let i=0;i<7;i++)for(let j=0;j<i;j++){if(A[i][j])continue;let cn=[];for(let m=7;m<25;m++)if(A[i][m]&&A[j][m])cn.push(m);if(cn.length!==2||!cn.some(m=>!A[m].slice(7).includes(1)))continue;let k=0;for(const m of cn)for(let t=7;t<25;t++)if(A[m][t]&&(A[t][i]||A[t][j]))k++;pay[(1<<i)|(1<<j)]=k;}return {A,pay};}
+function oneC(A){let nbr=i=>A[i].slice(7).reduce((s,x)=>s+x,0),edges=[];for(let u=7;u<25;u++)for(let v=7;v<u;v++)if(A[u][v]&&nbr(u)===1&&nbr(v)===1){let ps=Array.from({length:7},(_,i)=>i),cap=ps.filter(p=>A[p][u]&&A[p][v]),blind=ps.filter(p=>!A[p][u]&&!A[p][v]);if(cap.length===1&&blind.length===2&&!A[blind[0]][blind[1]])edges.push([u,v,cap[0],...blind]);}return edges;}
+function minNet(v,pay){const [k,a,h,b,p,R]=v,ks=Object.keys(pay).map(Number);let min=Infinity,witness=0,pc=x=>x.toString(2).replaceAll('0','').length;function rec(i,T,m){if(i===R.length){if(pc(m)>b-2)return;let cost=ks.reduce((s,k,j)=>s+((m>>j&1)?0:2-pay[k]),0);if(cost<min){min=cost;witness=m;}return;}rec(i+1,T,m);if(T.every(d=>pc(R[i][0]&d[0])<=2&&pc(R[i][1]&d[1])<=2))for(let w of R[i][2]){if(b===3&&w.split('.').length===2)continue;rec(i+1,T.concat([R[i]]),m|w.split('.').reduce((s,z)=>s|1<<ks.indexOf(+z),0));}}rec(0,[],0);return min;}
+const phi=(a,h)=>!h?4:h==1?(a==0?4:5):(a==1?8:6);
+const rare="000000000000000000000|1.03:1.05:1.06:1.09:1.0a:1.0c:1.11:1.14:1.22:1.28:1.50:1.60:2.31.46:2.32.49:2.58.64";
+function coarse(rec) {let bad=[],pos=[],pp={},n=0;for(const[k,v] of rec){const {A,pay}=parseK(k);assert.equal(Object.keys(pay).length,v.b);
+ assert.equal(Object.values(pay).filter(x=>x>0).length,v.p);const R=[...v.entries.values()].map(x=>[x.d,x.x,[...x.w]]);
+ for(const row of R)for(const w of row[2])for(const k of w.split('.'))assert(k in pay);
+ const w=v.b==2?2*v.b-Object.values(pay).reduce((a,b)=>a+b,0):minNet([k,v.a,v.h,v.b,v.p,R],pay);
+ let c=oneC(A).length,t=phi(v.a,v.h);if(w+c<t)bad.push([k,v.a,v.h,v.b,v.p,w,c,t]);if(w<t){let id=[v.a,v.h,w,c];pp[id]=(pp[id]||0)+1;if(v.a>0||v.h>0)pos.push([k,v.a,v.h,w,c]);}n++;}
+ assert.deepEqual([...rec.get(rare).own].sort((a,b)=>a-b),[355,366]);assert.equal(n,18672);assert.deepEqual(bad,[[rare,0,0,6,2,2,1,4]]);assert.equal(pos.length,9);assert(pos.every(([k,a,h,w,c])=>a===1&&(h===0&&w===3&&c===4||h===1&&w===4&&c===2)));
+ console.log('PASS exact net+unique-positive-edge-341 for all 18672 labels except one B6 two-cap class; among positive-edge/path at most nine labels can require a genuine 341.');
+}
+module.exports={coarse,rare};
