@@ -1,0 +1,23 @@
+# Every genuine 125 with a negative three-point path supplies an extra distinct clean square
+
+Zhang, Yongxian
+
+Let Y be a signed-unit charge-one norm-25 field on a putative SRG(99,14,1,2). Write a for the number of edges among its seven positive sites, h for the number of three-vertex path components among its eighteen negatives, and B for the number of **distinct** positive nonedges whose two common neighbors are negative and at least one of them is isolated in the negative shore. No shared-key partner or absent field type is assumed.
+
+**Theorem, every rank.** If h>0, then B≥3+h. In particular a field with one negative three-point path has at least four clean squares, and one with two such paths has at least five. This is a pointwise improvement, not an assertion that a path-bearing field exists.
+
+Use the established [clean-square identity](../2026-12-27-true125-clean-negative-square/) and [negative-component theorem](../2026-12-27-125-exact-nonunit-triple/). We have 0≤a≤2, the negative graph is a union of isolated vertices, single edges and three-point paths with a+3 total edges, so h≤⌊(a+3)/2⌋≤2. Each vertex of negative degree d sees 2+d positive sites. A degree-one vertex thus gives a triple on the positive sites; a path center gives a four-set. Call all these blocks dirty. No pair occurs in more than two blocks. The simple graph O consists of positive pairs with exactly one dirty block. If Z counts the positive nonedges with no negative common neighbor then B=a+h+|O|/2+Z. The cardinality |O| is even. The set of odd-degree vertices of O is exactly the symmetric difference of the four-sets: a triple adds its triangle, of even vertex degrees, while the complete graph on four points has all degrees odd. Distinct negative centers have at most two common positive neighbors.
+
+**One path, a=0 or 1.** Let C be the center's four positive neighbors and X the other three positives. The two path leaves touch at most one site of C each (each is adjacent to the center, hence has at most one common neighbor with it). The other nonisolated negatives form k=a+1 independent edges, and each of their 2k endpoints touches at most two C sites. Of the six pairs of C, at most 2k are repeated dirty witnesses, so at least m=6−2k belong to O. Here m=4 at a=0 and m=2 at a=1, both positive and even.
+
+Suppose |O|=m. All odd pairs must then be in C, and each of the 2k edge endpoints must witness one of the repeated C pairs, so it sees exactly two C sites and one X site. The center has no X site. Thus a pair inside X can receive dirty witnesses only from the two leaves, and each leaf has at least two X sites. Pick any two X sites seen by the first leaf. Their pair cannot be odd, so the second leaf also sees both. The two distinct leaves consequently share those two positive neighbors **and their negative path center**, violating the common-neighbor bound of two. This excludes equality independently of Z. Hence |O|≥6 at a=0 and |O|≥4 at a=1. The clean-square identity gives B≥4 in both cases.
+
+**Two paths, a=1.** These use all four negative edges. Fix one center and its four-set C. Its own two leaves share at most one positive with it and contribute no C pair. The other center and its two leaves each have at most two positive neighbors in C, so together they can repeat at most three of its six pairs. Thus |O|≥3, hence |O|≥4 by evenness. Consequently B≥1+2+2=5. With a=0 there are too few edges for two paths.
+
+**a=2, one or two paths.** With one center its four-set is nonempty; with two centers their four-sets intersect in at most two sites, so their symmetric difference is nonempty as well. Thus O is nonempty; |O|≥2. The identity gives B≥2+h+1. These cases exhaust h>0.
+
+**Inventory consequence.** In the whole graph put A=#genuine 125, H=Σ_Y h(Y), and M=#such fields with h>0. Combining the old two-key theorem for h=0 with the new increment gives
+```
+Σ_Y B(Y) ≥ 2A + H + M ≥ 2A + ceil(3H/2).
+```
+Here M≥ceil(H/2) since h≤2. On the two rank-38 fourth supports without true 230, A≥15,029, so the resulting excess over seven occurrences at each of 4,158 keys is at least **952+H+M**, not merely 952+H. This uses the same h budget once, and does not count a refund or shell payment twice. The unconditional numeric floor is still 952 unless H is positive or a separate positive lower bound is established. This statement alone does not eliminate either support. Standard-library checker: `python3 -IB verify.py`.
