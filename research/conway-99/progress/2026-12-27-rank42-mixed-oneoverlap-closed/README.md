@@ -1,0 +1,13 @@
+# Every one-overlap rank-seven t=3 mixed shore is excluded
+
+Zhang, Yongxian. In the selected physical E=C=212, t=3, r=7 case, the putative ordinary shores C=N_O(p), F=f(C) cannot intersect in exactly one point. This covers both δ=0 and δ=1, including all positive and zero-anchor classes, without any further local geometry subdivision. It does not exclude C=F or disjoint shores in this note.
+
+**Open-pair bound, independent of rank.** For any n-point subset Y of a (99,14,1,2) graph, let M be its internal degree-square sum, e its edges, T its triangles and c its (necessarily chordless) 4-cycles. Let R be the number of unordered nonadjacent pairs in Y with exactly one common neighbor in Y. Count length-two paths by their middle vertex and then by endpoints:
+```
+R=(M−2e)/2−3T−4c.
+```
+Each triangle accounts for three adjacent endpoint pairs. Among nonadjacent pairs with two common neighbors in Y, every opposite pair yields exactly one 4-cycle and each 4-cycle has two opposite pairs, accounting for four paths. For every full closed star N[p]⊆Y and z∉Y, the two common neighbors of p,z lie in Y. They are not adjacent (or an edge would have the two distinct common neighbors p and z), and their full common-neighbor set is exactly {p,z}. The resulting pair has p as its unique internal common neighbor. Distinct (p,z) give distinct pairs. Thus R≥(99−n) times the number of full closed stars in Y.
+
+**Replay of the actual rank branch.** For overlap one, take Y=X∪C∪F of size 41. It contains N[p] and all of the signed exceptional field. From the 41-point, eight-minus/one-plus pass in the [published joint-shore reduction](https://github.com/mxym/math/commit/4d53447b4f68432c6fba0bff61c86919a0d7f9a2) there are exactly 12 outward (sign,e,T,M-range) cells; its widened lower M=2022 is retained. Reenumerate every integer M and c in each cell with the same rational spectrum and complementary joint-walk constraints, retaining every allowed value, not just one M witness per cell. The maximum R in the ordered 12 cells is respectively 4,21,34,2,19,32,0,0,13,30,11,9. Every one is below the required 58. Therefore overlap one is impossible.
+
+Run `python verify.py /path/to/2026-12-26-all-minus4-six-at-least33` (standard library only). No solver or floating point arithmetic. Rank seven at t=3 now has no overlap-one or overlap-two mixed case; equality and disjointness require separate arguments.
