@@ -1,0 +1,16 @@
+# A three-positive stock conflict eliminates three of the eight k=3 boards
+
+Zhang, Yongxian. Work with any signed 123 field s in the present setting: its positive set P is independent of size six, `Q={s=−1}` has size seventeen, and `As=−4s−2·1`. The short obstruction below does not need native fields, numerical optimization or rank. Applied to the [nineteen-board theorem](https://github.com/mxym/math/commit/c112137ce18ee01e8edab195f11f2f57d4de4155), it excludes three entire marked boards for all completions, including either incidence of the sixth positive with a free b. Combined with [the k=2 exclusion](https://github.com/mxym/math/commit/60ac8b1fb1072c8821166f1e459fce2f5981c95a), the selected negative-center m4 **no-repeat** case now has five marked boards at k=3 and ten at k=4. This does not close that case, the one-repeat case, or the rank.
+
+**Three-positive bound.** For any three positives I, let D(I) be the number of neutral sites that see two members of I. Every positive sees six negatives. Positive pairs have exactly two common neighbors each; no common neighbor is positive. Inclusion-exclusion on the three negative-neighbor sets shows that the number of negative stations seeing none of I is
+```
+17 − 18 + Σ_(pairs inside I) |common negative neighbors| − |common negative neighbors of all three|
+≤ 5 − D(I).
+```
+Even if a neutral could see three, the same inequality holds by counting it at least once; in fact every neutral sees at most two positives here.
+
+**Closed wedge.** Suppose adjacent neutrals x,w each see two members of I, and a negative neighbor y of x also sees two members of I. Sum the two-walk equation to the three positives at x: there are precisely `6−|N(x)∩I|=4` incidences. The distinct neighbors w,y already supply all four. Thus every remaining neighbor of x sees none of I. A neutral seeing two positives has four negative neighbors, giving at least **three distinct negatives** avoiding I besides y. By the bound, **D(I)≤2**. In particular no third neutral can see two members of I. This argument pays actual stock once; it imposes no absence assumption on other signed fields.
+
+**Application to the four arms.** Let phase k=3 with the first three ν=1. The unique b-edge joins an index i<3 to index j=3. When these two b's each have an extra arrow to the same positive a_l, put I={z,a_j,a_l}, x=b_j, w=b_i, y=F_j. Here F_j is negative and sees z,a_j, while x sees a_j,a_l and w sees z,a_l. In all three excluded diagrams a third b sees z,a_j. Thus D(I)≥3 contradicts the closed wedge. No unnamed completion, sign arrangement or edge to the sixth positive can remove these forced incidences.
+
+The local script enumerates the phase-preserving orbit representatives exactly as in the cited nineteen-board theorem and exhibits a witnessing (I,x,w) for the three exclusions. The 0-based lexicographic indices are 1,5,7; the extra-arrow tuples / b-edge masks are `(-1,0,3,0)/16`, `(1,0,3,0)/16`, `(1,2,3,1)/4`. Masks index the pairs (01,02,03,12,13,23). Run `python3 -I -B verify.py`, standard library only. The other five diagrams are unexcluded, not constructed.
