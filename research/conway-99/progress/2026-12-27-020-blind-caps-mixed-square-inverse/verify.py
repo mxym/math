@@ -17,6 +17,15 @@ for p,x in combinations(range(8),2):
  assert all((D[j]&dark).bit_count()>=1 for j in wing)
  types[sum((D[i]&dark).bit_count() for i in bits(dark))//2]+=1
 assert types=={2:12,3:8}
+# General (not assumed independent) 020 at its four blind roots:
+for e in range(32):
+ for R2 in range(4*e,400):
+  if 9-3*e-R2/2<4:continue
+  assert e<=1
+  if e:
+   assert e==1 and R2==4
+   heights2=(100-4*e)-(79-4)
+   assert heights2==21 and 4*8>heights2+4
 for m,n in [(100,160)]:
  assert (n-3*m+2*79)//2==9
 for B in range(4,10):
@@ -40,6 +49,16 @@ for p,x in combinations(range(5),2):
  if len(gates)==2:
   assert p<2<=x; y=1-p;assert y not in P[x]
   assert all(P[m]=={p,x} for m in gates);n+=1
+  Q={p,x}|gates;near=Q|set.union(*(P[v] for v in Q)); dark=set(range(21))-near
+  assert len(dark&set(range(5)))==2 and len(dark-set(range(5)))==5
+  leaves=sorted(P[y]&dark);assert len(leaves)==4
+  z=sorted(dark);i=[z.index(v) for v in leaves]
+  for col in product((-1,0,1),repeat=7):
+   if max(sum(col[j]==s for j in i) for s in (-1,1))>3:continue
+   d=sum(w*(1 if v<5 else -1) for v,w in zip(z,col))
+   assert 22<=28+d<=34
+   if abs(d)==6:
+    assert sum(w==0 for w in col)==1 and any(col[j]==0 for j in i)
 assert n==6
 
 # Direct quadratic-form evaluation: columns Kp,Kx,Km,Kn,Y, f's.
@@ -84,4 +103,4 @@ for a in range(3):
    for r in range(total-l+1):
     s=total-l-r
     if s+2*r==marks:assert r-l==9+4*a+h and 2*l+s==12-5*a-h
-print('PASS 20 deck squares: 12 matchings/8 paths; 6 true-121 receipt roles; 020 cap census and fivefold e1<=5; station Gram, shell thresholds, inverse separation, 125 marked stock.')
+print('PASS 20 deck squares: 12 matchings/8 paths; 6 true-121 receipt roles; unconditional 020 shore independence/cap census and fivefold e1<=5; fivefold mixed sum 22..34; station Gram, shell thresholds, inverse separation, 125 marked stock.')
