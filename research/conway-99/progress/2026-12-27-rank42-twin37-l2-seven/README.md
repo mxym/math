@@ -1,0 +1,27 @@
+# Double anchors at E212: just seven transferred-field histograms remain
+
+Zhang, Yongxian
+
+This theorem is restricted to the selected rank-42 E212 defect class (u,m,n,r)=(35,2,37,6). Use the [three-class ledger](https://github.com/mxym/math/commit/45754170ab3b6d29705801187c6351dd48d832dc) and [one-outer-common exclusion](https://github.com/mxym/math/commit/8f063a8273db14850834320e3f595a2c44a23d16). The two nonadjacent exceptional anchors p,q have their two common neighbors C **both outside** the 37. U comprises their 24 exclusive neighbors; R the other eleven exceptional sites; O the sixty remaining ordinary sites. This does not exclude the defect class. In particular seven value histograms below are necessary possibilities rather than realizations.
+
+Use g=v-d_p-d_q for the [transferred field](https://github.com/mxym/math/commit/0168a2a00e8f519502e4a11f5125d7d199c3a0cf) of charge -1. Thus Ag=-4g+2·1, g(p)=g(q)=0, g=1 on both C, g=0 on O. On R, g=v; its digressions from all +1 were two zeros, one -1, or a pair of opposite twos (all other values +1). On U its 24 entries lie in {-1,0,1,2,3}. Each twelve-site shore sums to zero, since v=-1 on C, v(p)=v(q)=3, and the anchor adjacency equation gives each exclusive shore sum v=-12. At most one U can have value 3; there is none when R has the +2, because each would require the same unique tariff-eight site.
+
+**Conclusion.** Two zeros on R are impossible. In every remaining case all U entries are unit or zero, exactly k of each sign and 24-2k zeros:
+- R has one -1 and ten +1: k=8,9,10, giving norm g squared 29,31,33.
+- R has an adjacent pair -2,+2 and nine +1: k=6,8,9,10, giving norm g squared 31,35,37,39. The +2's sole R neighbor is the -2, as previously proved.
+
+**Initial histogram domain.** The minimum charge-one field of squared norm 23 is a station or s. The field -g is not a station since g never has value -3. It is not s since there are at least two s-positives in R: for positive anchors all four other positives lie there; for zero anchors their heights are at most two each, and no ordinary site is positive. But g has at most one negative on R. Raw charge-one norms 25 and 27 are [absent](https://github.com/mxym/math/commit/6ad3a9280a5985dbae804b68117bade9b9cf786c); hence ||g||²≥29. If x in R has g_x=-2, g+d_x is neutral and has norm ||g||²-9, so ||g||²≥31. If x in U has g_x=3, g-d_x has charge -2 and norm ||g||²-15≥28. Enumerating the two twelve-site zero-sum multisets and applying these necessary cuts yields 189 histograms.
+
+**Whole graph row system.** Give vertices colors by anchor/C/U/R/O membership and their g value. Enumerate possible neighbor color counts q of a center a (nonnegative, total degree 14, no self). Write d_S for the number of its neighbors in class S. The following counts are exact:
+- At an anchor: two C, twelve U, no other neighbors. At C: both anchors, zero C and exactly two U, since each common site is matched in each anchor link to one exclusive neighbor. The two C are nonadjacent: they already share two common neighbors.
+- At U: exactly one anchor, d_C≤1, d_U=3-2d_C. Its own anchor link matches it to either a common neighbor or one U; it shares two neighbors with the other anchor, giving the formula. At R or O: zero anchors, d_C≤1, d_U=4-2d_C, by its two shared neighbors with each anchor. In particular these constraints apply also to all sixty ordinary O vertices, not merely R.
+- At each row the g-weighted neighbor sum is 2-4g_a.
+
+The column multiplicities count real vertex rows. Enforce each color's mass, 14 incoming neighbors per vertex of the tracked color, edge symmetry, and both equal-color and distinct-color two-step counts from A²+A=12I+2J:
+```
+sum_lambda [q_i(q_i-1)+[a=i]q_i]=2n_i(n_i-1);
+sum_lambda [q_i q_j+[a=i]q_j]=2n_i n_j (i distinct j).
+```
+Only the aggregate O columns are omitted in these latter equations, a relaxation. For an R center put h=d_R-4d_C and elsewhere h=0. Summing h gives 2(e-100) by the native edge formula e=100+e(R)-2e(R,C), where e is the total in the exceptional 37. The 37-site two-shore output at exterior two has 110≤e≤121 and T≤e-100 (the compact 67-pair table is reproduced by retaining h=12 in the [original replay](https://github.com/mxym/math/commit/da00fe62f18fcaf253c8a9bc940b95fd3af2610d)). The ten compulsory anchor triangles use none of R. Any U matched to C is in no anchor triangle; every other U is in one. Seven matched pairs in a vertex link show its internal triangles are at least its internal degree minus seven. After the compulsory triangles, each R center thus requires at least max(0,d_R-3-2d_C) further triangle incidences; each U requires at least max(0,d_R-4-d_C). Their combined demands are ≤3(T-10); the demand on U alone is ≤2(T-10), since a triangle entirely in U would use a same-shore edge already in its anchor triangle. The checker imposes all four resulting integer inequalities.
+
+**Exact result.** For 173 histograms an entire positive-population center color has no row. Eight further histograms have strict signed integer separation on all 1,024 of their center-row columns combined. For the remaining eight, the one with opposite doubles and norm 33 yields a forbidden neutral norm 24 via g+d_x at the -2 site, leaving exactly seven listed. The exclusion of raw 024 is the selected face's [native short-field floor](../2026-12-26-rank42-price156-excluded/scalar.py); no broader rank claim is being made. Run `python3 -I -B verify.py` using only the standard library.
