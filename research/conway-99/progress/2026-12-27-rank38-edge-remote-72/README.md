@@ -1,0 +1,15 @@
+# The 72 remote stations limit acute angle two on one physical edge
+
+Zhang, Yongxian
+
+Under rank 38 and no genuine 026 or 125, take an arbitrary clean family of m actual 016s sharing an edge p-a, in the [previous sense](https://github.com/mxym/math/commit/0363107955d9ab4b3e88c1ce638bfdd7a7d5d174): orient each source positively at p, negatively at a, and exclude nonunit acute angular-two pairs. Let I2 count all ordinary product-two pairs in this family, **not** just same-residue pairs. At each endpoint e let t_e=sum_z C(n_z,2) count triple intersections on its twelve private tips, where n_z is the number of fields with that tip. Then
+```
+2 I2 <= m(m-1) - t_a - t_p - (8m-72).
+```
+In particular **I2<=20 both for m=16 and for m=17**. This holds whether any one of the local triples is saturated fivefold. It is necessary, not sufficient.
+
+Each internal edge has the two roots, one common triangular cap, twelve neighbours owned only by a, twelve owned only by p, and 72 other vertices. Each of the m fields uses the two roots and three tips per side, avoids the cap by its bipartite 016 deck, and has eight remaining nonzero sites in the 72-set (four positive and four negative).
+
+All remaining ordinary pair products are 0,2,4. At angle four the overlap is precisely four agreeing sites, since its difference is signed-unit. At two it is precisely two agreeing sites by cleanness. At zero the [unconditional four-cell bound](../2026-12-26-zero-016-no-copositive/README.md) caps each signed intersection cell by one. The two agreements at our common edge force precisely two disagreements, hence four sites in total. Thus, after removing the roots, each pair contributes exactly two common sites unless its product is two, in which case it contributes none. Subtract the two tip intersection sums t_a+t_p to obtain the exact remote pair-overlap count C_remote=m(m-1)-2I2-t_a-t_p. If d_x is the occupancy at a remote physical station x then C_remote=sum_x C(d_x,2)>=sum_x(d_x-1)=8m-72. This proves the displayed bound. Convexity at each endpoint with twelve tips and 3m memberships gives t>=72 at m=16 and t>=84 at m=17, proving the two specific numerical statements. The surplus C_remote-(8m-72) actually equals sum_x (d_x-1)(d_x-2)/2, including the contribution one at each empty station.
+
+A further one-sided vertex test: if the i-th source has a_i ordinary product-two partners and its three tips at a are used in total n1+n2+n3 times, then its four remote *positive* sites have total overlap (counting partners) m-1-a_i - [(n1-1)+(n2-1)+(n3-1)]. For each product-four partner there is one other positive agreement, while each orthogonal partner gives one opposite-sign partner site; these are the only possibilities after taking out p. The analogous negative formula holds at p. Summing the positive parts of the excess above four over all sources and both signs costs at most 3[C_remote-(8m-72)], by d(d-2)<=3(d-1)(d-2)/2 for d>=3. This optional refinement is not needed for the bound I2<=20.
