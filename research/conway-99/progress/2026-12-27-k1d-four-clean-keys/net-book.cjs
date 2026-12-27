@@ -1,0 +1,9 @@
+'use strict';
+// Regenerate the complete 371-donor receiver inventory using the previously frozen enumerators. This script only reads files.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
+const root=process.argv[2]||path.resolve(__dirname,'..'),B=path.join(root,'2026-12-27-all-tight125-fano-refund'),nm=path.join(B,'pass1.cjs'),frozen=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(['a','b','c'].map(f=>fs.readFileSync(path.join(__dirname,'net-danger-'+f+'.b64'),'utf8').trim()).join(''),'base64')));let s=fs.readFileSync(nm,'utf8').replace(/^#![^\n]*\n/,'');
+const marker=" const fixture=JSON.parse";assert.equal(s.split(marker).length,2);
+function check(rec,price){assert.equal(rec.size,18672);const net=fs.readFileSync(path.join(root,'2026-12-27-retained-net341/net.cjs'),'utf8');const {minNet,parseK}=new Function('require',net.split('module.exports=')[0]+';return {minNet,parseK};')(require);
+ let out=[];for(const [k,v]of rec){const {a,h,b}=v,d=2*h+(h===1&&a<=1?1:h===2&&a===1?2:0);if(b<Math.max(5,4+d))continue;const {pay}=parseK(k);let q=price(v),R=[...v.entries.values()].map(x=>[x.d,x.x,[...x.w]]),w=minNet([k,a,h,b,v.p,R],pay),t=!h?4:h===1?(a===0?6:5):(a===1?8:6);if(w<t+3)out.push([k,b,q,a,h,w,t]);}
+ const bykey=(a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0;assert.equal(out.length,4552);assert.deepEqual(out.sort(bykey),frozen.sort(bykey));console.log('PASS all 371 donors, 18672 receivers, 4552 net prelist');}
+s=s.replace(marker,'assert.equal(owners.size,371);check(rec,price);return;'+marker);new Function('require','__dirname','__filename','process','check',s)(createRequire(nm),B,nm,process,check);
