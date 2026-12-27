@@ -1,0 +1,28 @@
+# Exact E=0 inventory ranges on the last two fourth/no-125 supports
+
+Zhang, Yongxian
+
+On the rank-38 face with no genuine 018, 026 or 125, at most three native 123 fields exist. Write N for their count, E for their total number of positive edges, D for unoriented genuine 016s, L for physical unoriented Fano lines. Prior results eliminate all E>0; here E=0. The following inclusive D ranges are necessary; a dash is a **complete exclusion** at that (N,L). Nonempty intervals do not assert feasibility, and the entire face has not been closed.
+
+|N \ L|0|1|2|3|4|5|6|7|8|
+|---:|---|---|---|---|---|---|---|---|---|
+|0|350–432|351–432|353–432|355–432|359–432|363–432|369–431|377–422|388–417|
+|1|360–390|362–390|364–390|366–390|370–390|377–389|385–389|—|—|
+|2|370–390|372–390|375–390|378–390|382–390|—|—|—|—|
+|3|380–390|382–390|386–390|—|—|—|—|—|—|
+
+In particular D≥350+10N, and equality forces **zero** Fanos. The number of Fano lines is at most 8,6,4,2 for N=0,1,2,3, respectively. This does not give a positive lower bound on the number of Fano lines.
+
+**Starting domains and counts.** Use the previously checked [N≤3 closure](https://github.com/mxym/math/commit/1294cfc8cf2ea8ff97496a17ab543bb13844a2e2), [N=3 positive-edge exclusion](https://github.com/mxym/math/commit/a69475fb2e023235b7884a3954a104ef0c3978b2), [N=2 positive-edge exclusion](https://github.com/mxym/math/commit/e3246e4fe8a5e5d0058d3cf92d3eb2af0943db94), and native edge-reflection parity. The whole two-support original upper bound is D≤432 and the original lower D for N=0,1,2,3 at E=0 is respectively 347,356,366,376 ([global 228 shelf](../2026-12-26-rank38-no125-global-228/README.md)). Here L≤8 ([nine-line exclusion](https://github.com/mxym/math/commit/e09be4d)). For N≥2 the whole two-station tariff implies **at most one illuminated Y** once D≥366, since a bright native then uses the unique station of 016-degree 2 and that station determines its native ([two-station theorem](../2026-12-27-two-low-016-stations/README.md)). For N=1 one obviously allows both dark and bright; for N=0 neither field model is imposed.
+
+**The actual dark/bright bound.** All positive shores are independent since E=0. For a dark native Y (orthogonal to all D lines), at least p Fano lines are nonorthogonal, where `p=max(0,ceil((120000000D+105000000L−46900592004)/83289468))`; this is the [one marked-wedge price](https://github.com/mxym/math/commit/9ae751fd4fc6389878bcca4170d5c4b60788c5ea), not a four-native-only row. For a bright Y the degree-two or two-adjacent-positive classification leaves one positive site of degree 2 because the second alternative would give a positive edge. Remove its two exceptional 016s, leaving D−2 orthogonal lines avoiding the named site. Apply the [four empty-star prices](https://github.com/mxym/math/commit/b6f7fb441d5a39173f65a0b7c5132fde8da4feba): take the stronger bound for each of the two possible link types and then their minimum. Always p≤L. Each such real payment supplies its own 123 beyond N; if p≥3 the [three-payment theorem](https://github.com/mxym/math/commit/98e586b64e8611308b263b22b1aa87aee20df0c9) gives at least three additional fields disjoint from all underlying and reflected tickets of other native sources. The minimum over the two possible dark/bright mixtures is a valid lower bound on U, the genuine 123 inventory.
+
+**Actual angle-four budget.** Multiply the [five per-Fano integer lower bounds](../2026-12-27-rank38-five-angle4-prices/README.md) by L **after** taking the ceiling and maximum. Each distinct Fano–016 pair in this sum pays a distinct actual 022 axis. Use the minimum of the [three original 221 upper prices](../2026-12-27-rank38-physical-022-stock/README.md), including each row's own nonnegative multiplier of U−N. No stock is double billed. The positive-slope g shelf and the global v upper shelf are tested at this minimum U and g=2772, w=0 (most permissive E=0 choice); v=G228 and g=G121 are actual counts. For example, N=3,L=3 leaves at most D390 under the looser payer bound. There two dark natives each require three payments and three extras; U≥3+2·6=15. The first exact price gives S≤251, but every one of three Fanos pays ≥84 axes. Thus all L≥3 are ruled out at N=3. Two isolated zero-Fano boundary rows (N,D)=(2,369),(3,379) are resolved by the [full 15-price integer phase replay](../2026-12-26-rank38-global-phase-four-layers/README.md), not by assuming the existence of a Fano: respectively 1 and 10 coarse triples and no survivors. All remaining table tests run in plain exact rational arithmetic over the finite stated ranges.
+
+**Exact identity for future phase work.** For C=C028/2, I=98406a1023, q=8316a3084, h=G222−2L, v=G228, e=G020/2, z=G333, the same actual S equals
+```
+S=−25365+9D−196N−49E−56L−3U+g+49C−49I−49q−12h−3v+e+z.
+```
+The difference of the two sides in the unshortened atlas is precisely −588 Hzero+49 Q0ledger+9 abs18+absT, four established signed zero rows on the same domain. The verifier checks this on all 221 coordinates. This identity is also valid before setting E=0; it is not used to assume that any integer witness lifts to a graph.
+
+**Independent reproduction.** In a checkout run `python3 -IB verify.py ../` from this directory. It reloads all ancestors and the physical-022 certificates, checks the exact identity independently, and tests the full table; no third-party modules or solver. Optionally supply the physical-022 stock directory and the PHASE387 certificate file as arguments 2 and 3.
