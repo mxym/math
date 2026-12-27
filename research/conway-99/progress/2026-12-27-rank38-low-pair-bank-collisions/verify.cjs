@@ -1,0 +1,3 @@
+'use strict';const assert=require('node:assert/strict');
+const v=(i,j)=>i==j?(i==14?[2]:[0,1,2,4]):[0,1,2,3,4,5,6];const signed=x=>Array.from(new Set(x.flatMap(y=>[y,-y])));let rows=[];for(let a of [14,16])for(let b of [14,16])for(let c of [14,16])if(a<=b&&b<=c)for(let x of signed(v(a,b)))for(let y of signed(v(a,c)))for(let z of signed(v(b,c))){let q=a+b+c,U=[q+2*x-2*y-2*z,q-2*x+2*y-2*z,q-2*x-2*y+2*z];if(Math.max(...U)<=38)rows.push([a,b,c,x,y,z,...U]);}
+assert.deepEqual(rows,[[14,14,14,2,2,2,38,38,38],[14,16,16,4,4,4,38,38,38],[14,16,16,5,5,4,38,38,34],[14,16,16,6,6,4,38,38,30]]); console.log('PASS: four genuine short-angle necessary signatures');
