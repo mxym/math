@@ -1,0 +1,39 @@
+# A one-opposition 016 pair has a globally unique ordinary 125 invoice; two-root inverses are edge quartets
+
+Zhang, Yongxian
+
+Work in the rank-38 fourth entry without genuine 230 (both true-125 supports, with or without 228). This is an actual count of distinct signed fields, not an assertion that either support is impossible. Denote the number of ordinary unoriented 016 lines by D. A genuine 125 Y is normalized to charge +1, with seven positive and eighteen negative sites.
+
+## Inputs and terminology
+
+For an ordinary line f choose either of its neutral signed unit representatives. Both shores have eight points, are independent, and each support point sees four on the other shore. The signed products between *different* lines in this entry belong to {0,±1,±2,±4}: |3| would force a genuine 026, and the high-angle exclusions include the angle-six theorem; see the inherited angular inputs in [the fourth-entry cap-two proof](../2026-12-27-rank38-no230-opposite-cap-two/). At positive angle two, more than two agreements include two agreements of the same sign, forbidden here by [the same-shore tariff](../2026-12-26-rank38-two-eight-support-prices/); hence the two agreements are the entire intersection. At positive angle four the near-difference has norm 24 and is unit, so the four agreements are the entire intersection. At angle one the near-difference has at most one double of each sign (no 224), as in the linked cap-two proof. At a zero angle each of the four sign cells of the intersection has size at most one [zero-angle theorem](../2026-12-26-zero-016-no-copositive/). The [016 Sidon theorem](../2026-12-24-all-016-sidon/) gives at most one unordered signed two-summand decomposition of a fixed nonzero sum, for different underlying 016 lines. Positive shores of genuine 125 fields induce matchings, with at most two edges.
+
+Use d_w=3e_w−A e_w, where A is adjacency. Its norm squared is 23. Its product with a neutral field f is 7 f(w), and with our Y it is 7Y(w)+2. Furthermore (d_w−d_t)^2 is 42 at a nonedge and 56 at an edge. Define a *payable root* of Y as a positive w for which d_w−Y=f₁+f₂ for two signed ordinary 016 lines. There are no multiplicities at a fixed w, by Sidon. The summands both equal +1 at w; their common sum has norm 30 and their signed product is −1.
+
+## All payable roots lie on one clique of the positive shore
+
+Suppose w,t are distinct payable roots and write d_t−Y=g₁+g₂. Then
+```
+f_i·(g₁+g₂) = 15 + 7(f_i(t)−1).
+```
+This follows by subtracting the two equations and using f_i·(f₁+f₂)=15. At a nonedge the two values f_i(t) are −1 and 0, so the row sums are 1 and 8; the same is true of the column sums. At an edge both f_i(t)=−1 and both sums are 1. All four underlying lines are distinct. Indeed sharing a same-oriented summand would force d_w−d_t to be a difference of two ordinary 016 representatives; on different lines its squared norm is at most 40, and for one physical line only 0 or 64 is possible. An opposite shared summand would force a row sum at most −16+4<1.
+
+Sort the rows and columns in nonincreasing order of their sums. At a nonedge, since every entry has absolute value at most four, the only possible table is ((4,4),(4,−3)), contrary to the angular spectrum. Thus payable roots are pairwise adjacent. Since Y's positive graph is a matching, it has at most two payable roots, and an isolated payable root is the unique root in the whole field.
+
+For any unoriented actual 016 pair at acute angle one with **exactly one** disagreement w (hence exactly two agreements), take its difference F with its unique double made positive, F(w)=2. This normalization is independent of the acute sign choice and ordering of the pair. Set Y=d_w−F. Its charge is +1 and its squared norm is 23+30−2·14=25. Away from w, F has only unit or zero coordinates. On the neighborhood of w, the two positive-at-w summands of F are each nonpositive, by shore independence. Thus Y is a genuine unit 125, with no positive neighbor of w. Sidon and the unique payable root recover the original unordered physical pair from Y alone. This is a full injection, not a seven-to-one flag bound; it includes the opposite-nonedge one-opposition invoices. Conversely, a payable root with F having just one double gives exactly this type of pair. No opposite-nonedge restriction is needed for the injection.
+
+## The two-root case is exactly an edge quartet
+
+If w,t are two roots, orient the four sources through e=(w,t) as f₁,f₂,−g₁,−g₂, all + at w and − at t. Their sum is δ=d_w−d_t. In the original two-by-two cross table all row and column sums are 1. Only (−1,2) or (0,1) could occur within a row; +2 cannot occur, since original f_i,g_j already **oppose** at w,t whereas positive two is pure. Thus after reversing the g sources the internal product −1 edges form a four-cycle, with the two remaining products zero.
+
+Conversely, call any four distinct ordinary representatives through the directed edge (+w,−t) with sum δ a quartet. Any two ordinary lines so aligned have product at least −1: after reversing one, pure two and four forbid two opposed sites at w,t, and absolute three is unavailable. Each line in a quartet has dot product 14 with δ, so its three other products sum to −2 and must be −1,−1,0. Take any of the four −1 pairs and let F be its sum. The only doubles of F are +2 at w and −2 at t by the norm-30 one-double-per-sign theorem. As before, Y=d_w−F is unit (the only −2 has its +2 under negation reduced by d_w(t)=−1). It has both w and t positive. The other two summands, negated, give d_t−Y=F−δ. Thus all four −1 pairs give real two-root fields. These four fields differ by Sidon, and any two-root field determines its positive edge, the two decompositions and its quartet. Reversing the edge direction gives the same set of four physical fields, since the complementary pair replaces the original pair. If c_e denotes the number of such quartets at the physical edge, the number of two-root fields is exactly 4Σ_e c_e.
+
+## Multiplicity at a physical edge
+
+An external ordinary 016 also directed through that edge has its four products with a quartet summing to 14, so the only possibility is (4,4,4,2). All contacts with the quartet are therefore pure. Distinct quartets cannot share any line: an external member of one with a shared line would have product 2 or 4 with that shared line, as opposed to its required internal 0 or −1.
+
+The endpoints w,t have one common neighbor and 12 private neighbors each, leaving 72 vertices nonadjacent to both. Within a quartet the common neighbor is a zero of every line by shore independence. On the two private wings the support signs are forced (− on w's wing, + on t's wing), and δ has unit coordinates, so the four lines partition each 12-wing into four triples. Each line has four positive and four negative sites left at distance from both w and t. Among the quartet members no two can share a sign at any such site: for a zero pair the equal-positive and equal-negative cells are already filled by w,t, and for a −1 pair w,t are already the only two double sites of its sum. Since δ vanishes remotely, every used remote site hosts exactly one + and one −. Thus each quartet uses exactly 16 remote sites. Every external ordinary line through the same edge avoids all 16, since neither sign can agree with both signs there. Different quartets use disjoint 16-sets of these 72, whence c_e≤4.
+
+Finally the four lines of each quartet are disjoint as *edge incidences* across the quartets through that edge. Therefore 4Σ_e c_e≤32D, the total number of 016-support edges with their lines. The remote-site bound gives also 4Σ_e c_e≤11088. These are upper bounds, not an assertion that any quartet actually exists.
+
+Reproduce the small exact integer tables and counts with `python3 -IB verify.py`. The structural inputs above come from the linked independent branch theorems, not from the finite table check.
