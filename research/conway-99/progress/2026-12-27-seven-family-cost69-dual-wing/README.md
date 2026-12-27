@@ -1,0 +1,35 @@
+# A single field per founder bucket at cost 69
+
+Zhang, Yongxian
+
+In the seven-family **neutral** ticket ledger let R_c count issued (W,p) of cost c, and H_c count distinct issued W. Let B1 be the number of genuine 337 fields whose two positive sites have a zero common neighbor. At every rank,
+
+    R_69 − H_69 ≤ 4 B1.
+
+This is graph-wide, with no forbidden-mark assumptions. It improves the unconditional coefficient 12 from [the physical B1 price](https://github.com/mxym/math/commit/fd2a07d1271e968091b1afd3fed8170758ad440f); it does not price first uses H_69. At rank 38 B1=2,860,704·atom2813, in the same original coordinates.
+
+## What a bucket fixes
+
+Use the linked theorem's ordered two ends: p,q are adjacent issuing roots of W of cost 69, h their triangle mate, and f is the unique signed-unit 026 source at p whose negative path is centered at q. The payment b uniquely recovers oriented f and q. Complete a bucket by choosing p and the negative q-neighbor z of the other source g, apart from the negative f-neighbors. At most eight buckets occur per b. Set P=N(p) minus {q,h}, V=N(q) minus {p,h}; each is six disjoint matched edges. The slot at p is fixed by f; the slot at q is fixed too (the four occupied neighbors are p,z and the two negative path leaves of f). Both slots thus have fixed designated founders. If f is *not* the founder at p, its partner there is the fixed founder, so the bucket has just one possible W. Otherwise f is the founder. Name H the fixed founder at q, k its variable extra there, and write d_i=(3I−A)e_i. Then
+
+    W=d_p−f−g=d_q−H−k,    u=f−g,   v=H−k.
+
+The representations give u=0 on N[p], v=0 on N[q]. The twelve colors b_y=u(y) on V are fixed by the bucket and are ±1 alternating along each matching edge. The twelve colors a_x=v(x) on P are also fixed: W(x) is prescribed by the p-slot, and exactly one of H,k is nonzero there, so v(x)=2H(x)+W(x). They alternate by applying the same saturated cost-69 result with swapped ends. For both u and v the exterior support consists of exactly 18 signed-unit sites; u,v each vanish on N[h]. At each exterior nonzero site u has two V-neighbors of the equal color opposite its own, and the analogous assertion holds for v with P. These are the equality conditions in the linked root-mass theorem, not a classification of general cost-30 fields.
+
+## Two charge-one fields and the fixed weight
+
+Put X=d_p−f+H and Y=d_p−g+H. Then X is fixed, whereas Y determines g and hence W. Both are genuine charge-one fields, since f,g,H are actual neutral fields. On S=N[p] union N[q] both X and Y take +1 at p,q and −1 at h. On P, d_p−f equals 0 on the p-slot leaves and −1 off them; H and k have values 0 or −1 on the former, 0 or +1 on the latter, since W=−H−k there. The same applies with g. On V use d_p=0, H=−1 on q-slot leaves and zero otherwise, while f or g has only compatible sign since W=−f−g there. Thus all wing values of X,Y are either 0 or −1. For each of X,Y, because its charge is one, (A+4I)X=(A+4I)Y=−2·1. The respective neighbor sums at p,q are −6; the other root +1 and h=−1 cancel, so each wing has six negative units. Both near costs equal 15 and both near sums are −11. All these near values are fixed for the bucket (g agrees with f on N[p]; its values on N[q] are determined by b). Their O-complements therefore have sum zero, since a charge-one field has total sum −11.
+
+On O=vertices outside S the above identities give 2X=v−u, 2Y=v+u. In particular u,v have the same parity pointwise. Since both take values 0,±1, their O-supports coincide (size 18); X and Y partition this support into opposite- and equal-sign sites, with no doubles. Consequently the number w of exterior Y-units is fixed at 18−||X_O||², and is even since its exterior sum is zero. This fixed-weight conclusion is for *the fixed founders and bucket*, not for all physical charge-one fields.
+
+## At most eighteen usable sites on the two wings
+
+Every x in P has exactly one V-neighbor: p already accounts for one common neighbor of x and q, x does not see h (q is h's mate at p), and the SRG requires two. Conversely each y in V has exactly one P-neighbor, giving a perfect matching. Let O_h=N(h) minus {p,q}; its twelve points are outside S and each has precisely one P-neighbor and one V-neighbor, since h already supplies one common neighbor with each opposite root. Each remaining O-point sees precisely two P-neighbors and two V-neighbors, by the nonedge condition, and no opposite pair on the same wing can be a matched link edge. Conversely each nonmatched pair from one wing has exactly one common neighbor besides its root: no vertex in either wing can see both (the opposite cross matching has degree one and its own link consists of isolated edges); h and the other root cannot, nor a point of O_h. Thus the 60 remaining O-points are indexed bijectively by the nonmatched pairs on either wing. On each wing precisely 2·C(6,2)=30 of those pairs are monochromatic.
+
+Let s,t count O-points outside O_h for which *both* monochromatic pairs exist, with their two colors equal or opposite respectively; s+t≤30. Extend a,b by zero off P,V. Put M=Σ_{x~y across P,V} a_x b_y and J_h=Σ_{i in O_h}(Aa)_i(Ab)_i, both of absolute value at most 12. The SRG identity A²=12I−A+2J and the zero sums of a,b give (Aa)·(Ab)=−M. Each of P,V contributes −M to that product, because the mate's color reverses, and p,q,h contribute zero. Outside the wings the contribution is J_h+4(s−t). Therefore 4(s−t)=M−J_h≤24 and s≤18.
+
+If Y is nonzero outside S, the two equal nonzero u,v must each have two monochromatic neighbors on their wing, of color opposite the site's value. Thus Y is a binary support of fixed even weight on at most 18 fixed sites, with sign at each site prescribed by the two colors. A difference of distinct Y's has squared norm their Hamming distance. It is a nonzero physical neutral field vanishing on all three closed neighborhoods of p,q,h (at h, outside S both saturated differences vanish). A norm-14 Fano has independent blind set, and a norm-16 field has forest blind set; neither can contain this triangle. Thus the Hamming distance is ≥18. Two different words would have to be complementary on exactly 18 sites, their common weight then 9, which is not even. There is at most one W.
+
+Each repeated W of this cost has exactly two ends. Each b pays at most eight ordered W (one per bucket), so dividing by two yields the claim. In particular no separate low-angle or no-018 assumption is needed. The argument concerns only true neutral sources, not the nonneutral 337 tickets themselves; 337 enters here solely as actual payment.
+
+Run `python3 -IB verify.py [atlas.json.gz]` for finite constants, local signed patterns and the optional original-coordinate payment. Use the linked predecessor's checks for the graph-theoretic premises.
