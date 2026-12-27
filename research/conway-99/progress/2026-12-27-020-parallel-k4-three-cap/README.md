@@ -1,0 +1,22 @@
+# A fixed 020 axis and four common positives have at most three parallel tight pairs
+
+Zhang, Yongxian
+
+Work at rank 38 with no 018 or genuine 026. Fix an oriented genuine 020 field F, a signed clean key Q, and the **exact** set K of four common positive sites of a pair f,g=f−F of tight genuine 125 sources. There are at most **three** such distinct parallel pairs with these same data, whether or not F has native shore edges. With an edge in K the prior cap of one remains. These are real endpoint-pair prices, not just possible root masks. This improves the earlier uniform 13 for an independent K; it is not a global count of all 020 axes.
+
+For any candidate f let z=f−F/2=(f+g)/2. We have z²=20 and z·F=0. Between two different pairs at the same signed key, z_i−z_j=f_i−f_j has squared length at least 20 in the stated branch by the all-tight 014/016 exclusions and 018 absence. The seven-positive reconstruction gives uniqueness of f per positive shore. If K contains an edge then f_i,g_j share exactly K (the private positives belong to opposite shores of F), hence the earlier positive-overlap bound gives (f_i−g_j)²≤32. On the other hand (f_i−g_j)²=(z_i−z_j)²+20≥40. It remains to handle independent K.
+
+Write K={p,x,u,v} with p,x the roots of Q and m,n its negative gates. Each gate already sees p,x. A tight-125 negative vertex has at most three positive neighbors (its negative shore is a matching), and a designated clean gate has exactly two. Thus among u,v to m,n there is at most one additional edge; write mark=0 or 1, with m−u the additional edge when present. The six-site graph is completely determined. In the mark=1 case m is dirty in every source, n is clean, and every source has edgeless positive shore: any native positive edge in a tight source would make both gates of each key clean, by the 371-board theorem.
+
+Suppose four pairs exist; use the integral sum Y=z_1+z_2+z_3+z_4=Σ f_i−2F. On U=(p,x,u,v,m,n), Y=(4,4,4,4,−4,−4), of squared norm 96 there. On I∪J=supp(F), each z_i has coordinates ±1/2. Its signed sum there is −4 because each axis shore has size ten and contains three of the private positives of one endpoint. On the remaining 93−20 vertices outside U and F, z_i takes only 0 or −1; it has exactly nine negatives there (eleven common negatives in total, two already in U). Therefore these 73 Y-values lie in {−4,…,0} and sum to −36, while the 20 axis values lie in {−2,…,2} and sum to −16.
+
+In mark=1, any axis site touching U must have each z_i-value exactly −1/2. Indeed +1/2 at an axis site means a private positive in one endpoint. It cannot neighbor K since all positive shores are edgeless. It cannot neighbor either gate, whose entire allowed positive neighborhood is already exhausted by the two, respectively three, specified vertices of K. This restriction is not needed in mark=0.
+
+Enumerate every possible six-neighbor incidence mask of an outside site, apply the ordinary SRG degree/codegree tests, mark whether it belongs to the 20-site axis, and enumerate the allowed Y-readings above. The sum of these row vectors must equal the known target: 93 outside sites; 20 axis sites; residual degrees and common-neighbor numbers of the six roots; the two signed sums −36 and −16; and the six residual neighbor sums of Y. In fact AY=−4Y−8·1, since each z_i has charge one. The 31 integer coefficients in `verify.py` pay each row at most its Y² (after dividing by the specified positive denominator). This bounds Σ_out Y² below by 112 (360 local rows) or 532/5 (196 local rows), with no numerical optimizer needed. Consequently the six pair distances sum to
+```
+4 Σ_i ||z_i||² − ||Y||² ≤ 320−96−112=112             (mark=0),
+                           320−96−532/5=588/5         (mark=1).
+```
+Both are strictly below 6·20=120. Any four pairs would already contradict a receipt, so the bound is three for any number of pairs.
+
+For comparison, the weaker ordinary projection directly onto the six centered coordinates uses G=27I−9A+J and centered readings l=(10,10,10,10,−8,−8)/9: R²=20−11/9−63 lᵀG_U⁻¹l is 1597/205 or 3527/425. The integer-mean prices above, not rounding a floating estimate of these radii, are what exclude the fourth pair. Run `python3 verify.py`.
