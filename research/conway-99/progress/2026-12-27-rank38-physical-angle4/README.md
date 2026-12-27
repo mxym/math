@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Scope update:** These discharging inequalities in fact hold at every rank. The only original rank-38 input was the disjointness of literal rooted 016 triples, which is [explicitly rank-free](https://github.com/mxym/math/commit/ceae8f6324428911b5020e01a2813294abbaddca) by the [all-rank angle-six exclusion](https://github.com/mxym/math/commit/8e5c77ac438d7e63e1415fdaba262452f091ddf0). All local core and Fano role tests are rank-free. The rank-38 application using the 221-coordinate stock prices retains its original scope.
+
 Fix any **one unoriented Fano** in a putative rank-38 Conway 99 graph. Write D for the number of unoriented genuine 016 directions globally. For each of those D directions compute the ordinary absolute product a with this Fano, and put k=(size of their support intersection−a)/2. Write B(a,k) for the number of such directions. Thus A4=B(4,0) counts every **physical unoriented Fano–016 pair through this fixed Fano once**, not a flag, vertex, raw moment, signed orientation, or rooted multiplicity.
 
 Our full rank-38 result is
