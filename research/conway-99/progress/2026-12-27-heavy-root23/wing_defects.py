@@ -51,7 +51,11 @@ if __name__=="__main__":
   out[r0]=(len(a),len(b),set((x,m)for r,x,m,*rest in b));
   if r0==17:
    assert b==[(17,0,12,12,12,11,4),(17,0,12,12,12,12,3)]
-   assert all((t[-1]+1)//2>=2 for t in b)
+   assert all(t[-1]>=3 for t in b)
+   # At r=17 if size-five labels were mates, both demands 3+3 exceed t<=4.
+   assert 2*(4*5+5-5-17)>72-4*17
+   # In the list containing a single size-three, a size-4 mate would demand 4+2 negative blind sites.
+   assert (17-3*3-4)+(17-3*4-3)>72-4*17
  assert [(out[i][0],out[i][1]) for i in range(12,18)]==[(311,244),(231,175),(161,118),(102,45),(60,13),(24,2)]
  assert out[15][2]=={(0,11),(0,12)} and out[16][2]==out[17][2]=={(0,12)}
- print('PASS: every through-field on an r>=15 edge has three squares; r=17 forces at least two actual prism rungs.')
+ print('PASS: every through-field on an r>=15 edge has three squares; r=17 forces at least three actual prism rungs.')
