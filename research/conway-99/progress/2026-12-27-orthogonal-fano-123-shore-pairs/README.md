@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Update:** The [subsequent all-rank one-positive theorem](../2026-12-27-orthogonal-fano-one-positive/README.md) proves that the premise of the same-shore two-positive ticket is impossible; its conditional injection is valid but its actual stock is zero. Use the stronger hard restriction in physical models.
+
 Let Y be any physical signed-unit charge-one norm-23 field and F a physical Fano line, oriented with its seven positive stations in F+. Assume Y·F=0. If distinct i,j in F+ are both positive for Y, then
 ```
 T = d_i + d_j - Y - F
