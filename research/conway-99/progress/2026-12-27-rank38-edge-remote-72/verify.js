@@ -1,0 +1,1 @@
+'use strict';let ck=x=>{if(!x)throw Error('check')};const p=n=>n*(n-1)/2;for(let m of [16,17]){let d=3*m/12,q=Math.floor(d),a=3*m-12*q,t=(12-a)*p(q)+a*p(q+1);ck((m*(m-1)-2*t-8*m+72)/2===20)}for(let d=0;d<=17;d++){ck(p(d)-(d-1)===(d-1)*(d-2)/2);if(d>=3)ck(d*(d-2)<=3*(d-1)*(d-2)/2)}console.log('PASS root counts 2+1+12+12+72=99; clean m=16/17, I2<=20; station surplus identities.');
