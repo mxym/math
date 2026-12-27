@@ -1,0 +1,25 @@
+# A clean positive root in every 125 with a=h=0 and only two clean square keys
+
+Zhang, Yongxian
+
+Use the definitions and vertex conservation formula in the existing true-125 clean-negative-square note. Write B for the different signed square keys with at least one isolated negative gate, a for the number of positive edges, and h for the number of negative three-site paths. This statement is rank-free.
+
+**All equality frames.** If a=h=0 and |B|=2, among the seven positive sites there is exactly one, say p, not adjacent to any of the six nonisolated negatives. In addition, at least two of the three isolated negative *edges* have positive caps. This concerns all equality frames, not just frames that deliver a dirty-endpoint cap. These are combinatorial necessities; no listed frame is asserted to extend.
+
+Indeed the six nonisolated negatives (“dirty” sites) see six different triples on the seven positives, each positive pair occurring at most twice. The old bipyramid obstruction rules out O empty. By |B|=|O|/2+|Z| and the parity of triangle boundaries, O must be a four-cycle, Z empty; the vertex identity makes B a matching on its four sites. Enumerate all six-triple systems with multiplicities at most two and exactly four odd pairs; there are 14,070 labeled systems in eight orbits under S7. For each representative, try every matching B on the four, excluding pairs of dirty multiplicity two. The 12 isolated-negative neighbor pairs are fixed: use one instance on each pair absent from the six triples and one *additional* instance for each B edge. Try all 15 perfect matchings on the six dirty sites. In the resulting signed 25-site induced graph reject an adjacent pair with two already present common neighbors or a nonedge with three. Exactly 28 representatives of the form with a singly clean gate at each key, and 5 of the doubly clean form, survive (these are test-board counts using the stated labeling, not an orbit count of completed graphs). In all of them exactly one positive misses every dirty vertex and at least two matched edges have a positive cap. The check does not use numerical optimization.
+
+**A physical eight-point frame.** At p the link is seven disjoint edges, with six negative neighbors C_i and eight zero neighbors Z_j. No C_i is dirty. The six C_i are paired with six of the Z's, and the remaining two Z's pair together (the “free” Z's). Each other positive y has exactly one C-neighbor and one Z-neighbor: its pair with p has zero dirty witnesses, no Z deficit, and cannot be a B edge since p is outside the support of O. Each C_i sees p and just one other positive, so index y_i by its C_i neighbor. Write n_j for the number of y_i attached to Z_j, and n_free for the sum at the free Z's.
+
+Every vertex outside this closed root link is uniquely identified with its two root-link neighbors; the 84 slots are exactly the pairs of nonmatched vertices in the link. The 12 remaining negatives cannot see C (all six C are isolated negatives), so they occupy 12 different edges of the eight Z vertices, none the free matched pair. The resulting real simple graph has degrees 2+n_j at each C-mated Z_j and 3+n_j at each free Z_j by the equation Af=-4f-2. The positive y_i occupy C-Z slots. All 15 C-C slots are zero; among the 27 allowed Z-Z slots exactly 15 are zero.
+
+**Only three units of spare capacity.** Let e be the number of edges from the six y_i to the 15 zero Z-Z slots. For a function d on the zero slots write d(v) for its number of neighbors among the six y_i. Write b for the number of C-C slots with d=0. Then exactly
+```
+3 = n_free + sum_j binom(n_j,2) + e + b
+  + sum_(C-C) binom(max(d-1,0),2)
+  + sum_(zero C-Z) binom(d,2) + sum_(zero Z-Z) binom(d,2).
+```
+In particular at least twelve C-C slots see a positive y_i, and the 15 zero Z-Z slots together see at most three positive links, with further deductions for collisions or free attachments. The C-C slots have exactly as many adjoining outer negative sites as adjoining positive y_i, by the zero station equation and their two anchor negatives.
+
+For any exterior slot X, let N_CC and N_ZZ count its exterior neighbors of those two slot types, regardless of their signs. It has 12 exterior neighbors. For a link station c there are exactly two exterior neighbors of X containing c except when c or its mate is in X, in which case there is exactly one (adjacent or one common neighbor already in the root link). Summing over the six C yields N_ZZ(X)-N_CC(X)=2-#free Z anchors of X. Each y_i sees five exterior negatives, all on Z-Z slots; the sixth negative is its C_i. Thus X0=sum_i N_CC(y_i)=18+n_free+e. The global zero-site budget is sum binom(d_P,2)=12. The eight Z link neighbors consume 6+sum binom(n_j,2). At a C-C slot, binom(d,2)=d-1+1_{d=0}+binom(max(d-1,0),2). Sum this last identity over the fifteen C-C slots, substitute X0, and split the remaining zero slots by type to obtain the asserted exact three-unit identity.
+
+This frame constrains extreme sources of cap receipts. It neither rules out those sources nor bounds their total population.
