@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Update:** The [subsequent physical angle-four discharging proof and the independent 221-coordinate stock prices](../2026-12-27-rank38-physical-angle4/README.md) exclude all remaining D366/367 layers. The entire N=2,E=2 stratum on the two no-125 fourth supports is closed; this does not exclude either support as a whole or rank 38.
+
 This excludes an integer layer, not all rank 38. On either rank-38 support missing true 018, 026 and 125 with exactly two native 123 fields and two positive edges counted over them, put D=#unoriented genuine 016s and L=#physical unoriented Fano lines. The native pair Y,Y′ is reflected across its common positive edge pq and is perpendicular to every 016. The previously proved range was 366≤D≤368. If D=368 the original phase sheets give L≥1 (and L≤9 throughout). Let r be the number of 016s containing pq. It is at most 16. We prove D<368 on each of r≤15 and r=16. Only D=366,367 remain on this N=2,E=2 stratum.
 
 ## Common physical boards
