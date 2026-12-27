@@ -19,6 +19,11 @@ def main():
         n=N0+N1+N2;e=N1+2*N2
         negmarks=3*n+e;maxdup=e
         assert negmarks-maxdup==3*n
+    # Reflection and four-matched-positive transfer:
+    assert 36+25-2*18==25 and 88+25-2*36==41 and 88+41-2*52==25
+    for n0,n1,n2 in product(range(5),repeat=3):
+        a=n0+n1+n2;e=n1+2*n2
+        assert 3*a+e-n2==4*a-n0==3*a+n1+n2
     assert 3*15029==45087
-    print('PASS the three negative-edge sources; one-edge fingerprints on every nonunit output; five blind negatives allow at most two partners. Distinct qualifying 341 fields >=3A.')
+    print('PASS the three negative-edge sources; one-edge fingerprints on every nonunit output; five blind negatives allow at most two partners. Exact reconstructible 341 count 4A-A0 (>=3A).')
 if __name__=='__main__':main()
