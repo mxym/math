@@ -1,0 +1,29 @@
+# The lowest mixed rectangle: a two-slot charge per actual 016 for the disjoint-axis type
+
+Zhang, Yongxian
+
+In the [two-length neutral receipt ledger](https://github.com/mxym/math/commit/72d97323eb3b93e71bb9007236968fa17ed2fc1b), every exceptional minimum block consists of four sources of equal size i, x,x+u,x+v,x+u+v, with perpendicular changes of squared lengths 14,16 or 16,16. The following statements hold at every rank:
+
+* No exception of either kind exists at i=16 or 18. No 16x16 exception exists at i=20.
+* At i=20 the only possible exceptions are 14x16 at the extremal cost c=45. **Across the entire graph, the number of these with disjoint axis supports is at most 2D**, for D the true unoriented 016 count. This counts actual physical rooted refunds, not simply direction pairs, and does not multiply by the number of Fanos or possible roots.
+* If the axes in a remaining i=20 exception meet in t=2 or 4 sites, then respectively at least four or two of the six distinct external two-Q-parent sites belong to the 016 support. The 2D theorem does not include these types.
+
+## Exact boundary field
+
+Let Q denote the four independent tips at the slot, and p its root. For two pure sources x,x' at that slot put H=x+x'+sum_{q in Q} d_q, d_q=3e_q-1_N(q). This has charge four, norm 4i-||x-x'||²+4 (the four station columns together have norm 116 and each evaluates -7 on both inputs); H(p)=-2 and H(q)=+1 for all q. The nonnegative integer budget sum H(H+1)=||H||²-44 is at least 10, giving ||x-x'||²<=4i-50. A rectangle diagonal has squared length 30 or 32, proving the small-size exclusions. At i=20 only the mixed diagonal remains, at equality: every coordinate off p,Q is 0 or -1 in H.
+
+Write y for the centroid=(x+x')/2 of the opposite corners. At an exterior site (outside N[p]), let k be the number of its Q parents, 0,1,2; the two p-neighbors of each exterior station give a bijection to the pairs of nonmatched p-neighbors. Thus the six unordered pairs inside Q have six different exterior sites. At a site in exactly one axis support, 2y=+1 or -1 (the corner toggles in a pair of consecutive unit values). At a common support site 2y=0 (the two sign changes must still fit the unit interval at all four corners). Outside both supports, 2y is twice the common corner entry. Since H=2y-k at an exterior station, equality fixes:
+```
+one axis:        2y=-1 at k=0, and +1 at k=1 or 2;
+both axes:       2y=0 and k<=1;
+neither axis:    2y=2 at k=2 and 0 otherwise.
+```
+Every short axis is blind on N[p]. The unsigned supports of the physical Fano and 016 meet in t=0,2,4 by the [orthogonal-contact classification](../2026-12-24-all-fano-016-mixed-sidon-and-wedge-inventory.md). Averaging the four corner occupancies, every site of their union is nonzero in half the corners, so the number of common occupied sites outside their union is 20-(30-t)/2=5+t/2. Five of them are p and Q. The boundary equality therefore puts exactly t/2 of the six exterior two-Q-parent sites outside the union; none is common to the two axes. The sign on the Fano step is positive at i=20 by the charge-three argument in the preceding ledger. Hence sum of y on its support is 1. Of its 14-t exclusive sites exactly (14-t)/2+1=8-t/2 have k>=1. Each q sees exactly one vertex of either Fano shore: p is invisible and its neighbors must all be in the active exterior layer. Thus the Fano support receives exactly eight Q incidences. The number of its exclusive k=2 sites, plus the Q incidences on its overlap with the 016, is t/2. In particular at most t/2 of the six two-Q-parent sites belong to the Fano; at least 6-t belong to the 016.
+
+## Why a fixed 016 pays only twice when t=0
+
+In that case every one of the six distinct pair sites belongs to this same physical 016. Every member of Q sees at least three distinct sites in that support. It is outside the support and sees equally many of its plus and minus sites. The actual [016 two-shore geometry](../2026-12-24-016-zero-angle-true-root-cap.md) has external heights only 0,1,2 (per sign). Thus every q is one of its eight height-two sites. On the positive 016 shore these eight sites correspond bijectively to the edges of its deficiency cycle of length eight; on the negative shore they correspond to the edges of another such cycle. Two height-two sites see the same 016 point exactly when their labels are adjacent in at least one of the two cyclic orders (one per sign). Since all six pairs in Q have this property, Q is a four-clique in the union of these two cycles on the eight labelled height-two sites.
+
+Fix the first cyclic order. At most two four-subsets are cliques in such a union for any second order: an induced subgraph of a cycle on four points has at most three edges. Thus a clique's four vertices induce a three-edge path, i.e. a consecutive four-window, on each cycle, and the two sets of three edges are complementary. Only eight first windows need considering. Exhaust all 7!/2=2520 second undirected cyclic orders, turning 2336,176,8 of them into patterns with 0,1,2 clique windows respectively. The short exact checker does this without assuming the true permutation realizes the formal maximum.
+
+For any such four-set coming from an actual block, any chosen pair has as common neighbors the root p and a vertex of the fixed 016 support. The latter is a different vertex (p is blind). Since two distinct sites have at most two common neighbors, the blind p is unique. At (p,Q) there is exactly one minimum block, and by definition it supplies just one actual rectangle refund. These two facts explain why the stock is 2 per unoriented 016 in the whole graph, with no orientation, per-root, or Fano multiplier. The square theorem is an absolute payment on its stated physical sector, not an exclusion of all rank-38 fields.
