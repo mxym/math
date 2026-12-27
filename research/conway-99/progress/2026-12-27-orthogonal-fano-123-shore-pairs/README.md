@@ -1,0 +1,23 @@
+# An orthogonal Fano shore pair produces a new isolated genuine 123
+
+Zhang, Yongxian
+
+Let Y be any physical signed-unit charge-one norm-23 field and F a physical Fano line, oriented with its seven positive stations in F+. Assume Y·F=0. If distinct i,j in F+ are both positive for Y, then
+```
+T = d_i + d_j - Y - F
+```
+is another genuine signed-unit norm-23 field, satisfies T·F=0, and is positive at i,j. The operation is involutive for the fixed oriented F and pair. In particular the following **rank- and palette-free** restrictions apply to every orthogonal Y/F:
+
+1. Either Fano shore contains at most two Y-positive points.
+2. If i,j are two on F+, every Y-negative point of F- is adjacent to at least one of i,j, and every Y-positive point of F- to at most one of them. No Y-positive point outside F adjacent to either i or j can exist.
+3. If both shores each contain two Y-positive points, their induced 2×2 bipartite graph has exactly one edge; in particular Y's unique positive edge is among them. An independent-positive field therefore meets the two shores positively in at most three stations total.
+
+**Physical proof.** The Fano shore is independent, so d_i·d_j=2 and ||d_i+d_j||²=50. The station pairing with Y at each selected point is 9 and with F is 7. Thus ||T||²=50+23+14-2(18+14)=23 and T·F=14-14=0. T(i)=T(j)=1, so T is not a station. By the [ordinary norm-23 classification](../2026-12-22-123-ordinary-edge-stock/README.md), the other nongenuine option has the form d_z+K with K a genuine Fano and K(z)=-1. That would give K·F=-7F(z). For distinct physical lines the only absolute Fano products are 1,2,4, never zero ([nonorthogonality](../2026-12-24-no-orthogonal-fano/README.md), [contact table](../2026-12-20-norm14-all-intersect-orthogonal-ten.md)); for the same physical line they are 14. None is possible. T is genuine.
+
+For any third station on F+, its value in T is -1-Y(k). For a station on F-, its value is 1-Y(k)-|N(k)∩{i,j}|. Outside F it is -Y(k)-|N(k)∩{i,j}|. The first two assertions follow from |T(k)|<=1. Two points on a Fano shore have exactly one common nonneighbor in the opposite shore (each has four neighbors and they have two common neighbors among seven). Thus a 2×2 positive rectangle has at least one edge, and at most one by the [single-edge property of the six positives](../2026-12-26-rank38-global-phase-four-layers/README.md).
+
+**Rank-38 inventory.** Now require Y to be genuine original-native at rank 38. Each resulting T is nonnative with original residue -[F], and is **isolated** in the [ordinary genuine 123 Fano translation graph](../2026-12-27-ordinary123-fano-girth/README.md): its product with F is zero and for every other physical Fano G, T·G ≡ -F·G ≠ 0 mod 7. Here original-native points pair in multiples of seven with any Fano and no Fano is native, as in the [native injection](../2026-12-26-general-fano-injection/README.md).
+
+All tickets (Y, oriented F, unordered pair {i,j}) are jointly injective. The nonzero original residue distinguishes oriented F: distinct physical lines have nonzero product mod 7 whereas F²=0 mod 7, and opposite orientations of the same line give distinct nonzero residues. For a fixed F, two different unordered station pairs cannot yield the same T even across distinct original-native fields. At a station in their symmetric difference one station sum equals 3 (the pair is nonadjacent), while the other is at most zero; the difference of two signed-unit Ys has absolute value at most two. The pair thus agrees and then Y agrees. These isolated nonnative outputs are disjoint from all native Ys and all basic paid outputs Y₀-G; in the latter case residue first forces G=F, after orientation to Y₀·G=7, and then Y₀(i)=3-Y(i)=2. They are also distinct from any isolated candidate of the shape d_p+d_q-Y₀+K with p,q an adjacent pair and K a signed Fano: equality of residues fixes K=-F, but {p,q} cannot equal the nonedge {i,j}. At a selected vertex in the nonadjacent pair that is not in the adjacent pair the two station sums differ by at least three. No blanket disjointness from other nonnative receipt constructions is assumed.
+
+Consequently if B counts these actual orthogonal same-shore positive pairs over all native Y and both orientations of all physical F, U (all genuine 123) contains at least B separate isolated nonnative vertices in addition to the native isolated-star components. This is an inventory and a restriction on physical layouts, not a proof any candidate graph is excluded. Run `python -IB verify.py` for the elementary finite Fano incidence and station-arithmetic checks.
