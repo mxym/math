@@ -37,3 +37,5 @@ All listed triples have positive axis products 2 or 4. Their pairwise **differen
 The stdlib verifier enumerates all triangle weight/sign profiles and four-line splittings. Run `python3 -IB verify.py`.
 
 **Strengthening and further physical invoices:** [cube-payments.md](cube-payments.md) improves s=28 to multiplicity one and proves the globally reconstructible 121–016 receipts; replay with `python3 -IB verify_payments.py`.
+
+**Per-121 price:** [per-121-price.md](per-121-price.md) and `verify_121_price.py` cap the genuine-016 t=2 receipt family at 162 per actual 121 in either no-230 fourth support.
