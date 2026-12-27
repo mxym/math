@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Update:** The [one-positive theorem](../2026-12-27-orthogonal-fano-one-positive/README.md) makes the same-shore H_pair term zero. The cross-shore swap count X remains valid, and the new hard restriction should be imposed alongside it.
+
 Let Y be an ordinary genuine charge-one norm-23 field of a hypothetical Conway graph and F an oriented physical Fano with Y·F=0. Suppose i∈Y⁻∩F⁺ and j∈Y⁺∩F⁻ are not adjacent. Then
 ```
 T = Y − F + d_i − d_j
