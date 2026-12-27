@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Stronger target-palette corollary:** the earlier untipped-site theorem already forbids two same-phase fields in this palette, so the local bound is actually one zero pair per physical key. See [the unique-phase and six-source supplement](unique-phase.md). The weaker height obstruction below is valid but redundant on that face.
+
 **Domain and counting.** Work in a rank-38 fourth support with true 016s but without true 230 (thus no true 018 or 026). A key is an *actual unordered pair of anticomplete edges*, or induced $2K_2$. Use $Z,K_2,C$ as in [the real 127 invoice](https://github.com/mxym/math/commit/05b7925bb1efa55bb584b18e505032b843d14462) and [the global conservation law](https://github.com/mxym/math/commit/fea603f674ca1378c6797e22268a202fe6213541): $Z$ counts actual zero-product pairs sharing an edge and $K_2$ acute one-pairs with three agreements and two oppositions. Both are unmarked. Every $Z$ pair gives just one key. On a fixed key there are two possible relative sign patterns on its edges up to simultaneous negation, called phases. **There are at most two zero pairs on the key**, including when 228 is present. If there are two fields in each phase and exactly two zero pairs, the other two cross pairs are $K_2$ with *different* extra-agreement edges.
 
 ### What can meet on a key
