@@ -1,0 +1,19 @@
+# Two-support original-coordinate price for simple opposite-nonedge contacts
+
+Zhang, Yongxian. On the two rank-38 fourth-entry supports with genuine 125 and no genuine 230, 018 or 026, let D count ordinary (unoriented) 016 fields, U count the genuine positive-charge 228s, and E count the subset with a positive edge. Let S count the physical acute product-one simple triple contacts (K1d) whose two agreements are an opposite-sign nonedge. It is not a count of all product-one pairs. Then, on both supports and at every D,
+```
+S + E >= ceil(v + c (D-139) + b U)
+S     >= ceil(v + c (D-139) + (b-1) U) + (U-E),
+v = 457196325729292595072498686362776874558200210024249702016544162030505 / 6680879574242497705989536028617309891800574343928596417386384342847,
+c = 32 - 15730590666326481193730337877219565748715030991345276021192109392416 / 2226959858080832568663178676205769963933524781309532139128794780949,
+b = 5073612996836990365188467797089372956191683581175741276528604003948520 / (344 * 6680879574242497705989536028617309891800574343928596417386384342847).
+```
+The coefficients are about 68.43355, 24.93629 and 2.20762 respectively; the rounding is on the complete exact expression, not separately on its terms. In particular, at D=137,138,139,140,141 respectively, at least 19,44,69,94,119 real contacts are required even if U=0, and at least 20,45,70,95,120 if U>=1. The whole fourth entry and neither support are thereby excluded.
+
+**Accounting.** If n2 is the number of physical nonedges twice occupied with roots on opposite shores, then n2>=32D-4158 and n2<=S+E+2L22, where L22 counts genuine unoriented 022 axes. These are opposite-shore slots, not the squares in the clean-key bill. At an opposite double, the simple angular-one triple gives one K1d, the exceptional K2 case gives an edge-bearing genuine 228, and pure angle two gives a physical rooted 022 ticket with at most two tickets on any axis; see [the opposite inventory](https://github.com/mxym/math/commit/464ea856af2873b8a6fbff293172fdf684a9e246) and [two-ticket proof](https://github.com/mxym/math/commit/d76a77889a52210176e72e2d62c6d7365e840d4a). Thus S+E>=32D-4158-2L22 with the same actual objects. There is no assumption S=0, nor any added independent income for 022 or 228.
+
+**Unconditional original-coordinate inequality.** The stored certificate is the exact identity on all 221 coordinates for (32*139-4158)1-2L22: 78 nonnegative parent terms, 56 vanishing parent terms, and three explicit terms v*1, (c-32)(D-139) and bU. Although D=139,U=0 was the convenient slice to discover it, we do NOT erase either of the last two terms. No remaining row requires either D=139 or absence of 228. Adding 32(D-139) and dropping the nonnegative terms proves the price above. In particular the coefficient of U is positive, not negative; moving it into a vanishing equation on the U>0 support would be an error.
+
+**Conditional consequence.** If an independent proof rules out all simple K1d contacts, so S=0, these inequalities would force D<=136 on both supports. With the published [ordinary-population lower price](https://github.com/mxym/math/commit/06c1999bd54bcf92d8d2d48e6da603a34e83341f), D>=alpha+beta U where alpha>107.63 and beta>0.3125, they would in fact imply U<=77 (U=77 leaves D=132 in this relaxation). This is only a conditional implication here. The finite checker uses the original exact alpha and beta, not the displayed decimal bounds.
+
+**Replay.** Run `python3 -IB opposite-D139.py LOADER ARCHIVE BASE SIX JOINT MIND`. The first five inputs are the hash-pinned loader and four inputs of the opposite-inventory certificate; the last is the published minD-price.b64. All mathematical arithmetic is rational or integral and no optimizer is used.
