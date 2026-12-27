@@ -18,3 +18,32 @@ Write c=#W positive. If t=2 then W has c+6 negatives and G has 5-c positives. A 
 For the t=2 rectangle, let alpha,beta count G positives on rows of A and columns of B, and k positives on their intersection. The number of G negatives in rows of A is 4+e+alpha, and in columns of B it is 4+e+beta (use f on A, g on B). Thus at least 1+2e+alpha+beta G negatives lie in the intersection. Its capacity after excluding its k positives is 8-e-k, hence 3e+alpha+beta+k<=7. Two rows have neighbor union size six, so two B columns cannot both miss it and e>=1. At e=2 the two columns (or, by symmetry, the two rows) must each have exactly one contact or neither has two contacts on that chosen side: in a 2x2 binary matrix with two ones, it is impossible to have both a row sum two and a column sum two. Choose the side A so no common Fano neighbor of the two A sites belongs to B (no column sum two). Their two common J neighbors j1,j2 are then negative in f and make its internal signed square. At most 7-(4+e+beta)<=1 negative G site lies in columns outside B, and each lies on only one column. Since J is independent and I has no f-negative, at least one of j1,j2 has no negative neighbor. If the transpose direction was required interchange f,g. Its Fano support distinguishes this square from the common blind-ended ones.
 
 This is a restriction on actual pairs. It does not bound the number of Fano axes or fields with a given axis, exclude all ordinary shared signed squares, or settle rank 38.
+
+## Count ordinary shared clean squares, including switched gates
+
+Use the convention that each field merely requires **some** clean negative gate, not that the gate must be the same for both. The total numbers of different shared signed squares per pair are at most **7 for t=2 and 4 for t=3**. These are counts for an actual pair, not an upper bound on how many pairs exist.
+
+Denote the common positive set by P0, of size 7-t, the common negative set by N0, and their internal edge counts by E0,J0. Every common G-negative occupies a cell of the row/column Fano table. If its row is in A write i=1 and otherwise i=0; if its column is in B write j=1 and otherwise j=0. If its degree among common negatives is l, its degree among common positives is
+```
+d_P0 = 3-i-j+l.
+```
+Indeed in f its extra Fano negative neighbor count is 1-j and its extra Fano positive neighbor count i; insert these in d_positive=2+d_negative. For g the roles of i and j are reversed. A clean gate for f that is a common neighbor of two positive sites of P0 thus either belongs to W, or is in cell type (0,1) with l=0. A clean gate for g outside W is of type (1,0) with l=0. Such a G gate has exactly two common positive neighbors and determines its unique shared square. A square not counted by the common-clean-endpoint theorem must use one gate from each of these exclusive types. These are genuine disjoint receipts across different switched-gate squares.
+
+Let alpha,beta count G positives on A rows / B columns (common blind positives do not affect them); let M be the G negatives. The source rows give exactly 2t+e+alpha members of M on A rows and 2t+e+beta on B columns. So the number of switched-gate squares is at most
+```
+|M|-2t-e-max(alpha,beta).
+```
+Moreover a(f)=E0+alpha, and negative edges of f number J0+|M|-(2t+e+beta). As e(N_f)=a(f)+3,
+```
+J0-E0=3+2t+e+alpha+beta-|M|.
+```
+
+For t=2, |M|=7, e=1 or 2, giving <=2 or <=1 switched squares, respectively. A putative total 8 would require e=1, alpha=beta=0, six distinct common-clean squares and two switched squares. All six blind negatives must then be clean and must use distinct positive pairs with second gates in M. The two switched squares use four type-(0,1)/(1,0) G negatives, all without common negative neighbors and each locked on its particular pair. The remaining three G negatives are all type (1,1); they must furnish second gates for the six different blind pairs. Their whole common-negative induced graph is on just these three vertices and is triangle-free by the known 125 negative-shore classification. At each of them the common-positive degree is 1+l. The largest possible number of common-positive pair witnesses is therefore 5: the three-vertex path yields binom(3,2)+2 binom(2,2)=5, every other case is smaller. This rules out eight.
+
+For t=3 there are c=0,1,2 positive and negative blind sites each, |M|=14-c, and e>=3. For the last elementary bound, among the three selected rows and columns there cannot be seven incidences of the Fano *plane* (the complement of our support table): a 3 by 3 board with seven marks has at least five same-column pairs, but the three row pairs can coincide in at most three columns in total. Thus the support has at least three edges. There are at most 5-c switched squares, and at most one common-clean square if c>0, none otherwise. At c=2 this already proves the bound of four.
+
+At c=0 a total of five would force e=3, alpha=beta=0 and five switched squares. The edge identity gives J0-E0=-2, so E0>=2. But five different positive nonedges in four common positives allow E0<=1. At c=1 a total of five requires four switched squares and one square with the sole blind negative as clean gate. Again e=3, alpha=beta=0, so J0-E0=-1 and consequently E0=1,J0=0. Exactly eight G negatives pay the four switched squares and are locked to those four distinct pairs. All five remaining G negatives have type (1,1): there are only four not on A rows, and only four not on B columns, already exhausted by the eight exclusive gates. Their common-positive degree is exactly one as J0=0. None can provide the second gate for the distinct square of the lone blind negative. This proves the uniform four-square bound.
+
+No limit on the number of different axes or source pairs, and no whole-branch closure, is implicit here.
+
+Reproduce the switched-gate arithmetic with `python3 -IB verify_cross.py`.
