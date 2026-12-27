@@ -1,0 +1,46 @@
+# At most ten bottom-cube complement pairs per genuine 228
+
+Zhang, Yongxian
+
+Continue the [whole-graph cube ledger](https://github.com/mxym/math/commit/f2983cb4f1744c6cae10cf1e975cdc30b3ce329e). Write B for the actual number of cheapest tight genuine 125s (w=0,s=1,p=0,d=2). These have one of the three numbered 25-vertex supports 101,160,211 of the [native-edge census](https://github.com/mxym/math/commit/b13be740317a92d45f042dae634a8d2c230099c3). The theorem concerns precisely these sources, not all tight fields.
+
+**Theorem.** In the absence of genuine 018 and 230, each individual genuine 228 H is the sum of at most **ten unordered pairs** of bottom sources that occupy complementary pairs of opposite parallel edges in the same physical cube. Consequently
+```
+B ≤ 3·3118 + 10 U228.
+```
+Here U228 denotes the *physical genuine-228 count*, not a raw shell or a normalized coefficient. In the two no-230 rank-38 supports with genuine-125 demand at least 15,029, [the integer 228 upper price](https://github.com/mxym/math/commit/d0025f380a48ca4588ce92fcee54ee2ab9e19374) gives B≤**14,184** (and B≤9,354 when 228 is absent). Thus at least **845** of the 125s are not these three bottom-price forms even with 228, and at least 5,675 without it. This does not by itself exclude either support.
+
+The cube has three complementary slots, one per direction. With no 018 or 230, a single physical native 2K2 S with e(X)>0 supports at most one tight 125, so each occupied side counts once. Above three per cube, each extra costs one actual complementary pair. The previous whole-graph argument gives at most 3,118 cubes; with 230 absent each complementary pair sums to a genuine 228. Only the finite inverse bound above is new. In the prior single-341/private-448 ledger one may substitute this improved upper bound for B in 2(J1+Z4) ≥ 5T0−B+6T1+8T2; there is no second independent charge for the same edges.
+
+### 1. Two 211s cannot pay a 228
+
+Rebuild the possible complementary partial unions exactly as in the preceding cube ledger, with extra row/column arc-consistency for the codegree of a crossing i,j: the used common neighbors inside the common support, the chosen row neighbors adjacent to j, the chosen column neighbors adjacent to i, and the crossing edge indicator sum to at most two. This is necessary in any completion. The checker computes each 25-board's eight exact sign-preserving automorphisms, and takes all orbits of compatible overlap maps under independent relabeling of the two boards. For sum 228 precisely four mixed 101-or-160/211 orbits and two 211/211 orbits survive. For the last two, choose all remaining private-to-private adjacencies, requiring both the source signed neighbor equations and physical pair codegrees at every step. The two searches take 2,725 and 4,042 nodes and have 550 putative completed 39-vertex adjacency matrices each. None has both required positive semidefinite principal matrices, 27I−9A+J and 44I+11A−2J. This uses integer fraction-free elimination, including zero-pivot tests; there is no floating-point or solver assumption. Hence on each actual 228 complement one source is from 101/160 (call it F) and the other is 211 (call it G). Their union has 39 vertices, the 28 nonzero H sites and 11 opposite-sign cancellation sites.
+
+### 2. A physical inverse receipt
+
+Use the pinned zero-based numbering of 211. Its four native positive vertices are 2,3,4,5. Of the other positives r=0 and s=1 survive positively in H, and the third positive of H is the blind F-positive b. The two common neighbors of r,s are t=7,u=8 and both are H-negative. The triangle cap of rt is k=11; that of su is l=13. These are distinct H-negatives. All six sites t,u,k,l,x=9,y=14 are H-negative; among them the exact induced edges are tk,ul,xy. Of the pair r,s, k and x see r only and l and y see s only. The two further C-negative vertices 17 and 18 see respectively r only and s only; they are independent of one another and miss those six negative vertices. These relations are direct reads of 211. The overlap check shows that the twelve G-negatives surviving in H are exactly these eight and four more missing r,s; the induced graph on all twelve is just those three edges. The remaining 13 H-negatives come from F, with induced graph also three disjoint edges. In 101 and 160 the blind positive b sees six of those 13; on the three edges it sees both endpoints of one and one endpoint of each of the other two. These statements can also be checked directly from the six 39-site partial maps, before the remaining adjacencies are chosen.
+
+For fixed H mark the unordered pair of positives {r,s}, put it in a fixed order, assign its two negative common neighbors t,u to r,s as above, and mark the oriented negative edge xy with x on the r side. The 211 board has the symmetry exchanging r,s together with t,u; k,l; and x,y, and both orientations are tested in the final join. Such a *receipt* reconstructs the cube's G-native S without any ambiguity in an actual 99-graph:
+* t and x have r and 3 as their two common neighbors, so 3 is the other one.
+* u and y have s and 4, giving 4.
+* 3 and k have t and 5, giving 5.
+* 4 and l have u and 2, giving 2.
+
+Each pair used here is nonadjacent; its two displayed witnesses exhaust mu=2. The two native positive edges on S={2,3,4,5} and their cube are now fixed. The previous e(X)>0 uniqueness on this very S determines G; then F=H−G. Thus the number of allowed receipts is an upper bound for actual inverses, irrespective of how many embeddings certify a receipt.
+
+### 3. Enumerating all 228 supports, not assuming an inverse population
+
+A genuine H has three positives and 25 negatives. Its positive graph is independent or has one edge for current purposes: r,s already have their two common negatives, so b cannot meet both, and r,s are independent. At a positive i the number of negative neighbors is 8 plus the positive degree. At a negative vertex h the degree inside the negative graph equals the number of its positive neighbors. Encode each negative by its three-bit positive-neighbor mask. Degree-zero negatives are isolated; each singleton-mask negative is one leaf. For the core of masks of size 2 or 3, each positive pair has at most 2 minus its edge indicator common negative neighbors. The multiplicities of masks 3,5,6,7, up to permuting positive labels, therefore leave only 18 candidate profiles with an eligible double-common-neighbor pair. The number of leaves of each color follows from the three positive degrees; unused sites are isolated negatives.
+
+For each color profile enumerate all simple graphs on this at-most-six-vertex core with the required degree and codegree bounds. Choose counts of leaves of each color attached to each core vertex, using its prescribed degree and the positive-core codegree cap. Permuting two equal-colored core vertices with identical other core neighborhoods permits ordering their leaf multiplicities. Pair the free leaves by the three cross-color edge counts; the like-color pairs are forced up to permuting leaves. This gives a cover with 397 surviving core graphs and **75,625** leaf-decorated rows (multiplicities in this cover need not be orbit counts). It may overestimate feasible whole graphs.
+
+Apply the six-edge-end incidence requirements from Section 2 and require that the 25 negative sites admit the indicated 12/13 partition, including the two additional single-colored vertices, four missing r,s, both induced matchings and b's six incidences. Degree-zero sites are interchangeable in this test. 48,502 rows retain any receipt. The distribution of the restricted receipt counts is
+```
+1:7977  2:14049  3:9927  4:9195  5:3666  6:2164  7:788
+8:607   9:80     10:33   12:10   16:6
+```
+All but sixteen rows are already at most ten.
+
+For those sixteen rows place the whole actual H support into each of the four necessary mixed 39-site partial maps. Fix the receipt's nine marked sites (three positives, six negatives); try both orderings of its satellite pair. All within-H adjacencies are fixed by the row; all adjacencies to or within the eleven cancelling sites are fixed by the two source boards because those sites are in both supports. Hence assigning the 28 H sites fills the entire board. The search checks fixed edges and common-neighbor upper bounds; two still-unassigned same-sign H sites with identical adjacencies to all *other* H sites can be interchanged. The initial fixing of the receipt precedes this twin symmetry. No cutoff is accepted as exclusion. Across the sixteen rows there are just **2,432 completed labeled matrices after this symmetry** (832 for each of two rows and 128 for each of six others); the same two exact integer spectral tests reject all of them. The other eight rows do not reach a completed embedding. This final check uses even receipts before the auxiliary 12/13 partition filter, so it cannot miss a receipt retained by that filter.
+
+Run `node verify.js` with standard Node.js. It derives all six partial unions from the three pinned input masks, enumerates the 228 support cover and searches all exceptions. The count 10 is an upper bound, not evidence that ten actual inverses occur.
