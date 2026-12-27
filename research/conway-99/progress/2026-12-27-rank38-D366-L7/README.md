@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Update:** The [subsequent physical angle-four discharging proof and the independent 221-coordinate stock prices](../2026-12-27-rank38-physical-angle4/README.md) exclude all remaining D366/367 layers. The entire N=2,E=2 stratum on the two no-125 fourth supports is closed; this does not exclude either support as a whole or rank 38.
+
 On the two rank-38 supports with no true 018, 026 or 125, take the N=2,E=2 stratum (the two native 123s make one reflected positive-edge pair). D counts unoriented genuine 016s, L unoriented physical Fano lines, U all true 123s including those two natives. The true [nine-line exclusion](../2026-12-26-no-nine-fano/README.md) gives L≤8 on both full supports, independently of N. The [double-dark-core physical refinement](https://github.com/mxym/math/commit/05a2c051c3e1fa13081f8d00c140844b2465912a) leaves D=366,367.
 
 Use the fifteen full original-coordinate prices and congruences from [the global four-layer theorem](../2026-12-26-rank38-global-phase-four-layers/README.md) at the actual parameters N=2,E=2 and its proved universal lower curvature w≥−112E=−224. No symmetry or specific local native chart is assumed. At D=366 the only coarse possibilities with L≤6 are five triples (U,g,C) at L=6. **None** satisfies the full integral I,Q,h,t1,t4,e−v,v ledger. The higher two Fano populations reduce as follows:
