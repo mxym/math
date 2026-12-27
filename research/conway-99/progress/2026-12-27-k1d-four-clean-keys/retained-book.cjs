@@ -1,0 +1,6 @@
+'use strict';
+// Regenerate the complete 371-donor receiver inventory using the previously frozen enumerators. This script only reads files.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
+const root=process.argv[2]||path.resolve(__dirname,'..'),B=path.join(root,'2026-12-27-all-tight125-fano-refund'),nm=path.join(B,'pass1.cjs'),frozen=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(fs.readFileSync(path.join(__dirname,'retained-receivers.b64'),'utf8'),'base64')));let s=fs.readFileSync(nm,'utf8').replace(/^#![^\n]*\n/,'');
+const marker=" const fixture=JSON.parse";assert.equal(s.split(marker).length,2);function check(rec,price){assert.equal(rec.size,18672);let bad=[];for(let [k,v] of rec){if(v.h||v.b<4)continue;let q=price(v);if(v.b-q<=3)bad.push([k,v.b,q,v.a])}const bykey=(a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0;assert.equal(bad.length,1778);assert.deepEqual(bad.sort(bykey),frozen.sort(bykey));console.log('PASS all 371 donors, 18672 receivers, 1778 identified physical keys');}
+s=s.replace(marker," assert.equal(owners.size,371);check(rec,price);return;"+marker);new Function('require','__dirname','__filename','process','check',s)(createRequire(nm),B,nm,process,check);
