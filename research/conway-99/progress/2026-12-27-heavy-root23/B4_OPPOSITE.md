@@ -1,0 +1,7 @@
+# Opposite-edge tickets at product four
+
+On either rank-38 fourth support with genuine 125 and without genuine 230, no acute product-four pair of ordinary 016s can supply double halves on both eligible edges of its shared square. Together with the zero-pair opposite-edge result, this makes **all tickets of a fixed pair use one physical edge on the support without 228**: one- and two-product pairs there already had at most one common edge. This does not rule out two directions on that one edge. Where genuine 228 is permitted, exceptional K2 pairs are not addressed by this corollary.
+
+The ordinary C8 census gives 32 oriented shared squares with a first eligible edge, four orbits under the eight checked shore-preserving maps; three orbits also permit the opposite edge. Normalize the first arrow by ordering the two templates, which for a four-product pair share all four vertex signs. The second arrow can be either Xf~Yg or Yf~Xg. The resulting 3×3×2 cases give 32 labeled 28-vertex boards (all in the first of those two directions). Each is rejected by an exact integer price on the original 71-vertex count/degree/codegree and high/zero fields. No 3-point prices or spectral branch are needed.
+
+Run `python3 -IB b4_opposite.py` with the previously pinned `double3_price.py` and `b4-opposite-prices.b64` in the same directory. The verifier regenerates all glued layouts, checks the dual on every eligible column, and rejects missing or unused canonical packs. Author: Zhang, Yongxian.
