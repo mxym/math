@@ -42,6 +42,12 @@ retained unlabelled     0     0      1       3        8
 ```
 The verification output records one explicit edge list for every survivor; a repeated edge denotes weight two. At h=2 the excess graph is two disjoint edges. Its residue rank is six; both indicated pairs have identical residue vectors (therefore their actual neutral differences have square 42 and zero residue). At h=3 the rank-six possibilities are K3 and P3+K2, each with an identical residue pair; the third is 3K2 of rank four. At h=4 there are six rank-six and two rank-four layouts. Among the rank-six layouts the sole one with no identical residue pair is a five-vertex path (and three isolates); its complementary field is a genuine 333. Equal rows at rank six are equal vectors because the span is the whole nondegenerate physical residue space. We **do not** automatically treat equal rows at rank four as equal vectors, do not identify a square-42 difference with a particular triangle construction, and do not claim sufficiency of any retained Gram.
 
+## An all-rank nine-source bound and its actual short-pair debit
+
+For **any nine** 125s on that oriented square, put R=ΣY−3D_P+D_M+1. It has charge −4, square ||ΣY||²−543, and entries −1 at p,x and +1 at m,n. Since its coordinate sum is +44, the two negative singles force R²≥48. Hence the 36 squared distances sum to at most 9²·25−591=1434, less than 36·40. No nine on the same key can all be mutually far, regardless of rank or clean gates. At equality −R is a genuine 448 with positive pair p,x and both common gates negative.
+
+Given a retained rank-38 far octet of weight h above, any ninth source on its key must satisfy Σ_(i in the octet)(40−d(i,9))≥6+2h. If just one distance to the octet is short (≤38), that distance is at most 34−2h: 30,28,26 in the three cases. If all eight distances to it are at least 38, at least 3+h of them are 38. This prices a ninth source, not a proof that it cannot be present.
+
 ## Other genuine boundary prices on the same physical key
 
 For a triple of sources let V be their sum. V−D_P has charge one and square V²−58, so V²≥79. Equality issues a genuine 121 which is negative on both gates and zero on p,x. For a common clean gate m its two positive neighbors in this 121 are precisely the two triangle caps of mp,mx; the 121 and the marked gate then recover the unordered square. This is uniqueness of the key, **not uniqueness of its source triple**.
