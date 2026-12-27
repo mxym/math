@@ -1,0 +1,32 @@
+# A common one-edge four-product uses two 2-square cores; no-228 edge occupancy is at most 17
+
+Zhang, Yongxian. On the two rank-38 fourth-entry supports with real 125 and no 230, if two ordinary 016s have pure angular-four contact whose only induced common edge is pq, **each source has exactly two internal squares through pq**, not three. On the no-228 support this forces at most 17 sources through a physical edge and a new whole-support ceiling **D≤228**, improving 233. The two-square/two-square local model is *not* excluded by the overlap tests below.
+
+## Entire two-core domain
+
+Orient both fields positively at p, negatively at q. Write b,y for the other common positive and negative, respectively. The common graph on p,q,b,y has only edge pq. The same-shore pair p,b must have exactly one internal common negative neighbor in each field: if either had two, the other field must contribute at least one different vertex, since neither q nor y is adjacent to both. The ambient codegree is two. Similarly q,y form a negative deficiency pair in each field.
+
+Directly enumerate these signed four-site embeddings in the standard C8 core (rows 53,77,83,106,154,166,169,212). There are 16; actual adjacency-preserving symmetries of its positive deficiency cycle reduce them to two rooted representatives, distinguished by whether the shared edge has two or three internal squares. This reduction fixes each of p,q,b,y by its role and preserves both signs. Interchanging the two whole sources gives all three unordered pairs of rooted representatives; there is no larger board completion assumption.
+
+Glue two copies along precisely the four named sites (28 total stations). Every private vertex of the first field is neutral in the second; enumerate its entire mask of neighbors on the second core, and conversely. Its mask contains equal numbers (0,1,2) of each sign. Each included pair must still have capacity for it as a common neighbor on that core; each named vertex must respect the codegree upper bound with the neutral station. The glued roots fix their four bits. Enforce across the union graph:
+
+* Each pair on one home core respects its codegree budget after adjoining all private vertices from the other, and adjacent home vertices cannot both be height-two external vertices of the opposite 016 (the actual H set is independent).
+* For cross-core private vertices, the two mask bits for their common edge must agree, and the union neighbor count (shared vertices counted only once) must not exceed 1 on an edge or 2 on a nonedge.
+
+Pairwise domain filtering to a fixed point followed, if required, by exhaustive choice of an unassigned mask loses no real field. Both (3,3) and (2,3) give **zero** already from compatibility; the (2,2) case has local witnesses (3,600 full assignments in this labeled relaxation, not 3,600 graphs). No shell LP or floating point is used. This subset exclusion does not assume the absence of true 228.
+
+Moreover a through-line of the 2-square type has exactly one same-shore deficiency partner b of p that is blind to q, and exactly one such y of q blind to p, by the same 32-edge census. Thus the physical edge and original line determine its only candidate B1 stencil. At most one partner can realize the stencil: two partners would contain identical p,q,b,y, and could only realize pure four-products with one another, yet the internal common cap for p,b would have to be a third distinct graph common neighbor (all three pairs of lines share only the given four sites). In particular, if B_e counts these one-edge pairs at the physical edge e, then **2B_e≤x**, where x counts its through-lines containing two internal squares. This counts actual pairs, not potential stellar diagrams.
+
+## Signed inventory on the 72 blind vertices
+
+Assume now **also no 228**. On pq there are r fields, oriented p positive, q negative. Outside the two roots, their triangle cap, the 12 exclusive neighbors of p and the 12 of q, there remain 72 vertices. Each source uses exactly four of these positively and four negatively: it uses the edge roots and three further tips on each side. If two fields agree in sign at a blind vertex, they already agree on p,q and that vertex. The no-228 classification forces a pure four-product (an exceptional K2 would require an actual 228), and it must be one-edge: square intersections contain only wings off pq, and two-stars have been excluded in [the edge census](https://github.com/mxym/math/commit/9cfa7c4a79f6e3c8452332aae485b8984581da6b). Each B_e pair gives two such same-sign repetitions across the 72 signed bins (one in each sign). Counting excess beyond one by unordered pairs gives
+```
+8r ≤ 144+2B_e ≤ 144+2 floor(x/2).
+```
+By the published integral edge profile, this excludes r=19,20. At r=18 the profile has x≤1, so B_e=0 and every one of the 72 sites is used exactly once positively and once negatively.
+
+Let T be the sum of the 18 oriented true 016 vectors. It is a real −4-eigenvector of the ambient adjacency matrix A, vanishes on all 72 blind sites by the preceding exact signed coverage, is zero at the triangle cap, and has T(p)=18, T(q)=−18. The real station difference v=(3I−A)(e_p−e_q) is another −4-eigenvector, with values 4,−4 at the roots, −1,+1 on the corresponding wings, and zero at the triangle cap and the blind sites. Indeed (A+4I)(3I−A)=−2J. The vector T−(18/4)v is supported on just the 24 wings. Their induced graph is 2-regular: each wing has its own matching partner in its root's link and exactly one cross-wing neighbor by the nonedge codegree with the opposite root; the triangle cap is not a wing. A vector supported there cannot have eigenvalue −4 unless zero (apply the eigen-equation at a coordinate of maximum absolute value). It would follow that the integral T equals (18/4)v, impossible at a wing. Hence **r≤17**.
+
+Rechecking the previously verified edge profile with r≤17 and the signed-bin bound gives 2r+3x≤37. Sum over all 693 physical edges with sum r=32D, sum x=16D: **112D≤25,641, so D≤228**. This removes five additional inventory levels (229–233) on the no-228 support only, not all low-D possibilities. The 28-site two-source compatibility argument may still be used in the +228 support; the signed-bin argument without explicit 228 debits may not.
+
+Run `python3 -IB blind_edge.py` for the complete two exclusion cases and one consistent (2,2) overlap, or add `--full` to count all 3,600 locally consistent (2,2) assignments.
