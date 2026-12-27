@@ -1,0 +1,21 @@
+# Classification of rank-one antisymmetric ordinary footprints
+
+Author: Zhang, Yongxian
+
+Let X⊔O be a partition of a putative SRG(99,14,1,2), write the adjacency matrix as [L Bᵀ; B T], and let f be any involutory automorphism of the induced ordinary graph T, with permutation matrix F. Call an ordinary transposition effective when its two B rows differ. No extension of f to the graph is assumed.
+
+**Theorem.** If rank((I−F)B)=1, there are exactly k physical sites with positive orientation and k with negative orientation, and exactly ℓ effective ordinary transpositions. All other physical sites and ordinary pairs are invisible to this difference. Up to transpose of the two counts, the only possibility is (k,ℓ)=(1,12). In particular, if any physical site distinguishes between 2 and 11 ordinary pairs, rank((I−F)B)≥2.
+
+**Proof.** Choose an effective ordered pair b,d=f(b) and put v=Bᵀ(e_b−e_d), a nonzero vector with entries 0,±1. Every other effective ordered row difference is proportional to v and has entries 0,±1, hence is ±v. Orient all ℓ pairs so the difference is v and put g=Σ(e_b−e_d). The sum of v vanishes since the two sites have identical ordinary degrees (f is an automorphism of T) and equal full degrees 14. Thus each sign occurs k times and Bᵀg=ℓv. The vector Bv is odd: v lies in Bᵀ(O⁻) and Bᵀ(O⁻) is orthogonal to Bᵀ(O⁺), since BBᵀ=12I−T−T²+2J commutes with F. On each effective pair its difference is ||v||²=2k, and it vanishes on the other ordinary sites, so Bv=k g.
+
+The odd ordinary span of (I−F)B is T-invariant by TB+BL=2J−B. The physical span Bᵀ(O⁻) is L-invariant by the transpose identity. Write Lv=βv and Tg=γg. Both scalars are integers because each eigenvector has a unit coordinate and both principal matrices are integral. On the two-dimensional invariant zero-sum span of (v,0),(0,g), the full adjacency matrix is [β ℓ; k γ]. It is self-adjoint with unequal eigenvalues (kℓ>0), so its eigenvalues are the two nontrivial eigenvalues 3 and −4. Consequently β+γ=−1 and kℓ=(3−β)(4+β) belongs to {6,10,12}.
+
+If k and ℓ are both at least two, choose two positive physical sites: they have at least ℓ common ordinary neighbors, so ℓ≤2. Choose two positive ends of the effective ordinary pairs: they have at least k common physical neighbors, so k≤2. Then kℓ≤4, impossible. If k=1, v=e_x−e_y and β=−L_xy is 0 or −1. If ℓ=1, g=e_b−e_d and γ=−T_bd is 0 or −1. In both cases kℓ=12. This proves the classification.
+
+**Further restrictions.** In the k=1 alternative, swapping the two physical sites, together with f on O, is an automorphism of the full graph. Indeed L commutes with their swap since v spans an L-eigenline; the two B rows/columns are interchanged across each effective pair. On F-fixed or ineffective pairs, Bv=0, so the two physical columns agree there. Equivalently, with R=I−vvᵀ (vᵀv=2), BR=FB follows by comparing the effective pair row difference v; the two involutions preserve the corresponding diagonal blocks. Thus excluding order-two automorphisms rules out k=1.
+
+If ℓ=1, the two ordinary sites each have at least 12 X-neighbors. For |X|=36 the true neutral integer q=(A−3I)1_X−4·1 has q_o=deg_X(o)−4 and ||q||²=14(126−e_X). These two sites alone contribute at least 128. Thus e_X≤116. In particular if e_X≥117 and the full graph has no involution, the antisymmetric rank is either zero or at least two. When the rank is zero, f already extends by the identity on X, so it too must be the identity under that assumption.
+
+**Actual E=C=212 application.** On the two genuine single-anchor sectors, p distinguishes exactly t−|C∩F(C)| pairs. In the rank-seven t=3 sector, unequal C and F(C) have overlap zero or one (overlap two already violates the published closed-star eight-mode bound); hence p distinguishes three or two pairs. Both cases have antisymmetric rank at least two *without any no-automorphism assumption*. The second independent footprint need not be supported within C∪F(C); no rank or Conway-wide exclusion is claimed.
+
+The independent arithmetic checker exhausts the two-dimensional quotient and intersection caps, and illustrates both orientations on an actual smaller SRG for the analogous singleton-defect cases.
