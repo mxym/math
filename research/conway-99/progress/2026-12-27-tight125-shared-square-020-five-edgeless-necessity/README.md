@@ -1,0 +1,35 @@
+# A 020 gap at five common positives requires two edgeless positive shores
+
+Zhang, Yongxian
+
+Suppose two genuine 125 fields in any SRG(99,14,1,2) each have exactly two distinct clean signed square keys, and they share a key. If their positive shores meet in **exactly five** vertices and their squared distance is 20, **both positive shores have zero internal edges**. This strengthens the [preceding five-pin exclusions](https://github.com/mxym/math/commit/0a2f7daa893c7ad9b64423e29fb03f2c5cc39ba9): it eliminates the remaining cases with positive-edge counts 1/1 and 0/1. It does not conclude that the 0/0 case exists or is impossible. No rank, absence hypothesis, choice of a common clean end, or upper bound for the 952 counting problem is being assumed.
+
+Use the notation of the preceding proof. K is the independent set of five common positives, M consists of the ten common negatives. A and V are the two private positive pairs. D and E are respectively the eight private negative sites in the two fields. The neutral shores are I=A∪E and J=V∪D. Let e, equal on the two neutral shores, be 0 or 1; d=e(D), t=e(E); and let a,g be the two counts of native positive edges. Each 125 negative shore is a matching in this complete enumeration of the tight supports. Each native positive edge meets the common positive diagonal at exactly one end; thus its other end is a private positive. Both private positive pairs are independent. Non-pinned positive mates, non-clean keys and sign-reversed differences are not identified unless their physical marked supports actually agree.
+
+### One-sided physical height filter
+
+For each possible first 25-site tight support pick A,D and its shared key Q with both signs in K∪M. The exact five-point pair-witness slack on the union is 6−a−g, so retain only cuts whose contribution from M (double witnesses) and D (single witnesses) fits. The earlier elementary neutral opposite degrees are also imposed. An unlabelled prospective second tight source has g=0 or 1, and the number of K-to-V edges is exactly g; when g=1 the unique edge is attached to one of the two marked positive ends of Q. Check **both** choices. For exterior x let z(x)=deg_I(x)=deg_J(x), with defect phi(z)=1−z+C(z,2). On K, z=deg_D plus the chosen incidence to V, so these five heights are known.
+
+For each x in M write r=deg_A(x), t_x=deg_D(x), m_x=deg_M(x) and b_x=deg_E(x). We must have b_x=0 or 1, m_x+b_x≤1 and 0≤r+b_x−t_x≤2, since r+b_x is the height and the last difference counts its V-neighbors. A gate chosen to be clean in the second source must have m_x=b_x=0. If g>0 both gates are clean; otherwise try all nonempty choices, allowing additional clean gates. Since the negative-shore edge count of the second source is 3+g, the sum of b_x over M is exactly l=3+g−t−e(M). Thus the total heights must satisfy
+```
+Σ_K z − Σ_M z = 4 + d + t,
+Σ_M z = Σ_M r + l.
+```
+The first equality is the signed neutral moment, since d_J(D)=e+d and d_I(A)=e−t. It also yields a useful rigidity: if e=1, the universal upper bound on the height difference is 9−5e=4, so d=t=0 and every inequality is an equality. All blind sites are common negatives, all height-three sites common positives, K otherwise has height two and M otherwise has height one, all free exterior sites have height one or two. Thus b+H3=4. If H3>0 each such site has at least three blind neighbors (the exterior neighbor height identity includes a further nonnegative contribution from support edge ends). Hence b∈{3,4}. This observation does not imply all actual 020 shores are independent.
+
+The sum of phi over the 15 marked exterior sites cannot exceed 9−5e. The smallest possible such sum for fixed l is computed exactly: fix each forced b_x, and among free b_x choose the required number with smallest extra cost phi(r+1)−phi(r)=r−1. Reject **only** if even this relaxation exceeds the budget for every clean-gate choice and both values of e. Finally the number of A-to-V edges must be 8+e−t−e(A,D). With two V sites, any excess of that number over two requires distinct additional common neighbors of the two A sites besides the ones already in the first support; compare to their actual remaining μ budget. These are necessary single-source tests and do not count a prospective second source twice.
+
+### Replay two real source supports and their undecided rectangle
+
+As in the previous proof, match all fifteen common signed sites, expand all isomorphisms of candidate pairs that survive the degree/codegree screen, and enumerate both possible neutral-shore edges and their positions. The first private positive pair and the second private positive pair give a 2×2 adjacency chart. Test every assignment satisfying their required degrees and all physical common-neighbor budgets. The full 27-site first-support-plus-V chart is now known, and each new E vertex has known incidences to K,M,A,V and its own E-neighbors. Only the 8×8 D-to-E matrix remains unknown.
+
+In the general e=1 case within-D, within-E, A-to-E and V-to-D edges must not be silently omitted. The required size of a D row is 4 + its J-internal degree − its A-degree, and symmetrically for each E column. For a D/E pair the known common count through K,M,A,V is augmented by the row's incidence to the E vertex's internal neighbors and the column's incidence to the D vertex's internal neighbors. The result is at most two minus the proposed D/E adjacency bit. Screen rows/columns individually and jointly, and enforce row-pair and column-pair residual codegrees. All surviving complete 35-site adjacency matrices are tested against both SRG projections, namely the positive semidefinite matrices 27I−9A+J and 44I+11A−2J. The routine uses symmetric fraction-free elimination with integer arithmetic; a zero diagonal with a nonzero off-diagonal in the residual is impossible. The two forms follow from the actual SRG eigenvalues 14,3,−4 and the constant line. Only complete, known adjacencies are used here.
+
+| native positive edges | proposed cuts | single-side survivors | potentially matching unordered/oriented type pairs | after common budgets | 27-site bridge candidates | row/column lists all nonempty | complete 35-site matrices | PSD survivors |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1/1 | 1,269,420 | 436,234 | 3,693,340 | 541 | 18 | 0 | 0 | 0 |
+| 0/1 | 4,329,058 | 928,010 | 5,251,407 | 79,401 | 51,922 | 2,860 | 264 | 0 |
+
+For 0/1 the 264 final labelled matrices give 127 distinct literal adjacency matrices in the cache: every one fails exact PSD. Source counts, cuts and bridges in this table are finite proof states, not populations of genuine fields. With the earlier six-common-positive proof and this five-pin result, any remaining shared-key 020 pair at k≥5 must be an edgeless/edgeless pair at k=5 (at seven common positives the positive shore already determines the field).
+
+Reproduce with `node verify.cjs`. It regenerates the original tight boards and all cuts; no floating-point solver or external library is needed.
