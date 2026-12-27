@@ -1,0 +1,28 @@
+# The twenty physical square occupancies of one 016 force a 23/5 slot price
+
+Zhang, Yongxian. In the two rank-38 fourth supports with true 125 and no true 018, 026 or 230, let U be the genuine positive-charge 228 population, D the ordinary unoriented 016 population and Q the number of physical squares fully occupied by at least one such field. Write K2 for acute angular-one 016 pairs with two oppositions. Then
+```
+Q ≥ max(4D, ceil(23(D−K2)/5)) ≥ max(4D, ceil(23(D−U)/5)).
+```
+In particular on the no-228 support Q≥ceil(23D/5), so the number of genuine clean double-half squares is at least 146. On the two supports together it is at least 140 (previously 79).
+
+**Why the three-tip pencil argument is hereditary.** On the no-228 support take the whole family, or on the +228 support delete at most one ordinary field per offending K2 pair. Choose one endpoint per such pair and take their union, so at least D−K2 fields remain and no K2 *pair* remains inside the selected family. This does not make genuine 228 disappear from the graph. We only reuse those physical edge lemmas whose proofs require the absence of K2 between the selected through-fields. The [K2 inventory](https://github.com/mxym/math/commit/93aaccdd86bb0b1eb705932c91d7e4bb995c30e6) gives K2≤U.
+
+Fix an edge pu, and orient all selected through-fields p positive and u negative. By the published two-support [acute spectrum](https://github.com/mxym/math/commit/fea603f674ca1378c6797e22268a202fe6213541), the products between two selected through-fields are precisely among 0,1,2,4. A negative product would require at least two opposed sites in an acute orientation and thus K2. A shared further actual tip on the exclusive p-wing gives at least three agreements and hence product four (the K2 alternative is gone). Conversely a four-product always shares a whole square by the [square-only theorem on both supports](https://github.com/mxym/math/commit/1e813dcd2bd4c5ca5d7f6944e7f0b9f66c20cade). That square contains pu and provides a shared p-wing tip. Two different selected sources cannot share two such tips. Thus the twelve individual p-wing sites give a physical three-label system even for a source with only two full squares on pu; each through-field uses precisely three of the twelve, each of its three negative tips avoids its actual link mate, and a repeated tip is exactly a repeated full square. This is the same physical-tip argument as in the [thirteen-edge proof](https://github.com/mxym/math/commit/dcf0485c61b19d4e7cf7546f050d2d1e6368f3f3). Nothing here uses K1s absence on a nonedge, or 228 absence away from this selected pair graph.
+
+The [three-pencil proof](https://github.com/mxym/math/commit/b9ef421687b0773686019d3a7f2573dbe05a1935) uses only this three-label system, the two distinct omitted mates in the twelve-tip link, the shared-label ⇔ four-product rule, the other scalar products in {0,1,2}, and the actual six-dimensional F7 pairing (inherited by every subset). It does not use adjacency on the other wing. It therefore applies to the selected physical-tip triples just described, without requiring every other field on pu to use three full squares. In particular, for a selected source f and any edge belonging to *three full squares of f*, two of the three having five selected sources implies the third has at most three selected sources. The theorem does not say that the ambient graph cannot have K2s.
+
+**The weighted twenty-square calculation.** Give each full square S inside f weight 1/s_S where s_S counts the selected fields fully occupying S. Throughout 1≤s≤5. The 16 three-square edges of the canonical ordinary core define 16 triples on its 20 squares. For each choice M of squares of occupancy 5, any triple fully in M is forbidden. Each triple with two elements in M forces its third to have occupancy ≤3. Let F(M) be the *union*, not the multiset, of those forced thirds. With all other squares of occupancy at most 4, an exact lower bound on sixty times the source weight is
+```
+300 − 3|M| + 5|F(M)|.
+```
+The checker generates the actual core squares/edge triples and all 1,048,576 masks, with no symmetry pruning. Of these, 206,056 avoid a fully fivefold triple; the score is ≥276 for every one. In the fixed labeling only the mask 657100 achieves 276: eight fivefolds, the other twelve fours if equality holds. Summing over selected sources counts every selected occupied square exactly once, so there are at least 276/60=23/5 distinct slots per selected source in aggregate. The full original family can only occupy more physical squares. Also Q≥4D uniformly because all full multiplicities in the original family are at most five.
+
+**Consequence for actual double-half squares.** Insert this Q in [the two-support double-half bill](https://github.com/mxym/math/commit/06c1999bd54bcf92d8d2d48e6da603a34e83341f):
+```
+T_clean ≥ 16D+max(4D,ceil(23(D−U)/5))−2079−2U,
+T_any   ≥ 16D+max(4D,ceil(23(D−U)/5))−2079−U.
+```
+Using its two rational lower-D prices and 0≤U≤161 yields T_clean≥140, T_any≥141. For no-228, D≥108 yields both ≥146; at its high endpoint D=141, at least 826 are required. The uniform 140 is attained in this integer *relaxation* at (U,D)=(1,108) and (4,109), not asserted attained by an actual graph. The same physical U limits both the K2 vertex deletions and the diagonal collision bill; these operations are not assumed to use disjoint 228s. This is not yet a whole-support exclusion.
+
+Replay `python3 -IB reciprocal_squares.py` (standard library). It checks the 20-square core, all masks, the equality signature and the two exact scalar minima. The prior three-pencil and original-coordinate proofs are inputs, not recomputed as new theorems.
