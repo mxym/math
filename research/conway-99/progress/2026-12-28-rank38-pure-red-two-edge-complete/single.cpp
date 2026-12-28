@@ -1,0 +1,190 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <functional>
+#include <map>
+#include <set>
+#include <tuple>
+#include <cstdint>
+#include <cmath>
+#include <cstdio>
+#include <unordered_map>
+#include <sstream>
+#include <cstdlib>
+namespace bn {
+using namespace std;using U=unsigned long long;constexpr U S=(1ULL<<30)-1,CP=9,FP=255,FM=255<<8,GP=9|(63<<16),GM=255<<22;
+int pc(U x){return __builtin_popcountll(x);}int low(U x){return __builtin_ctzll(x);}U bit(int i){return 1ULL<<i;}
+using B42=array<U,42>;
+vector<U> cells(const B42&B,U P,U M){vector<U> p,m,v={0};for(U pp=P;pp;pp&=pp-1)for(U mm=M;mm;mm&=mm-1)v.push_back((pp&-pp)|(mm&-mm));
+ for(U a=P;a;a&=a-1)for(U b=a&(a-1);b;b&=b-1)if(pc(B[low(a)]&B[low(b)]&M)==1)p.push_back((a&-a)|(b&-b));
+ for(U a=M;a;a&=a-1)for(U b=a&(a-1);b;b&=b-1)if(pc(B[low(a)]&B[low(b)]&P)==1)m.push_back((a&-a)|(b&-b));
+ for(auto a:p)for(auto b:m)v.push_back(a|b);assert(v.size()==129);return v;}
+}
+namespace sl {
+using namespace std;
+using U=unsigned long long;int pc(U x){return __builtin_popcountll(x);}int low(U x){return __builtin_ctzll(x);}U bit(int i){return U(1)<<i;}
+using A=vector<U>;struct Sleeve{A z;array<U,6> links;};
+bool valid(const A&B){int n=B.size();for(int i=0;i<n;i++)for(int j=0;j<i;j++)if(pc(B[i]&B[j])>2-int(B[i]>>j&1))return false;return true;}
+vector<Sleeve> sleeves(const A&B,vector<U> cols,int r){
+ vector<U> cand;for(U z:cols)if(z>>r&1)cand.push_back(z);int n=cand.size();
+ int left[30][30];for(int i=0;i<30;i++)for(int j=0;j<30;j++)left[i][j]=i==j?14-pc(B[i]):2-int(B[i]>>j&1)-pc(B[i]&B[j]);
+ vector<int> coreuse[1000];assert(n<1000);for(int k=0;k<n;k++)for(U a=cand[k];a;a&=a-1){int i=low(a);for(U d=cand[k]&((bit(i+1))-1);d;d&=d-1)coreuse[k].push_back(i*30+low(d));}
+ A chosen;vector<Sleeve> out;array<U,6> links{};array<int,30> last{};last.fill(-1);for(int k=0;k<n;k++)for(U a=cand[k];a;a&=a-1)last[low(a)]=k;
+ auto matching=[&](auto&&me,U todo)->void{
+  if(!todo){
+   A V=B;for(int i=0;i<6;i++){for(U a=chosen[i];a;a&=a-1)V[low(a)]|=bit(30+i);V.push_back(chosen[i]|links[i]);}
+   if(valid(V))out.push_back({chosen,links});return;
+  }
+  int i=low(todo);U rem=todo^bit(i);for(U b=rem;b;b&=b-1){int j=low(b);if(pc(chosen[i]&chosen[j])>1)continue;links[i]=bit(30+j);links[j]=bit(30+i);me(me,rem^bit(j));links[i]=links[j]=0;}
+ };
+ auto dfs=[&](auto&&me,int k)->void{
+  if(chosen.size()==6){for(int i=0;i<30;i++)if(left[max(i,r)][min(i,r)])return;U free=0;for(int i=0;i<6;i++)if(!pc(chosen[i]&B[r]))free|=bit(i);matching(matching,free);return;}
+  if(int(chosen.size())+n-k<6)return;for(int i=0;i<30;i++)if(last[i]<k&&left[max(i,r)][min(i,r)])return;
+  for(int h=k;h<n;h++){
+   bool ok=true;for(int slot:coreuse[h])if(left[slot/30][slot%30]==0){ok=false;break;}if(!ok)continue;
+   for(U x:chosen)if(pc(x&cand[h])>2){ok=false;break;}if(!ok)continue;
+   for(int slot:coreuse[h])left[slot/30][slot%30]--;chosen.push_back(cand[h]);me(me,h+1);chosen.pop_back();for(int slot:coreuse[h])left[slot/30][slot%30]++;
+  }
+ };dfs(dfs,0);return out;
+}
+vector<U> core_bank(const A&B){bn::B42 b{};copy(B.begin(),B.end(),b.begin());auto F=bn::cells(b,bn::FP,bn::FM),G=bn::cells(b,bn::GP,bn::GM);
+ vector<U> out;U bl[30]={};for(int i=0;i<30;i++)for(int j=0;j<30;j++)if(!(i==j?14-pc(B[i]):2-int(B[i]>>j&1)-pc(B[i]&B[j])))bl[i]|=bit(j);
+ for(U f:F)if((f&9)!=9)for(U g:G)if(((f^g)&9)==0){U z=f|g;bool ok=true;for(U m=z;m;m&=m-1)if(bl[low(m)]&z){ok=false;break;}
+  if(ok)for(int i=0;i<30;i++)if(pc(B[i]&z)>2-int(z>>i&1)){ok=false;break;}
+  if(ok)out.push_back(z);}
+ return out;
+}
+}
+namespace gr {using namespace std;using sl::U;using sl::A;using sl::pc;using sl::low;using sl::bit;
+struct Spec {
+ const A &B;int n;int J,C,D;int np=0;bool neg=false,uncertain=false;int P[45]{};double H[45][45]{},L[45][45]{},piv[45]{},K[45][45]{},iv[45][45]{},sh[45][45]{};
+ using Tabs=std::array<std::array<double,64>,8>; std::array<Tabs,45> vtab{},ytab{};double vbase[45]{},ybase[45]{};
+ bool witness(const double x[],U adj,bool extra)const{
+  int N=n+extra;double ma=0;for(int i=0;i<N;i++){if(!std::isfinite(x[i]))return false;ma=std::max(ma,std::abs(x[i]));}if(!(ma>0&&std::isfinite(ma)))return false;
+  for(int scale:{1000,100000,10000000}){long long w[46],sum=0;__int128 Q=0;for(int i=0;i<N;i++){double val=x[i]/ma*scale;if(!std::isfinite(val)||std::abs(val)>scale)return false;w[i]=std::llround(val);if(w[i]<-scale||w[i]>scale)return false;sum+=w[i];Q+=(__int128)D*w[i]*w[i];}
+   Q+=(__int128)J*sum*sum;for(int i=0;i<n;i++)for(U a=B[i]&((U(1)<<i)-1);a;a&=a-1)Q+=(__int128)2*C*w[i]*w[low(a)];
+   if(extra)for(U a=adj;a;a&=a-1)Q+=(__int128)2*C*w[n]*w[low(a)];if(Q<0)return true;}
+  return false;
+ }
+ Spec(const A &b,int j=1,int c=-9,int d=27):B(b),n(b.size()),J(j),C(c),D(d){
+  assert(n<=44);for(int i=0;i<n;i++){P[i]=i;for(int k=0;k<n;k++)H[i][k]=K[i][k]=J+D*(i==k)+C*int(B[i]>>k&1);}
+  for(int t=0;t<n;t++){int pick=t;for(int a=t;a<n;a++)if(H[P[a]][P[a]]>H[P[pick]][P[pick]])pick=a;
+   int bad=-1;for(int a=t;a<n;a++)if(H[P[a]][P[a]]< -1e-7){bad=a;break;}
+   if(bad!=-1||H[P[pick]][P[pick]]<1e-7){
+    double x[46]={};bool has=false;if(bad!=-1){x[P[bad]]=1;has=true;}else{
+     int u=-1,v=-1;double ma=0;for(int a=t;a<n;a++)for(int b=t;b<a;b++)if(std::abs(H[P[a]][P[b]])>ma){u=P[a];v=P[b];ma=std::abs(H[u][v]);}
+     if(ma>1e-7){x[u]=1;x[v]=H[u][v]>0?-1:1;has=true;}}
+    if(has){for(int a=t-1;a>=0;a--){int v=P[a];for(int b=a+1;b<n;b++)x[v]-=L[P[b]][a]*x[P[b]];}neg=witness(x,0,false);if(!neg)uncertain=true;}
+    break;}
+   std::swap(P[t],P[pick]);int i=P[t];double tau=piv[t]=H[i][i];for(int a=t+1;a<n;a++)L[P[a]][t]=H[P[a]][i]/tau;
+   for(int a=t+1;a<n;a++)for(int b=t+1;b<=a;b++){int u=P[a],v=P[b];H[u][v]=H[v][u]=H[u][v]-L[u][t]*L[v][t]*tau;}np++;
+  }
+  if(neg||uncertain)return;
+  for(int k=0;k<np;k++){double a[45]={};a[P[k]]=1;
+   for(int i=0;i<np;i++){int u=P[i];for(int t=0;t<i;t++)a[u]-=L[u][t]*a[P[t]];}
+   for(int i=0;i<np;i++)a[P[i]]/=piv[i];
+   for(int i=np-1;i>=0;i--){int u=P[i];for(int t=i+1;t<np;t++)a[u]-=L[P[t]][i]*a[P[t]];}
+   for(int i=0;i<np;i++)iv[P[i]][P[k]]=a[P[i]];
+  }
+  auto table=[&](const double coef[45],Tabs&tab,double&base){base=0;for(int i=0;i<n;i++)base+=J*coef[i];
+   for(int a=0;a<(n+5)/6;a++){tab[a][0]=0;for(int x=1;x<64;x++)tab[a][x]=tab[a][x&(x-1)]+(6*a+low(x)<n?C*coef[6*a+low(x)]:0.);}};
+  for(int i=0;i<np;i++){int u=P[i];table(iv[u],vtab[u],vbase[u]);}
+  for(int i=np;i<n;i++){int u=P[i];double co[48]{};co[u]=1;
+   for(int j=0;j<np;j++){int v=P[j];for(int k=0;k<np;k++)sh[u][v]+=iv[v][P[k]]*K[P[k]][u];co[v]=-sh[u][v];}
+   table(co,ytab[u],ybase[u]);}
+ }
+ bool allowed(U w)const{
+  if(neg)return false;if(uncertain)return true;int t[8];for(int i=0;i<(n+5)/6;i++)t[i]=(w>>(6*i))&63;double u[46]={};double h=J+D;
+  for(int i=0;i<np;i++){int j=P[i];double x=vbase[j];for(int b=0;b<(n+5)/6;b++)x+=vtab[j][b][t[b]];u[j]=-x;h-=(J+C*int(w>>j&1))*x;}u[n]=1;
+  if(h< -1e-7&&witness(u,w,true))return false;
+  for(int i=np;i<n;i++){int j=P[i];double y=ybase[j];for(int b=0;b<(n+5)/6;b++)y+=ytab[j][b][t[b]];
+   if(std::abs(y)>1e-6){double x[46];for(int k=0;k<=n;k++)x[k]=u[k];double a=-(std::max(0.,h)+2)/(2*y);x[j]=a;
+    for(int k=0;k<np;k++)x[P[k]]-=a*sh[j][P[k]];if(witness(x,w,true))return false;}}
+  return true;
+ }
+};}
+
+namespace ad {
+using namespace std;using sl::U;using sl::A;using sl::pc;using sl::low;using sl::bit;using DS=vector<A>;
+struct Board{
+ int n;const A&B;U ban[45]{};int req[45][45]{};gr::Spec sp;
+ Board(const A&b):n(b.size()),B(b),sp(b){assert(n<45);for(int i=0;i<n;i++)for(int j=0;j<n;j++){int v=i==j?14-pc(B[i]):2-int(B[i]>>j&1)-pc(B[i]&B[j]);assert(v>=0);req[i][j]=v;if(!v)ban[i]|=bit(j);}}
+ bool allowed(U w){for(U a=w;a;a&=a-1)if(ban[low(a)]&w)return false;for(int i=0;i<n;i++)if(pc(B[i]&w)>2-int(w>>i&1))return false;return sp.allowed(w);}
+ bool moments(DS&dom){for(;;){
+ U lo[45][45]{},hi[45][45]{};int o=0;
+ for(int c=0;c<dom.size();c++){if(dom[c].empty())return false;U v=bit(n)-1;o+=dom[c].size();for(U w:dom[c]){
+  v&=w;for(U a=w;a;a&=a-1){int i=low(a);for(U z=a;z;z&=z-1)hi[i][low(z)]|=bit(c);}}
+  for(U a=v;a;a&=a-1){int i=low(a);for(U z=a;z;z&=z-1)lo[i][low(z)]|=bit(c);}}
+ U must[63]{},other[63][45]{};for(int i=0;i<n;i++)for(int j=i;j<n;j++){
+  U a=hi[i][j],b=lo[i][j];int u=pc(a),l=pc(b),g=req[i][j];if(l>g||u<g)return false;if(l==u)continue;
+  if(g==u)for(U z=a^b;z;z&=z-1)must[low(z)]|=bit(i)|bit(j);
+  if(g==l)for(U z=a^b;z;z&=z-1)other[low(z)][i]|=bit(j);}
+ int now=0;
+ for(int c=0;c<dom.size();c++){auto&d=dom[c];int m=0;for(U w:d){
+  if((must[c]&w)!=must[c])continue;bool ok=true;for(U a=w;a;a&=a-1)if(other[c][low(a)]&w){ok=false;break;}
+  if(ok)d[m++]=w;}d.resize(m);if(!m)return false;now+=m;}
+ if(now==o)return true;}}
+};
+int dp=2,lim=500,used=0;bool dump=false,lost=false;long long visits[9]{},leaves[9]{},whole[9]{},menus[9]{},mom[9]{};vector<U> path;
+void rec(const A&b,const DS&ds,int depth){
+ if(lost)return;visits[depth]++;int n=b.size();if(depth==dp){lost=true;leaves[depth]++;
+  if(dump){cout<<"L "<<depth;for(auto w:path)cout<<" "<<w;cout<<" "<<n;for(auto w:b)cout<<" "<<w;int nm=0;for(auto&c:ds)nm+=c.size();cout<<" "<<nm;for(auto&c:ds)for(auto w:c)cout<<" "<<w;cout<<"\n";}return;}
+ int idx=0;for(int i=1;i<ds.size();i++)if(ds[i].size()<ds[idx].size())idx=i;
+ for(U z:ds[idx]){if(lost)return;if(++used>lim){lost=true;return;}A c=b;for(U a=z;a;a&=a-1)c[low(a)]|=bit(n);c.push_back(z);Board B(c);
+  if(B.sp.neg){whole[depth]++;continue;}DS d;
+  bool possible=true;for(int j=0;j<ds.size();j++)if(j!=idx){A arr;
+   for(U w:ds[j])for(U nw:{w,w|bit(n)})if(B.allowed(nw))arr.push_back(nw);
+   if(arr.empty()){possible=false;break;}d.push_back(std::move(arr));}
+  if(!possible){menus[depth]++;continue;}if(!B.moments(d)){mom[depth]++;continue;}
+  path.push_back(z);rec(c,d,depth+1);path.pop_back();}
+}
+}
+namespace gr {using namespace std;using sl::A;using sl::U;using sl::low;using sl::pc;using sl::bit;struct Grid{static constexpr int nn=36, cc=63; int r;A B;vector<A>C;int req[nn][nn]{};U ban[nn]{};array<A,cc> cur;map<U,int> idx;
+Grid(const A&b,const sl::Sleeve&s,int root,const A&base):r(root),B(b){
+ for(int i=0;i<6;i++){U z=s.z[i];for(U a=z;a;a&=a-1)B[low(a)]|=bit(30+i);B.push_back(z|s.links[i]);}
+ assert(B.size()==36&&pc(B[r])==14); for(int i=0;i<nn;i++)for(int j=0;j<nn;j++){int a=i==j?14-pc(B[i]):2-int(B[i]>>j&1)-pc(B[i]&B[j]);assert(a>=0);req[i][j]=a;if(!a)ban[i]|=bit(j);}
+ for(U a=B[r];a;a&=a-1)for(U d=a&(a-1);d;d&=d-1){int i=low(a),j=low(d);int rem=req[i][j];assert(rem<=1);if(rem){U cell=bit(i)|bit(j);int k=idx.size();idx[cell]=k;}}
+ assert(idx.size()==63);array<A,3> subsets;for(U v=0;v<64;v++)if(pc(v)<3)subsets[pc(v)].push_back(v<<30);
+ for(U z:base)if(!(z>>r&1)){U fixed=z&B[r];int k=2-pc(fixed);if(k<0)continue;
+  U bl=0;for(U a=z;a;a&=a-1)bl|=ban[low(a)]; if(bl&z)continue;
+  for(U v:subsets[k]){if(bl&v)continue;U w=z|v;bool good=true;
+   for(U a=v;a;a&=a-1)if(ban[low(a)]&w){good=false;break;}if(!good)continue;
+   for(int i=0;i<nn;i++)if(pc(B[i]&w)>2-int(w>>i&1)){good=false;break;}if(!good)continue;
+   U cell=fixed|v;auto it=idx.find(cell);assert(it!=idx.end());cur[it->second].push_back(w);}
+ }
+}
+bool moments(array<A,cc>&dom){
+ U lo[nn][nn]{},hi[nn][nn]{};
+ for(int c=0;c<cc;c++){if(dom[c].empty())return false; U v=(U(1)<<nn)-1;for(U w:dom[c]){
+   v&=w;for(U a=w;a;a&=a-1){int i=low(a);for(U z=a;z;z&=z-1)hi[i][low(z)]|=bit(c);}
+  }for(U a=v;a;a&=a-1){int i=low(a);for(U z=a;z;z&=z-1)lo[i][low(z)]|=bit(c);}}
+ U must[cc]{},other[cc][nn]{};for(int i=0;i<nn;i++)for(int j=i;j<nn;j++){U a=hi[i][j],b=lo[i][j];int u=pc(a),l=pc(b),g=req[i][j];if(l>g||u<g)return false;
+  if(l==u)continue;
+  if(g==u)for(U z=a^b;z;z&=z-1)must[low(z)]|=bit(i)|bit(j);
+  if(g==l)for(U z=a^b;z;z&=z-1)other[low(z)][i]|=bit(j);}
+ for(int c=0;c<cc;c++){auto&d=dom[c];int m=0;for(U w:d){
+  if((must[c]&w)!=must[c])continue;bool ok=true;for(U a=w;a;a&=a-1)if(other[c][low(a)]&w){ok=false;break;}
+  if(ok)d[m++]=w;}d.resize(m);if(!m)return false;}return true;
+}
+int count(const array<A,cc>&ds){int n=0;for(auto&d:ds)n+=d.size();return n;}
+bool viable(array<A,cc>&ds,bool pair){assert(!pair);for(;;){int a=count(ds);if(!moments(ds))return false;if(count(ds)==a)return true;}}
+};}
+namespace ag {
+using namespace std;using sl::A;using sl::U;
+bool test(const A&b,const vector<sl::Sleeve>&ss,int r,const A&cols,int &cost,int &n0){
+ cost=n0=0;for(auto &v:ss){
+  gr::Grid g(b,v,r,cols);gr::Spec sp(g.B);if(sp.neg)continue;bool failed=false;
+  for(auto&cell:g.cur){cell.erase(remove_if(cell.begin(),cell.end(),[&](U w){return !sp.allowed(w);}),cell.end());if(cell.empty()){failed=true;break;}}
+  if(failed||!g.viable(g.cur,false))continue;n0++;
+  ad::DS ds(g.cur.begin(),g.cur.end());ad::lost=false;ad::used=0;ad::path.clear();ad::rec(g.B,ds,0);cost+=ad::used;if(ad::lost)return false;
+ }return true;}
+}
+int main(int argc,char**argv){using namespace std;ad::dp=argc>1?atoi(argv[1]):6;ad::lim=argc>2?atoi(argv[2]):500;int both=argc>3?atoi(argv[3]):1;string tag;
+ while(cin>>tag){sl::A b(30);for(auto&v:b)cin>>v;auto cols=sl::core_bank(b);auto f=sl::sleeves(b,cols,0),g=sl::sleeves(b,cols,3);int r=f.size()<=g.size()?0:3,c=0,m=0,ca=0,ma=0;
+  bool result=ag::test(b,r?g:f,r,cols,c,m);if(!result&&both){r=3-r;result=ag::test(b,r?g:f,r,cols,ca,ma);}
+  cout<<int(result)<<" "<<r<<" "<<f.size()<<" "<<g.size()<<" "<<c<<" "<<m<<" "<<ca<<" "<<ma<<"\n"<<flush;}
+}
+
