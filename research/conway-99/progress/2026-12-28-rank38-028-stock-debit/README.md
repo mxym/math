@@ -1,0 +1,28 @@
+# Internal-edge stock for the 028 shadows of pure-red 016 pairs
+
+Zhang, Yongxian
+
+Let `Q_e` count unordered actual 016 source-axis pairs whose acute representatives have exactly two common stations, on the same shore, and whose unit neutral difference has e edges in each shore. They need not be unique-root 230s. Let J28 count **positive-single edges of oriented raw 028 fields** (coordinates exactly +1 at the endpoints, permitting double coordinates elsewhere). Let N be the number of true positive-charge 123 fields, E the number having an edge in their positive shore, and F the number of unoriented actual Fano axes. In the physical setup of the fourth branch, allowing both 228 and 230,
+```
+2 sum_e e Q_e + 24N - 8E + 42F <= J28
+J28 = 693(344 a485 - 343 a486)       [original rank-38 station atlas].
+```
+No branch has been excluded by this inequality. The geometric debit is independent of binary rank; only the evaluation of the bank in the named coordinates uses rank 38. We use the ordinary physical 016 deck and signed [016 Sidon uniqueness](../2026-12-24-all-016-sidon/); the 123 and Fano debits alone require neither type of 016 nor an absence of 230.
+
+**Unit contributions.** For each such pair orient both parents positive on their two common sites. The difference W=f−g is a neutral unit field of squared norm 28 with 14 positive and 14 negative entries. The two induced shores have the same number of edges: sum the −4 field equations over the positive and over the negative shore to count the intervening edges in two ways. Its positive-single edge count over the two orientations is exactly 2e. Nonzero W determines the signed summands f,−g up to order by 016 Sidon; changing sign only changes which summand is subtracted. Thus *actual unordered pairs*, not fictitious multiplicities of generating labels, enter the bound.
+
+**Single double from an isolated positive 123 station.** Write d_p=3e_p−Ae_p for the station shift. For a true 123 field Y its six-positive/17-negative shore sizes and (A+4I)Y=−2 give d_p·Y=7Y(p)+2. Its positive shore has t=0 or 1 edge. The negative shore has 1+t edges by counting cross edges in the two shore equations. Take an isolated positive p, put B=N(p)∩Y^- (size 6), and C=N(p)∩Y^0 (size 8). Then δ=d_p−Y has charge 0 and norm 23+23−2·9=28, with unique double +2 at p. Its positive singles are Y^- outside B; its negative singles are C together with the five other Y^+ sites. In the 14-station neighborhood of p, every vertex has exactly one neighbor inside, by λ=1. Thus e(C)=1+e(B). The other five positives have ten common-neighbor incidences with p since all five are nonadjacent to it. At b∈B, d_{Y^+}(b)=2+d_{Y^-}(b); subtract the edge to p. Therefore there are 4−Σ_B d_{Y^-}(b) edges between C and the five positives. Their internal edges number t. The combined credit from δ and −δ is
+```
+e(Y^- outside B) + 1 + e(B) + 4 - sum_B d_{Y^-}(b) + t
+= 4 + 2e(Y^- outside B) >= 4.
+```
+Here the degree sum on B is 2e(B) plus edges crossing in the negative shore. The unoriented shadow recovers δ by its unique **positive** double, then p and Y=d_p−δ. The distinct marked receipts number 6N−2E; their contribution is at least 24N−8E.
+
+**Opposite doubles from a Fano.** Orient each Fano U once. Its two independent seven-point shores carry the complementary Fano design: each site sees four opposite sites and same-shore pairs have two common neighbors within the opposing shore. An outside site has at most one neighbor per shore, because each same-shore pair already has two common neighbors. For each of the 21 ordered-sign pairs x∈U^+, y∈U^- that are nonadjacent, form δ=d_x−d_y−U. Both station shifts have norm 23, their mutual product is 2, and (d_x−d_y)·U=14. Hence δ has charge zero and squared norm 42+14−28=28, with exactly two doubles, +2 at x and −2 at y. Elsewhere every entry is 0 or ±1: positive U sites are not adjacent to x, and negative U sites are not adjacent to y. Its positive singles are the two negative U sites (apart from y) outside N(x), and the eight outside-U neighbors of y which are not neighbors of x. Indeed N(y) consists of four U positives, both outside-U common neighbors of x,y, and these eight others.
+
+Each of the two negative U sites shares two U positives with y, so it cannot neighbor one of the eight. Inside N(y), the four U positives and the two common neighbors are mutually nonadjacent: each common neighbor already sees the U positive x; the two common neighbors cannot also be adjacent since they share x,y. The matching on N(y) thus pairs those six to six different members of the eight; the other two are paired to one another. There is exactly one positive-single edge, and by symmetry one negative-single edge. The unoriented shadow recovers x,y and U up to simultaneous reversal, so the 21F distinct receipts consume 42F. Opposite-double, single-double and unit shadows are disjoint even up to sign.
+
+**Atlas normalization.** For an unordered physical edge its (++ single) slot, charge zero norm 28, canonicalizes to [-7,91,2,2]. The theta-section inversion counts all actual oriented raw fields at that slot by 344W−343C. In the original raw order of the six-type archive these two labels are #485 and #486, respectively. There are 99·14/2=693 physical edges. Both signs have already been counted by the oriented-field inventory; no factor 2 is to be inserted on the right.
+
+Reproduce: `python3 -IB verify.py` from a checkout, or supply the path to the six-type `replay.tar.gz`. The script redoes the canonicalization in exact fractions, checks the two original labels, the matching counts, and all abstract negative-edge cuts for t=0,1.
+
