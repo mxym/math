@@ -1,0 +1,46 @@
+# Shared-root 230 fields require four *distinct, non-reusable* actual edge-123 tickets
+
+Zhang, Yongxian
+
+In any srg(99,14,1,2), in every rank and marker palette, write S for the number of genuine charge-two norm-30 fields with two general 016 roots sharing a centre. Write E for the number of actual genuine charge-one norm-23 fields with a positive edge. Then
+
+    4 S <= E.
+
+More precisely, the four positive stations of **no shared-root** 230 induce a matching of two edges. By the [ticket-reflection theorem](../2026-12-28-shared-centre-230-half-price/), this eliminates every second preimage of a 123 ticket. This does not exclude 230 with disjoint roots, 230 with only one or no root, or an entire rank/support. No 018, 026, 125 or 228 assumption is used.
+
+### Reduction to a 40-station board
+
+Suppose the matching case exists. Use the notation of the linked theorem and the [global root theorem](../2026-12-26-230-roots-global/): roots xy,xz, with yz an edge. The fourth positive point t satisfies xt an edge and t misses y,z. Thus Q={x,t,y,z} induces just the matching xt,yz. Let f0,f1 be the two parents of xy, and h0,h1 the parents of xz; all four are distinct and all six mutual signed products are 2. With d_v=3e_v-Ae_v,
+
+    f0+f1=d_x+d_y-w,     h0+h1=d_x+d_z-w.
+
+All four are + at x, - at t. At y the f's are positive and the h's negative; at z the signs are reversed. Their neutral 016 shores are independent, of size 8 on each sign, with exactly four neighbors on the other shore at each support point (A f=-4f). In an acute product-two pair, each common same-sign cell has at most two points by the three-mark bound; each opposed-sign cell has at most one point by the two-mark bound after negating one field. The [same-shore budgets](../2026-12-26-all-rank-016-angle-five-independent-339/) apply to both signs.
+
+A cross pair fi,hj has its two opposite cells at y,z; hence its product forces exactly four agreements, two positive and two negative. Besides x,t this gives one extra positive Pij and one extra negative Nij. These eight sites are all distinct, with just the named two fields nonzero: neither parent group's internal pair has an extra same-sign agreement (its four places are already in Q); a nonzero of opposite sign in the other group would give a cross disagreement outside y,z. Within the f group there are precisely two further opposed stations O_f0, O_f1, where fi is + and the other f is -, with both h zero. Define O_hi the same way. These four are distinct from one another and from the other roles. All remaining supports are singletons with a nonzero in just one of the four parents. Each parent has ten named entries so far, five of each sign, so it needs three positive and three negative singleton stations. There are 40 distinct support points in all: Q (4), P/N (8), O (4) and singletons (24). This accounts for the entire support of all four parents; it makes no assumptions on any further zero sites.
+
+### The four complete physical neighborhoods
+
+Reflection w'=D_Q-w is genuine with the same four positives, by the preceding theorem. Outside Q, w,w' lie in {-1,0} and sum to minus the number of neighbors in Q. Thus no outside station has three neighbors in Q. Every q in Q has five distinct external neighbors which see a second member of Q (one common neighbor of its mate and two common neighbors of each of the other two). Exactly eight further neighbors are private to q, i.e. see q alone in Q. The charges give A w(q)=-4w(q)-4=-8. One of q's 14 neighbors is positive, so exactly nine are negative for w in total. All five doubly adjacent stations are negative in both w and w'. Exactly four of q's eight private neighbors are negative for w, and the complementary four for w'.
+
+Every Pij misses x,y,z by positive shore independence in its two parents, and every Nij misses t,y,z by negative shore independence. The four O sites miss all of Q (both signs occur within one parent group). Consider a private neighbor v of t. Since t is negative in all four parents, all their entries at v are nonnegative. The two group sums agree there by the root equations. Thus v is either blank in all parents, or equals some Pij. Since w(v)=-(f0+f1)(v), exactly four private t-neighbors must be P sites: all four Pij see t. Similarly a private neighbor v of x has all parent entries nonpositive and equal group sums. By w(v)=-1-(f0+f1)(v), exactly four private x-neighbors must be Nij: all four Nij see x. The other four private neighbors on either side are distinct zero sites.
+
+At a singleton vertex, subtract the two root equations: (f0+f1)-(h0+h1)=d_y-d_z. Write p,n for the positive and negative points among y,z of its parent. A positive singleton sees n and misses p, and a negative singleton sees p and misses n. In each parent, the negative neighbors of x include t and both of its N sites; the fourth must be one of its three negative singletons (n misses x and its opposed O site misses x). Call it m0 and call the other two m1,m2. Similarly exactly one positive singleton c0 sees t; its two companions c1,c2 do not. Positives cannot see x and negatives cannot see t. Thus the only extra vertices needed to name the four *full* neighborhoods of Q are the common apices of xt and yz, and the four blank private x sites and four blank private t sites. The two apices are zero in all parents by independence of each of the two shores. All ten are distinct by their Q footprints. This gives 50 named points. Edges among other pairs of these ten and the 40 support points are not presumed absent.
+
+### The single-parent finite classification
+
+The induced parent graph is bipartite, with rows
+(x,p,P0,P1,O+,c0,c1,c2) and columns (t,n,N0,N1,O-,m0,m1,m2). Here P0,P1 and N0,N1 are indexed by the two parents in the *opposite* group. Row x sees columns t,N0,N1,m0; row p sees n,m0,m1,m2. The six remaining rows have, among columns t,n, respectively the incidence masks 1,1,0,3,2,2 (bit 0 is t). Fill each row/column to four, forbidding more than two common neighbors for two distinct rows or columns. This is exhaustive; no rank or spectral assumption enters this elementary enumeration. The verifier finds 224 labelled tables. In **every** table rows x and each Pi have exactly two common negative neighbors, and columns t and each Ni have exactly two common positive neighbors.
+
+Apply this simultaneously to fi and hj for x and Pij. Their two common neighbors in the entire graph must be the two found in each parent separately (x and Pij are distinct nonadjacent positives). The two shared negatives of fi and hj are precisely t,Nij; hence Pij must see Nij. In particular all four of these edges, not merely some of them, are forced. Keep each parent's tables with both required Pj-Nj edges: 40 remain before permutations and 10 after independently swapping c1,c2 and m1,m2. These last four labels occur as singletons of this parent only, so these choices can be made independently for the four parents. We do **not** quotient the P/N roles, identify distinct parents or impose extra sign agreements. All 10^4 ordered four-parent tuples are retained.
+
+### An exact length-50 relaxation already contradicts every tuple
+
+At a domain of local tables fix exactly the edges/nonedges common to every permitted local table in each parent and the known adjacencies to Q above. Introduce an undirected variable B_ij between each other pair of distinct named points with full real box [0,1]; diagonal zero. The verifier takes the union of fixed restrictions, never interprets an unknown as a zero, and confirms exactly 14 known neighbors at each hub in Q. Denote the set of forced neighbors of any named site j by F_j. For every i, and i different from j where appropriate, impose only:
+
+* 0 <= sum_j B_ij <= 14.
+* sum_j B_ij f(j) = -4 f(i), for each of the four neutral fields. Their entire supports are named, so there is no outside contribution.
+* sum_{h in F_j} B_ih + B_ij <= 2. For j in Q this is an equality, because F_j is its whole physical neighborhood and common-neighbor counts are 2 if nonadjacent and 1 if adjacent.
+
+Every actual graph induces a feasible point. It is enough to find positive integer combinations of these inequalities whose asserted upper bound is strictly less than the smallest contribution allowed by the fixed entries and by the full boxes on the remaining variables. This is exactly what the 30 frozen prices do. The certificate replayer independently regenerates all boards and inequalities with ordinary Python integers, checks each strictly negative inequality (minimum strict integer gap 1), and takes the explicit union of the contradicted domains over the 10,000 ordered tuples. No board survives. The optimizer used to *find* multipliers is not needed to establish the result. A strict price rules out even fractional completion within its domain; the search did not silently reject a real physical possibility via integrality rounding.
+
+**Reproduce:** from this folder run `python3 -I verify.py`. Only the Python standard library and the co-located `prices.b64` are needed.
