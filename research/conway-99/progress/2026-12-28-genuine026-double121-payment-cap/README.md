@@ -19,3 +19,10 @@ The attached standard-library checker exhausts h,k≤2a≤8 and 0≤m≤hk. The 
 **Global implication.** At a double-centered edge, a fixed paying axis y can pay at most one ordinary source: for two different orthogonal signed centers the other center would see f at absolute product 11 (if y is 026), exceeding the unconditional [upper bound of five](https://github.com/mxym/math/commit/cebaa84ed880f68248a14358b688af7e6e3c344a). This is the one-ticket rule of the cited single-source result. Therefore when rank(K mod 7)≤38 the previous bound becomes
     Σ_{double-centered edges e} r_e ≤ 38 L18 + 2 L26,1 + 10 L26,2 + 18 L26,3 + 28 L26,4.
 Here L26,a counts the corresponding unoriented genuine 026 axes. A paying pair f,y also satisfies |f·y|=8 for 026 and 4 for 018, and y+f has precisely the two double endpoints, so either family may independently be capped by the actual number of corresponding mixed unoriented axis pairs. No assertion on unrelated terms of the 221-coordinate inventory is required.
+
+
+**Independent four-endpoint sharpening.** For any internal edge pp′ on the positive shore and any internal edge qq′ on the negative shore, at most two of their four cross edges exist. Any three entries of the two-by-two rectangle include a corner with both of its neighboring entries present. Relabel that corner pq. The edge pq would then have the two distinct common neighbors p′ and q′, contrary to λ=1. Summing over the a² pairs of internal edges gives
+
+    ∑_{p∈P, q∈N, p~q} d_P(p) d_N(q) ≤ 2a².
+
+Each active-to-active cross edge has weight at least one, hence so does each possible paying edge. The unchanged verifier above gives **0, 2, 10, 18, 28** for the moment relaxation alone. Taking the minimum with 2a² gives the final rigorous limits **0, 2, 8, 18, 28** (no existence is claimed at equality). Thus the coefficient of L26,2 in the displayed global bound improves from 10 to **8**.
