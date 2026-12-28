@@ -1,0 +1,18 @@
+# The bad-pair graph on a 028 axis: a uniform slope of nine
+
+Zhang, Yongxian. In rank 38, with no palette exclusions, T0+U0≤21H0+9z0 and T1≤15H1+9z1. Unlike the older conditional coefficient (D+11)/2 these slopes do not grow with the number D of ordinary 016 axes. Use the lower of both slopes when D≤6.
+
+Use the actual angular classification and seven-split argument from [the full-palette thirteen-box theorem](../2026-12-24-rank38-thirteen-physical-boxes/README.md), specifically its “028 paid split shelf.” At a fixed oriented representative of an unoriented 028 h, let the vertices be its n actual unordered true-018 splits h/2±p. Write d for the number of unordered pairs of distinct splits with |p·q|=3. These are precisely the edges of the bad graph. A good pair has |p·q|=1 or 0; it gives T or U respectively. Removing one endpoint of each bad edge produces a good subset, but, more importantly, **every** independent subset of this bad graph is a good subset and hence has at most seven vertices. The local proof applies separately to every actual h, native or nonnative, and with ordinary 016 and nonunit 026 allowed. For a nonnative h a good subset has at most 15 T pairs (it need not have ≤15 total pairs). Native indices and incidence conventions are unchanged: d≤D, and the sum of d over either sector is z0 or z1.
+
+Put n=7k+r (0≤r<7). By Turán on the complement, d≥b(n)=7 binom(k,2)+kr; also d≥n−7 and d≥n(n−7)/14. For n≤7, binom(n,2)−d≤21. For 7≤n≤14,
+  binom(n,2)−21=(n−7)(n+6)/2≤10d.
+For n≥14, 10n(n−7)/14−binom(n,2)+21=(3/14)(n−7)(n−14)≥0.
+Thus the total number of good pairs at any h is ≤21+9d. This proves the native assertion, and applies to the sum of T and U in either sector.
+
+For the sharper nonnative T count, if d≤7 use the old deletion proof with this very d as the bound: starting from ≥n−d survivors of size at most seven, one has at most 15 T pairs on the survivors. The number of pairs touching the at most d deleted vertices is at most 7d+binom(d,2) and all d bad edges are among these, hence T≤15+(d+11)d/2≤15+9d. This includes d=0 and n≤7. If d≥8 and n≤14 use T≤91−d≤15+9d. At n=15,16 respectively b(n)=9,11, so binom(n,2)≤15+10d. At n≥17 the difference 10n(n−7)/14−binom(n,2)+15=(3n²−63n+210)/14 is positive for n=17 and increasing thereafter. Hence always T≤15+9d; no native cap of 15 is assumed.
+
+Summing the two estimates proves the announced rows. One may also sum b(n): for integer j≥1, j a4 ≤7 binom(j+1,2)L28+z0+z1, where a4 is the total count of actual angle-four 018 pairs (the number of all 028 splits). On a cell D≤Dmax one may enumerate d=0,…,Dmax, n≤max{n:b(n)≤d} to tighten the secants exactly, using the local upper min(binom(n,2)−d, base+(d+11)d/2) for base 21 or 15 respectively (the base 15 bound covers T only). One cannot infer which local profiles are actually realizable.
+
+A direct consequence for the [024 doubled-site tariff](https://github.com/mxym/math/commit/57355a13237d7f40f1c75b7d5796937ffcc4863e): all its native flags h may be summed with upper 126S+18z0, and all its two-double boxes a with upper 21(Ea+21F)+9(z0+z1). Indeed these charge only actual T boxes, not bad pairs; multiply the local good-pair budget by each axis's true double count for the former, or restrict it to the true two-double axes for the latter. With Dmax one may also use 6S times the largest good-pair budget for d≤Dmax, and (Ea+21F) times that same budget. These do not say all true 028s have seven or fewer splits when 016s occur.
+
+Run python3 -IB verify.py; pure integer arithmetic. It checks the low intervals, symbolic polynomial identities and their increasing tails, all rank-38 graph size cuts needed in the charts, and the exact count of the bad-pair minimum.
