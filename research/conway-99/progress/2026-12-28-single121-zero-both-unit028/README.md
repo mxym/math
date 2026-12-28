@@ -1,0 +1,32 @@
+# At a single zero-product through center both reflections are genuine 028
+
+Zhang, Yongxian
+
+Let f be an ordinary 016 through a physical edge pq of a hypothetical Conway 99 graph, f(p)=+, f(q)=−, and let w be any genuine centered 121 direction there with w·f=0. Then **both** Y±=±w+(d_p−d_q)/2−f are true signed-unit 028. Equivalently f has no occupied site in that center's six-point dark circuit. There is no second-center assumption, no rank assumption, and no omission of any marked family. We do not exclude the four remaining two-unit descriptions.
+
+The [complete nonunit/nonunit proof](https://github.com/mxym/math/commit/053bd480e8f360b8cc8f91a8a6e43d876a50c3f8) left 4 double-unit descriptions and 12 mixed descriptions. Fix the sign of w so Y=Y+ is the unit reflection: this leaves 6 of those 12; reversing the actual oriented center covers the other six. In each of these six, both paid endpoints have own-Y-shore degree two; these neighbors are known in f's 16-point nucleus. Consequently the common Y shore-edge budget a ranges from two to five by the established physical 028 shore moment. On the other sign the only double site is x with T=Y−, T(x)=2s. The [charged-reflection proof](https://github.com/mxym/math/commit/b3bfa07b74c7a8267d4965e9019519665dafe9f8) guarantees D=sT−d_x is signed-unit, sum 11, square 23, AD=−4D+2 and its six-site minority has e=0 or 1 internal edge. These arguments require only this one center's dark circle, and the independent rank-free Fano versus 016 product-five theorem.
+
+### Exact two-shore pricing on a single native nucleus
+
+Regenerate the 21 native centered-role descriptions, their rooted stabilizers and all 113 permissible exterior masks using the previously cited canonical ordinary C8-deck. Each point is in one of ten physical roles 0,1 (p,q), 2 (cap), 3,4 (signed p-wing), 5,6 (signed q-wing), 7,8 (signed dark) or 9 (other). Let m be its adjacency mask on the ordinary nucleus: for a named point this is its actual row, otherwise use every original allowed exterior (m,role) respecting root identities and known role capacities.
+
+For each choice enumerate its full ten-component role-neighbor vector v. For roles 0..8 this is the exact table of the one centered 121. For role 9 neither root is adjacent: choose c∈{0,1} neighbors in the cap role, h=2−c tips on each wing by the two root codegrees, with u and u′ positive among them. If l positive darks occur then exactly l+u+u′−h negative darks occur by centered eigenvector balance; keep all counts in 0..3 and fill to degree 14 with other sites. Every known native neighbor must fit its class count.
+
+Outside the native 16, the support indicators of Y+ and Y− (here the plus and minus *shores of the single Y*) coincide respectively with the indicated positive roles (5,7) and negative roles (4,8); at the two rooted sites the base positive/negative roles are 0/1. Correct this role-based indicator on every named native point using its actual Y(t). Thus from v and m we know a point's **exact full** positive- and negative-Y neighbor counts dP,dN. Require dP−dN=−4Y, the same-shore count at any signed point ≤a, and the zero-site common count ≤floor(2·14/5); the last bound follows by applying A² to the positive shore as in the [through-shore proof](https://github.com/mxym/math/commit/02da60cf949bc78d28dace8ab8d3c0da061c126f).
+
+In moments.py each physically possible exterior choice supplies a column and each of the 16 named points has one compulsory choice. The rows enforce the native pair-codegree/role budgets, named signed-neighbor totals, both shore sizes, both internal edge counts, the sum of neighbor-binomial pairs for each shore, the mixed codegree total, exact class-to-class neighbor counts, and second moments. In particular for any two shores or physical classes S,T, with dS(v) the number of neighbors in S, the rows below use
+
+    (A²+A)1_S(v)=12·1_S(v)+2|S|,
+    Σ_v [dS(v)dT(v)+1_S(v)dT(v)]=12|S∩T|+2|S||T|.
+
+Intersection sizes of a Y shore with a class are computed by taking the full uncorrected role inventory and making the literal changes on the sixteen native sites. The mixed second-moment target for dP·dN is 2·14²−(4·14+2a) because the cross-edge count equals 4·14+2a.
+
+Of 24 (description,a) cells, 23 are already separated with this exact table. Only 0599969649183399, a=4 needs one further step. For each row choice compute D's value using its known adjacency to x. Refine it to every possible full neighbor count k in D's six-site minority: it must include the named minority neighbors, fit the missing inventory, omit self, and stay ≤e at a minority site. The number of majority neighbors is k+2−4D(v); enforce that it also fits the named and missing 17-site majority. Append both D-shore sizes, the minority internal degree sum 2e, named neighbor counts, and all the displayed second moments between its shore indicators, Y's indicators, and the seven nontrivial marked roles. For an unknown intersection size move its pointwise summand 12·1_S(v)1_T(v) to the left. Both e=0 and e=1 are strictly excluded (7,655 and 7,708 columns; gaps 3,560 and 36,382).
+
+The script verifies each literal integer price is nonnegative on *every* regenerated column and strictly negative on the required right-hand side. Use `python3 -IBu verify.py` (standard library only, with no LP solver). It checks 25 prices, 62,272 total columns and minimum strict gap 80. Feasible types for which no price was found are not removed by numerical heuristics.
+
+### Counting consequences
+
+For the double-centered zero-product count R of the [two-receipt tariff](https://github.com/mxym/math/commit/b3bfa07b74c7a8267d4965e9019519665dafe9f8), the strongest immediate price is **2R≤Σ c[e] L28,e** with c=(0,0,1,4,5,4), without a 123 term. The two 028 axes are distinct since their difference is 2w≠0 and they agree on the ordered roots. At a rank-over-F7 ≤38 double center, if the other center against this source has product one then its true 026 now needs **two different true 028 partners** at the same physical edge, each with 15 common sites without opposite signs. This is an additional necessary condition for the (1,0) channel, not an exclusion of all such edges or a resolution of the Conway problem.
+
+Independent cold replay by the maintainer exited 0: all 21 centered orientations, six mixed with unit sign fixed, 24 shore budgets, 25 exact prices, 62272 integer columns, minimum strict gap 80.
