@@ -1,0 +1,17 @@
+# First rank-38 entry: at least five genuine marker families, with just two five-family patterns
+
+Zhang, Yongxian
+
+Use the twelve selected *global genuine* families of the Conway SRG(99,14,1,2) inventory. Work in rank 38 with 018 present and 026 absent. The earlier 337 lower bound forces 337. Therefore there are nine other binary presence choices. Of their 512 formal supports the eleven necessary clauses below exclude 342, leaving **at most 170**. In particular **only two of the 84 five-family supports containing the forced pair 018,337** can remain: the two binary choices for extending 018,337,125,127 by 020 or 230. No support with four or fewer listed families survives. None of the 170 is asserted to exist. The result does not close the entire entrance.
+
+The numbers not excluded by these eleven clauses, grouped by total number of present families 2 through 11, are 0,0,0,2,18,49,58,33,9,1. At least one member from **each** of the following rows must be present. The one-letter notation is d=016, l=020, k=024, g=121, a=125, u=127, c=226, v=228 and w=230:
+
+    ak, cu, lw, dgu, gku, glu, guw, kuw, acdg, acgl, adgw.
+
+The first three rows concern disjoint pairs. Two separate size bounds are A125+L24 >= 18,954 and G226+A127 >= 644. A125 and A127 count genuine fields of positive charge (344U125 and 344U127), not the larger raw shells. L24 counts genuine unoriented lines. G226 is genuine by its minimum-norm translate.
+
+**Why the auxiliary zero terms are valid.** As in the [rank-38 unrestricted shell algebra](../2026-12-24-rank38-global-small-shelf-prices/README.md), a_j,b_j,x_j are the actual 018/018, 016/016 and 016/018 pairs of absolute inner product j. Choosing the acute alignment realizes a neutral difference of squared norm 36-2j, 32-2j or 34-2j. When that norm is 16,20,24 it is necessarily a genuine unit field: a double would translate to charge one of square norm at most 19, below 21. The triple-split inventories v[(tr,i)] with one entry q in tr also require a real neutral field of norm q; the entry counts squared differences, including the native splitting in the 28 channel. Consequently when q=16,20,24 is absent, its terms vanish. If 016 is absent, all b_j and x_j vanish as well. When g121=0, the absence of genuine 026 implies that the *raw* 026 shell is empty by its complete nonunit classification (L26=4g); hence the analogous q=26 terms vanish. These observations are used only to infer that an augmented target is zero when all its named markers are absent. Their positive magnitudes are not represented as counts of distinct markers.
+
+The five globally valid integer cover rows are from the [unrestricted coloured-cover theorem](../2026-12-21-rank38-unrestricted-colored-cover/README.md); after removing genuine 026 they read 2N018+B>=4523, 2D+2N018+2L20>=192, 2N018+2L20+G230>=3105, 2N018+g+A127>=6974, and 2N018+A127>=172. We include nonnegativity of actual A127 explicitly. The rest is the [first-entrance marker inventory](../2026-12-29-no026-marker-inventory/README.md), without any upper cutoff on N018 or L20. The complete support check is over actual binary labels; every one of the twelve rational identities is independently reconstructed on all 221 coordinates and all 6,106 admissible D,J cells. The exact support count does not rely on the solver's inability to find more positive prices.
+
+Run python3 -IB verify.py in a checkout, or provide the same five source arguments as in the preceding marker-inventory proof. The standard-library replay also exhausts the 512 Boolean patterns.
