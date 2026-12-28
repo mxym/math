@@ -1,0 +1,15 @@
+# Actual isolated-negative stock for every genuine 230, with two-root debit
+
+Zhang, Yongxian
+
+Let V count all positive-charge genuine 230 fields (four positive and 26 negative stations). J sums their induced positive edge counts, and I_k is the total number of marked negative stations with k neighbors among the four positive stations. The whole population includes fields with no represented 016 root. In the original rank-38 atlas with its indexed atoms a_i,
+
+    I_0 + I_3 + 3 I_4 = 6 V - 3 J - 2,860,704 a_2643.
+
+Consequently the right side is nonnegative regardless of 228. On the two rank-38 fourth supports it also dominates 2 T11, where T11 is the literal number of disjoint doubles with both product-one contacts of the K1 type. Without 228, T11 is the entire disjoint-double population. Do not apply that substitution on the +228 survivor. The inequality by itself need not exclude a support.
+
+Fix a single w with j positive edges. Put r(x)=|N(x)∩P|. At a negative station x its number of negative neighbors is r(x) by (A+4I)w=-4·1; at a positive station the corresponding number is 8+r(x). Thus sum_N r=32+2j, while |N|=26. Each positive edge uv has d_u+d_v−w a genuine neutral unit vector of cost 22. At any third positive station t its value -1-[tu]-[tv] forces that station to miss the edge. At the unique edge cap its value -2-w(x) forces w(x)=-1. In particular P is a matching and no positive pair has a positive common neighbor.
+
+All six positive pairs have together 12−j common neighbors counted with multiplicity. Write z=Σ_{w(x)=0} binom(r(x),2). Therefore Σ_N binom(r,2)=12−j−z. For 0≤r≤4, the integer function 1−r+binom(r,2) has values 1,0,0,1,3. Summing gives precisely the displayed formula before normalization with right side 6−3j−z. The zero center of a marked positive pair cannot be the cap of a positive edge, so every one of the z marks is an induced three-site path with positive ends and zero middle. Conversely each such path flag contributes one to z. The number of physical unordered-end paths is 99*(binom(14,2)-7)=8316. The signed mark (1,0,1) in the raw charge-2 norm-30 chart has canonical T2 value [-7,85,2,1,2], with W entry a2643 and no C entry, giving 344·8316·a2643 under the chart's actual 344W-343C normalization. All raw charge-2 norm-30s are genuine: a positive double at i would give a charge-one norm≤17 on subtracting d_i, forbidden; a negative double at i would give cost≤33 charge three on adding d_i, forcing all entries 0 or −1 while a -2 becomes +1 (an entry ≤−3 violates the same mass bound strictly). This supplies exactly the required genuine population.
+
+By [the K1/K1 physical-board obstruction](isolated_payment.md), each K1/K1 double marks **two different isolated negative stations of its own field**. Distinct occurrences in different w have different marked-field inventories, and no field has more than one double-root configuration by the bounded root/decomposition theorem. Hence 2T11≤I0. These facts hold without prescribing root counts for the other genuine 230s. Reproduce the indexed component and exact degree polynomial via `python3 -IB isolated_stock_check.py [replay.tar.gz]`.
