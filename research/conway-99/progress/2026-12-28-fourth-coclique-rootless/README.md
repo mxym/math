@@ -24,3 +24,6 @@ D₅ + (# distinct rooted independent-positive 228s) ≤ U₀.
 In particular D₄+r−T≤V for the entire 230 population V, r roots and T doubly rooted 230s. The previously published [15 allowed edgeless populations](https://github.com/mxym/math/commit/034b6fb2eaf4d78b5091a59586da591e8a0b3e92) apply to all D₄, since that derivation only used the 22-coclique and ordinary 016. None of the candidate 230s outside the flagged population is eliminated here.
 
 Replay `python3 -IB verify.py` to check the local numerical equations, full cap-incidence cases, and inventory count.
+
+
+**Angular corollary.** For every rooted genuine 230 w and ordinary 016 f, |w·f|≤10, and for every rooted genuine 228 w and ordinary 016 f, |w·f|≤9. Orient f so the product is nonnegative. The charge-two field w−f has norm 46−2|w·f| (respectively 44−2|w·f|); values below 22 violate the integral charge-two mass floor, norm 24 is impossible, and norm 22 is −1_h for a Hoffman 22-coclique. In the norm-22 case w=f−1_h is precisely an excluded level-four (respectively level-five) rooted receipt. This gives the displayed upper bounds in both surviving fourth supports.
