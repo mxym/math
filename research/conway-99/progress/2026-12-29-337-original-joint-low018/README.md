@@ -1,0 +1,27 @@
+# Low-018 rank-38: 440 disjoint actual near 337 pairs
+
+Zhang, Yongxian
+
+On the rank-38 branch with genuine 018 present and no genuine 026, let N be the number of unoriented 018 axes. If N≤128, **every maximal matching of genuine 337 fields linked by a common positive vertex and squared distance at most 34 has at least 440 edges**. The 880 endpoints are distinct. No common four-zero-tip slot is assumed, the edges need not have exactly that distance, and this result does not exclude their existence or resolve this branch.
+
+Write B for the number of positive-charge genuine 337s, M for this matching size, U=B−2M, and G4n for the number of actual charge-four norm-n fields (not just the native contribution). The rank-38 [root-sphere bound](https://github.com/mxym/math/commit/a198eb7b8b0d32737516bb2d287de2c770bc448d) with the [asymmetric certified (6,2) tariff](https://github.com/mxym/math/commit/3e4fa3e3949c2946a06c8a8e8dc6db0799daa824) gives
+```
+2U²/99 ≤ 1689 U + C,    C=330 G444 +112 G446.
+```
+Indeed an unordered unmatched pair at radius 32 or 31, marked by its common positive p, yields H=d_p−1−b−c of norm 44 or 46 respectively. At fixed (p,H) a second unordered pair would give an alternate same-root half-distance ≤16, contrary to maximality. Any field pays at most 55 or 56 actual zero roots. These are common inventories in the same graph. The [low-018 bracket](https://github.com/mxym/math/commit/9c158c244d88029bc1ddaa1a89ba195dcc08032d) gives B≥86373 and native J≤1.
+
+Using the same original 221 chart (no new LP variables), four exact dual certificates prove
+```
+       ordinary 016 count D       lower bound on B−C/1690
+             0..35                  235538600533 / 2789345
+            36..75                 4505375708827 / 52997555
+            76..110                7318094887923 / 86469695
+           111..141                  18168779821 / 214565
+```
+They cover both J values on the whole interval. The original station archive is read independently: for charge four sum its marked-edge coordinate rows over all ordered pairs of site values. Each row contributes 344W−343C_native where a native term exists, otherwise 344W. At norm 44 this recovers the published G444 row exactly. At 46 the support is either one +1 and forty-five −1, or one −2 and forty-two −1. Selecting the first marked site with value +1 or −2 and multiplying by 99 gives P446,D446 respectively; as vectors in all 221 coordinates the checker requires P446+D446=G446, both for the native table alone and for the whole physical population. No neutral norm-44 count is substituted.
+
+Put V=235538600533/2789345, the minimum of the four values. If M≤439 then U≥B−878. The function 2u²/99−1689u is increasing on u≥86373−878. Hence it suffices to compare 2(B−878)²/99−1689(B−878) with 1690(B−V). Their difference at B=86373 is the positive rational 177542009/326799 and its derivative is positive there and ever larger for increasing B. This contradicts the displayed root-sphere estimate. The coefficient 1690 in the original price and 1689 in the quadratic are deliberately distinct.
+
+**Finer physical interface (not needed by these four prices).** At any actual unmatched r32 receipt let K be the 44 negative sites of H. Given p, the zero tips of the two 337s are disjoint and their union is K∩N(p). Each of their zero-tip sets selects at most one end of each of seven matched edges. Hence their number k of common selected matching axes is exactly the number of matched pairs inside K∩N(p). For every H, its zero roots number 55, each sees eight K neighbors, and k(p)≥1. Its induced K is 4-regular. Thus the sum of k(p) over **all** zero roots is 88−3τ_H, where τ_H counts all triangles in K (each internal edge has one cap). In particular the sum of k−1 over paid r32 receipts is at most 33G444−3T444. At r31 the analogous formulas distinguish P446 and D446. For P446 let x be the unique positive, K the 45 negatives. Only the 51 zeros not adjacent to x are eligible (a neighbor tip cannot carry H=+1). For these, again u=0 and k=e(K∩N(p)). There are 96 edges in K. The 12 negative neighbors of x occupy five or six complete matched pairs, and its two zero neighbors have nine negative neighbors each and hence two through four complete pairs. Therefore the sum of k over the 51 vertices lies between 82−3τ_H and 87−3τ_H. For D446, x is the unique double negative and K the 42 single negatives. No neighbor of x is negative. All 56 zeros are eligible for this necessary classification: on the 14 neighbors of x, u=1 and k=1+e(K∩N(p)); the tip x's matched mate is also a neighbor of x and not in K. On the other 42 zeros u=0 and k=e(K∩N(p)). The four-regular K has 84 edges; thus k sums to 98−3τ_H on all zeros. Since the weights k−1 are nonnegative, summing just the actual r31 receipts gives at most 36P446+42D446−3T446. Both triangle totals T444,T446 are the triangle rows for all three entries −1, multiplied by 231, with the same W/C conversion; these are regenerated in shells.py. There is no claim that every root in these histograms supplies a receipt.
+
+Reproduce with `python3 -IB verify.py` in a full math checkout, or pass (1) the original four-family ZIP, (2) the global-small-shelf verifier, (3) the three-stock verifier, (4) the original station replay.tar.gz, and (5) the complete337flags flags.py, exactly as in the bracket verification. A successful run checks 284 integer cells and 373 nonzero original-coordinate multipliers. Inputs local to this directory: verify.py, shells.py, prices.b64.00 and forms.txt.
