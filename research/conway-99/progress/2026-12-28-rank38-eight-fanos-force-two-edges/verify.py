@@ -1,4 +1,4 @@
-"""Rank 38. Check eight Fano lines at a site with at most one product-two pair."""
+"""Rank 38. Check eight Fano lines at a site with at most two product-two pairs."""
 
 from collections import Counter
 from fractions import Fraction
@@ -177,13 +177,13 @@ def generate(v, M):
 def stock():
     p = json.loads((PRICE / "prices0.json").read_text())
     for key, den, base, mult, cap, answer in [
-        ("B", 27171923, 114543981566, 4568617, 402569422, 4239),
-        ("gap", 7822, 14374839, 1967, Fraction(471023, 2), 1872),
+        ("B", 27171923, 114543981566, 4568617, 402569422, 4255),
+        ("gap", 7822, 14374839, 1967, Fraction(471023, 2), 1896),
     ]:
         rows = {name: Fraction(q) for kind, name, q in p[key] if kind == "i"}
         assert rows["cap55"] * den == cap and rows["minor"] * den == mult
-        assert 2 * cap >= 60 * mult
-        num = base + 134 * mult
+        assert 2 * cap >= 93 * mult
+        num = base + 230 * mult
         assert (num + den - 1) // den == answer
         print(key, num, den, answer)
 
@@ -199,6 +199,8 @@ def main():
     a = {(0,) * 14}
     for t in range(7):
         a = step(a, t, 0)
+        if t == 5:
+            six = a
     queues = [[], [], [], []]
     for odd in (0, 1):
         group = step(a, 7, odd)
@@ -211,11 +213,41 @@ def main():
                     if category == 2:
                         z[0] = idx
                     queues[category].append((json.dumps(z) + "\n").encode())
+    # Two pairs sharing a row can both be introduced at the last step.
+    # For disjoint pairs put one endpoint of each in the last two rows.
+    touching = step(a, 7, 2)
+    others = step(step(six, 6, 1), 7, 1)
+
+    def disjoint(v):
+        rows = [
+            sum(1 << i for i, value in enumerate(v) if value >> j & 1) for j in range(8)
+        ]
+        return (
+            len(
+                {
+                    k
+                    for i, j in combinations(range(8), 2)
+                    if (rows[i] & rows[j]).bit_count() == 1
+                    for k in (i, j)
+                }
+            )
+            == 4
+        )
+
+    both = touching | {v for v in others if disjoint(v)}
+    assert len(both) == 26
+    queues.append([])
+    for idx, v in enumerate(sorted(both)):
+        for m in mate(v):
+            for z in generate(v, m):
+                z[0] = idx
+                queues[4].append((json.dumps(z) + "\n").encode())
     expected = (
         (392, "5674ae974b011e5475d4d1b7dfaa20ba4360afae5c8867d849f10f7354538137"),
         (392, "71d857d10a8e1074404b34965183548e3401ed17714f7c82006f1433f500e21b"),
         (192, "db35a0997f6e0d50bbb4e609c8b54a23d1322f9a2d7420eb6fc538f199ef4883"),
         (32, "f53408c4d01541dd59d83a477a9b784df662871b08f556497658d3ada453be1d"),
+        (320, "e99f115444f5fd5a6cc5b33a65060e9529e9e7236b5b7cd5782c44f3a353c075"),
     )
     for group, (count, digest) in zip(queues, expected):
         assert len(group) == count
@@ -225,7 +257,9 @@ def main():
         print("Partial check, no graph tests")
         return
     assert not sys.argv[1:]
-    for group in (queues[0] + queues[1], queues[2], queues[3]):
+    for group in [queues[0] + queues[1], queues[2], queues[3]] + [
+        queues[4][i : i + 40] for i in range(0, 320, 40)
+    ]:
         subprocess.run(
             ["node", CHECK, str(len(group))], input=b"".join(group), check=True
         )
