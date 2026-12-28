@@ -1,0 +1,15 @@
+# Fifteen possible four-positive populations for an angle-one Fano receipt
+
+Zhang, Yongxian
+
+Use the actual transfer of [an odd Fano–ordinary 016 product](https://github.com/mxym/math/commit/7f0bef89) to an independent-positive 230, w=f−h, at angle one. Here h is a physical Fano endpoint 22-coclique, f is an oriented ordinary 8+8 neutral 016, and h contains four of f's positives and no negative. Write P for the other four positives, C for the four positives in h, Y for the eight negatives of f, X for the eighteen other points of h. The negatives of w are X∪Y. In the previously [published population order](https://github.com/mxym/math/commit/1b2bf664be89e4b9047cccfbb0303ac5eef51a0c) these 230 receipts can occupy only the 15 zero-based j=0 rows
+```
+109,110,114,115,116,119,120,133,134,139,140,141,145,146,147.
+```
+This excludes, for example, both 0.61 and 0.68 as **Fano payments**, without excluding these rows for genuine 230 fields in general. Each such receipt has at least two negative vertices with no positive neighbor and at least one negative with three positive neighbors, no negative with four positive neighbors, and no 016 root of type b22. The final assertion uses the published necessary root projections for the retained rows, not an assumption that any listed root exists.
+
+**How all possibilities are tested.** Embed the four labelled P sites in the positive shore of the [unique native 016](https://github.com/mxym/math/commit/98c7b12cbd6fcc1d19203ae4d039cb0414534701), trying all ordered four-subsets modulo its eight explicitly checked shore-preserving relabellings. On each Y point the subset of P that it sees is then fixed. Subtract this histogram from the claimed full negative population to get X's masks. All the X points are external to f, so they have at most two neighbors on either native shore. Likewise a w zero is either one of C, where it sees none of P, or external to f and sees at most two. These tests alone leave 17 rows. On 0.68 four label assignments still pass, and on 0.69 24.
+
+For those two rows generate each ordinary-016 exterior word: equal numbers of neighbors on the two shores, 0,1 or 2 per shore; apply all known native codegree upper capacities. This produces 113 possibilities. For each word introduce multiplicity inside or outside h. Inside words may not hit C because h is independent. Require the X mask histogram, the zero histogram minus the four named C, all native degrees/codegrees and all native-to-h degrees: a native h-point has none in h, any other has four. The latter equality subtracts its already named C neighbors before assigning external multiplicities. No identification of different exterior points or integer-only infeasibility is relied upon. Every one of the 28 assignments has a signed integer price nonnegative on all columns and strictly negative on the resulting full target. Other 15 rows are only **not excluded**.
+
+With Python 3, run `python3 -IB verify.py PATH_TO/rooted_population.json` (use the single path to the JSON as one argument). The subcommand needs no solver and no third-party package.
