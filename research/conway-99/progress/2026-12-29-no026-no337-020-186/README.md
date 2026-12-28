@@ -1,0 +1,7 @@
+# No genuine 026 and B=0 requires at least 186 physical 020 axes
+
+Zhang, Yongxian. In the first rank-38 entry (+018, no signed-unit 026), absence of bad 337s implies **L20≥186**. Here L20 counts unoriented physical norm-20 axes. We do not exclude L20≥186, all B=0, or the first entry.
+
+The only inequalities added to the [179-axis proof](https://github.com/mxym/math/commit/322c585e0130d1584cbbe231a82505c6abe97cf5) are the [five finite-signature prices on actual native and non-native 028 receipts](https://github.com/mxym/math/commit/92c50ba0eb35bd5bc14acb66abc7803ea711b2ed). The original 221 coordinates keep T0=V[(20,24,28),1] and T1=V[(20,24,28),0] separate; the latter is not a count of finite lines. All other identifications and source references are as in the linked proof. D=0 is already impossible on B=0. Assuming L20≤185, condition on the 6364 integer pairs 1≤D≤148 and 0≤J≤42. Every one of the complete 24 disjoint rectangles proves L20>185; the weakest (D=2, J≤2) gives L20≥124088718224201473820394554580362/670452760195726264560765860081. This is an exact rational separation of the necessary inventory, not an assertion that an extremal graph exists.
+
+Run `python3 -IB verify.py` inside the repository (or pass ATLAS.zip BASE.py STOCK.py). Each positive multiplier, all 221 coefficient identities, the whole integer cover, and all 2939 nonzero terms are reproduced without an LP solver.
