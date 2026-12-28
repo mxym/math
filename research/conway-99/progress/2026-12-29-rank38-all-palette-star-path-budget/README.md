@@ -1,0 +1,31 @@
+# Ordinary-016 vertex-star prices with an explicit path penalty, in every rank-38 palette
+
+Zhang, Yongxian
+
+Let D count the ordinary unoriented 016 lines, g all genuine (positive-charge) 121 vectors, n the number of actual edges used by one or more ordinary lines, and P the actual number of unordered ordinary-line pairs with acute angle four whose four agreements induce a three-edge path. For the unoriented genuine (signed-unit) 026 lines let E be the sum of their per-shore internal-edge counts. All assertions here concern a hypothetical Conway graph at rank 38 of K=27I+J−9A over F7, **with no palette restriction**. In particular do not infer vanishing of P in the presence of 026.
+
+    4D − P ≤ 594,
+    8D + g − 2P ≤ 2772,
+    256D + 72g − 2P ≤ 199584.
+
+All three remain true with P replaced by E, since [each actual 026 internal edge now pays at most once](https://github.com/mxym/math/commit/c4c2f52afee2de43f56efa143cb75d7c3c0bec18). If E=0, the first two recover D≤148 and g+8D≤2772. These upper bounds are necessary, not branch exclusions.
+
+### The hereditary star argument
+
+At vertex x take precisely the m_x ordinary lines containing x, oriented positively there. Define their conflict graph by an edge for each above P4 pair in this family, regardless of its orientation at x; P_x is its number of edges. Remove the union of one chosen endpoint of each conflict edge (an abstract vertex cover, **not** a deletion of actual graph vertices). This removes at most P_x lines. Let m' and k' be the size and number of active neighboring ports of the remaining family. If k_x was the original port count, k'≤k_x. The choices at different graph vertices need not agree.
+
+Here is why the [old 30-domain star price](../2026-12-28-no026-ordinary-star-148/) applies to this selected family even though an unrelated 026 may exist.
+
+1. Only pairwise contacts of the retained lines are needed. The acute absolute-product upper bound four and prohibition of three same-sign agreements are unconditional ([three-site argument](https://github.com/mxym/math/commit/3dad48e52bb529b00a8dea38cf780d18592a1de2)); [the full angle-three obstruction](https://github.com/mxym/math/commit/eac5d31ca95e2b789fd2dd6a778a86a2e35dd204) uses no marker absence. For a shared same-shore pair, the arguments at signed product ≤2 give no non-square contact here: the unit two-root cost-28/30 transfers, no-copositive lemma and physical rank-38 pure-028 closure impose no assumption on 026. This scope, including the negative-product cases, is stated in [the unrestricted rectangle proof, counting slots](https://github.com/mxym/math/commit/033ae6b9). These are statements about two actual ordinary nuclei, not an assumption that all pairs at unrelated locations have been filtered.
+2. At acute product four, no opposition is possible and each sign has exactly two agreements. For the graph on these four marks, the empty, single-edge and two-star classes are ruled out by the same unrestricted physical arguments in the rectangle proof. [Two disjoint edges have been excluded independently without palette assumptions](https://github.com/mxym/math/commit/0d1f780c713a3c5ed9646cc7aa3542b48fa757f4). The only nonsquare left is a P4, and the chosen subfamily specifically contains no such pair. Thus if a same-shore pair is shared among survivors, every contributing line contains both its actual common neighbors in the opposite shore. In particular deficient private labels cannot repeat or coincide with a full label; and a through-edge and a third mutually blind opposite mark cannot be shared by two survivors (it would contain that same-shore pair but not its second square edge).
+3. All subsequent constraints of the old star proof are closed under restriction to a family: every ordinary nucleus still supplies two deficient and five full same-shore pairs at x; there are at most five local sources per full pair by the two caps and the no-three-same-sign theorem. At any active edge the sets of four same-sign remote sites disjoint from both ends are disjoint across surviving sources, hence r≤18. At a port let u be the number of two-label sources, d the number of occupied full labels and v the indicator for activity of its mate. Private tips are distinct and avoid the d full tips; each pair of labels occurs in at most one source block since a repeated pair would give three same-sign agreements. Consequently
+       d ≤ 3r−u ≤ 5d,   3r−2u ≤ C(d,2)−max(0,d−6),   d+u ≤ min(12,k'−1−v).
+   Across this single star Σr=4m', Σu=2m'; with j active-active mate pairs, exactly C(14−k',2)−(7−k'+j) nonneighbor labels have both representing ports inactive, and hence are unusable by both types (additional labels may also be unusable). Distinct deficient labels and occupied full ones therefore imply Σ(r+d)≤168−(14−k')(13−k')+2(7−k'+j). No incidence from a source outside the selected family is counted. The old rational dual table gives the same m' floors 1,1,3,6,8,11,15,19,24,24,24 for k'=4,…,14; an empty family has both parameters zero. In particular m'≤24 and m'≤2k'.
+
+Every ordinary source contains 16 vertices, and each P4 pair shares exactly its four marked sites (acute product four and no opposition). Hence Σm_x=16D and ΣP_x=4P. Summing the two inequalities m_x−P_x≤24 and m_x−P_x≤2k_x over the 99 vertices gives 16D−4P≤2376 and 16D−4P≤4n. The [all-palette double-121/through-016 exclusion](https://github.com/mxym/math/commit/1ccd8a47b1f308986300d4cb08c0df466b1c6d88) gives g≤2n+4(693−n)=2772−2n: an active edge supports at most one center, hence at most two reflected positive-charge 121 vectors; an arbitrary edge supports at most four. Eliminate n for the second displayed inequality.
+
+### The separate port price
+
+On the original, untruncated family the unrestricted rectangle proof gives 8Σ_edges (r_e−18)_+≤a+2P+4M, where a counts angle-three pairs and M the two-edge-matching pairs. Both a and M now vanish. Since Σr_e=32D, we have 32D≤18n+P/4. Use n≤1386−g/2 from the universal double-center exclusion and multiply by eight to obtain the third inequality. This price reuses the original ranks' physical overrun count, not a claim that every r_e≤18 when 026 is present.
+
+Run `python3 -IB verify.py` in this directory. The only reusable data are the already published neighboring stars.py and stars.json; no LP solver is needed.
