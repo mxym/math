@@ -1,0 +1,146 @@
+from fractions import Fraction as F
+from pathlib import Path
+from math import comb
+import base64,hashlib,runpy,sys,json
+P=Path(__file__).resolve().parent
+if len(sys.argv)==4:
+ az,bp,st=map(Path,sys.argv[1:]);data=az.read_bytes()
+else:
+ assert len(sys.argv)==1
+ up=P.parent
+ data=base64.b64decode(b''.join((up/'2026-12-23-rank38-four-family-overlap-2986'/('rank38-four-families.zip.b64.%02d'%i)).read_bytes()for i in range(13)))
+ bp=up/'2026-12-24-rank38-global-small-shelf-prices'/'verify.py';st=up/'2026-12-26-rank38-three-stock-whole-rank'/'check.py'
+sc=st.read_bytes();assert hashlib.sha1(b'blob '+str(len(sc)).encode()+b'\0'+sc).hexdigest() in {'774e9d86cb7394b7669ea791def057302fb8ea4c','f3e566dcd77e807634d5f7d0c15bfb1946737f30'}
+f=runpy.run_path(str(st));base=bp.read_bytes();R,K,z,o=f['cone'](data,base,'T');_,_,ar,D,N,a,b,x,v,L,_=f['replay'](data,base,None)
+g=z['g'];K['noSix']=b[6];K['zerobig']=z['B'];R['b3true']=z['T']-b[3]
+R['D148sq']=148*D-D-2*sum(b.values());R['doubleReal']=2772*o-8*D-g
+C=2*b[0]+b[1]+5*b[2]+4*b[4]
+for t in range(1,19):R['do'+str(t)]=t*(t+1)*(2772*o-g)-128*t*D+4*C
+E=693*(344*R['atom769']-343*R['atom770']);FA=ar['G014']/2
+C1=2*b[0]+b[1]+b[2]+4*b[4]+2*E+9*FA
+for t in range(1,19):R['ded'+str(t)]=t*(t+1)*(2772*o-g)-128*t*D+4*C1
+
+import gzip
+raw=gzip.decompress(base64.b64decode(b''.join(q.read_bytes() for q in sorted(P.glob('prices.b64.*')))))
+assert hashlib.sha256(raw).hexdigest()=='326dd631d1ab1c14a05c6601ebafe23d0ace83e513deedc8fd15b0237926d300'
+W=324*N+2*sum(i*i*n for i,n in a.items())-F(81,11)*(N+2*sum(a.values()))
+J=ar['C222'];G=ar['G226'];cov=[];terms=0
+
+from itertools import combinations
+from functools import lru_cache
+@lru_cache(None)
+def metrics(m):
+ assert 1<=m<=42
+ if m<=5:
+  trmin=None;varmax=None;tuples=list(combinations(range(m),2))
+  for mask in range(1<<len(tuples)):
+   G9=[[154*int(i==j) for j in range(m)]for i in range(m)]
+   B2=[[2*int(i==j) for j in range(m)]for i in range(m)]
+   for n,(i,j) in enumerate(tuples):
+    adj=mask>>n&1
+    G9[i][j]=G9[j][i]=28 if adj else -35
+    B2[i][j]=B2[j][i]=1 if adj else -1
+   T=[[sum(B2[i][k]*G9[k][j]for k in range(m))for j in range(m)]for i in range(m)]
+   tr=sum(T[i][i]for i in range(m));q=sum(T[i][j]*T[j][i] for i in range(m) for j in range(m))
+   lo=F(tr,18);hi=F(44*q-tr*tr,44*18**2)
+   trmin=lo if trmin is None else min(trmin,lo)
+   varmax=hi if varmax is None else max(varmax,hi)
+  return trmin,varmax
+ lo=F(154*m+28*comb(m,2),9)
+ return lo,F((154+35*(m-1))**2*m*(m+3),81*4)-lo**2/44
+R['odd5/20,0,1,1,-1']=312*a[8]+20*v[(16,20,36),0]-8*v[(20,22,30),0]+v[(20,24,28),0]-48*v[(20,24,28),1]
+R['odd']=R['odd5/20,0,1,1,-1']
+X=v[(16,24,32),0];T0=v[(20,24,28),1];T1=v[(20,24,28),0]
+R['cover20']=20*L[24]+X-a[6]
+for t in range(1,5):R['wt/t'+str(t)]=T0+T1+(5*t*(t+1)//2)*L[24]-t*(a[6]-X)
+for c,w,t,m in [(4,2,1,30),(9,3,1,90),(9,9,4,45),(15,12,5,90),(5,4,0,60)]:
+ R['quality/'+','.join(map(str,(c,w,t,m)))]=w*T0+t*T1+m*L[24]-c*(a[6]-X)
+
+forms=(P/'forms.txt').read_bytes()
+assert hashlib.sha256(forms).hexdigest()=='d640961d2a72a087fd4564006f636a0e93fee7a7451c5681828dac4dc8db9020'
+fs={tuple(map(int,q.split()))for q in forms.splitlines()}
+assert len(fs)==103
+del K['zerobig']
+U=v[(22,22,28),1];H=ar['C028']/2;z0=sum(i*v[(16,28,28),i]for i in range(3));z1=sum((2-i)*v[(16,28,28),i]for i in range(3));S=ar['C123']-99*o
+Q16=256*D+2*sum(i*i*y for i,y in b.items())-F(256,44)*(D+2*sum(b.values()))
+Cmix=sum((i*i-F(288,44))*y for i,y in x.items())
+
+def bad(n):
+ k,r=divmod(n,7);return 7*comb(k,2)+k*r
+def tariff(hi):
+ def value(d):
+  n=max(i for i in range(8+d)if bad(i)<=d)
+  return min(comb(n,2)-d,21+6*d+comb(d,2))
+ return max(value(d)for d in range(hi+1)),max(F(value(d)-21,d)for d in range(1,hi+1))
+KM=(1,1,3,6,8,11,15,19,24,24,24)
+@lru_cache(None)
+def isgood(hi,al,be,ga):
+ assert be>=0 and ga>=0
+ for k,t in enumerate(KM,4):
+  for m in range(1,min(hi,t)+1):
+   if k>4*m:continue
+   h,r=divmod(4*m,k);assert k>=al*m-be*comb(m,2)-ga*(k*comb(h,2)+h*r)
+ return True
+Vbase=4*b[0]+3*b[1]+2*b[2]+4*b[4];Pbase=2*b[0]+b[1]+b[2]+4*b[4]
+Vs=(Vbase+4*b[2],Vbase+2*E+12*FA);Ps=(Pbase+4*b[2],Pbase+2*E+9*FA)
+Bcap=(6*D,F(4,9)*(D+2*sum(b.values())))
+cells=set();terms=0;bounds=[]
+
+for cert in json.loads(raw):
+ lo,hi,cap,ja,jb,mo=(cert[k] for k in ('lo','hi','cap','jmin','jmax','mo'))
+ assert 1<=lo<=hi<=148 and 0<=ja<=jb<=42 and mo==1 and 250<=cap<=260
+ r=dict(R);k=dict(K);h=min(lo,7)
+ if cap:
+  r['orth20']=F(5*cap,12)*L[20]-v[((20,20,32),0)]
+  r['Lcap']=cap*o-L[20]
+ r['edgeUnion']=(2772-2*(32*h-5*comb(h,2)))*o-g
+ if lo==hi:k['dEq']=D-lo*o;k['bEq']=sum(b.values())-comb(lo,2)*o;k['mixedMass']=sum(x.values())-lo*N
+ else:r['dLo']=D-lo*o;r['dHigh']=hi*o-D;r['secantD']=(lo+hi-1)*D-lo*hi*o-2*sum(b.values());r['mixedlo']=sum(x.values())-lo*N;r['mixedhi']=hi*N-sum(x.values())
+ if ja==jb:k['Jfixed']=J-ja*o
+ else:r['Jlo']=J-ja*o;r['Jup']=jb*o-J
+ r['028nativeHi']=21*H+F(hi+11,2)*z0-T0-U
+ r['trXtrue']=W; ht,sl=tariff(hi);r['t28nat']=21*H+sl*z0-T0-U
+ val=F(cert['value']);acc=0*o;ids=set()
+ for ty,key,wt in cert['rows']:
+  w=F(wt);assert w and (ty,key)not in ids;ids.add((ty,key))
+  if ty=='e':acc+=w*k[key];continue
+  assert ty=='i' and w>0
+  if key.startswith('mot/'):
+   _,m,t=key.split('/',2);m=int(m);t=F(t);assert 1<=m<=ja and t>0
+   trmin,varmax=metrics(m);row=98*G+t*W+(varmax/t)*o-F(9,11)*trmin*N
+  elif key.startswith('038tan/'):
+   t=F(key.split('/',1)[1]);assert t>0;row=38*t*t*L[22]+a[7]+4*U-2*t*(a[7]-v[(16,22,34),0]-v[(22,24,26),0])
+  elif key.startswith('MMnew/'):
+   t=F(key.split('/',1)[1]);row=Q16+2*t*Cmix+t*t*W
+  elif key.startswith('witt/'):
+   c,z_,t,b_,m=map(int,key.split('/')[1].split(','));assert (c,z_,t,b_,0,0,0,m)in fs
+   row=z_*T0+t*T1+3*b_*v[(24,24,24),0]+m*L[24]-c*(a[6]-X)
+  elif key.startswith('starjoin/'):
+   al,be,i=key[len('starjoin/'):].split(',');al,be=F(al),F(be);i=int(i)
+   assert i in (0,1) and isgood(hi,al,be,F(0));row=2772*o-g-16*al*D+be*Vs[i]
+  elif key.startswith('starcombined/'):
+   al,be,ga,i,j=key[len('starcombined/'):].split(',');al,be,ga=F(al),F(be),F(ga);i,j=int(i),int(j)
+   assert i in (0,1) and j in (0,1) and isgood(hi,al,be,ga);row=2772*o-g-16*al*D+be*Vs[i]+2*ga*Ps[j]
+  elif key.startswith('turx/'):
+   cc,zz,t,bb,u,jj,ww,m,i0,i2=map(int,key.split('/')[1].split(','));assert jj==0 and i0 in (0,1)and i2 in (0,1)and (cc,zz,t,bb,u,jj,ww,m)in fs
+   hh=(6*S*ht,126*S+2*sl*z0)[i0];aa=((E+21*FA)*ht,21*(E+21*FA)+sl*(z0+z1))[i2]
+   row=zz*T0+t*T1+3*bb*v[(24,24,24),0]+u*hh+ww*aa+m*L[24]-cc*(a[6]-X)
+  elif key.startswith('bePair/'):
+   i,t=map(int,key.split('/')[1].split(','));assert i in (0,1)and 1<=t<=18
+   row=t*(t+1)*(2772*o-g)-128*t*D+4*(Pbase+4*Bcap[i]+9*FA)
+  elif key.startswith(('beV/','bejoin/')):
+   pre,data=key.split('/',1);q=data.split(',');i=int(q[-1]);al,be=map(F,q[:2]);ga=F(q[2])if pre=='bejoin'else F(0)
+   assert i in (0,1) and isgood(hi,al,be,ga)
+   row=2772*o-g-16*al*D+be*(Vbase+4*Bcap[i]+12*FA)+2*ga*(Pbase+4*Bcap[i]+9*FA)
+  elif key.startswith('extra/'):
+   c,z_,t,b_,u,jj,ww,m,i0,i2=map(int,key.split('/')[1].split(','));assert jj==0 and i0 in (0,1) and i2 in (0,1) and (c,z_,t,b_,u,jj,ww,m)in fs
+   hh=[6*S*comb(hi+7,2),126*S+(hi+13)*z0][i0]
+   aa=[(E+21*FA)*comb(hi+7,2),21*(E+21*FA)+F(hi+13,2)*(z0+z1)][i2]
+   row=z_*T0+t*T1+3*b_*v[(24,24,24),0]+u*hh+ww*aa+m*L[24]-c*(a[6]-X)
+  else:row=r[key]
+  acc+=w*row
+ assert len(o)==221 and acc==z['B']-val*o and val>0
+ cc={(d,j)for d in range(lo,hi+1)for j in range(ja,jb+1)};assert not cells&cc;cells|=cc;terms+=len(ids);bounds.append((lo,hi,ja,jb,val))
+ print('PASS D',lo,hi,'J',ja,jb,'Lmax',cap if cap else 'none','B >=',val,'terms',len(ids))
+assert cells=={(d,j)for d in range(7,148+1)for j in range(43)} and terms==3389
+print('PASS',len(cells),'D/J cells;',len(bounds),'original-221 prices;',terms,'nonzero terms; exact minimum ceiling',min(-(-v.numerator//v.denominator)for *_,v in bounds))
