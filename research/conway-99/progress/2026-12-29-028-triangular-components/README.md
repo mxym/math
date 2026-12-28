@@ -1,0 +1,26 @@
+# At most 25 true-018 splits on any 028 at rank 38
+
+Zhang, Yongxian. For each actual unoriented 028 axis h (unit or not, native or not), take its true-018 splits h/2±w as vertices, with w up to sign. Join two if their absolute real product is 3. **Every triangle is an isolated K3 component. The maximum degree is five; a degree-five vertex forces an actual ordinary 016 perpendicular to five other distinct ordinary axes.** These structural assertions use no rank or marking condition, only the actual 028 split-angle restriction and the all-rank ordinary pair bound. Under the [rank-38 seven-split independence bound](../2026-12-29-all-palette-028-turan/README.md), there are at most **25** vertices. With fewer than five actual orthogonal unordered ordinary-016 pairs there are at most **23**. These bounds concern a physical axis; they do not imply there are 25 axes globally or that any observed necessary extremal pattern is attained.
+
+**Local inner products.** Each w has squared norm 11, and the three possible distinct absolute products are 0,1,3: the corresponding actual 018 corners have products 7±(w·u), bounded by 10, never 9. See the [028 paid split shelf](../2026-12-24-rank38-thirteen-physical-boxes/README.md). Fix a vertex w, orient its neighbors u_i so w·u_i=3, and put f_i=w−u_i. This is a difference of true integral 018s with square 16, hence an actual ordinary axis (a doubled coordinate is impossible by the charge-one minimum 21). Distinct neighbors yield distinct unoriented f_i: equality forces u_i=u_j, and opposite f's force u_i+u_j=2w, impossible by equality in the real triangle inequality. Distinct ordinary axes have absolute product ≤4: a product ≥5 requires three common same-sign sites on one shore, forbidden by the [all-rank same-shore theorem](https://github.com/mxym/math/commit/3dad48e52bb529b00a8dea38cf780d18592a1de2) (commit 3dad48e52bb529b00a8dea38cf780d18592a1de2). Therefore f_i·f_j=5+u_i·u_j implies u_i·u_j is −1 or −3, and these correspond to absence or presence of an edge in the neighborhood.
+
+For any three chosen neighbors let q be the number of edges among them. The field s=sum u_i−w is integral: each half-vector is an integral 018 minus h/2, and the coefficient sum is even. It is neutral and s²=20−4q. For q=2,3 this is strictly between zero and the minimum neutral squared norm 14. For q=1, s is an actual ordinary 016, and the unpaired neighbor k gives s·f_k=−8. This neither is an allowed distinct ordinary product nor has absolute value 16. Thus any three neighbors span no edge. A vertex on a triangle has degree exactly two, and the triangle is an isolated component.
+
+Six neighbors would consequently have pairwise product −1. The integral neutral sum of these six minus 2w has square 8, impossible. If w has five neighbors, the integral neutral sum of these five minus w has square 16 and product zero with each f_i. All five unordered ordinary pairs it supplies are distinct. This is a local necessity, not an additive global count over many h.
+
+**Counting the remaining triangle-free graph.** The whole bad graph has independence number ≤7 at rank 38. After stripping i isolated triangles the remaining graph is triangle-free, has independence number ≤7−i and maximum degree Δ=5 (or 4 in the stated orthogonality subcase). The following integer dynamic program computes a *necessary* lower bound L(a,n) on the edges of a triangle-free n-vertex graph with independence number ≤a and degree at most Δ. An infinity entry means impossible, not failure to find a graph. The original bad graph has at most 6·7=42 vertices by choosing a maximal independent set and covering by its closed neighborhoods; thus the table n through 44 suffices also for all induced subgraphs.
+
+Initialize L(0,0)=0, L(0,n>0)=∞, and L(a,n≤a)=0. If the degrees are d_v, deleting v and its neighborhood gives independence number ≤a−1. In a triangle-free graph the number of removed edges is exactly the sum of degrees of the neighbors of v (each incident edge is counted once). Hence every degree d must satisfy L(a−1,n−1−d)<∞, and summation gives
+```
+nE ≥ sum_v [L(a−1,n−1−d_v) + d_v²].
+```
+Each d≤min(a,n−1,Δ) since its neighborhood is independent. Over all n choices of allowed d with fixed even total 2E, compute the smallest possible right side by integer minimum-cost convolution. Take the smallest E passing the inequality, or ∞. Finally minimize 3i+L(7−i,n−3i) over i. No sufficiency of a degree sequence is used.
+
+Let d be the actual number of bad pairs. Up to n=21 the necessary minimum from this table equals 7 binom(k,2)+kr for n=7k+r. Above 21 it is:
+```
+Δ=5:  n=22:35, n=23:44, n=24:51, n=25:60; larger n impossible.
+Δ=4:  n=22:35, n=23:45; larger n impossible.
+```
+Also d≤min(D, floor(Δ n/2),binom(n,2)), since on fixed h each bad edge fixes a distinct ordinary center. The complete local table provides a 3-variable tariff: any linear inequality valid on (n,d,binom(n,2),1) between these integer lower and upper endpoints holds after summing separately on native and nonnative h. Their moments are given by the [matched split banks](../2026-12-29-no026-ordinary-matched-split-banks/README.md).
+
+Run `python3 -IB verify.py`; no external data or packages. It checks both complete tables and independently expands the local signed Gram computations.
