@@ -2,6 +2,8 @@
 
 Zhang, Yongxian
 
+**Prior result and scope of this packet.** The all-rank theorem was already established in the [27 December mixed-angle-two proof](https://github.com/mxym/math/commit/9f2ea1c4745b26af1e49a47b70924bf818c019cf). This is a focused, smaller replay of the same certificate bank: it keeps the 11 angle-two opposite-overlap orbits and their 1,686 exterior columns, rather than the full 172-orbit/59-price bank. It is not a new mathematical exclusion.
+
 At every rank, without a shell-absence or nativity assumption, an oriented physical Fano `v` and physical ordinary 016 `f` with real product `v.f=2` **cannot have an opposite-sign overlap**. Thus `v-f` is a signed-unit neutral field of norm 26. In particular, if true 026 is absent, **the real absolute angle two is absent**, not just the zero-opposition subcase.
 
 The first conclusion does not follow from the norm alone: a raw 026 can have a double and lead to a true 121 under a station shift. This is the possible payment in [the older angle-two estimate](../2026-12-23-last-seven-fano-016-angle-two-price.md). Here we rule out that particular source directly using adjacency and full two-step counts on its actual sixteen known vertices, independent of how many 121s exist.
