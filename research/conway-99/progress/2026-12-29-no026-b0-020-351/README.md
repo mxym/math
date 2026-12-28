@@ -1,0 +1,9 @@
+# At least 351 genuine 020 axes without a 337 or a 026 at rank 38
+
+Zhang, Yongxian. In the no-genuine-026 sector at rank 38, if the genuine positive-charge 337 population B is zero, the number L of actual unoriented 020 axes is at least **351**. Neither the presence nor the absence of genuine 018s is imposed. This improves [326](../2026-12-29-no026-b0-020-326/README.md) but does not exclude the whole sector.
+
+By the [matched 018 split census](../2026-12-29-no026-ordinary-matched-split-banks/README.md), D ≥25 if B=0. The all-palette [ordinary 016 cap](../2026-12-28-rank38-ordinary-016-cap142/README.md) gives D ≤142. We cover all 5074 integer cells D=25..142 and J=0..42 with 29 nonoverlapping exact original-221 separators, at L≤350 (some are valid up to 360). The weakest gives B≥9209935078293558187584935332688/750099904198664610107175713145, hence B≥13. There are 3405 nonzero multipliers.
+
+The added rows sum the [028 bad-graph theorem](../2026-12-29-028-triangular-components/README.md) separately over actual native and nonnative axes. For an actual root let n count its true 018 decompositions, d the number of bad pairs and p=n(n−1)/2. The published integer recursion gives n≤25 and d≥d_min(n). Also d≤min(D,p,floor(5n/2)). The verifier recomputes the recursion and checks the candidate affine row on both allowed endpoints for every n. Its global coordinates are respectively (c4,z0,z0+T0+U0,H) and (a4−c4,z1,z1+T1+U1,L28−H), with the exact physical normalizations of the matched-split census; nonunit 028s have not silently been dropped. Existing price rows and reproducible input hashes follow the 326 package.
+
+Run `python3 -IB verify.py` from this folder in the checkout, or give the atlas ZIP, base verifier and three-stock checker as in the 326 package. No numerical optimizer is needed for replay.
