@@ -1,0 +1,23 @@
+# Square-endpoint balance excludes all twenty-four-source vertices
+
+Zhang, Yongxian
+
+On both remaining supports of rank-38 fourth entry, each vertex lies in at most **23 ordinary 016 sources**, sharpened from 24. Thus **D ≤ 142**, since each unoriented ordinary axis has sixteen sites and 99·23/16=142+5/16. No assumption is made that 228 or 230 is absent. This is a necessary bound, not nonexistence.
+
+All notation and the previous bounds m≤24, m=24⇒k≥13, come from the [paired-vertex census](https://github.com/mxym/math/commit/38275007ad768301ff422f44346d9854158ac8ce), [private-arrow and wing theorem](https://github.com/mxym/math/commit/46b8bcb2369a953ae1f14118d54787ee0033ad0a), and the [rank-38 pure-contact exclusion](https://github.com/mxym/math/commit/2f9b94795e176ec13dce24c4ec065b5cd23995f8). At x, ports are its 14 neighbors paired by their seven actual graph edges; k is the number of ports incident with at least one supporting 016. At e=xi, r is its number of passing sources, u counts those whose edge is on two rather than three internal squares, d counts occupied full square labels among 12, and h_q is the number of labels of multiplicity q. All passing sources are oriented positive at x. The clean hinge excludes u>12−d, u=12−d=1 and r>17, and the [two-wing test](https://github.com/mxym/math/commit/66699a58e4fd74cc7f86ba114d221430bdeb2b65) plus the excluded [thirteen](https://github.com/mxym/math/commit/f1d4fd142e7294ca152f80613bf9e1156b5018d7) and [fifteen](https://github.com/mxym/math/commit/11e98f3a2c96580a4cd1e22bcbb6cec365b32035) profiles are incorporated, with their necessary test cold-generated here.
+
+**New simultaneous receipt at each actually occupied square.** At x a single source has four negative neighbors. Five of the six pairs extend to full squares of that source; the single exceptional pair gives exactly its two ports of two-square type. Consequently on any full square the two edges through x cannot both have two-square type in that source. If q sources pass on that same actual square, and t_i and t_j count the two-square sources through its two respective edges at x, then t_i+t_j≤q. This concerns a single square and the same q axes, not two independently sorted edge-profile arrays.
+
+At one occupied q-label on port i write t for that source count. A passing source using two squares through i also uses one other full label besides this one; one using three uses two other labels. These 2q−t other labels are all distinct: a pair of ordinary sources cannot share two full squares through an edge, since the resulting three agreeing stations outside the wrong 2:2 split or more than four agreeing stations violate the [clean intersection rule](https://github.com/mxym/math/commit/70d7c1d8b2c287657b1810cac909173b4fc5b2ea). Therefore 2q−t≤d−1. At most r−u sources on this edge are three-square. We obtain
+```
+max(0,2q−d+1,q−r+u) ≤ t ≤ min(q,u),
+Σ_{q-labels on the port} t = 2u .
+```
+Give a label endpoint the integer price w_q(2t−q), with w=(5,2,1,0,0) at q=1,…,5. Each full square at x contributes at most zero because its two endpoints satisfy t_i+t_j≤q. A lower bound s(r,u,h) on one port's total endpoint price is obtained by starting each label at its lower t, and allocating the remaining 2u−Σt in ascending order of w; this meets every individual upper bound or rules out the profile. The elementary greedy calculation is exact for this relaxation. It never assumes that every such allocation is physically realized.
+
+**Seven pairs at a vertex.** Assume m=24. For a port i with mate j, let ell_i be its count of wing nonedges with no common-shore source. We have the [wing lower and upper bounds](https://github.com/mxym/math/commit/46b8bcb2369a953ae1f14118d54787ee0033ad0a) and Σ(d_i+ell_i)=168−4m, Σ[2u_i+d_i−12]_+≤m. Thus
+```
+Σ_ports {26(d_i+ell_i)+4[2u_i+d_i−12]_+ + s(r_i,u_i,h_i)} ≤26(168−4m)+4m=1968.
+```
+For the lower side enumerate every permitted edge (no choices required at inactive ports). For fixed (r,u,d) retain only the smallest surcharge 4[2u+d−12]_+ + s. For active i the local feasibility d_i+u_i≤k−1−[mate active] is inherited. Replace each ell_i by max(0, m−12−r_i−r_j−u_i−d_i, (14−k−1−[j inactive])·[i inactive]); reject only if below it no allowed budget remains, i.e. this minimum exceeds 12−d_i−u_i. The seven-pair exact min-plus integer convolution sums r=96,u=48; for equal pair sums retaining the smallest cost is a relaxation. For k=13 there are six active/active and one mixed pair, giving **minimum 2013**. For k=14 there are seven active/active, giving **2040**. Both exceed 1968. All other k were already excluded for m=24. Run `python -IB verify.py`. No floating comparison or solver is needed.
+
