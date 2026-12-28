@@ -1,0 +1,2 @@
+#include "direct.hpp"
+int main(){ini();int k,w,x,m;ll u,v;while(cin>>k>>u>>v>>w>>x>>m){auto a=make39(u,v,w,x);pj=Proj{};pj.init(a);XGen X(a,pj);cout<<k<<" "<<u<<" "<<v<<" "<<w<<" "<<x<<" "<<m<<" "<<X.cols.size()<<" "<<directPrice(a,X.cols)<<"\n"<<flush;}}
