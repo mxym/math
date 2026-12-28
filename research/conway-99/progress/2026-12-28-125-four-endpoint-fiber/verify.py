@@ -59,6 +59,7 @@ def paircheck():
   assert abs(a-b-c+d)not in (2,4)
  for k in range(7):
   assert 4*3==(12-2*k)+2*k and 15-(12-2*k)-k==3+k
+  assert (-(12-2*k)==3*(-6)+6)==(k==0)
   assert 4+(3+k)+(10-k)+(20-(12-2*k))==25+2*k
  assert 11*11-19*11+99==11 and 8*8-19*8+99==11
  for e in range(46):
@@ -66,4 +67,4 @@ def paircheck():
 if __name__=='__main__':
  graphcount();paircheck()
  for m in (3,4,5,10):price(m)
- print('PASS eligible X=49896-6P; unconditional fixed X<=9; fourth X<=3, only Fano/222 triple, exact completion test')
+ print('PASS eligible X=49896-6P; unconditional fixed X<=9; fourth X<=3, only Fano/222 triple, automatic Fano completion')
