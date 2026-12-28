@@ -1,0 +1,23 @@
+# Each genuine 026 has matching-invoice degree at most two on either shore
+
+Zhang, Yongxian
+
+Let M count the [two-missing-diagonal matchings](https://github.com/mxym/math/commit/026b41fcb7326d1877ed5559a5d019e6ba6f83c0) of two ordinary 016s, and let e(y) be the number of physical edges in **one** shore of an unoriented genuine 026 line (the two shores have equal edge counts). In every rank and palette,
+    
+    2M ≤ Σ_{genuine unoriented 026 lines y} min(e(y)², 2e(y)).
+    In particular M ≤ E026 = Σ_y e(y).
+
+The per-axis capacities at e=0,1,2,3,4 are 0,1,4,6,8. The earlier P+2M≤Σe² for paths and matchings together remains available: the new degree bound here is for *matching* receipts only.
+
+**Physical graph of payments.** Fix either orientation of one genuine 026 line y. Use as two sets of vertices its e positive and e negative internal edges. Draw a link EF for each matching that pays y on its positive edge E and negative edge F. The [fixed-026 rectangle inverse](https://github.com/mxym/math/commit/033ae6b9) makes this a simple graph, so a priori at most e² links. Every matching pays two distinct unoriented 026 lines (their product is −2 in appropriate orientation), once each.
+
+For a **fixed positive edge** E={a,b} let Z=d_a+d_b−y. This single oriented charge-two field is independent of the choice of F. Whenever a matching pays EF, Z is genuine 234 by the [matching receipt proof](https://github.com/mxym/math/commit/94dbeb2e6ffcacd513e0b4b5b80036ae102b5b71); for clarity here is the sign check. Orient the two ordinary mothers so F0=f+g is +2 at p,r and −2 at q,s, with the only actual marked edges ps and rq. Then the two unoriented receipts have representatives y1=d_p−d_q−F0, y2=d_r−d_s−F0. The positive edge of y1 is ps and that of y2 is rq. With either positive root edge E, d_E−y_i is the very same d_q+d_s+F0. For the opposite orientation of y_i, using its now-positive root edge gives d_p+d_r−F0 instead. Both are genuine unit 234. Their six-point positive shores consist exactly of the two marked edges E,F and two more vertices blind to those four roots, making either 2K2+2 isolates or 3K2.
+
+Consequently every actual F linked to this fixed E must be one of the at most **two other individual isolated positive edges** of the fixed Z. This is a degree bound within y's own bipartite graph, not a reassignment or a pooled estimate. Reversing y gives the same bound on its other side. Thus y has at most 2e links as well as at most e²; summing proves the claim. In particular this consequence does not need the comparison of two alternatives for the four root signs in the stronger unordered 234-pair injection.
+
+**Two raw-coordinate crosschecks (not used in the proof).** The [raw-234 edge/marked-path price](https://github.com/mxym/math/commit/cbfd4aebb19486ea87573c59a3dae6c10bb2feed) may also be rewritten as 2M≤2E026+6g, where g is the number of charge-one norm-21 true fields. This is weaker than the preceding genuine-invoice inequality. Here are the exact two reflections for that statement.
+
+* At a fixed physical edge ab the involution v↦d_a+d_b−v identifies raw charge-zero norm-26 ++ edge flags with raw charge-two norm-34 ++ edge flags. Indeed (d_a+d_b)²=36, the product with the original neutral v is 14, and both root coordinates remain +1. The original neutral raw flag correction is [Eraw=2E026+12g](https://github.com/mxym/math/commit/e6613e068321512145eeb15a0afd479eba817d65). This is the reason both shells use W478; the different norm-28 neutral edge W485/C486 is not used.
+* At an actual open path T=i−j−k with all three values +1 in a raw charge-two norm-34 field w, let v=d_T−w. Its charge is one, its root values are (+1,0,+1), and its squared norm is 53+34−2·33=21. The inverse is the same reflection; indeed d_T·v=(7+2)+2+(7+2)=20. Every charge-one norm-21 vector is unit: if v(x)≤−2 then v+d_x has squared norm at most 20 but sum −22; if v(x)≥2 then v−d_x is a neutral field of squared norm at most 12, which violates the established minimum nonzero neutral cost 14 (and equality to zero would give v=d_x of norm 23). By the [physical 121 positive-star count](../2026-12-20-cost21-six-exceptional-dark-witnesses.md), each such v has precisely three (+1,0,+1) paths, one for each unordered pair of its three isolated positives: the other positive pairs already use their full common-neighbor capacities on negatives. Therefore the raw open-path count Wraw equals exactly 3g. No sign factor of two occurs, since the charge is fixed. 
+
+Run `python3 -IB verify.py` for sign, norm, raw-orbit, and per-axis graph checks (provide the established atlas replay archive as the one argument outside the standard repository layout).
