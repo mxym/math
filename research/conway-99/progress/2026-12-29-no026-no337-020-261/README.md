@@ -1,0 +1,9 @@
+# The no-337 face needs at least 261 real 020 axes
+
+Zhang, Yongxian. At rank 38 without a signed-unit 026, suppose there is no genuine positive-charge 337. Then **L≥261**, where L counts unordered up-to-sign actual unit 020 axes. Genuine 018 is allowed. This raises the [previous bound 251](https://github.com/mxym/math/commit/70896685b76eecb747d5f57ac6e6a76c277dfdd3); it is not a contradiction for arbitrary L.
+
+**Inputs changed since 251.** The [physical four-hit 018 enumeration](../2026-12-29-018-angle10-four-hit-stars/README.md) gives a10≤13D, where D is the number of actual unoriented ordinary 016 axes and a10 counts unordered pairs of actual true 018 axes at absolute ordinary product ten. This applies because the palette here has no signed-unit 026. The [83-site exterior inventory](https://github.com/mxym/math/commit/fdc6c7a75866c739a74bb76ad32e8e9ee78c83e6) gives 2Be≤9D. It replaces Be≤6D in the three real star-inequality families using the Be-specific upper cap. The alternative graph-clique upper bound and all other original-coordinate forms, angle normalization, and incidence/integer scope are identical to the 251 proof. No assumption on subdivision of the 125 field bank is used.
+
+The 27 rational certificates cover all 6106 (D,J) pairs, with D=7..148, J=0..42; [D≤6 already forces a 337](https://github.com/mxym/math/commit/67176b1ff766590173a3ea831c0d7fe3c3afcb66). Under L≤260, the lowest of the 27 strict rational lower bounds for the number of actual 337 is 658036768991505845996637525384680296/16768678906786082916799576180898793. All slopes, 3153 multipliers, and all 221 coordinates are evaluated exactly. Every counted object is actual; no extra hypothesis on which deck realizes D is needed.
+
+Cold replay: run `python3 -IB verify.py` from this directory in a repository checkout. Alternatively pass the three original files in the same order as the previous checker: 2986 ZIP, base verifier, three-stock verifier. No LP solver is required.
