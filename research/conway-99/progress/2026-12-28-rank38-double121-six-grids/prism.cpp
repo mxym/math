@@ -1,0 +1,2 @@
+#include "panel_6.inc"
+int main(){ini();int k,w,x,t;ll u,v;long long mx[7]{};while(cin>>k>>u>>v>>w>>x>>t){auto a=make39(u,v,w,x);int c=0;for(int i=3;i<15;i++){int pa=ind(a[i]&((1ULL<<15)-8)),q=ind(a[i]>>15&4095)+15,r=ind(a[pa]>>15&4095)+15;if(pa>i&&(a[q]>>r&1))c++;}mx[c]++;if(c>=3)cout<<k<<" "<<u<<" "<<v<<" "<<w<<" "<<x<<" "<<t<<" "<<c<<"\n";}for(int i=0;i<7;i++)cerr<<i<<":"<<mx[i]<<" ";cerr<<"\n";}
