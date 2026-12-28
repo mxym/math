@@ -237,9 +237,9 @@ struct Cache{array<double,30>p{};int id;};struct Head{
    }
    for(int h=t-1;h>=0;h--){int y=ord[h];for(int k=h+1;k<12;k++)rs[y]-=ll[ord[k]][h]*rs[ord[k]];}
    for(int k=0;k<12;k++){vv[30+k]=rs[k];for(int h=0;h<30;h++)vv[h]-=code[k]->p[h]*rs[k];}
-   double ma=0;for(double v:vv)ma=max(ma,abs(v));if(!(ma>0 && isfinite(ma)))return false;
+   double ma=0;for(double v:vv){if(!isfinite(v))return false;ma=max(ma,abs(v));}if(!(ma>0 && isfinite(ma)))return false;
    for(int sc:{1000,100000,10000000}){long long w[42],su=0;__int128 sq=0;
-    for(int k=0;k<42;k++){w[k]=llround(vv[k]/ma*sc);su+=w[k];sq+=(__int128)27*w[k]*w[k];}
+    for(int k=0;k<42;k++){double val=vv[k]/ma*sc;if(!isfinite(val)||abs(val)>sc)return false;w[k]=llround(val);if(w[k]<-sc||w[k]>sc)return false;su+=w[k];sq+=(__int128)27*w[k]*w[k];}
     sq+=(__int128)su*su;for(int k=0;k<42;k++)for(U m=C[k]&(bit(k)-1);m;m&=m-1)sq-=(__int128)18*w[k]*w[low(m)];
     if(sq<0)return true;}
    return false;
