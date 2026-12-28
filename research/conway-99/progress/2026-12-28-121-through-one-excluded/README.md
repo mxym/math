@@ -1,0 +1,15 @@
+# Through-edge ordinary 016/centered 121 product one is impossible without genuine 026
+
+Zhang, Yongxian
+
+Use a 121 field u with unique positive edge pq, its centered direction z=u−(d_p+d_q)/2, and an ordinary 016 f with f(p)=1 and f(q)=−1. The [through-angle bound](https://github.com/mxym/math/commit/fa23d04808c2b8d328ae8c8455d560633db9d71f) gives |f·z|≤3 when genuine 018 and 026 are absent. Here we exclude **|f·z|=1**, using only the absence of genuine 026. Consequently in the two surviving rank-38 fourth-entry supports every ordinary 016 through the physical edge has centered product in **{0,±2,±3}**. It does not follow that every direction or double-direction edge is excluded.
+
+Reflect u if needed so j=f·z=1. The integral neutral field y=u−d_q−f=z+(d_p−d_q)/2−f has y(p)=+1,y(q)=−1 and square 28−2j=26. Its only possible nonsimple entries lie on the old sixteen: off them the two doubles of u−d_q (the roots p,q) cannot occur. In fact a double must be an old dark with sign opposite f. If there is no double, y is the excluded genuine 026. If y(x)=2σ, σ=±1, then μ=d_x−σy has charge one and square 23+26−28=21. It must be unit: if μ has +2, subtract d at that location to get a neutral field of cost at most 21+23−32=12, impossible unless zero (which would give μ=d and cost 23); if μ has −2, add d to make a charge-two field of cost ≤21+23−24=20, below its minimum 22. For this computation d·μ=7μ(x)+2. Thus μ is a true 121: its five positive sites have exactly one edge, its sixteen negative sites are independent, each negative site has two positive neighbors, and a zero site has at most two positive and four negative neighbors. The latter follows also by applying A²=12I−A+2J to its positive shore: if it sees t positive sites it sees t+2 negative, giving 10−t≥2(t+2).
+
+The four edge representatives, role book and old 016 nucleus are as in the preceding through-angle proof. For j=1 we allow **all** old dark signs; the j≥2 no-opposition pruning is not used. Enumerate every labeling of the sixteen graph sites by the ray roles. Of the 57 surviving local labelings, 33 give genuine 026 immediately. In another 20 the old negative shore of μ contains a graph edge. Four remain, in two explicit orbits. For each remaining old board enumerate every permitted ordinary 016 exterior footprint and every possible role relative to z, with all the old pair and role constraints. For an exterior vertex of role t with old neighbor mask m, its μ value is forced:
+```
+μ = −1[x∈m] − σ(2z(t) − 1[p∈m] + 1[q∈m])/2 .
+```
+Delete only nonunit values or columns already overspending one of the just-stated positive/negative neighbor bounds. Append the totals of five positives/sixteen negatives and the exact two-positive quota at every old negative site. For the respective 153 and 151 columns, the supplied integer row prices are nonnegative on every candidate and equal −400 on each required total. No decimal tolerances are involved.
+
+Run `python -IB verify.py` with Python standard library. This excludes a full product class, not all configurations surviving the other scalar values.
