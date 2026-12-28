@@ -12,7 +12,7 @@ Let s be the actual occupancy, h the number of red pairs, and W=delta−Σ f_i. 
 ```
   W²=140−40s+8 binom(s,2)−4h,      W(p,q,a,b)=(5−s,5−s,s−5,s−5).
 ```
-We use the neutral nonzero integer floor 14 and the standard signed-unit short-shell fact: a double in norm 16 or 20 can be shifted by its station to an absolute-charge-one field of norm at most 9 or 13, below the floor 21. A norm-16 neutral is a genuine ordinary 016. Five is the general occupancy maximum by the five-cap argument in the signed-contact reference.
+We use the neutral nonzero integer floor 14 and the standard signed-unit short-shell fact: a double in norm 16 or 20 can be shifted by its station to an absolute-charge-one field of norm at most 11 or 15 (since the station vector has squared norm 23), below the floor 21. A norm-16 neutral is a genuine ordinary 016. Five is the general occupancy maximum by the five-cap argument in the signed-contact reference.
 
 For s=4, W is nonzero and has norm 28−4h, so h≤3. At h=3 W is itself a through-016. It is not one of the four: equality W=f_i would require 28=delta·f_i=2·16+Σ_{j≠i} f_i·f_j, impossible. Nor can it be the sign-reversal of an oriented through-field, by the square signs. Thus occupancy would be ≥5, a contradiction. This argument concerns exact occupancy four; choosing four out of five does not impose its conclusion.
 
