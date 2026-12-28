@@ -1,0 +1,49 @@
+# Six fixed positives have at most four clean, independent-positive 125 completions
+
+Zhang, Yongxian
+
+Let S be six independent vertices in a hypothetical SRG(99,14,1,2), in **any rank**. Among genuine 125 fields whose seven positive points are independent and whose eighteen negative points induce a matching with isolates, at most **five** contain S in the positive shore. If no negative edge has its triangle cap positive (the A000 population), the limit is **four**, and the distinct seventh positives themselves induce a matching with isolates. Thus the seven six-point flags of every genuine A000 give seven actual receipts, with global multiplicity at most four per six-set (at least ⌈7A000/4⌉ different sets). This is a local inverse capacity, not an upper bound on the number of all six-sets in the whole graph. No native assumption and no absence of 228 or 230 is used.
+
+### Distances and exclusive negative neighbors
+
+The [seven-positive uniqueness theorem](https://github.com/mxym/math/commit/4dd630ff251b928332bcebd6a76fd5129ea4e4c1) distinguishes the last positives x_i. They miss S. A negative needs at least two positive neighbors, so no x_i can be negative in any field here. Put c_ij=|N_i∩N_j| for the negative shores of fields i and j. Their common positives are S, and their signed product is 6+c_ij. The [six-positive separation theorem](https://github.com/mxym/math/commit/bf2b8a9a63a0233208e0aad027d61a9ad399564f) gives squared distance at least twenty, hence c_ij≤9. The difference Δ=Y_i−Y_j has entries 0,±1 and each of its two shores has size j₀=19−c_ij. Write u for the number of internal edges on either shore: the two edge totals are equal because AΔ=−4Δ and the two shores have the same size. The [all-pairs transfer](../2026-12-27-true125-all-pairs-clean-transfer/) at t=1 with no crossed doubles gives an integral charge-(j₀−8) field of norm 116−29j₀+2j₀²−14u. Its norm is at least 11(j₀−8), giving
+
+    14u ≤ 2(j₀−10)²+4.
+
+In particular u=0 for c_ij≥7. Let d_ij count neighbors of x_i in N_j outside N_i. Each gives an internal edge of a single difference shore, so d_ij≤u; also d_ij≤2+ε with ε=[x_i adjacent x_j] by the field equation at this zero of Y_j. The preceding bounds, checked for integer 0≤c_ij≤9, give
+
+    2d_ij+c_ij ≤ 9          if ε=0,
+    5d_ij+3c_ij ≤ 27        regardless of ε.
+
+These count physical neighbors, not just disjoint index sets. A 125 with these shores has three negative edges; negatives have positive degree two if isolated and three if matched.
+
+### Aggregate obstruction to six members even without the clean-cap hypothesis
+
+For a station outside S record h=degree into S, t∈{0,1} for membership in X={x_i}, g=degree into X, n=number of fields in which it is negative, and k=number of those n whose x_i it sees. There are m prospective members. Necessarily t⇒h=0; h=0⇒n=0; h=1⇒n=k. All h≤3 because positive degrees in these matching-negative fields are ≤3 at negatives and zeros (the latter is the general [zero-center law](../2026-12-27-125-zero-centre-graph/)). At h=3, g=0, as otherwise the corresponding field would see four positives. The usual intersection range of two subsets of m−t labels gives the bounds on k.
+
+The 12 equality-row functions and targets, in order, are (all sums on the 93 exterior stations):
+```
+1, h, binom(h,2), t−n, h(t−n), t, g, hg, k,
+[h=3]n+[h=2]k,  2binom(g,2)+tg,  gn−tg
+
+93,84,30,−17m,−36m,m,14m,12m,6m,6m,4binom(m,2),2m²+4m.
+```
+These follow by degrees, positive-pair codegrees, and the field equations. In particular each member has six negative endpoints. At x_i the sum of its own negative neighbors is six, and its neighbors in N_j number 2+ε for j≠i, which proves the last row. The penultimate row counts common neighbors for pairs of X, with the edge debit restored by tg. Also Σbinom(n,2)≤9binom(m,2), and summing the directed 5d_ij+3c_ij inequality gives Σ[5(g−k)n+6binom(n,2)]≤54binom(m,2). At m=6 the supplied integer separator is strict. Any larger family has a forbidden subfamily of six.
+
+### Keep the actual candidate graph in the clean case
+
+For A000 each negative edge joins two endpoints each with three positive neighbors. The two positive triples are disjoint, because their only common neighbor is the nonpositive cap. Thus each of the three edges has at least one endpoint seeing three of S: both endpoints cannot include x_i. Call these the height-three sites. For any field with a height-two negative endpoint, that endpoint sees x_i. An edge whose two endpoints both have height two is impossible.
+
+Name the m last positives and enumerate the induced graph G on them up to permutation, allowing every graph whose known codegrees do not exceed 2−adjacency. On a remaining (non-S, non-X) station use h and two actual masks g,n, the set of X neighbors and the set of fields in which the station is negative. At height one n⊆g, at height zero n is empty, and at height three g is empty. Keep candidate-X pair budgets (including those already filled by named points); keep the correct degree and h-weighted degree to each x_i, the positive/negative field identities separately for each i, at least three height-three negatives and exactly six negative endpoints per field, and the exact x_i-to-N_j rows. Count c_ij on mask n and d_ij on g_i n_j(1−n_i). The verifier generates every row with these definitions; it does not assume every locally admissible column exists.
+
+At m=3 the two graphs containing a vertex of degree two give strict prices. Hence X induces a matching for any family, including larger ones by restricting to a triple. At m=5 the full list of 21 legal graph types is independently tested; all 20 nonempty ones give strict prices. For the independent case, integer separators show the number L of physical height-three sites is at most four and Σ_{i<j} c_ij≥89. As each c_ij≤9, every c_ij≥8, hence all difference shores are independent and all d_ij=0. Consequently n≠∅ implies g⊆n: any point negative somewhere and seeing x_i must be negative also in field i. Each member uses at least three of the L sites.
+
+**Four height-three sites.** Each field omits at most one of these sites from its negative shore. Thus the four omission sets of field indices at those sites are pairwise disjoint, and the remaining indices buy all four. If any field buys all four, it needs exactly one edge joining two height-three sites: its other two negative endpoints have height two and cannot meet. Among the four sites this is the only physical edge, since all four are negative in that field. A field which buys only three needs all three edges to go from height three to height two, so it must omit an endpoint of the unique edge. This leaves at most two nonempty omission sets when a full buyer exists.
+
+Consider now a height-two site with both masks nonempty and n≠g. In any field indexed by nonempty g it is a negative endpoint and needs a height-three partner. In every field in n outside g it is a negative isolate; hence every possible partner must omit all of n outside g. The four omission sets are disjoint, so just one site can partner it. Writing M for that site's omission set, M cannot meet g since the partner has to serve every field in g. An index missing from both negative sets of two adjacent stations bought as a negative edge in another field would put a physical edge inside a difference shore, forbidden by u=0. Thus M⊆n. Combining gives precisely n outside g = M. Enumerate the 15 possible sorted omission-size distributions (the unassigned indices buy all four); use these necessary restrictions and the actual multiplicity of each height-three mask. Every distribution has a strict integer price.
+
+**Three height-three sites.** All three are negative in all five fields and each needs a height-two partner in every field. Every physical partner has n=g: it cannot be adjacent to two of the three compulsory negative sites, and when bought as a negative it is an endpoint (and therefore sees its own x_i). For each of the three compulsory sites the partner masks partition the five indices. Partners used by different compulsory sites are disjoint. If there were at most four distinct partners, at least two sites would use just one partner each (a block of size five); for the third, even splitting 3+2 costs four more pairs. This would give at least 24 common-neighbor witnesses on X pairs, above the budget 2binom(5,2)=20. So at least five distinct partners are used.
+
+There are exactly 21 physical height-two sites: Σbinom(h,2)=30, of which the three height-three sites consume nine. At most sixteen therefore remain after removing the partners. Each field has three height-three negative endpoints, three partners adjacent to its x_i, three other negative neighbors of x_i at height one, and nine remaining negatives at height two. Those nine see no X: if such a site saw any x_j, it would be bought as an endpoint in field j and be a partner, whose nonempty masks satisfy n=g. Write L_i for its nine-site set. For two fields i,j, the negative neighbors of x_i in Y_j number exactly two since X is independent. These two occur in both negatives and both meet x_j: all negative height-one sites with nonempty masks have n=g and all height-two partners have n=g. Thus the common negative count is exactly 3+2+|L_i∩L_j|, whence |L_i∩L_j|≤4. On the other hand placing 45 incidences on at most sixteen physical sites costs at least 3binom(2,2)+13binom(3,2)=42 pair intersections. This exceeds the ten-pair capacity 40. No five-member clean fiber exists.
+
+Run `python3 -IB verify.py` beside `prices.json`. All 40 local separators use integer arithmetic; each inequality multiplier is nonnegative and each resulting column is nonnegative against a strictly negative target. The final three-site case is the elementary 42>40 contradiction above. Neither remaining four-member compatibility nor the Conway graph itself is established.
