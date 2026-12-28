@@ -52,3 +52,11 @@ In the B certificate of that package, after multiplying by 27,171,923, the coeff
     7,822 (B−Z+55N) ≥ 14,827,249.
 
 The local checker reads the four coefficients directly. For the underlying 221-coordinate identities run the [preceding verifier](../2026-12-28-rank38-fano55-and-no018-337/verify.py). All rounding is after the substitution.
+
+## The first integer level without 018
+
+If B=4,255 and N=0, the slack after this last substitution is only 21,768,889 in the scaled B identity. The nonnegative terms for 55−F, 142−D and G222−2F have coefficients 380,257,463, 916,040,268 and 86,711,798. All three deficits therefore vanish. The terms for P−284 and Z−16 now have respective coefficients 4,568,617 and 27,277,003/2. Thus
+
+    F=55,    D=142,    G222=110,    284≤P≤288,    16≤Z≤17.
+
+In particular 142≤b≤144. Since b≡1 modulo 3, this gives b=142. The bound 4d≤Z and d≥4 give d=4. Therefore the earlier Fano pair counts are exactly (a,b,c,d)=(993,142,346,4). The three sites lying on six Fanos must form a triangle by d=7−e_X. Furthermore, only two incidences of product-two pairs remain after assigning three to each of the 94 sites lying on eight Fanos. These are necessary conditions at the first integer level only.
