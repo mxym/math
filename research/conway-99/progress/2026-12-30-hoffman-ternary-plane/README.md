@@ -1,0 +1,22 @@
+# A ternary plane on a Hoffman coclique has only two column inventories
+
+Zhang, Yongxian
+
+For any physical Hoffman coclique C in the hypothetical (99,14,1,2) graph, suppose its ternary block kernel has dimension two. By the [full-rank design exclusion](../2026-12-30-hoffman-ternary-design/README.md) higher dimension is already impossible. The two rows of a basis give ternary labels in the nine-point vector plane to the 22 sites of C. Up to an invertible change of basis only these inventories remain:
+~~~
+six sites with zero label; two sites with each of the eight nonzero labels;
+three sites with zero label; five sites with one nonzero label, two with each other nonzero label.
+~~~
+They admit respectively 15 and 25 aggregate block tables, in four and eight orbits. These are necessary tables, not actual designs. In particular any monosign weight-15 word forces h≤1 at **any rank**, even for a nonnative C.
+
+**Finite reduction.** In the projective set of four linear forms on the label plane, for each form list the three possible value distributions (10,6,6), (7,6,9), (7,9,6) at (0,1,2), with at most one additional monosign form which may be put first with distribution (7,0,15). These are exactly the necessary types and the monosign uniqueness of the preceding theorem. A column equal to v agrees with v at all four forms; a different one at just one. So the sum of the four counts at their values on v is 22+3n_v. Recover the label inventories, test integrality and group under the 48 invertible transformations. For each of the six unspecialized and three monosign representatives list all four-label multisets t of ternary sum zero. Let x_t count the blocks of this type. Its trivial upper bound is the number of actual four-subsets with that label multiset. For each possible two-label multiset s the exact pair equation is
+~~~
+sum_t x_t prod_j binom(t_j,s_j) = 2 prod_j binom(n_j,s_j).
+~~~
+For a three-label multiset the corresponding inequality has factor one instead of two, because no three distinct actual sites lie in two distinct blocks. Bound each integer variable separately by these nonnegative rows. Rational row reduction solves every pivot variable in terms of the free variables; enumerate the latter over their complete integer bounds, then test all bounds, integrality and the triple rows. This proves the displayed two possibilities and the table counts, without any fractional infeasibility claim. The code verifies the orbits under the full linear stabilizer of the surviving frequency vector.
+
+**Consequences for true 121s, conditional on the published native dichotomy region** (rank 38, genuine 018, no ordinary 016 or genuine 020,024,026,226, nonempty native 222 shelf). Fix the unique native C. At least 153 actual high fields Y have Y(C)=3 by [the crossing-edge count](../2026-12-30-first-native-hoffman-dichotomy/README.md); their positive C triple T consists of one root and two isolates, with no negative on C. For every codeword w, the field equation on C gives B Y_ext=−4Y_C−2·1, and the code has sum zero modulo three. Consequently w·1_T=0 modulo three, i.e. the three labels of T sum to zero. Also no block contains T. For instance the root and either isolate have both common neighbors negative; any negative sees exactly two positives, so it cannot also see the third point. These elementary site facts for genuine 121s are recalled in the [isolated-star code](../2026-12-26-121-positive-star-code/README.md).
+
+In the two inventories the total distinct triples of zero label-sum are 180 and 177. A triple contained in a block has zero label-sum exactly when the fourth point has zero label. These incidences count **distinct triples** since a triple is contained in at most one block. Hence subtract exactly 14 times the number of zero-labelled sites. In the first inventory at most 96 triples can serve the 153 high fields, and in the second at most 135. Thus at least 57/18 repeated triple records, measured as sum_T max(0,m_T−1), are compulsory (also at least that many unordered pairs, but not necessarily that many distinct triples or disjoint pairs). No uniqueness of actual Y over T is used or asserted. The two rank-free inventories do not assume the 121 or J=1 hypotheses of this corollary.
+
+Independent replay: `python3 -IB verify.py`, standard library only. It regenerates all projected inventories, all integer block tables, their stabilizer orbits and the triple counts.
