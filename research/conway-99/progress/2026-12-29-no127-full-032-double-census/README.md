@@ -1,0 +1,25 @@
+# All nonunit neutral norm-32 axes when genuine 127 is absent
+
+Zhang, Yongxian
+
+At any rank assume only that no charge-one signed-unit field of cost 27 exists. Write G for the number of charge-positive 226 fields, N for the number of **unoriented** genuine 018 axes. The signed neutral norm-32 fields with at least one positive double have the following complete census (entries with only negative doubles are obtained by sign reversal):
+~~~
+(+2 count, −2 count)              actual signed fields
+(1,0)                             8G
+(1,1), doubles adjacent           4G
+(1,1), doubles nonadjacent        90N
+(2,2), alternating square         G
+~~~
+Consequently exactly **45N+21G/2** nonunit norm-32 axes exist. The signed (0,1) class contributes a further 8G before dividing by two. Counting marked stations, the total positive-double incidence of the signed shell is 14G+90N, while the counts of (+2,−2) ordered station pairs across signed fields on edges/nonedges are 8G and 90N. The two-same-double slice is exactly the [previously identified active-square bank](../2026-12-29-230-short-double-switch/README.md). This is a census of whole axes, not of their representations as differences of two genuine 230s.
+
+## The marked positive entry on the 127 shell
+
+No norm-32 neutral field δ has an entry of magnitude ≥3 (station correction to a charge-one field of cost at most 13<21). For a positive double x, let Y=d_x−δ. This is charge one of norm 23+32−28=27, and Y(x)=1. Conversely such a Y and marked positive unit entry x recover δ. Assume no unit 127. There are precisely two possibilities for the unique double of Y. A triple is impossible: correcting a positive triple yields a neutral of cost at most 4, below 14 unless zero, but Y=d_t would have cost 23; correcting a negative triple gives charge two of cost at most 12, below 22.
+
+* At a positive double t, f=Y−d_t has charge zero, norm 27+23−2(14+2)=18, and f(t)=−1. It is a genuine 018: a double on a neutral of cost 18 is forbidden by station correction to charge-one cost ≤13. The negative shore of f is independent, so Y=d_t+f has no negative double and no other positive double. The [018 independence proof](https://github.com/mxym/math/commit/b08d3581542bdb16a5f2d1b3caabb0365b4460a8) uses no absence hypothesis; the [positive-pair manuscript](../../unpublished-neighbor-sieve/shared-norm-18/u226-positive-pair.md) also states this characterization. The mark Y(x)=1 requires x to be a nonneighbor of t with f(x)=1: an x adjacent to t would need f(x)=2. Thus δ=d_x−d_t−f has a positive double at x and a negative double at t. There are no others: a further positive double would require a negative f-site adjacent to t, or a further negative double a positive f-site adjacent to x, contrary to shore independence. Each oriented f has 9·9−9·4=45 eligible ordered choices (positive x, negative t), since each shore vertex has four neighbors on the other shore. Marking x is intrinsic to δ as it is its sole positive double. This gives exactly 90N signed fields, all with nonadjacent doubles.
+* At a negative double t, B=Y+d_t has charge two and norm 27+23+2(−14+2)=26; B(t)=1. The [226 switch and purity theorem](../../unpublished-neighbor-sieve/shared-norm-18/u226-positive-pair.md) gives only one other positive s, nonadjacent to t. Thus Y=B−d_t has no positive double (a positive neighboring site of B would be needed), nor another negative double. Its positive unit mark x is either s or a zero neighbor of t in B. These are seven different choices. For x=s the field δ=D_{t,s}−B gives the known two-positive/two-negative double class. Counting unmarked signed fields this gives G, not 2G: the two choices for Y's t recover the same δ with its two different positive-double marks. Conversely δ determines B uniquely by its two positive doubles. Its opposite sign is supplied by the complementary square field.
+* Now choose a zero neighbor x of t in the second case. There are exactly six, of which two are the common caps of s,t and four are exclusive. They form an independent subset of the link of t by the exact no-127 conclusion (c,m)=(0,1) of the cited physical 226 theorem. Thus the unique cap of the edge tx is necessarily negative in B (it cannot be its second positive s since t is nonadjacent to s). Here δ=d_x+d_t−B has positive double x, value +1 at t, and no other positive double; off that edge the two-column sum is nonpositive. The edge cap has value −1 in δ, not −2. The only other possible negative double is at s, and it occurs precisely when x is one of the two common caps, in which case x~s. Hence the four exclusive choices give singleton +, and the two common choices give one double of each sign on an edge. Both t and B are recovered from the sole positive double x via Y, so multiplying by the two choices of hub per B gives 8G and 4G **signed** fields, respectively.
+
+All possibilities follow from actual station shifts; the pure 032 population need not vanish.
+
+Run `python3 -IB verify.py` for the local charge arithmetic, all seven-mate profiles with the two clean square caps and no zero-zero mate, and every census normalization.
