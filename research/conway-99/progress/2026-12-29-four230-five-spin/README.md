@@ -1,0 +1,21 @@
+# Five decompositions of a 230 sum cannot have two single positive sites when E230 is zero
+
+Zhang, Yongxian. On the [second entrance four-family support](https://github.com/mxym/math/commit/88a79da136b3272e9d5fb6bf2cf1aed84280284a), let E230 count positive-edge incidences of actual 230 fields. Suppose E230=0. A repeated sum z of two 230 parents, sharing three positive sites, cannot have both **five unordered decompositions** and **two single positive sites** outside the three common positives. This excludes a whole extreme shape, not every fivefold sum or the face.
+
+**Five directions.** If five decompositions are possible, the linked theorem makes the common triple independent, fixes z²=76, excludes any short Fano block, and gives five mutually orthogonal δ_i=2x_i−z of cost 44. For i≠j BOTH (δ_i+δ_j)/2 and (δ_i−δ_j)/2 are actual neutral unit fields of squared norm 22. From the [positive edge–022 inversion](../2026-12-28-230-disjoint-tricolour-bridge/two_edge_stock.md), both shores of every such 022 are independent when E230=0: more directly if a signed 022 y has y(p)=y(q)=1 at an edge then v=d_p+d_q−y has charge two and cost 30 (d_p+d_q has cost 36, giving 36+22−28=30). Raw 230 is unit and v(p)=v(q)=1 since d_p+d_q has value 2 at those ends. This would contribute to E230. Reversing sign covers the other shore.
+
+Since the two parents each have four positives, if there are two +1 sites and three +2 sites then, in every decomposition, all positive entries have been accounted for. In particular there is no private cancellation (a +1 and −1 at a zero of z), and δ_i is zero off the odd-coordinate set O of z and is ±1 on O. All five supports thus equal O and |O|=44 by the norm.
+
+**Signature graph.** Write s(v)=(δ_i(v))_(i=1..5)∈{±1}^5 on O. If two adjacent sites agree at coordinates i and j, choose the sign of δ_j relative to δ_i so that (δ_i±δ_j)/2 has the same nonzero sign at both ends. This contradicts the independent shores just proved. Thus an edge joins a signature s only to its antipode or to its antipode flipped in one bit. This signature graph is triangle-free (two successive Hamming moves of distance ≥4 in a 5-cube have distance at most 2). In particular inside any neighborhood the O-neighbors of an O site have no edges, and because a neighborhood in SRG(99,14,1,2) is a matching of size seven, its induced O-degree t is at most seven.
+
+For any O site the eigenvector equation Aδ_i=−4δ_i gives (t−4)/2 agreements in coordinate i. Consequently t=4 or 6. At t=4 all four neighbors have the antipodal signature. At t=6 exactly five neighbors agree in one coordinate, one for each of the five distinct coordinate choices; the sixth neighbor is antipodal. Write a_s,b_s for counts of degree-four, degree-six vertices of signature s. Between s and the signature obtained by reversing four bits (all except i) the edges are a perfect matching on the degree-six vertices of those two types. These five four-bit reversals generate the subgroup of even-weight bit strings; thus b_s=b_0 or b_1 according to parity. Because |O|=44 the two constants are each at most two. The antipodal edge balance is
+
+    4 a_s + b_s = 4 a_(−s) + b_(−s).
+
+Antipodal signatures have opposite parity, so the two b's are congruent mod 4, hence equal. Their common value b is zero or one since 32 b≤44, and a_s=a_(−s).
+
+If b=0, each used antipodal signature pair induces a four-regular bipartite graph, with a=a_s sites on each side. Every pair of sites has at most two common neighbors, so 6a≤2 binom(a,2), forcing a≥7. The 44×5 signature matrix has column Gram 44 I; it has rank five, so at least five projective signature directions occur. These would require ≥70 sites.
+
+If b=1 only 12 degree-four sites remain. Thus any used pair with positive a has 1≤a≤6. Between its two degree-four parts there are at least 4a−1 edges: the one reciprocal degree-six site has at most one antipodal neighbor. Relative to full degree 4, at most one incidence is missing, so common-neighbor counting between the a degree-four sites of one part gives 6a−3≤2 binom(a,2). This fails for every a=1,…,6. Both cases are impossible.
+
+Independent arithmetic: python3 -IB verify.py. For zero or one single positive site a splitting can have private double entries in δ_i. That distinct case is NOT covered by the degree-four/six matching argument above.
