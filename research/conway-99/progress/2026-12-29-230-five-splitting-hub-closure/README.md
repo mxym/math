@@ -1,0 +1,25 @@
+# Five 230 splittings: one of the seven remaining sign populations is impossible for all E230
+
+Zhang, Yongxian. Work in the rank-38 second-entrance four-family support 026,337,125,230. Use the [five-splitting frame and its seven remaining sign populations](https://github.com/mxym/math/commit/b2e37e6a44b320ca90029c7de98bac01b002e6a5), with z of charge four and norm 76, and five pairwise orthogonal charge-zero δ-fields of norm 44, perpendicular to z. Here and below “norm” denotes squared norm. The first zero-singleton population, 01121220122020021220200220020221 in that table's bit convention, is impossible. **Six sign populations remain as necessary cases, not graphs.** Positive 230 edges are allowed.
+
+Orient the five columns so the central word is all plus. The negative odd points, all with z=−1, have counts **1,2,0,2,1,0 per word** of weights 0,1,2,3,4,5 (weight counts minus signs). Use the physical 11 points H comprising the center and the two points of each one-minus arm. For each omitted index i the corresponding positive-four-bit fiber S_i contains three points, the center and arm i. These three are independent. With J_i=Σ_{j≠i}δ_j/2, G_i=D_{S_i}−J_i has charge three and norm 41. Its three positive sites on S_i spend three units in the defect budget Σ G_i(G_i+1)/2=4. At exterior v let r count its S_i neighbors. All r+J_i(v) are 0 or 1 except exactly one value −1 or 2.
+
+**Hard zero.** If J_i(v)=1 then r=0. Indeed r≥2 would spend more than the entire exterior defect. For r=1, G_i(v)=−2 and G_i+d_v has charge four and norm 41+23+2(−14+6)=48. It is +1 at v and at the two S_i points not adjacent to v. Three positives require norm ≥44+6=50. In particular each other arm (where J_i=1) avoids S_i. Thus all eleven H points are independent. None of its vertices spends another fiber's one exterior defect.
+
+For a site outside H record (b,a_1,…,a_5): b=0 or 1 adjacent to the center; a_i=0,1,2 neighbors in arm i. To test individual masks use the first a_i positions in that arm. Their coordinate labels, mutual adjacency, and all named constraints coincide under exchange of the two positions, without assuming graph automorphisms. Similarly, by coordinate permutation we only need to test one representative per exterior type: (count,z,δ-word) is (3,2,0), (7,−2,0), (43,0,0), (5,0,+2e_1), (5,0,−2e_1), (20,−1,three minus), (5,−1,four minus). The aggregated rows below are invariant under these permutations. These counts sum to 88. Every mask has at most seven neighbors since the neighborhood has seven disjoint edges, and H is independent. For each of the twenty actual 022 axes (δ_i±δ_j)/2 the same-sign shore induces a matching, so v in that shore has at most one H-neighbor in it. Apply the exact fiber/zero constraints from above with r=b+a_i.
+
+**Two real tests.** On the whole graph 27I+J−9A is 63 times the orthogonal projection on the −4 eigenspace. Subtract the orthogonal projections on all five δ_i and z+4/9 (norm 76−176/9=508/9) with the same factor 63. The remainder is PSD; a positive scalar multiple is
+\[
+ K_{uv}=5588(27[u=v]+1-9A_{uv})-8001\,\delta(u)\cdot\delta(v)-77(9z(u)+4)(9z(v)+4).
+\]
+The other matrix L=44I+11A−2J is PSD on the +3 space (zero also on constants). For each matrix its principal 11×11 H block is positive definite, confirmed by positive rational elimination pivots. For an exterior site the candidate cross column v and diagonal d must satisfy vᵀH⁻¹v≤d. Both comparisons are exact, including equality. This determines 106,7,57,2,130,28,55 admissible count masks for the seven representative exterior types before merging identical rows.
+
+**Integer accounting.** For a retained exterior column write x=(δ_i(v)), a=Σ a_i, h=Σ x_i, z=z(v). The 21 entries consist of its type indicator (seven columns); then
+\[
+ b,\ a,\ bz,\ az,\ bh,\ \sum_i a_ix_i,\ \sum_i a_i(h-x_i),\ ba,\ \sum_i {a_i\choose2},\ \sum_{i<j}a_ia_j,\ \#\{i:b+a_i+J_i(v)\notin\{0,1\}\};
+\]
+the final three optional inequalities count same-shore matching usage by the center, by an arm at a transverse pair involving its index, and by an arm at other pairs. Their price is zero. The respective totals after the seven populations are 14,140,−4,−40,−20,40,−160,20,10,80,5 and the unused matching caps 10,40,60. For the eigen sums use Aδ=−4δ and Az=−4z−8; for the three pair rows the center/arms give ten pairs, the two places of an arm five pairs, and across arms forty pairs, each physically nonadjacent and with two common neighbors. Every fiber has one defect outside H, not a separate defect per arm or site.
+
+The stored price dotted with all 67 distinct admissible accounting columns is ≥0. Its dot product with the totals equals **−42**, impossible. This is a finite proof on one given sign population only, not a claim that the other six can be realized or that the four-family case is closed.
+
+**Reproduce:** `python3 -IBu verify.py` (standard library only, no external solver). The verifier regenerates the masks directly, evaluates the Schur conditions by exact rational inversion and integer products, then verifies the supplied price. No floating-point test is used.
