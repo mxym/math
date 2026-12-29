@@ -1,0 +1,25 @@
+# An unoriented acute angle-five triangle pays at most one canonical negative-two triangle
+
+Zhang, Yongxian
+
+In a prospective SRG(99,14,1,2), suppose genuine 016, 127 and 226 are absent. At every rank, the map from the *marked* canonical negative-two triangles of the [genuine 123 theorem](../2026-12-29-123-negative-two-triangles/README.md) to the unordered triples of their three **companion 018 lines** is injective. In particular, with L summed over all genuine positive-charge 123 fields, L≤Δ5, where Δ5 counts unordered triples of distinct genuine 018 lines admitting simultaneous signs with all three pair products +5. The two assignments of those signs are **not** counted separately. No absence of genuine 020, 024, 026, 121 or Fano is needed here. On the two 230-containing mixed four-family faces the older bound 3L≤23a5 also applies. Neither bound forces L to be positive.
+
+**One receipt.** Write U1,U2,U3 for the original signed 018 vertices of a canonical triangle, Y for its actual positive-charge 123, z for its completion site and x1,x2,x3 for its three positive roots. Denote D_R=Σ_(x∈R) d_x, d_x=(3I−A)e_x. The cited triangle proof, up to and including the end of “All roots; canonical triples,” uses only absence of 127 and 226. It gives ΣU_i=d_z−Y, and at x_i the parent signs are + at i and − at the other two; at z all three are +. Therefore the roots are pairwise nonadjacent (the negative shore of the third parent is independent), and each is nonadjacent to z (use its own positive shore). Put E=R∪{z}, R={x1,x2,x3}. The companions B_i=d_(x_i)−Y−U_i are genuine 018s. At x_i they give the positive i-th unit row, and at z all are negative. Each Y·B_i=−7. For distinct i,j, h_i=d_(x_i)−Y gives h_i·h_j=7, h_i·U_j=0, so B_i·B_j=5. Finally
+~~~
+S=B1+B2+B3=D_R−d_z−2Y,     S mod 2 = (I+A)1_E .
+~~~
+Given a signed triple, its four-set (if supplied) thus identifies z (value −3) and all three roots by their singleton signs; the formula recovers Y and then all U_i. Opposite triple signs cannot use the very same four-set, since it has no site at which all the original B_i are positive.
+
+**What a second key would entail.** Let E′ be another key for the same unoriented triple. The only other sign choice is simultaneous negation. Thus E△E′ is a binary kernel word for I+A. The [short binary lemma](../2026-12-29-four230-swap-inverse/README.md) applies at all ranks: nonzero words have weight at least eight, and at weight eight the induced graph is 4K2, with every exterior site seeing zero or two vertices of the word. For clarity, for supp Q of weight m, exterior heights are even; comparing their total 14m−2e with twice their pair budget gives 14m≤2m(m−1)−2Σ_(v∈Q)binom(deg_Q(v),2). Equality at eight forces exterior heights 0 or 2, induced degrees odd and at most one. Hence distinct E,E′ are disjoint and induce precisely a **perfect matching between the two independent keys**.
+
+**Same orientation.** The two z,z′ have value −1 in each B_i, so cannot be adjacent. There is a unique a=x_i paired with z′, and a unique b=x′_j paired with z. The other two matching edges join the remaining roots. In 2(Y−Y′)=D_R−d_z−D_R′+d_z′ the eight station coefficients have zero sum, squares summing to eight, and edge products on the four matched edges +1,+1,−1,−1. Since d_v·d_w=21[v=w]+2−7A_vw, this field has norm 168, so Y·Y′=2. At b, S(b)=1, D_R(b)=0, d_z(b)=−1 and hence Y(b)=0; likewise Y′(a)=0. Now a,b are nonadjacent and B_j(a)=B_i(b)=[i=j]. Using d_v·Y=7Y(v)+2 and d_v·B=7B(v),
+~~~
+(d_a−Y−B_i)·(d_b−Y′−B_j)
+= 2−2−2+2 −14[i=j] −14 +5+13[i=j]
+= −9−[i=j].
+~~~
+Both factors are genuine 018s. Absolute product 9 is impossible by the [all-rank A2 exclusion](../2026-12-24-018-A2-twelve-edge-excluded/README.md); absolute product 10 yields a genuine 016 (short norm 16 is automatically unit). Neither factor can be a copy of the other's projective line at these products. Thus there is at most one same-oriented receipt. More finely, allowing 016 would still force i=j and an actual 016 payment for this case.
+
+**Opposite orientation: the cap contradiction.** Use the first orientation. At z′ all B_i are now positive, so S(z′)=3. If z′ matched a root instead of z then D_R(z′)=−1, d_z(z′)=0, and the identity above would give Y(z′)=−2. Thus z′ is paired with z. Their unique common neighbor p is exterior to the two keys because their induced graph is a matching. Since an exterior point sees only zero or two of the eight, p sees z,z′ and no root. Each genuine B_i has independent positive and negative shores and has values −1,+1 at z,z′, so **B_i(p)=0 for all i**. But then 2Y(p)=D_R(p)−d_z(p)−S(p)=0+1−0=1. This rules out the opposite case even if genuine 016 is present. In particular no formal charge-two cost-36 object from matching the two keys is needed as an exception or counted as an existing ticket.
+
+**Arithmetic replay:** `python3 -IB verify.py` (standard library). The argument itself is analytic. The verifier regenerates both eight-site station Grams and signed inventories for every permutation, along with the compulsory exterior cap's parity.
