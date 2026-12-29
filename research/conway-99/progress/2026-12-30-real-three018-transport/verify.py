@@ -20,6 +20,8 @@ assert (dp(A,S),dp(A,U))==(22,0)
 H_i=ln(T,neg(A),neg(B));H_j=ln(T,neg(A),neg(C))
 assert dp(H_i,H_i)==dp(H_j,H_j)==18 and dp(T,H_i)==dp(T,H_j)==4
 assert ln(H_j,neg(H_i))==dif and dp(ln(H_i,H_j),ln(H_i,H_j))==44
+assert F(60,4)==15 and F(44,4)==11 and F(60-44,4)==4
+assert 15+3*11-2*3*4==24 and 24+23-28<21
 sq={q*q%7 for q in range(7)};assert (26-5*4)%7 not in sq and (4**5)%7 in sq
 # All signed site configurations satisfying the two 770s, including either double sign.
 patterns=[]
