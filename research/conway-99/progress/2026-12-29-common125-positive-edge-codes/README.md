@@ -1,0 +1,27 @@
+# The positive edges of the common 125, and forced antipodal contacts
+
+Zhang, Yongxian.
+
+**Parent exclusion, rank-free.** Let f and g be two actual charge-two norm-30 (230) fields with a common independent triple T of positive sites. Put z=f+g and suppose a=z−D_T is a genuine 125, as for the previously proved [five-splitting frame](https://github.com/mxym/math/commit/88a79da136b3272e9d5fb6bf2cf1aed84280284a). Here d_v=(3I−A)e_v and D_S is the sum over S. If uv is any actual positive edge of a, neither f nor g can be negative at both its endpoints. This implication does not assume five splittings, rank 38, or that all other marker families are absent.
+
+Indeed a(t)=−1 on T, so u,v are external and r_u=|N(u)∩T|=1−z(u), similarly for v. The five-set S=T∪{u,v} contains 1+r_u+r_v edges. Since D_S²=21|S|+2|S|²−14e(S), and d_i·g=7g(i)+4, direct expansion gives
+[
+ (g-D_S)^2=61+14(f(u)+f(v)).
+]
+If both entries of f are −1, the integral charge−3 vector g−D_S has squared norm 33 and coordinate sum +33; every entry is 0 or 1. At any t∈T its value is −2+A(t,u)+A(t,v). Therefore *all three* members of T must neighbor both endpoints, contrary to the unique common neighbor of adjacent u,v. Interchange f,g for the other parent.
+
+**Orthogonal 022 exclusion, rank-free.** If a genuine 125 a is perpendicular to a genuine 022 y, an a-positive edge cannot have y=+1 at both ends, or y=−1 at both ends. Orient the common sign positive. Then a+y−d_u−d_v has charge −1 and squared norm 25+22+36−2·32=19, below the charge-one minimum 21.
+
+**Consequences for the remaining five-splitting case.** Use the [singletons exclusion](https://github.com/mxym/math/commit/f609c626c704795e9293b2dece2f1417ed48cfdb). There are three as-yet-unexcluded zero-singleton populations on the rank-38 four-family support 026,337,125,230. Denote the 36 odd negative sites by O (sign word δ∈{±1}⁵), the ten private sites by pᵢ± (δ=±2eᵢ), the seven negative doubles by B, and the other zeros by Z. All ten parents are (z±δᵢ)/2, and the twenty perpendicular-to-a axes (δᵢ±δⱼ)/2 are genuine 022s. The first two rules imply:
+
+* If two a-positive odd sites are adjacent, their five signs are opposite in **all** coordinates. If a positive odd site is adjacent to a positive private, they have opposite sign in the private coordinate.
+* Two positive private sites cannot be adjacent unless they are the opposite sites of the same coordinate: for two distinct coordinates an oriented transverse 022 has value +1 at both.
+* A positive B site can have a positive neighbor only in Z: every parent is negative at B, and every O or private site is negative in at least one parent. Another B is likewise excluded. These are necessary rules, not claims that edges of the indicated remaining sorts occur.
+
+**Forced opposite-color adjacency on O.** Let u∈O have a(u)=−1 and v∈O have a(v)=+1. If their words differ in at least four bits, select four differing coordinates and orient the signed half-sum J of their δ's so J(u)=2,J(v)=−2. This is an integer neutral vector of norm 44, perpendicular to a. Were u,v nonadjacent, (J−a)−d_u+d_v would have charge −1 and squared norm 44+25+42−2·42=27. Raw 127 is absent on this particular support, including the negative-charge orientation: a unit candidate would be genuine 127; a double of either sign would translate to a neutral 18 or a charge-two 26. Both must be unit by the charge floors under one more single-site translation and both 018 and 226 are missing. Larger entries already violate the charge floor after one translation. Thus u,v must be physically adjacent. The raw-127 hypothesis belongs only to this paragraph and its consequences.
+
+**Capacity in the radius-one antipode ball.** Fix a negative 125 odd site u; then r_T(u)=0. Every positive 125 odd site has r_T=2. Each of the three nonedges ut, t∈T, has precisely two common neighbors. Consequently u has at most three positive odd neighbors, including at most three in the radius-one Hamming ball around the antipode. If three are forced in that ball, each of the three two-subsets of T must occur exactly once as their T-neighborhoods, and no other neighbor of u can meet T. In particular u sees no B (which all meet T). As Az=−4z−8, the odd degree of u is then four. The fourth odd neighbor meets no T and is a-negative. No other neighbor of u can be a-positive because every external a-positive meets T. Thus u has exactly three positive neighbors and its only negative neighbor is that fourth odd site. The three forced positives have mutually Hamming distance at least two by the [four-bit positive cap](https://github.com/mxym/math/commit/f609c626c704795e9293b2dece2f1417ed48cfdb); they are necessarily one-bit departures from the antipode in three different columns. In each such column the δ-eigen equation on the four odd neighbors forces the private site of sign opposite to u to be adjacent to u (and the same-sign private not adjacent).
+
+Finally, any two positive odd sites have at most one common negative odd site since their T-neighborhoods, both of size two, already share at least one common neighbor. When they have the same two T-neighbors there is no common negative odd site at all. In particular for a given pair of distinct positive sign words the negative multiplicities in the intersection of the two opposite radius-one balls must meet the same capacity.
+
+These restrictions sharpen the actual 125 geometry, not the formal count of remaining populations. Run `python3 -IB verify.py` for the small arithmetic and sign-table checks.
