@@ -1,0 +1,34 @@
+# Same-sign doubles of short 230 differences and the exact one-cross 022 receipt
+
+Zhang, Yongxian
+
+Let Y,Z be actual charge-positive 230s at half squared distance r and put δ=Y−Z. The classification below holds even for the entire neutral integral shell of norm 2r, not just differences, and is rank-free. Count opposite signs separately unless an **axis** is specified.
+
+* For r≤15 there are no two same-sign doubles. At r=16, if genuine 127 is absent, the actual unoriented axes with a same-sign double pair are in bijection with the active clean-226 squares; there are precisely G226/2. On the two remaining rank-38 no-127 supports this is at most 1064. At r=17, a same-sign double pair forces genuine 228, hence is absent on the support without 228.
+* At r=18 let N22 denote the signed 036 count with two positive and two negative doubles. Let F1 count an **oriented** true 022 with a specified positive internal edge and a specified negative internal edge having exactly one edge between the two marked edges. If V1,V2 are actual 230 populations with one/two positive edges and H00 counts pairs (230, positive nonedge whose two common caps are zero), then, with no palette restrictions,
+~~~
+       N22 = H00 + 4V2 + F1,    0 ≤ F1 ≤ 2V1.
+~~~
+Thus the previous 3V1 remainder is replaced by an identified physical bank of size at most 2V1. In the [short matching tariff](../2026-12-29-230-zero-cap-square-invoices/README.md) this in particular gives N22≤8316+12M17+2E230 (E230=V1+2V2). No claim is made that all required common-positive pairs have a pair of same-sign doubles, that their difference map is injective, or that a support is excluded.
+
+## The short switch
+
+Write d_x for the station column; its norm is 23, charge 1, d_x·d_y=2−7A_xy at distinct stations, and d_x·δ=7δ(x). A neutral of norm at most 36 has no coordinate of absolute size ≥3: shifting toward zero at that site, up to sign, would give a charge-one field of cost at most 17, below the minimum 21. See the [complete 036 normalization](../2026-12-28-genuine230-disjoint/raw036_hist.md).
+
+Orient so that U={u,v} are positive doubles. D_U=d_u+d_v. If u~v, B=D_U−δ has charge 2 and norm 2r−20≤16, impossible since the coordinate sum of any charge-two field is −22. Otherwise it has norm 2r−6 and is +1 at both u,v. Any integral charge-two field with those two positive entries has norm at least 26: sum_x B_x(B_x+1)≥4. Hence r≥16. For r≤18, B is signed-unit. Indeed a positive coordinate ≥2 yields by subtraction of its station a charge-one field of norm ≤17; a negative coordinate ≤−2, on adding its station, yields charge three of norm ≤33, equality requiring only 0 and −1 despite a +1 at the corrected site (at a coordinate below −2 the cost is already <33). The resulting charge-two norms 26,28,30 have two, three, four positive sites respectively, including U. Conversely any marked positive nonedge U of such a genuine B gives a neutral D_U−B of norm 2r and two positive doubles at U. There are no further positive doubles because D_U≤0 off U and B is unit. By reversing sign the same applies to negative doubles. For example, at r=17 the total signed row with two positive doubles is exactly 3G228−E228, with E228 counting actual positive edges across all 228s. This is an immediate switch, not a lower bound on its realized 230 differences.
+
+At r=16 with no 127, the [clean-226 diagonal theorem](../../unpublished-neighbor-sieve/shared-norm-18/u226-positive-pair.md) and [active-square uniqueness](../../unpublished-neighbor-sieve/shared-norm-18/active-square-eight-all.md) imply that the two common caps A={a,b} of U are zero on B and that its opposite-diagonal mate is B*=D_{U∪A}−B, uniquely. Thus δ=−2 at both a,b. Positive doubles are exactly U and negative doubles exactly A: off U, the field B is nonpositive and D_U≥−1 except at its two common caps. The opposite mate and opposite diagonal reconstruct −δ. Conversely the active-square fields each with their only positive pair generate these two signs, and δ determines B, U, and the square. Therefore the claimed count is of actual unoriented axes, **not** numbers of pairs using them. The 1064 bound uses the [rank-38 no-127 cap](https://github.com/mxym/math/commit/42bb8fdb1894eebc6601aa08b8ba849603091472).
+
+## The exact norm-36 census
+
+Fix signed δ at r=18 with positive doubles U and negative doubles A. Both pairs are nonedges, by the switch at each sign. Since D_U−δ and D_A+δ are genuine 230s, every site of A sees some U and vice versa (otherwise the corresponding switched value is +2). A 2-by-2 bipartite graph with no isolated vertex is a matching, a three-edge path, or a square.
+
+Square: B= D_U−δ vanishes at both caps A of U, so the signed records are exactly H00. Conversely such a (B,U) gives both negative doubles at its caps, and no third by the negative version of the switch.
+
+Matching: B is +1 at both points of A and at U. Hence its positive shore consists of exactly U∪A and induces two disjoint edges. Conversely for every 230 with two positive edges, there are precisely four nonedge choices of U on this positive shore, and for each the other two positives receive δ=−2; all such δ are distinct as signed records by the inverse (δ→U,B).
+
+Three-edge path: write u∈U, a∈A for the unique missing cross edge and write v,b for the other ends. Put f=δ−d_u+d_a. It is neutral of norm 36+42−56=22, hence unit (a double shifts to a charge-one norm ≤17). Its positive marked edge is {v,a}, its negative marked edge {u,b}, with just v~b crossing between them. Its signs there are f(u)=−1, f(v)=1, f(a)=1, f(b)=−1, using both same-sign-double nonedges. Conversely, given **oriented** f and two such marked edges, let u be the unique negative endpoint not incident to their crossing and a the unique positive endpoint not incident to it. Then δ=f+d_u−d_a has norm 22+42−28=36. Its positive doubles are u,v and negative doubles a,b, with exactly the required three cross edges. This is a bijection; sign reversal gives the other oriented record and is not to be divided out in N22.
+
+Finally, for an oriented 022 f and its positive edge e, the [all-rank edge transfer](../2026-12-28-230-disjoint-tricolour-bridge/two_edge_stock.md) bijects (f,e) with (230, chosen positive edge e): B'=D_e−f. The exactly two negative sites missed by e are the other two positives of B'. If they are adjacent, no negative internal edge has just one missed end, because the negative shore is a matching. Otherwise B' has exactly one positive edge and each of its two missed sites belongs to at most one negative edge. A negative edge contributing to F1 must have exactly one missed end, so this (f,e) yields at most two contributions. Each one-edge B' has only one marked edge. Thus F1≤2V1, as claimed.
+
+Reproduce the local switch costs, all 16 cross masks, the signed F1 inverse, the 230 positive-graph count, and the opposite-shore matching debit with `python3 -IB verify.py`.
