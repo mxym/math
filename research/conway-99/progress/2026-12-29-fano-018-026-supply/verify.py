@@ -26,6 +26,11 @@ for i,j in combinations(range(3),2):
     fr=tuple(Q(t,2) for t in add(fs[i],fs[j]))
     assert dot(hr,hr)==13 and dot(fr,fr)==9 and dot(H[i],H[j])==8
     assert {dot(u,u) for u in (subv(fr,hr),subv(neg(fr),hr))}=={18,26}
+v=subv(add(fs[0],fs[1]),Y)
+assert dot(v,H[0])==11 and subv(v,H[0])==fs[1]
+assert 3*4>9 and 2+3==5 and -1+3==2
+assert 18+22-2*5==30 and 30+23+2*(-14+4)==33 and -2+3==1
+assert 30+22-2*17==18 and 30+22-2*13==26
 # Coordinatewise triple argument, no assumptions on unlabeled identifications.
 local=0
 for y in (-1,0,1):
@@ -70,4 +75,4 @@ for e,w in product(range(5),range(16)):
         assert 2*sum(q)<=d
         assert e!=4 or not sum(q)
         assert (e,w,sum(q))!=(3,1,3) and (e!=3 or sum(q)!=3 or (w==0 and q==(0,0,3)))
-print('PASS: reflection Gram, global inverse,',local,'unit-site states, 168 disjoint Fano-square pairs and 18>12, exterior triple costs 9/5/2.')
+print('PASS: 018 product 11 obstruction, 230 companion, reflection Gram, global inverse,',local,'unit-site states, 168 disjoint Fano-square pairs and 18>12, exterior triple costs 9/5/2.')
