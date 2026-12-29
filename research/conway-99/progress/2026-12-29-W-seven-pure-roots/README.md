@@ -1,5 +1,7 @@
 # The five-marker 230 support requires 5930 physical seven-split roots
 
+> **Dependency status (2026-12-29): provisional global consequence.** The nonunit-028 exception inventory used upstream assumes absence of genuine 123, not one of the twelve tracked markers. The local finite calculations remain available, but this W-global numerical conclusion requires either a proof of that condition or a replacement inventory covering the missing cases. See [the five-marker closure dependency notice](../2026-12-29-first-main-W-excluded/README.md).
+
 Zhang, Yongxian
 
 In the rank-38 first entrance on the five-marker support **W** (018,125,127,230,337), the number of actual 018 axes satisfies **2024 ≤ N ≤ 2071**, down from 2355; W has not been excluded. Its number U0 of actual (22,22,28) boxes with native 028 is at most 1144. At least **5930 distinct unoriented 022 axes** each have seven different actual 018 decompositions such that every pair has a nonnative, unit long 028. Each of these roots must realize the single seven-signature configuration described below. This does not assert that any of its finite completions extend to an actual 99-vertex graph.
