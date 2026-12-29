@@ -1,12 +1,12 @@
-# At most two Fano/018 angle-three payments per genuine 026, at every rank
+# Unique Fano/018 angle-three payment per genuine 026 and its 230 companion
 
 Zhang, Yongxian.
 
 In a prospective SRG(99,14,1,2), let A3 be the number of unordered mixed pairs of genuine antipodal Fano and 018 lines with absolute product three, T the number of genuine unoriented 026 lines and a8 the number of unordered pairs of distinct genuine 018 lines with absolute product eight. **At every rank and for every palette**
 ```
-A3 = sum_Y t(Y),    t(Y) <= 2,    sum_Y binom(t(Y),2) <= a8.
+A3 = sum_Y t(Y),    t(Y) <= 1,    A3 <= T−T4.
 ```
-Here each genuine line Y appears just once. If 020 is absent, then t(Y) ≤ 1; **separately**, if 230 is absent then t(Y) ≤ 1. The same argument proves that any three genuine Fano lines which have pairwise absolute product four and can be oriented to have all three products positive share an actual root. These are physical inequalities, not closure of a whole rank-38 entrance. On all six minimum four-marker supports of the mixed entrance at least one of 020 and 230 is missing, so A3 ≤ T there. The mixed count is zero if 018 is absent.
+Here each genuine line Y appears just once. No family absence is required. Here T4 counts genuine 026 lines with four internal edges per shore. If genuine 230 is absent then A3=0. The same argument proves that any three genuine Fano lines which have pairwise absolute product four and can be oriented to have all three products positive share an actual root. These are physical inequalities, not closure of a whole rank-38 entrance. The bound applies in particular to every minimum four-marker support of the mixed entrance. The mixed count is zero if 018 is absent.
 
 **One owner.** By the [all-rank genuine short-difference theorem](https://github.com/mxym/math/commit/cceb0dca083ccdadda2c688b01f7349d1bb50ab7), exactly one short line is assigned to each pair. Orient Y arbitrarily. There is exactly one simultaneous choice of oriented parents for which Y=f−h, with f²=14, h²=18, f·h=3 and f·Y=11. The Fano line fixes f by the sign of its Y product and then fixes h. Because Y is unit, f,h have no opposite common coordinates. They share three sites U with equal signs outside Y; the other eleven sites of f form S inside supp(Y), with the same signs as Y. The remaining fifteen Y-sites belong to −h.
 
@@ -15,6 +15,12 @@ Here each genuine line Y appears just once. If 020 is absent, then t(Y) ≤ 1; *
 k² = 10+2c,     f_i·k = 3+c.
 ```
 For c≤1 its norm lies strictly between zero and the neutral minimum fourteen. For c=2 it is a Fano and has product five with f_i, impossible also on the same line. Hence c=4. Then k has norm 18 and is a genuine 018: an exceptional double would allow a unit station translation to charge-one cost at most 18+23−28=13<21. The two Fanos agree in precisely two positives and two negatives and have no opposite common site. These four sites form a physical square: either same-sign pair has the two other sites as its two common neighbors by the Fano design. The [original-site inequalities](../../unpublished-neighbor-sieve/shared-norm-18/original-site-fano-four.md) bound the total number of such +4 Fano pairs both by the supply of genuine 020 and by three times the genuine 230 count. Thus either missing family separately implies the one-payment cap.
+
+**The unconditional unique payment.** If two payments existed, the previous paragraph produced genuine norm-18 fields k and h_i=f_i−Y. But k−h_i=f_j has norm fourteen: these distinct, nonantipodal 018s have product (18+18−14)/2=11. This is impossible by the [all-rank minimum distance of two norm-18 fields](../../unpublished-neighbor-sieve/short-shell-moments.md#bounding-the-norm-18-alternative); the [separate elementary proof](https://github.com/mxym/math/commit/57fc760e941b324f8fe14cc5aa97a1f606a75ed3) explicitly covers any two distinct genuine 018 lines, not just a fixed rank, endpoint or palette. Hence t(Y)≤1 at every rank.
+
+**A genuine 230 companion.** The three common sites U cannot have one sign: after simultaneous reversal suppose they are all positive. In h these three positives need twelve incidences to its nine negatives. All nine are exterior to f, and each can see at most one positive Fano root, so only nine incidences are available. Therefore, orient the actual pair so that U has two positives and one negative. Let C be the intrinsic 22-coclique formed by the positive Fano shore and its fifteen blind sites W0, and D the negative-shore counterpart. The [Fano partition identity](../2026-12-24-fano-018-226-matching/README.md) gives sum over W0 of h = 3 times sum over supp(f) of h = 3. Thus h·1_C=5, h·1_D=2. The integral charge-two u=h−1_C has norm 18+22−10=30 and is unit: it cannot have a positive double; if u(x)=−2 then u+d_x has charge three and norm 30+23+2(−14+4)=33. Its sum is −33 and hence every integer entry must be 0 or −1, but its x-entry equals +1. This proves that u is a genuine 230. Moreover f=1_C−1_D and u+1_C=h, u+1_D=−Y. In particular u has sums −17 and −13 on C and D respectively. This ordered physical transfer can be recovered uniquely when u and the unoriented Fano are given: the two intrinsic cocliques are fixed, their unequal sums determine their order, and h is then fixed. Thus A3≤#(actual eligible 230/Fano pairs) and there are no such receipts at all without genuine 230.
+
+For reference, the following earlier independent argument gives a weaker per-owner bound and a separate geometric theorem about Fano triples, without using the 018 minimum-distance argument.
 
 **Reflection of three.** Fix three payments, with distinct signed parents f_i. Write k_jl=f_j+f_l−Y. Since f_i·(−k_jl)=11−4−4=3, the very same all-rank short-difference theorem applied to the genuine 018 −k_jl shows that
 ```
@@ -37,8 +43,8 @@ Indeed each of the binom(13,2) internal pairs has 2 common neighbors, less 1 on 
 
 Both Fano and [true 018 shores](../../short-support-packing/README.md) are independent and each site sees four opposite neighbors. For x∈U of common positive sign, all its Y-minus neighbors belong to f-minus (none can belong to h-plus); its other f-minus neighbors are exactly its neighbors in U. Thus H_x=4−deg_U(x), also for common negative x by reversal. Let n_0,n_1,n_2 count payments to this owner whose three-site U is independent, has one edge, or forms a two-edge path. These exhaust the possibilities since each common sign shore is independent. The height multisets are respectively (4,4,4), (3,3,4), (3,3,2). No exterior site with H_x≥3 can be used twice: same common sign fixes at least three Fano sites of the opposite sign and determines its whole Fano; opposite signs in two Fanos are impossible by their product +4. Therefore
 ```
-9 n_0+5 n_1+2 n_2 ≤ D,    t(Y) ≤ min(2, floor((21−5e−W)/2)).
+9 n_0+5 n_1+2 n_2 ≤ D,    t(Y) ≤ min(1, floor((21−5e−W)/2)).
 ```
-In particular a four-edge owner pays nothing, and a three-edge owner with W≥3 pays at most one. Writing T4 for the number of four-edge owners, A3≤min(2(T−T4), T−T4+a8); under either missing family A3≤T−T4.
+In particular a four-edge owner pays nothing, and a three-edge owner with W≥3 pays at most one. Thus A3≤T−T4 unconditionally; the earlier inverse into a8 is vacuous after the uniqueness theorem.
 
 Run `python3 -IBu verify.py` with Python's standard library. The proof needs no finite-field or rank-specific computation.
