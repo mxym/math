@@ -1,5 +1,7 @@
 # W requires 18,828 doubly seven-marked physical boxes
 
+> **Dependency status (2026-12-29): provisional global consequence.** The nonunit-028 exception inventory used upstream assumes absence of genuine 123, not one of the twelve tracked markers. The local finite calculations remain available, but this W-global numerical conclusion requires either a proof of that condition or a replacement inventory covering the missing cases. See [the five-marker closure dependency notice](../2026-12-29-first-main-W-excluded/README.md).
+
 Zhang, Yongxian
 
 On rank-38 support W (018,125,127,230,337), at least **18,828 distinct** (022,022,028) boxes are marked at **both** 022 ends by seven mutually compatible 018 decompositions. Their long axes are unit and nonnative. The claim holds for **every** choice of one pure seven-set at each root admitting such a set; there is no multiplication by the number of choices. W is not thereby excluded.
