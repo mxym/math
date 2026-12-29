@@ -1,5 +1,7 @@
 # The entire five-marker support W is excluded
 
+> **Dependency status (2026-12-29): provisional.** The finite obstruction in this directory remains valid under its stated input constraints, but the unconditional palette exclusion is under correction. The upstream nonunit-028 classification invokes absence of genuine 123, which is not one of the twelve tracked marker families. Until that implication is established or the nonunit cases are covered without it, do not use this directory to infer an unconditional five-marker exclusion or the resulting support census. The independent finite replays alone do not establish that dependency.
+
 Zhang, Yongxian
 
 In the rank-38 first entrance (some genuine 018, no genuine 026), **W = {018,125,127,230,337} is impossible**, without any further cutoff on the field counts. Together with the [separate exclusion of L](https://github.com/mxym/math/commit/2d6b3980868ddf9e65b6a8ce0c001c190892d813) and the [512-support census](https://github.com/mxym/math/commit/2eca0c6a239eb2051626ce94a620cd89b6153f72), every realization of this entrance must contain at least six of the twelve tracked genuine families. At most 168 of the original 512 formal supports remain unexcluded by these results. This is not a proof that the whole first entrance or that the 99-graph is impossible.
