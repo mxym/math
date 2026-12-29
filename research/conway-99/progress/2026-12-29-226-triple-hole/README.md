@@ -1,0 +1,38 @@
+# A short-free triple of two-cap 226s requires the unique square-reservoir hole
+
+Zhang, Yongxian
+
+Consider an SRG(99,14,1,2). Two genuine two-negative-cap 226 fields b,b′ share their positive diagonal P={p,q}; a third, c, has positive diagonal H={h,z} on the same square. The charge-two fields have two positives and 24 negatives each. Use the shared reservoir and the [two-per-diagonal cap](https://github.com/mxym/math/commit/b9af7fa5126b4bbcf41abf30900354aba349494a). The four square-edge triangle partners form the independent leaf set L. Each corner v has an exclusive ten-tip set V_v. In b,b′ all four selected negative tips in each positive wing avoid every leaf: a secondary tip at a negative hat's leaf is necessarily zero. The ten far negatives of each field are isolated in its whole negative shore. Their sets X,X′,C all lie in the *same* square-defined T, of size at most 19. Let r=|X∩X′|, s=||b−b′||²/2 and d=18−r−s be the total common selected tips in V_p and V_q.
+
+**Universal hole rule.** Every common selected tip v of b,b′ is adjacent to some member of C outside X∪X′. Indeed v is negative in both fields, so no vertex in either isolated ten-set can be its neighbor. It is zero in c and sees neither of c's positive roots. The field equation (A+4I)c=−4·1 therefore requires four c-negative neighbors. Of the negatives outside C it sees only its one P corner and at most one selected tip in each of V_h and V_z: v is not adjacent to h,z and has its P corner already as a common neighbor with each, leaving at most one further common neighbor. No square leaf is adjacent to v. These are all the c-negatives outside C. This proves the rule; in particular when there is just one hole, every common selected tip must see it, *and also* both of its possible opposite-wing contacts must exist and be selected by c. It does not assume transitivity of the square or the absence of 123.
+
+**Application on L+226.** Work on the rank-38 first-entrance L+226 palette (018,020,125,127,226,337). Delete one endpoint of each shortest same-positive-pair collision at s=11 as in [the quartet demand](https://github.com/mxym/math/commit/70f4ec256957183306ced2f16ea7f0c4f167d34b). Every triple of distinct surviving two-cap fields on the same square has the above two-plus-one orientation because each diagonal admits at most two. The [two-cap long-end theorem](https://github.com/mxym/math/commit/7a142fcea79038df849172e90a43af0b396f640a) and [same-pair radius exclusions](https://github.com/mxym/math/commit/5401ba9e6eb3bb421cf9ab318a872db898827137) leave s=14..17, with r=1 except that s=14 also permits r=2. The s=17 case forces a genuine 121 with the opposite mother c, impossible here. If r=1 the two ten-sets cover all 19 T seats. The hole rule forces d=0, i.e. s=17. This removes the entire one-overlap case, not just the s=16 endpoint without 123. Thus
+~~~
+s=14,   r=2,   d=2,   |T|=19,   T\(X∪X′)={o},   o∈C .
+~~~
+Indeed at r=2,s=14 the union has 18 sites and d=2, requiring an actual hole. Write R={t,u}=X∩X′. The four tip contacts in the two P-wings of each of t,u must all be common empty tips, of which there are six altogether. Thus t,u have just two common neighbors, one in each P-wing: if both were in the same wing the two common tips would already see the wing root and both t,u. Their union is *all six* common empty tips, three in each wing. As each positive wing has 10−8+e_v=2+e_v common empty tips when e_v are selected in both fields, precisely one common selected tip belongs to each wing. Both are adjacent to o by the hole rule.
+
+**Real opposite transfer; no all-double correction is left.** Put Y=b+b′−D_P with D_P=d_p+d_q, where d_x=(3I−A)e_x. Y has charge two, squared norm 38. It is −1 on P and the leaves, zero on H. On each P wing Y=1 minus the number of b,b′ selecting the tip; on the two H wings it vanishes. It equals minus their far multiplicity on T, and is zero elsewhere. Set a=|R∩C| and J=R\C. Then
+~~~
+Z=Y−c+Σ_{x∈J}d_x
+~~~
+is signed unit. Before the station corrections the only doubles are the negative ones on J. Each of their neighbors in the P-wings is common empty, giving +1, and all their other neighbors have nonnegative values (they avoid the leaves, corners, X∪X′; c has no positive neighbor there). If two corrections are made, their two common neighbors are precisely the common P-wing tips just identified, both initially +1. Hence no extra double is introduced. The corrections turn the sites of J into +1, nonadjacent to each other.
+
+The corner and leaf contributions to each b_i·c cancel; only its overlap with C is left. Summing yields 10−1+a=9+a because o∈C. Also D_P·c=−6. Therefore ||Y−c||²=38+26−2(15+a)=34−2a. Correcting j=2−a times subtracts 5j then adds 4 binom(j,2): the old field is neutral and is −2 on each chosen site, stations have squared norm 23, and two different ones here have dot 2. Consequently the complete transfer table is
+~~~
+a  j   charge   squared norm
+0  2     2          28
+1  1     1          27
+2  0     0          30
+~~~
+These are all **genuine**, not raw. The first would be a genuine 228, excluded on L+226, so at least one of t,u belongs to C. In the second row the corrected site is an isolated positive of a true 127 (every neighbor was at most +1 before correcting). In the third, a true oriented 030 has on its positive shore the eight selected tips of c spanning an induced 4K₂; h,z are isolated on its negative shore. Neither of these last two rows is declared empty.
+
+**Whole-graph reconstruction for the surviving rows.** Fix the actual signed Z, mark its corrected positive t₀ when j=1, and mark the unordered recovered cap pair {h,z} (no orientation factor). The nonneighbor pair h,z uniquely recovers p,q as its two common neighbors, hence the entire square, wings and T. On V_h,V_z the membership of c is determined by Z−Σd_x since Y=0 there. The other degrees of freedom of c are its ten-set C and the four fixed corners/leaves. At y in T,
+~~~
+(Z−Σd_x)(y)=−1+1_{o}(y)−1_R(y)+1_C(y).
+~~~
+For two proposed lifts at these marks, the two C-sets differ by the difference of their R-sets and by one hole exchange. They can therefore each have at most three new points (|R|=2); all other c coordinates agree. Such different fields sharing their two positives would have nonzero half-distance ≤3, below the known universal minimum eleven. Hence c is unique. Now Y is recovered, the hole and R are read from its far values, and Y+D_P determines the unordered pair {b,b′}: any two partitions of the fixed two private s-sets share a mother or have a cross pair at nonzero half-distance at most floor(s/2)<11, which is impossible.
+
+In the 127 row h,z are negative nonneighbors of the marked isolated positive (there are 19−6=13 such negatives), so a true 127 admits at most 8 binom(13,2)=624 triples. For 030 the marked h,z are isolated negatives; the internal negative edge count equals the internal positive edge count by the neutral field equation, so it is at least four. At least four negative sites are nonisolated and at most 11 are eligible. Each **unoriented** qualifying 030 axis thus admits at most 2 binom(11,2)=110 triples; only orientations with an actual induced matching on eight positives can pay. Each short-free three-c2 square has just one such triple (all four c2 have already been excluded on L+226); a collection of mother-disjoint one-c1/three-c2 quartets uses distinct triples. In particular its size is at most 624 A127 + 110 L30,4K₂. This width is not a proof that the two required tallies contradict. The active physical problem is now the single 19-seat hole layer with a=1 or 2, not three independent long radii.
+
+Run `python3 -IB verify.py`. No original-221 upper bound or whole L+226 closure is claimed.
