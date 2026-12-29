@@ -1,5 +1,7 @@
 # The five-marker 020 support is excluded in the first rank-38 entrance
 
+> **Dependency status (2026-12-29): provisional.** The finite obstruction in this directory remains valid under its stated input constraints, but the unconditional palette exclusion is under correction. The upstream nonunit-028 classification invokes absence of genuine 123, which is not one of the twelve tracked marker families. Until that implication is established or the nonunit cases are covered without it, do not use this directory to infer an unconditional five-marker exclusion or the resulting support census. The independent finite replays alone do not establish that dependency.
+
 Zhang, Yongxian
 
 **Theorem.** In the Conway (99,14,1,2) problem, the rank-38 entrance with genuine 018 but no genuine 026 has **no** five-marker support L = {018,020,125,127,337}. None of the previously possible integers 2369 through 2416 for the number of actual 018 lines remains. This eliminates one entire support, not the first entrance. Of its two previously surviving five-marker supports, only W = {018,125,127,230,337} remains. The five-marker nomenclature concerns the [tracked marker families](https://github.com/mxym/math/commit/2eca0c6a239eb2051626ce94a620cd89b6153f72), not absence of the auxiliary 022/028 shells.
