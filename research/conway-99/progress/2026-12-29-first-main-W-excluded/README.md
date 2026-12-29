@@ -1,6 +1,6 @@
 # The entire five-marker support W is excluded
 
-> **Dependency status (2026-12-29): provisional.** The finite obstruction in this directory remains valid under its stated input constraints, but the unconditional palette exclusion is under correction. The upstream nonunit-028 classification invokes absence of genuine 123, which is not one of the twelve tracked marker families. Until that implication is established or the nonunit cases are covered without it, do not use this directory to infer an unconditional five-marker exclusion or the resulting support census. The independent finite replays alone do not establish that dependency.
+> **Dependency correction (2026-12-29): resolved.** The earlier numerical requirement of 18,828 boxes used an incomplete nonunit-028 inventory and should not be used as an independent theorem. The local 882-case double-seven impossibility below is unaffected. A [complete genuine-123 refund and new exact original-221 contradiction](https://github.com/mxym/math/commit/05e2705c131424a84d8180f565c67d2fb3af5f42) now establishes the entire W exclusion without that numerical premise, and also excludes W+228. Together with the repaired L exclusion, the original 512 formal supports leave at most 167 unexcluded. Use the replacement global proof for the unconditional conclusion.
 
 Zhang, Yongxian
 
