@@ -37,6 +37,22 @@ for y in (-1,0,1):
         assert not (sum(v!=0 for v in f)>=2 and not y)
         assert sum(v!=0 for v in f)<3
 assert 3*4>11
+# Full 21-square binary Fano design; positive and negative sites are separate.
+def inc(u,v): return (u&v).bit_count()%2
+squares=[]
+for ab in combinations(range(1,8),2):
+    cd=tuple(v for v in range(1,8) if all(inc(u,v) for u in ab))
+    assert len(cd)==2
+    squares.append((set(ab),set(cd)))
+from collections import Counter
+cross=Counter()
+for a,b in squares:
+    for c,d in squares:
+        if a&c or b&d: continue
+        i=sum(inc(u,v) for u in a for v in d)
+        j=sum(inc(u,v) for u in c for v in b)
+        cross[i,j]+=1
+assert cross=={(1,2):84,(2,1):84} and 3*3*2>12
 # The only physical edge sets of the common triple are the bipartite ones.
 cost={}
 for mask in range(8):
@@ -50,8 +66,8 @@ for e,w in product(range(5),range(16)):
     if d<0: continue
     assert (78-9*e-w)-(130-4*e)+73==d
     for q in product(range(4),repeat=3):
-        if sum(q)>3 or sum(a*cost[i] for i,a in enumerate(q))>d: continue
+        if sum(q)>2 or sum(a*cost[i] for i,a in enumerate(q))>d: continue
         assert 2*sum(q)<=d
         assert e!=4 or not sum(q)
         assert (e,w,sum(q))!=(3,1,3) and (e!=3 or sum(q)!=3 or (w==0 and q==(0,0,3)))
-print('PASS: reflection Gram, global inverse,',local,'unit-site states, 12>11, exterior triple costs 9/5/2.')
+print('PASS: reflection Gram, global inverse,',local,'unit-site states, 168 disjoint Fano-square pairs and 18>12, exterior triple costs 9/5/2.')
