@@ -1,5 +1,7 @@
 # The W palette requires a genuine positive 230 edge
 
+> **Dependency status (2026-12-29): provisional global consequence.** The nonunit-028 exception inventory used upstream assumes absence of genuine 123, not one of the twelve tracked markers. The local finite calculations remain available, but this W-global numerical conclusion requires either a proof of that condition or a replacement inventory covering the missing cases. See [the five-marker closure dependency notice](../2026-12-29-first-main-W-excluded/README.md).
+
 Zhang, Yongxian
 
 On rank-38 support W (018,125,127,230,337), the subcase **E230=0 is impossible**. Here E230 counts actual edges between the four positive sites of each genuine positively charged 230 field, summed over fields. It is *not* the number of 230 fields. In particular, W requires more than merely one or more four-positive fields with independent positive shore.
