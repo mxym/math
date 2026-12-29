@@ -5,18 +5,18 @@ Zhang, Yongxian.
 In the second-entrance four-family case (026,337,125,230 at rank 38), fix a fivefold marked sum and any original-native Hoffman coclique C. Use the [height classification and three surviving populations](https://github.com/mxym/math/commit/6ffbb8fea15e4d6360b595adedca6cffc88e39c6). **When its sum has height w=9, C contains nine odd vertices (none with the central word), four positive private sites, and zero or one point of the common positive triple.** In particular for population 1, every original-native C must have height 2 or 16; this does not exclude that population altogether. The balanced special case of the projection below was used for genuine 026 in [the prior Hoffman/support proof](https://github.com/mxym/math/commit/bba04dc2370dd8ecef9ac4f74880f7aa26d0942c).
 
 **Universal integral residual for a native anchor.** Write q for charge, s(f)=Σ_C f(v), and U=1−1_C. Put d_i=(3I−A)e_i and D_x=Σ x_i d_i. With x_i=f_i on C and zero off C, define
-[
- {cal L}(f)=3f-D_x-rac{s(f)-3q_f}{7}U .
-]
+```
+ℒ(f) = 3f − D_x − ((s(f)−3q_f)/7) U.
+```
 At a native C the coefficient is an integer by the height congruence. The field U has charge −7, as the all-ones field has charge −9 and −1_C has charge two. Thus ℒ(f) is integral, neutral, and vanishes on C. If v is external with four-point block B=N(v)∩C, its actual coordinate is
-[
- {cal L}(f)_v=3f_v+sum_{uin B} f_u-(s(f)-3q_f)/7 .
-]
+```
+ℒ(f)_v = 3f_v + Σ_{u∈B} f_u − (s(f)−3q_f)/7.
+```
 Consequently its Gram pairing is positive semidefinite. Precisely, for any two actual fields f,g,
-[
- Q(f,g)=9 f·g-21sum_C f_i g_i+
- rac37ig(s(f)s(g)-3q_f s(g)-3q_g s(f)-33q_f q_gig).
-]
+```
+Q(f,g) = 9 f·g − 21 Σ_C f_i g_i
+       + (3/7)(s(f)s(g) − 3q_f s(g) − 3q_g s(f) − 33q_f q_g).
+```
 To check this, let R=3f−D_x: it already vanishes on C, has charge 3q_f−s(f), and R·U=11(s(f)−3q_f). Since U²=77, centering the residual subtracts (11/7)(s(f)−3q_f)(s(g)−3q_g) from R_f·R_g. Expand the latter with d_i·d_j=21δ_ij+2 on the independent set C and f·d_i=7f_i+2q_f. This proves the displayed formula without any existence assumption about a block system. For real fields it is simply a positive Gram calculation; the native congruence gives the extra integrality.
 
 **Two-dimensional obstruction at height nine.** Orient all five δ_i so s(δ_i)=7; set S=Σδ_i. Then S²=220, z²=76, z·S=0, s(z)=−9, s(S)=35. The radius-one description gives only the following three types, where o is the odd count, a₀ the central-word count in C, and p the total of its private sites.
