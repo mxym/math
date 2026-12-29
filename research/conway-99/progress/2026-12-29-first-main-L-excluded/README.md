@@ -1,6 +1,6 @@
 # The five-marker 020 support is excluded in the first rank-38 entrance
 
-> **Dependency status (2026-12-29): provisional.** The finite obstruction in this directory remains valid under its stated input constraints, but the unconditional palette exclusion is under correction. The upstream nonunit-028 classification invokes absence of genuine 123, which is not one of the twelve tracked marker families. Until that implication is established or the nonunit cases are covered without it, do not use this directory to infer an unconditional five-marker exclusion or the resulting support census. The independent finite replays alone do not establish that dependency.
+> **Dependency correction (2026-12-29): resolved for L.** The former nonunit-028 proof omitted the singleton and adjacent-opposite double cases associated with genuine 123. The [complete replacement](https://github.com/mxym/math/commit/d4d808186cbf074d173d11e01aaf30bfe8798658) covers all three nonunit types, without assuming absence of genuine 123. Independent cold replay passed. The original three rational lower certificates do not use the disputed 21F/2FN inventories, and their contradiction therefore remains valid. This correction does not settle W.
 
 Zhang, Yongxian
 
@@ -8,7 +8,7 @@ Zhang, Yongxian
 
 Fix an unoriented norm-28 axis with j distinct unordered decompositions into genuine 018s. By the actual four-corner census and the absent markers in L, every unordered pair of these decompositions yields a physical box of type (22,22,28). Such a box has one, not two, long norm-28 axes; fixing that axis and the unordered pair recovers the box. The two 022s have independent shores in L. In the normalization of the [020/022 ledger](https://github.com/mxym/math/commit/66abf41b34036b9aad3226a66bce7325282d8ee8), write U0,U1 for actual boxes with a native or nonnative long axis. The respective sums of binom(j,2) are U0,U1. The corresponding sums of j are c4 and a4-c4: orient an 018 pair to acute angle 4 and take the difference. Sign reversal and order do not create extra decompositions. A native sector is a set of actual axes, not a count of formal residue classes.
 
-The [unit-028](https://github.com/mxym/math/commit/aa53cc3db1a22e975a87b84a8bb5f04fd6ade0db) and [nonunit-028](https://github.com/mxym/math/commit/3350e147f824e8d0713c7b3589f11b887c78780f) exhaustive theorems exclude three mutually orthogonal splits in L. Orthogonality of each midpoint family follows here since the two shorter box axes have equal norm. This gives j ≤ 2 on *both* kinds of 028, with no Fano refund. Since 2 binom(j,2) ≤ j for j=0,1,2, each difference in the left column must be nonpositive:
+The [unit-028](https://github.com/mxym/math/commit/aa53cc3db1a22e975a87b84a8bb5f04fd6ade0db) and [nonunit-028](https://github.com/mxym/math/commit/d4d808186cbf074d173d11e01aaf30bfe8798658) exhaustive theorems exclude three mutually orthogonal splits in L. Orthogonality of each midpoint family follows here since the two shorter box axes have equal norm. This gives j ≤ 2 on *both* kinds of 028, with no Fano refund. Since 2 binom(j,2) ≤ j for j=0,1,2, each difference in the left column must be nonpositive:
 
 | Quantity | Independently verified lower bound from older necessary constraints |
 |---|---:|
