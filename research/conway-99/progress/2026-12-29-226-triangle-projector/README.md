@@ -1,0 +1,48 @@
+# A triangle projector for competing one-cap 226s
+
+Zhang, Yongxian
+
+All statements concern an actual strongly regular graph (99,14,1,2). They require neither a rank nor a missing-field palette. A signed field b of type 226 has (Adj+4I)b=−4·1, two positive and twenty-four negative coordinates. A c1 has one zero and one negative common neighbor of its two positive vertices. Fix an ordered adjacent pair z,p with physical triangle partner d. Retain at most one c1 for each of the twelve possible other positives q in N(z) outside this triangle. We give exact simultaneous conditions on those twelve slots; we do **not** prove that a full orientation is impossible.
+
+### The common 39-station deck
+
+For the root triangle z,p,d write A,B,C for the twelve external neighbors of z,p,d. These sets are pairwise disjoint by λ=1. Each is six mate edges, and the graph between any two is a perfect matching: for example a∈A has, besides z, exactly one common neighbor with p, necessarily in B. The remaining sixty vertices have exactly two neighbors in each wing by μ=2 and none on the triangle. Each of the sixty nonmate unordered pairs in a given wing labels exactly one of the sixty remotes (the pair already shares its pole). Thus the actual graph couples three bijective pair-label tables; there is no independence assumption.
+
+Use A's indices on B,C through the two matchings from A. The fringe Γ induced by the 36 wing tips is cubic. In each connected component K the three wings have the same even population d_K: the cross matchings are bijective and each internal mate matching stays in its component. Set t equal to the number of components. Every remote station has exactly d_K/2 neighbors in K. To see this, extend v=1_K−(d_K/12)1_fringe by zeros. Its coordinate sum is zero, the wing action is Γv=3v and the triangle sums are zero. Thus, when v≠0, the full Rayleigh quotient is three, the largest nontrivial graph eigenvalue; hence it is a genuine global +3 eigenvector. At a remote its full neighbor sum is zero, giving the formula because there are six wing neighbors. For the connected case it is just the six-neighbor identity.
+
+Take a c1 positive at p∈triangle and q∈A with zero cap z. On the root triangle its signs in pole order are (0,+,−). Put q* for q's mate in A. By the [complete rooted signs](https://github.com/mxym/math/commit/ae42090ee1634b59706b399e88652fbca8b5ae28), on A the positive is q, the negatives are q* and a set X of four taken from four different mate cells outside q,q*. On B, exactly X together with one a outside X,q,q* are zero; the other seven tips are negative. On C only C_q is negative, the rest zero. These last two facts use the A-to-B and A-to-C index convention. The marked negative hat is B_q; its mate in B must be negative, whereas the mate of B_(q*) in B must be zero: B_(q*) is negative, sees its unique positive p, and already has its unique negative neighbor q*. By the five-type structure for 226, the total number of wholly negative B mate edges is 1+m, m∈{0,1}. Equivalently all wholly negative pairs at p are on B, since z,d has one zero; the forced one is at B_q. The matched B-neighbor of C_q is zero as C_q already has its unique negative neighbor d.
+
+The field b−its global mean belongs to the real −4 eigenspace. Orthogonality to the component's zero-sum +3 field gives sum_K b=(d_K/12)sum_fringe b=−d_K. In the actual signs above this sum is −d_K+[a∈K]−[q∈K], since q,q* belong together. Thus the exceptional zero index a lies in the same component as q. For t=1 this is tautological.
+
+### The small common real residual, with full normalization
+
+Put K0=27I+J−9Adj; the spectrum gives K0=63 times the orthogonal projector onto the real −4 eigenspace, of dimension 44. Take the principal matrix on the named 39 vertices. On the 33-dimensional wing space of vectors of zero sum separately on A,B,C (extended by zero at the poles), its action is 9L, L=3I−Γ. Its nullity on this subspace is t−1: Laplacian-null vectors are component constants and the three wing-sum equations impose the same one condition. On the orthogonal six-dimensional space (three pole coordinates and three wing constants) the rank is exactly three. Indeed each (Adj+4I)e_pole is fully supported on the deck, belongs to this space and is annihilated by K0; its three wing-constant profiles give independence. The triangle principal submatrix is 36I−8J, positive definite. Thus the deck station projections span dimension 37−t; after they are projected out, the true fields have one common real residual space of dimension 7+t, only eight for a connected fringe.
+
+For fields all in the same ordered pole role define x_i to be their 36 wing values minus the corresponding wing means (−4,−7,−1)/12. Put s_ij=||b_i−b_j||²/2 including zeros on the diagonal. Their residual Gram is exactly
+~~~
+R_ij = 101/6 − s_ij − 7 x_i^T L^+ x_j .
+~~~
+Here L^+ is the real symmetric Moore-Penrose inverse, zero on component constants. In particular R is positive semidefinite and has rank at most 7+t. For calculation solving L u=x on the orthogonal complement of its kernel or deleting one row/column per component is sufficient for these bilinears.
+
+Indeed the charge-two mean is −2/9. The centered product before removing any stations is 190/9−s_ij. Write w_i=9b_i+2·1. The block subtracted by projection onto the deck is (7/9) w_i^T (K0_39)^+ w_j, restricted to the 39 coordinates. This is the Gram projection identity since K0=63P and w_i=9P b_i. In the six-dimensional block the pole vectors already span every station projection. The w-values there are (2,11,−7) at the three poles, so the subtracted term from that block is (7/9)(174/36+36/54)=77/18, using (36I−8J)^−1=I/36+J/54. The real centered residual before the wing contrasts is 101/6−s_ij. On the wing-contrast block w=9x, so the subtracted product is 7 x_i^T L^+ x_j. This also proves the signs and scale independently of any finite quotient.
+
+There is a degree-only bound on each residual length:
+~~~
+||x_i||²=17/2,       x_i^T Γx_i=2m_i−14,
+R_ii ≤ 101/6−2023/(158−8m_i) .
+~~~
+The three raw wing squares sum to 6+7+1=14, with sum of squared means times wing size (16+49+1)/12. The three internal undirected edge products total −1,1+m,0 respectively; the A–B,A–C,B–C matching products are 0,−1,0. For example the opposite signs at A_q,B_q and equal negative signs at A_(q*),B_(q*) cancel, and X on A is zero on B. The matched B-neighbor of C_q is zero. Thus the raw ordered product is 2m−2, and the term from wing means is 12(−4/12−7/12−1/12)²=12. The displayed bound follows from (x^TL^+x)(x^TLx)≥||x||^4, valid since x has zero component sums. These are actual quadratic budgets, not integer dimension ceilings on the number of mothers.
+
+### Exact small-component slot screen
+
+Fix a component with k=d_K. Keep all three pole vertices and the 3k tips. Label its first wing's own matching by consecutive mates, and both cross matchings out of this wing by the identity. The two other internal matchings can be any perfect matchings B,C, and their cross matching is any permutation. This exhausts every labelled case up to the initial coordinate naming. Check the local pair codegree upper bound 2−adjacency for every distinct pair including poles, and connectivity on the 3k tips. Each of the six ordered pole roles is then tested afresh by transporting indices through its two cross matchings. For each q, enumerate the possible X inside this component (a subset of distinct mate cells outside q,q*; open space outside accommodates at most 6−k/2 members), and every possible exceptional a, necessarily in this component. The local negative shore in the wing tips and poles is exactly as given above. At every tip its known negative neighbors cannot exceed 4+4b(v)+number of positive neighbors, since both positives are named and all other unexposed vertices are nonpositive. Also check the two B-mate signs. Any slot with no such choices is physically impossible. The count is the number of different q-slots, even when a surviving slot has many choices. A live label only passes necessary conditions.
+
+| k per wing | labelled internal-matching/permutation triples | pass codegree and connectedness | greatest number of available (role,q) slots among 6k | labelled decks at that maximum |
+|---:|---:|---:|---:|---:|
+|2|2|1|0 / 12|1|
+|4|216|122|16 / 24|6|
+|6|162000|102952|36 / 36|288|
+
+For k=6, among the 102952 locally admissible connected labelled decks, 96616 have no full ordered orientation of six slots, 5760 have two, 288 have four, 288 have six. The last 288 are precisely those on which this test alone has no missing slots across all six orientations; **they are not the complete surviving set for just one orientation**. For k=4 at most four of the six ordered orientations can be full. Repeated mothers per slot, other components, and the connected k=12 case are not erased. E.g. a triangle on which more than 64 of its 72 distinct (orientation,q)-flags are occupied has either one component of size 12 per wing or exactly two components of sizes 6 and 6; a 2-component loses twelve possible flags, a 4-component at least eight. Over all physical triangles each retained c1 slot gives exactly two such flags, one at each positive with its zero cap. A full orientation with all twelve q absent everywhere would give at most 11·99·14/2=7623 retained slots, but **no such full-orientation exclusion is claimed here**.
+
+Run `python3 -IB verify.py` with a C++17 compiler. It enumerates all small decks using simultaneous relabels preserving the first internal matching, checks exact integer histogram totals, and verifies the projection coefficients rationally. No floating-point solve enters these claims.
