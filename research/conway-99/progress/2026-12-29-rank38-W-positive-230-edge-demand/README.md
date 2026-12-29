@@ -1,5 +1,7 @@
 # Global true-230 positive-edge demand on the five-family support W
 
+> **Dependency status (2026-12-29): provisional global consequence.** The nonunit-028 exception inventory used upstream assumes absence of genuine 123, not one of the twelve tracked markers. The local finite calculations remain available, but this W-global numerical conclusion requires either a proof of that condition or a replacement inventory covering the missing cases. See [the five-marker closure dependency notice](../2026-12-29-first-main-W-excluded/README.md).
+
 Zhang, Yongxian
 
 In rank 38 with exactly the five named families W (018,125,127,230,337), let J count *distinct unoriented* 022 roots admitting seven 018 splittings with every transverse 028 unit and nonnative. Let F count unoriented true Fanos. Let E230 count **positive edges of genuine 230, with the genuine field marked**. It is not the number of 230 fields. The combined necessary prices are
