@@ -1,3 +1,5 @@
+> **Correction (2026-12-29): the claimed 420 fixed-sum cap and 939,921 combined lower bound are withdrawn pending a corrected replay.** The number of opposite-sign sites satisfies `o ≤ 12−2k`, not `o ≤ 6−k`; the listed parameter enumeration omitted cases. The eight original-coordinate population prices and previously proved two-shelf bound 806,494 are unaffected. Do not use the withdrawn third-shelf numerical bound.
+
 # A third disjoint shelf with 018 present: at least 939,921 represented outputs
 
 Zhang, Yongxian
