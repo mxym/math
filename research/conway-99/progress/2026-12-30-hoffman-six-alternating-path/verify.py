@@ -54,4 +54,10 @@ assert 7*(14+4*7)+3*6<316
 # For m>=8 the real projection dominates the baseline with 2(m-5) high pairs.
 # 26m^2-286m+660>0 at 8 and increases thereafter.
 assert 26*64-286*8+660>0 and 2*26*8-286>0
-print('PASS: 5082 paths, >=25730 incidences, >=640 (path, acute-7 pair) flags.')
+sg=(1,-1,1,-1)
+ds=[3*sg[i]-sum(A[i][j]*sg[j] for j in range(4)) for i in range(4)]
+assert ds==[4,-5,5,-4] and 7*sum(a*b for a,b in zip(sg,ds))==126
+assert 7*sum(a*a for a in sg)==28 and 170-2*5*28+126==16
+assert 5*18+2*(9*4+3)-2*5*28+126==14 and 18+4*4-28==6 and 18+14-2*6==20
+assert 25730-4*5082==5402
+print('PASS: 5082 paths, >=25730 incidences, five force a +7 pair, >=5402 (path, acute-7 pair) flags.')
