@@ -1,0 +1,20 @@
+# Cross intersections of two native six-word dependencies
+
+Zhang, Yongxian
+
+In any putative (99,14,1,2) graph of station rank 38, take two binary six-words of distinct original-native Hoffman 22-sets with **no label in common**. In each word the six labels split into two singleton-intersection triangles; all nine pairs across its two triangles meet in eight. The bipartite singleton-intersection graph **between the two words** is exactly a disjoint union of **two or three copies of K₂,₂** and isolated vertices. Each side of each block uses one label from each of that word's triangles. Neither shape is asserted to occur. This is independent of marker palette, total number of native sets and their real span.
+
+**Input and completeness.** By the [short binary relation theorem](https://github.com/mxym/math/commit/33a99297623a0fc3f014ef581764c8a8b46b18d6) each of the two triangles has equal sum of its three actual indicators to the other's sum. Every exterior label consequently has the same number of singleton intersections into each triangle. Its six-bit neighbor mask on a word is one of the 20 possible balanced masks. Moreover, two mutually singleton labels in one triangle cannot both be entirely isolated from the other six. They would then meet all three labels T of a triangle in the opposing word in eight, and be joined by a singleton edge. The original complementary triangle already supplies three edges of this graph, which [consists of a unique triangle and isolates](https://github.com/mxym/math/commit/86f6c48b3d795b17b7b11070c659a23f963a1b99). The two additional labels are distinct from all six. Apply the same test to columns.
+
+Sort the three rows inside each triangle and place the two row triples in lexicographic order. Group two triples only if their six column sums agree, enforcing column balance; the zero-row and zero-column tests above leave 5,249 arrays. Quotient by permutation inside the column triples, bank exchange, and simultaneous transposition (the two words may exchange roles). These are label conventions, not physical graph symmetries. This produces exactly 101 twelve-label diagrams.
+
+**Actual physical rows.** Their union is a binary twelve-word. The calculation is the [eleven-word station test](../2026-12-30-hoffman-binary-eleven/README.md) with n=12 and with both required 3+3 membership equalities. In particular, for signs with sum h, singleton edge count m and sign cut c, the signed integral half-sum has mass 11h and norm (7n+4h²−7m+14c)/2. At a marked station test constants −1..2 and station shifts −3..3, including the actual coordinate, the cost-21 charge-one lower bound and the native neutral cost-zero-or-at-least-28 gap. Real marked Gram diagonal is 28, mixed row is 9b−2; every retained column is in the native label Gram image with projection energy e≤28, and has at most floor(27/(e−1)) copies if e>1. Every feasible graph obeys the stated station population, one/eight intersections and the physical all-eight triple bounds 3..4. Fraction-free operations are exact: row norm of the symmetric 12-label scaled Gram is at most sqrt(22²+11·5²)<28, so products of the required minors are bounded by 28²⁴<2¹²⁷. Inverse-basis mixed station contractions need only one minor at a time and have much smaller bounds.
+
+Five graphs fail positive semidefiniteness, 27 have no permitted actual station mark, and 67 have strict signed integer population certificates (630 nonzero terms, 16,943 columns, smallest gap 1,044). Only the following row masks remain, with each three-bit half indexing one of the two column triangles:
+~~~
+0   9  18   0   9  18
+9  18  36   9  18  36
+~~~
+They are respectively two and three disjoint balanced blocks as claimed. The other rows/columns may be interchanged inside their respective triangles.
+
+**Replay:** `python3 -IBu verify.py`, Python standard library and C++17. The complete cross-array census and all physical marks are rebuilt, followed by exact nonnegative-column, negative-right-side proof checks. No external data or optimizer is needed.
