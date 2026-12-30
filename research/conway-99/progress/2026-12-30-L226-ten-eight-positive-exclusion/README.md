@@ -1,0 +1,21 @@
+# The eight-positive layer of a ten-position four-direction sum is empty
+
+Zhang, Yongxian
+
+On rank-38 L+226 take four genuine one-negative-cap 226 fields, one per direction of a physical square C. Let W be their sum minus (3I−A)1_C. If its odd support O has ten vertices, **there are at most seven positive sites**. This does not eliminate the seven-positive layer or the palette.
+
+**Counting blind double negatives.** By [pole exclusion](https://github.com/mxym/math/commit/1ec81cf485f405b8dbadeba92667db04a73e8db7), W only takes 1,0,−1,−2; write P,M for its positive and negative odd sites, t=|P| and I for the double negatives. By its mass, |I|=17+t. Put e=e(O), u=sum over P of d_O/2, g=the number of degree-four vertices in O, c=the number of vertices of I with four O-neighbors, and b=the number of vertices of I with none. The [ten-word classification](https://github.com/mxym/math/commit/d937b530112328e58fce44bb1b79363815ffbefa) gives e=0,4,8,12; every site has 0,2,4 neighbors in O, and exactly 5−e/4 sites have four, **including** internal four-hubs. The four independent triangle leaves are blind double negatives ([physical square and leaves](https://github.com/mxym/math/commit/382829458ab00acf33e02694a9bf6592eabf46d2)). From AW=−4W−8,
+```
+d_I(v) = 4+2W(v)+d_P(v)−d_O(v)/2.
+sum over O of d_I = 20+4t+2u−e = 2(|I|−b)+2c.
+b = 7−t−u+e/2+c ≥ 4.
+```
+Here u≥e−(10−t)−g since an M-site contributes at most one to d_O/2 except at a hub. Also c≤5−e/4−g. Thus b≤22−2t−3e/4. For e>0 this forces t≤7. For e=0 the sharper b=7−t+c≤12−t forces t≤8.
+
+**Independent O, equality t=8.** Necessarily c=5 and b=4: all five four-hits belong to I, and the only blind I's are the four triangle leaves. On an independent ten-word every O-site v has exactly two four-hit neighbors: all its fourteen neighbors see at least two sites in O, and their total O-degree equals (A²1_O)(v)=32. At each of the two sites of M, d_I=2. Its two four-hit neighbors already occupy both I places. **No two-hit I-site therefore sees M.** Neither a corner (W=0) nor a leaf sees four. The eight positives all lie in the four ordinary wings, since at a far site W is minus its number of negative mother bits; each corner sees at most two O-sites. Thus every wing has exactly two positives, no other odd sites. At its corner d_I=5; after removing the two incident leaves, exactly three ordinary sites in that wing belong to I.
+
+**The mate obstruction.** Index the corners/generating mothers cyclically. A wing-I vertex x in wing i is negative in exactly mothers i and i±1. Its own-wing negative in mother i is isolated in the negative shore. In each mother i±1, x sees exactly one positive (corner i), so it must see exactly one negative, by the 226 equation. Suppose x has an I-neighbor y. A far double negative cannot serve: its two negative bits intersect those three of x, and it is isolated in each such mother. A triangle leaf cannot serve, as its neighbors are W-zero. A wing I in the same or an adjacent wing shares a negative bit isolated in at least one endpoint. Thus y is in wing i+2, and uses the unique negative-neighbor place at x in **both** mothers i±1. The mate of x in the induced seven-edge matching on the neighbors of corner i is another ordinary site of the same wing: the two adjacent square corners are already paired with their incident leaves. This mate cannot have any of the three possible negative mother bits in wing i. It is therefore W-positive. Distinct x have distinct mates. This reasoning uses the [physical four-mother signs](https://github.com/mxym/math/commit/3270ec264a2f896fa33d2efd56ef602a4d043086), and is independent of the parity weight whenever W has no lower values.
+
+With three wing-I's but only two positives, select in each wing an x with d_I(x)=0. These four distinct x are not blind (the entire blind bank is the leaves). A two-hit I would miss M and see two positives, hence have d_I=1. Each selected x must be a four-hit, and d_I=0 means it sees exactly two positives and **both** vertices of M. That gives at least four common neighbors to two distinct sites instead of at most two. This closes t=8 without solving an LP.
+
+`python3 -IB verify.py` audits the integer moments and all four-bit wing/far neighbor roles used in the obstruction.
