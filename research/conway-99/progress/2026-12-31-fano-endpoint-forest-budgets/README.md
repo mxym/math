@@ -1,0 +1,29 @@
+# A common Hoffman projection prices all four physical Fano pair types
+
+Zhang, Yongxian
+
+**At rank 38, on every palette**, suppose F≥3 actual Fano axes. Let A be the singleton-intersection graph of the J original-native Hoffman sets and s=1ᵀ(2I−A)⁻¹1 (s=0 if J=0). For any selected n of the Fano axes, let m₁,m₂ count unordered absolute-product-one/two pairs and m₄⁰ count absolute-four pairs whose two blind sets are disjoint. Then
+~~~
+   m₁ + 2m₂ + 4m₄⁰ ≤ 3n + 2(4−s)n²/(9+4s),       s ≥ J/2.
+~~~
+This prices the pair distribution of the actual family; it does not assume a fractional frame can be realized. In particular, without genuine 020 the left side is at least binom(n,2), so F≤21 at J≥3, F≤10 at J≥5, F≤8 at J≥6, F≤6 at J≥9 and F≤5 at J≥11 (the earlier endpoint restrictions may be sharper). **Separately, without genuine 018**, the full population F for J=7,8,…,16 is at most 42,28,21,17,15,14,13,12,11,11, respectively, by the finite improvement below. At J=16 the earlier direct cap six is sharper. None of these statements excludes the whole no-018 entrance.
+
+**Subtract the same projection from every pair of endpoints.** Use centered stations c_C=χ_C−(2/9)1 and, for each Fano i, its average v_i=(χ_E+ +χ_E−)/2−(2/9)1, where E± are its two Hoffman endpoints. The [native forest theorem](https://github.com/mxym/math/commit/e5f23fdf70c6d4a0989f80be1a8fde66e4fdfd8c) gives positive definite M=2I−A and the Gram of the centered native indicators is 7M+(28/9)11ᵀ. In particular s≥J/2 by the entrywise nonnegative Neumann expansion of M⁻¹: A is an undirected forest, hence bipartite so its spectral radius is less than two by positive definiteness. Every original-native set meets both endpoints of every Fano in exactly one when F≥2, by the [four physical pair classifications](https://github.com/mxym/math/commit/e38a0bf6d864048a60842f65cbd75b606688b659). Thus c_C·v_i=−35/9 for every C and i. The norm paid by every pair for its common projection to the native span is (35/9)²s/(7+(28/9)s), since (7M+(28/9)11ᵀ)⁻¹1=M⁻¹1/(7+(28/9)s).
+
+The uncentered average-pair Gram has diagonal (22+15)/2=37/2. Its four off-diagonal values are the means of the four actual endpoint intersections: 25/4 for absolute one, 9/2 for absolute two, 1 for absolute four with disjoint blind sets, and 8 for absolute four with five common blinds. The full residual Gram is obtained by subtracting the **same** scalar
+~~~
+   q(s)=44/9+(35/9)²s/(7+(28/9)s)=(44+39s)/(9+4s)
+~~~
+from every entry. Its quadratic form on n ones is nonnegative. Each type contributes twice its pair count; after division by 7/2 the losses relative to the baseline off-diagonal 8 are respectively 1,2,4,0. This gives the stated inequality, which is also valid on all selected subfamilies without changing s. The right side decreases with s.
+
+**A finite, hereditary lower budget when true 018 is absent.** Color an edge strong if its Fano lines have absolute product four; give other pairs cost 1 or 2 according as their angle is one or two. In any strong clique one can orient all f_i so all off-diagonal products are +4. Indeed, a negative sign triangle can be oriented to have three products −4, creating an actual signed sum of norm 18. At any double the station-field translation would have charge one and norm at most 18+23−28<21; hence the sum is a genuine unit neutral 018. This is the only step that requires the no-018 hypothesis.
+
+In the [six-dimensional rank-38 residue space of square determinant](../2026-12-21-rank38-016-root-budget/README.md), each Fano line has norm 14≡0, and its products with the others are the real products modulo seven. Different axes cannot have proportional residues since no distinct pair is orthogonal. On a strong k-clique the Gram is G=4(11ᵀ−I). Seven such axes would have nonsingular Gram over the field of seven elements and cannot fit. For an outside axis choose its sign so that every strong contact to the clique is +4: any two strong contacts must agree by the same triangle argument. Its trace vector w thus has entries in {4,±1,±2}. When k=5 or 6, G is nonsingular and the perpendicular residual norm in the finite space is
+~~~
+  −wᵀG⁻¹w = [Σw_i²−(Σw_i)²/(k−1)]/4   mod 7.
+~~~
+For k=6 this must vanish. All 5⁶ traces show total outside cost ≥3. For k=5 its complement is a line of square determinant: det G=4⁵·4, a square, and the whole determinant is square. Thus the residual norm is zero or a nonzero square. For exactly one outside cost there are just five traces, consisting of four +4 and a single −1 in one specified position. Each has residual norm zero. Its one-dimensional complement is nondegenerate, so the residue itself is uniquely determined by that trace; this gives **at most five cost-one outside axes in total** for that fixed five-clique, not five per root. With no six-clique, cost zero is impossible, so every remaining outside axis costs at least two.
+
+For completeness compute uniform lower bounds for the total cost of n lines. Let τ(n,k) be the minimum number of nonedges in a graph of clique number at most k, the sum of the binomial sizes of the balanced k classes by Turán. For families with no six-clique, initialize b₅(n)=τ(n,4) for n<5; then take the minimum of τ(n,4) (no five-clique) and b₅(n−5)+2(n−5)−min(5,n−5) (remove a five-clique). Without any further restriction take b₆(n)=b₅(n) for n<6, then min(b₅(n), b₆(n−6)+3(n−6)). These are lower bounds, not claims the graphs attaining them are physical. In particular b₆(n)=τ(n,4) for every 16≤n≤54. Compare b₆(F)≤m₁+2m₂ with the projection upper bound, using s≥J/2 and the [old F≤54 theorem](https://github.com/mxym/math/commit/5b00b61d218b2d4cdaddc479ad8b38553893f056). No complementary angle is charged twice.
+
+**Reproduce:** `python3 -IB verify.py`. All checks are exact, including both possible signs at weak contacts, all finite residual norms, independent family-size recursion and every J cutoff.
