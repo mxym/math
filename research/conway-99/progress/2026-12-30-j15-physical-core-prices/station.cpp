@@ -12,7 +12,7 @@ struct Z{int b,l,u;};struct Bound{vector<int>ix;int l,h;};
 int test(U g,int n){
  int H[N][N],M[N][N],ind[N];I T[N][N];iota(ind,ind+N,0);
  for(int i=0;i<n;i++)for(int j=0;j<n;j++){H[i][j]=i==j?22:(g>>pos(i,j)&1)?-5:4;M[i][j]=i==j?22:H[i][j]==4?8:1;T[i][j]=H[i][j];}
- int r=0;I ds=1;for(int i=0;i<n;i++){int j=i;while(j<N&&!T[j][j])j++;if(j==N)break;assert(T[j][j]>0);if(j!=i){for(int k=0;k<n;k++)swap(T[k][i],T[k][j]);for(int k=0;k<n;k++)swap(T[i][k],T[j][k]);swap(ind[i],ind[j]);}I p=T[i][i];for(int k=i+1;k<n;k++)for(int l=i+1;l<n;l++)T[k][l]=(T[k][l]*p-T[k][i]*T[i][l])/ds;ds=p;r++;}
+ int r=0;I ds=1;for(int i=0;i<n;i++){int j=i;while(j<n&&!T[j][j])j++;if(j==n)break;assert(T[j][j]>0);if(j!=i){for(int k=0;k<n;k++)swap(T[k][i],T[k][j]);for(int k=0;k<n;k++)swap(T[i][k],T[j][k]);swap(ind[i],ind[j]);}I p=T[i][i];for(int k=i+1;k<n;k++)for(int l=i+1;l<n;l++)T[k][l]=(T[k][l]*p-T[k][i]*T[i][l])/ds;ds=p;r++;}
  if(r<12-(15-n))return 0;assert(r<=12);
  I A[12][24]{};for(int i=0;i<r;i++)for(int j=0;j<r;j++){A[i][j]=H[ind[i]][ind[j]];A[i][r+j]=i==j;}
  I prev=1;for(int j=0;j<r;j++){I p=A[j][j];assert(p>0);for(int i=0;i<r;i++)if(i!=j){I b=A[i][j];for(int k=0;k<2*r;k++)if(k!=j){I v=A[i][k]*p-b*A[j][k];assert(v%prev==0);A[i][k]=v/prev;}A[i][j]=0;}prev=p;}
