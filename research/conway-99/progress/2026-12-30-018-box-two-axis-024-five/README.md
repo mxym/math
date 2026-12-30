@@ -1,0 +1,32 @@
+# Orthogonal 018 boxes: two physical axes recover the third, and a five-splitting 024 ledger
+
+Zhang, Yongxian
+
+Write L20,L24 for **unoriented** genuine neutral axes at the indicated norm, N for genuine 018 lines, and a6 for unordered pairs of different 018 lines at absolute inner product six. A box below is an *actual* three-axis orthogonal 018 box: after orienting its nonzero axes P,Q,H, the four lines through (P+Q±H)/2 and (P−Q±H)/2 are genuine 018. No formal integer solution of a moment equation is a box.
+
+## A linear three-uniform hypergraph of real axes
+
+At any rank, when 016 is absent, any two named unoriented axes in a box determine the entire box, even if genuine 026 is allowed. In particular this also holds for nonunit long axes. For distinct genuine 018 lines the maximum absolute product is ten, nine is impossible without any palette restriction, and ten gives a genuine 016; see [complete low- and high-angle table](../2026-12-29-short-pair-026-ledger/README.md) and the [angle-eleven obstruction](https://github.com/mxym/math/commit/57fc760e941b324f8fe14cc5aa97a1f606a75ed3). Thus signed differences of distinct lines have norm at least 20 in the absence of 016. Every axis is a signed sum of two such parents, so each squared norm is at least 20; their sum is 72 by orthogonality. Suppose P,Q occurred with two different third lines h,h'. They have the same norm H≤32. The vectors (P+Q+h)/2 and (P+Q±h')/2 are genuine 018; no pair agrees up to sign, since h≠±h' and P+Q is nonzero and orthogonal to both. Hence the two integral neutral vectors (h±h')/2 have squared norms at least 20 apiece. Their squares sum to H≤32, a contradiction. Once the three unoriented axes are known, all four lines are forced, regardless of the orientations chosen. This proves uniqueness without a modular-rank hypothesis.
+
+For the (20,24,28) type alone the 016 absence is unnecessary. Indeed any two integral neutral lines h,h' of norm 28 and identical coordinate parity would produce nonzero integral (h±h')/2, whose norms sum to 28. Each has norm ≥14, so both would be Fano; they are orthogonal since h²=h'². This contradicts the [all-rank physical nonorthogonality theorem](../2026-12-24-no-orthogonal-fano/README.md). In a box the parity of the third axis is the sum of the first two. Consequently T=T0+T1, the total actual (20,24,28) boxes (native or nonnative 028), satisfies T≤L20 L24 with no palette assumption. Under absence of 016 one also has B202032≤binom(L20,2) and 3B242424≤binom(L24,2): a pure equilateral box uses its three different unordered pairs of 024 axes.
+
+## Fixed Q of norm 24
+
+Now take the rank-38 first entrance, with genuine 018 present, ordinary 016 and genuine 026 absent. The raw 026 shell need not be empty. Both genuine 020 and 024 may exist. Orient Q; its m distinct splittings into two genuine 018 take the form Q/2±u_i, so u_i is well-defined modulo sign, u_i⊥Q and u_i²=12. Different splittings share no parent line: a common summand fixes the other, and both actual summands have product 12 with Q. For distinct i,j the two genuine cross products are 6±u_i·u_j, summing to 12. Each lies between −8 and 8 as above, and ±5 is excluded by the rank-38 [angle-five genuine-026 theorem](https://github.com/mxym/math/commit/57fc6cf06ec17515ad3cf1c3b2c071cc56e03244). Only (6,6) and (4,8) remain. The parent-sum or -difference axes u_i±u_j are correspondingly of norm (24,24) or (20,28) and perpendicular to Q and each other. For norm 20,24 a neutral field is automatically genuine: shifting an exceptional coordinate by the corresponding station yields a charge-one field of norm <21. Thus every pair of splittings gives a genuine box with Q, and conversely every box incident at Q gives one pair. Write e for the number of exceptional (4,8) pairs. The first part gives e≤L20 and 2(binomial(m,2)−e)≤L24−1; the latter counts both *other* 024 axes of each pure box, with no repetition.
+
+Regard e as the edges of a graph on the m splittings. On an independent set all u_i are mutually orthogonal. Their reductions (2 is invertible) lie in Q-perp in the [six-dimensional mod-seven Gram quotient](../2026-12-29-028-orthogonal-quotient/README.md). Since Q²=24 is nonzero modulo seven, Q-perp has dimension five. Each u_i has nonzero squared norm 12 mod 7. Hence every independent set has size ≤5, irrespective of repeated residues elsewhere. Deleting one end of each edge gives m≤5+e. The complementary Turán bound gives e≥β(m,5), in particular m²≤5(m+2e). Sum over all physical Q, once per line. Each acute-six 018 pair splits exactly one such axis, each pure box is seen at its three 024 lines, and each mixed box at its single 024. Thus
+~~~
+a6 ≤ 5L24 + T,
+6 B242424 ≤ 4a6 + 8T,
+T ≥ k a6 − 5 binomial(k+1,2)L24       (every integer k≥0).
+~~~
+If 020 is absent, every individual Q has m≤5, and T=0.
+
+## Native versus nonnative mixed boxes
+
+Two splittings at Q contribute a box with native 028 precisely when the u_i have the same unoriented mod-seven image (native is the zero class of an integral neutral axis). Orient all members of one such fiber to a single image. Their pair products, drawn from 0 and ±2, equal 12=−2 mod 7, so are all exactly −2; their sums are real 020 axes, their differences the native 028 axes. Any six from the fiber have an integer sum (each u is its parent minus Q/2), of squared norm 6·12−4·binomial(6,2)=12, impossible. The fiber has size at most five. Two *different* nonorthogonal residue fibers may be oriented so all cross products are −2 as well (otherwise their products are all zero). The same proof bounds their **combined** size by five. In particular e0=Σ binomial(r,2)≤2m, and globally T0≤2a6. No such conclusion is asserted for all of T.
+
+Five in one fiber force ten different genuine 020 lines (the pair sums) and at least six different genuine 024 lines: Q, plus each of the five sums of four of the u's. The former have norm 20; the latter are integral neutral vectors of norm 24, orthogonal to Q, and any two different four-sums have inner product 10. For the ten pair sums the corresponding product is 6 if the pairs meet and −8 if disjoint, so they too are distinct up to sign. These conditions concern actual splittings of one root; they do not assert that a fivefold fiber is realized.
+
+The checker verifies the finite angle cases, all factors, and the fixed-fiber Gram identities. The dimension, angle-five, and Fano results above are cited inputs, not claims proved by the arithmetic checker.
+
