@@ -1,0 +1,27 @@
+# One genuine-026 ledger for Fano pairs, negative triples, and mixed 016/018 contacts
+
+Zhang, Yongxian
+
+All counts are physical and unoriented. Write a for the number of Fano pairs of absolute product one, d for product-four pairs of the endpoint type with cross-intersections (9,7;7,9), ν for negative-sign triangles with absolute products 2,2,4, A₂ for Fano / ordinary 016 pairs of absolute product two, and A₃ for Fano / genuine 018 pairs of absolute product three. T is the number of genuine unoriented 026 axes, not the raw shell. At every rank and on every palette,
+~~~
+ a + 2d + A₃ + max(A₂,ν) ≤ T.
+~~~
+If there is no genuine 018, the stronger
+~~~
+ a + 2d + ν + A₂ ≤ T
+~~~
+holds. In particular every unit of A₂ then comes *in addition* to the full actual-triangle Fano lower bound, rather than just to a fractional pair count.
+
+**The actual targets.** Fix a sign of a target Y when testing coincidences. The [physical exceptional pair injections](../2026-12-21-fano-endpoint-injections/no026-fano-small.md) give Y=f₁+f₂ for a after orienting the Fanos to product −1; each d produces the two aligned differences of its endpoint cocliques of intersection nine. These two families have different shore-edge counts, and are internally injective with both differences of a d pair counted. The [physical negative-triple theorem](https://github.com/mxym/math/commit/e8b4ecb8adeee147a1d79ef554dafa6698016ff0) gives Y=f₁+f₂+f₃ with all three pair products negative, in the order −2,−2,−4. The targets are genuinely unit, distinct across the triples, and disjoint from the first two families. We use that theorem, not an assumption that arbitrary acute or obtuse sums are unit.
+
+For the mixed families take Y=f−u with f a Fano and f·u=2 or 3 after orientation. In the first case the [physical Fano/016 angle-two theorem](../2026-12-28-genuine-fano016-angle-two/README.md) ensures a genuine 026 and Y·f=12; in the second the [Fano/018 angle-three theorem](../2026-12-29-fano-018-angle3-forces-unit026/README.md) gives a genuine 026 and Y·f=11. The Y and −Y choices correspond exactly to simultaneous reversal of the summands. Within A₂, the [all-rank mixed-Sidon result](../2026-12-24-all-fano-016-mixed-sidon-and-wedge-inventory.md) gives at most one inverse image per unoriented Y; within A₃ this is the [unique-payment theorem](https://github.com/mxym/math/commit/ce1cba0e709d48695d45db23a91ad31617908d7d). Alternatively two distinct A₂ parents f,g oriented to Y give neutral k=Y−f−g with k²=6+2(f·g); it cannot be zero since Y=f+g would not have Y·f=12 and square 26. The nonzero floor 14 forces f·g=4 and k a Fano. But k·f=−6, impossible between Fanos.
+
+**Disjointness not supplied by the individual injections.** Distinct Fanos have absolute product at most four, never three. Thus the type-a targets have product of magnitude at most eight with any other Fano, and thirteen with their own two; neither eleven nor twelve occurs. For type d use the [exact third-coclique intersection table](../2026-12-29-hoffman-fano-pair/README.md): for a 22-set C not an endpoint of f, |χ_C·f| is the absolute difference of two entries in one of six rows, hence at most four. If f is neither owner of a d pair, its pairing with their endpoint difference has magnitude at most eight. If f is an owner, its own endpoint contributes ±7, and the other endpoint has difference ±2 by the (9,7;7,9) table, giving magnitude at most nine. No two Fanos share an endpoint: its two possible distinct partner 22-sets would both meet it in 15, whereas the six-row third-set table has no entry 15. The partner and that endpoint determine their Fano difference. This uses no finite-rank assumption.
+
+For the two mixed types to collide, set f·Y=12, g·Y=11. These are different lines. For k=Y−f−g, k²=8+2c with c=f·g. The zero case would have Y=f+g and equal pairings with f,g. The nonzero neutral floor and c≠3 leave c=4 and k²=16. Such a field is ordinary unit; a double would shift to a charge-one field of square at most 16+23−28<21. But k·g=−7 violates the physical Fano/016 upper bound six. Hence A₂ and A₃ are disjoint.
+
+Finally on a triple target the three owner products with Y are 10,8,8. For any other Fano f, f·Y is the sum of three signed products in {±1,±2,±4} (even permitting zero would not change the argument). Its absolute value can never be eleven. At twelve, orient f to make the sum positive: all three products have to be +4. Take the two owners u,v with u·v=−4. Then u+v−f is a real integral neutral field with square 42−24=18. It is signed-unit: a double after suitable sign would shift to charge one of square at most 18+23−28<21. This is impossible in the no-018 entrance. We do **not** assert disjointness of ν and A₂ on unrestricted palettes. The two stated bounds follow by adding disjoint families only.
+
+The [earlier actual-triple lower-bound checker](https://github.com/mxym/math/commit/23f2f8a17db20de9414bb8c40470ae68ee3f5c74) lower-bounds a+2d+ν itself. Consequently at F=27 in the no-018 entry, T≥31+A₂. At the known absolute minimum T=31 only F=27 is possible, and all Fano/ordinary-016 product-two contacts are absent, even though the [independent full-palette inventory](https://github.com/mxym/math/commit/5f99a99e9c360bd5542486d49a6e8775561482b0) forces at least 47 actual ordinary 016 axes there. This is not yet an exclusion of that endpoint.
+
+**Reproduce:** `python3 -IB verify.py`. This enumerates signed contact possibilities and endpoint pairing differences exactly; the geometric input theorems are cited above.
