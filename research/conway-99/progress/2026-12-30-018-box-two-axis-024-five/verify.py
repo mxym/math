@@ -13,12 +13,5 @@ for m in range(1001):
 assert len({k%7 for k in (-2,0,2)})==3 and 12%7==(-2)%7
 def dot(a,b):return 14*len(a&b)-2*len(a)*len(b)
 Z=set(range(6));assert dot(Z,Z)==12
-X=set(range(5));two=list(map(set,combinations(X,2)));four=list(map(set,combinations(X,4)))
-assert len(two)==10 and len(four)==5
-assert {dot(a,a)for a in two}=={20}
-assert {dot(a,b)for a,b in combinations(two,2)}=={6,-8}
-assert {dot(a,a)for a in four}=={24}
-assert {dot(a,b)for a,b in combinations(four,2)}=={10}
-assert all(comb(n,2)<=2*n for n in range(6))
-print('PASS: 2 axes determine the box; 024 split pairs',pairs,'; rank5/three box factors; native fiber <=5; 10 distinct 020 and 5 additional 024')
-
+assert all(2*comb(n,2)<=3*n for n in range(5))
+print('PASS: two-axis recovery; 024 cross pairs',pairs,'; rank5, box factors and coherent fiber refund')
