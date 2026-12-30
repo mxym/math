@@ -1,0 +1,1 @@
+fprintf(stderr,"PRE size=%zu unknownEdges %d, binaryFree %d, pivots %d\n",cur.size(),pop(scope(K)&(~kn)),pop(fm),eq.rank);print(kn);vector<U>v(cur.begin(),cur.end());sort(v.begin(),v.end());for(U g:v)print(g);return 0;}
