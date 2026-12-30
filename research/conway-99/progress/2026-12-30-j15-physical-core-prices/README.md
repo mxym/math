@@ -21,3 +21,6 @@ Every actual marking has total 99, one-set marginals 22, two-set marginals one/e
 **Totals.** 12-label: 3→3→1, 2 exact prices, 67 nonzero multipliers, minimum gap 8,000. 14-label: 62→55→7, 48 prices, 1,289 multipliers, minimum 6,803. 15-label: 1,887→1,373→0, 1,373 prices, 25,863 multipliers, minimum 1,411. There were no 13-label cores. Remaining charts are written together with the physical mark bounds for downstream replay.
 
 Run `python3 -IBu verify.py`. Optionally give the published J15 front directory, and optionally its already regenerated output directory. All 34 input list hashes are verified even on the cached path. Only C++17 and Python standard library are used.
+
+
+**Portability correction (30 December):** the pivot search is bounded by the actual core size n, not the maximum allocated size 15. With this correction all 3 twelve-label, 62 fourteen-label and 1,887 fifteen-label cores were replayed, with all three surviving-list files byte-identical to the original replay. The numerical certificates and conclusions are unchanged.
