@@ -1,0 +1,19 @@
+Two-stage first-pass audit, population 405
+Distinct canonical odd graphs: 4568. BUDGET odd graph in first cut: 17717002256. Its preliminary rows are not used to exclude it.
+
+ifix-full-405.log: 19 independent: 4228 exact impossible / 339 extends / 1 budget, maxnodes 11205 / core: 0 0 2 6275 6238 0 8535 0 0 0 0 0 PSDcol 3084007/3396560 6/312553 levels 7967 13099 32334 76936 138401 176663 168853 43940 33340 21050
+wing405-all.log: tested 8535 reject 6738 1032 596 123 wingnodes 5773296 capped tests 2
+wing405-allothers.log: tested 7 reject 7 0 0 0 wingnodes 992 capped tests 0
+wing405-budget.log: wing rejections 2560 481 485 191  / capped 11 / wingnodes 5323321 | 19 independent: 0 exact impossible / 1 extends / 0 budget, maxnodes 17918 / core: 0 0 0 390 1210 0 67 0 0 0 0 0 PSDcol 11014040/13367050 0/2353010 levels 2 4 16 60 262 684 1639 2386 7480 5384
+wing405-budget-match.log: tested 67 reject 67 0 0 0 wingnodes 17453 capped tests 0
+wing405-budget-post.log: end 67 fixed K; ext 56/2202/0
+
+Intermediate-stream fingerprints (not needed by the independent all-domain verifier):
+09f7f83186aead114d036ff6d6dba8bba5cf9811ae3a2eae686856dd8efea114   8536 lines   ifix-full-405.out
+758f66c660d97720641ecf03acb49bd16e0923b05830f86de58d4182d3e2ddba   46 lines   wing405-all.out
+e655d9af595c067e275105271e060753c24869d3fd10ae0832f4e30c87e26637   7 lines   wing405-allothers.in
+433b3413714fe56912d57553e6036d4065607e6ef5e6f0df03313e27ef33b805   67 lines   wing405-budget.out
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855   0 lines   wing405-allothers.out
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855   0 lines   wing405-budget-match.out
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855   0 lines   wing405-budget-post.out
+46 = 39 superseded prefix rows from the budget word + 7 other rows. The complete replacement word was run with no outer cutoff: 67 remaining cores. All 7 and all 67 fail separately. The 67 also fail a separate exterior search.
