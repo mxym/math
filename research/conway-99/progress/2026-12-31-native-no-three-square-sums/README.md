@@ -1,0 +1,19 @@
+# No three disjoint native Hoffman squares with pairwise two-square octads
+
+Zhang, Yongxian
+
+At station 7-rank 38, no three disjoint quartets of original-native Hoffman 22-sets can have all three pairwise unions as actual binary eight-words with singleton graph the two disjoint four-cycles on the named quartets. This local assertion has **no palette assumption**, nor does it forbid a single two-square word. As a corollary, in any selected native family without an empty-shaped eight-word, **all distinct eight-words meet in at most two labels**.
+
+Write the quartets as A,B,C. On an actual two-square word the two quartet indicator sums agree, so all three sums are the same station function m. The [proved full station population](https://github.com/mxym/math/commit/a52a4d376cb882a0fdf7a003b85a2a0a2bb4103d) yields three coordinate-invariant facts on each pair of quartets:
+
+1. Every station has m=0,1,2. On m=1 there are exactly **three** stations for each ordered choice of one label from each quartet.
+2. If e and e′ are two complementary edges in the first cyclic quartet (disjoint edges), each is occupied by exactly one station. They are distinct, since m≤2.
+3. At these two stations the pair selected in the second quartet is **the same opposite pair**. For example in the standard table the first-quartet pair masks 3,12 occur in the full masks 83,92 respectively: both have second-quartet mask 5. Likewise masks 6,9 give second-quartet mask 10. The statement survives rotating or reflecting or exchanging quartets; compare the table on each pair in its own labeling. No simultaneous symmetry of the three quartets is assumed.
+
+Choose such complementary edges in A with their unique occupied stations x,y. They share two labels of B by (3), so they are not adjacent in the physical 99-vertex graph, since each Hoffman set is independent. A neighbor of x of multiplicity two would have to use the two A labels missed by x, and hence be y. Thus x has no such neighbor, and neither does y. For any Hoffman set H, A_graph χ_H=4(1−χ_H). Summing this equation on the four sets in A gives A_graph m=16−4m. At x and y the right side is eight. Each therefore requires **eight distinct multiplicity-one neighbors**, and their two pools are disjoint: a multiplicity-one station adjacent to both would have to avoid all four labels of A.
+
+But in B both x,y use the same opposite pair. The same statement holds independently in C. To neighbor either x or y, a multiplicity-one station must select one of two remaining labels in B and one of two remaining labels in C. By (1) on the pair B,C this supplies just 2·2·3=12 available stations. The demand is 16, a contradiction.
+
+The [earlier four-overlap classification](https://github.com/mxym/math/commit/324f2c97f853fabcff22e333842475c559762026) shows that in a selected family without empty eight-words any four-label overlap would produce precisely these three square quartets, and applies only to deducing the overlap corollary. In particular the [three kw tight points](https://github.com/mxym/math/commit/891d09e650f89a8ab8f8292154f71414b60a6f28) now have only the following binary incidence possibilities. At (20,16) and (22,17) the five octads are exactly the five stars on doubled edges of K5, with the additional generator at size 22. At (18,15) the no-six three-octad pattern, the two-six pattern, and the three-six pattern remain; the one-six pattern required three squares and is impossible. No remaining support or numerical point as a whole is pronounced impossible.
+
+Replay: `python3 -IBu verify.py`. The stand-alone integer check applies all independent labelings from the two cycle symmetries and exchange to the published table, checks the uniquely occupied opposite pairs and recomputes the single-site pools. The input table's full physical derivation remains in the cited population theorem.
