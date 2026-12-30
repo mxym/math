@@ -1,0 +1,29 @@
+# A whole-rank 026–Fano–018 inequality; at least 97 true 026 axes without 018
+
+Zhang, Yongxian
+
+Assume the original station rank is 38. With no further assumptions, let T,N,D,F count the unoriented genuinely unit 026, genuinely unit 018, ordinary 016 and Fano axes respectively. Then
+~~~
+2399T + 18600F + 30223N ≥ 1049215.
+~~~
+Without genuine 018 the stronger integral conclusion is **T≥97**. At either T=97 or 98 one must simultaneously have F=44, D=139, I=52, g=1608, H=88 and J=0; none of these boundary populations is asserted to exist. This improves [the previous second-entrance 63](https://github.com/mxym/math/commit/c4df2d6e0c677dd66f41cb052eec999fa8983476), and does not close the entrance.
+
+**Stronger simultaneous inequality.** Write g=G121, I=2772−g−8D, H=G222, J=C222. Let b4 count distinct ordinary pairs of absolute product four, L24 the number of neutral 024 axes, and E=693(344a769−343a770) the total genuine positive-charge 123 fields with a positive edge, including the nonnative ones. Define the following six nonnegative integer slacks:
+~~~
+c1 = 13 I − 8 D + 436,                 c2 = 2 I − 6 D + 730,
+c3 = H−2F−J,                           c4 = L24−b4,
+c5 = 4158+E+6F+2b4−56D,                c6 = base+4Ig+Jg−2866.
+~~~
+Then the right hand side of the displayed whole-rank inequality can be increased by
+~~~
+(11139 c1+5794 c2)/31 + 17637 c3 + 292 c4 + 146 c5 + 882 c6.
+~~~
+This is one joint surplus and uses each priced term once. The original-221 verifier reconstructs the unrestricted raw atlas directly; there is no N=0 equality, marker positivity, F interval, or B337 restriction in this identity. The 55 exact terms include the six printed terms; it checks the difference after removing all six using the other 49 terms. In discovery the sole slice rows with nonzero multipliers were the upper bound 44−F and the equality N=0. The released multipliers already moved their contributions (18600 and −30223) onto the left and incorporated 44·18600 in the constant. The remaining terms are elementary original station/color rows, the exact [native 042 independent triple identity eqpsi](../2026-12-25-rank38-independent-042-whole-entry-bracket/), and the three universally vanishing [native atoms 258,331,1151](https://github.com/mxym/math/commit/5fa35f49048fa4cc8f633e972b70a07866caa4fc).
+
+**Scope of the slacks.** The [99-star proof](https://github.com/mxym/math/commit/c4df2d6e0c677dd66f41cb052eec999fa8983476) gives even I, 23I≥8D and D≤141 in every rank-38 palette. For D≤127 use I≥2 ceil(4D/23). For D=128,…,141 the same exact 99-station deficit and parity computation gives respectively I≥48,48,50,52,48,50,52,54,52,54,56,52,56,58. Substituting all 142 lower bounds proves c1,c2≥0; the checker reconstructs these from 116 local necessary states rather than assuming the two supporting lines fit a graph. The [disjoint Fano endpoint census](https://github.com/mxym/math/commit/5f99a99e9c360bd5542486d49a6e8775561482b0) gives c3≥0. The product-four short difference supplies a distinct unit 024 axis, hence c4≥0; c5 is the unrestricted [ordinary-square price](https://github.com/mxym/math/commit/fba36d6688b040e08349b2ea4b58e71c243765f6). Neither needs the absence of 024.
+
+For clarity c6 is an unrestricted physical row, although its previous joint use was in [a no-018 chart](../2026-12-29-rank38-no018-with026-joint-bracket/). Here Ig=98406a1023 and Jg=49896a1823 count native 339s with respectively independent and one-edge positive triple. Use the same publication's explicit base: write S=C123−99, E0=693a770 (native only, **different from E above**), θ=693a3803, ψ=295218a912−96S+10E0, W=C028/2−6S+E0 and r=693a486−26S+6E0+2θ+4ψ. Then base=C042/2−560S+132E0−14θ−27ψ−1155J−140W+3r−4158. By the disjoint nonliteral stock proof in [the independent-042 paper §§2–3](../2026-12-25-rank38-independent-042-whole-entry-bracket/) together with the [literal separation](../2026-12-27-native042-grid-incidence-stock/), base≥ℓ, the actual literal stock. The whole-graph identity ℓ=3696−K−b1−4b2+H3 uses the squared triangle/grid-degree sum K≤830, and b1,b2 count nongrid prism images of multiplicity one and two. The positive triple classification gives b1+4b2≤4Ig+Jg: an independent positive triple admits at most two nongrid prisms, a one-edge triple at most one; H3≥0. These inputs are graph counts, not consequences of absent 018 or 026. Thus base+4Ig+Jg≥2866 and c6≥0. In source coordinates base=rawedgebase+949.
+
+**No-018 integer endpoint.** For each F=0,…,54 and D=0,…,141 use both exact hull slacks and the [physical six/seven-anchor Fano price](https://github.com/mxym/math/commit/23f2f8a17db20de9414bb8c40470ae68ee3f5c74), including the maximum-light-clique ≤5 alternative. The independent checker reconstructs the 11 six-anchor and 4 seven-anchor price families. Taking the larger of the two lower bounds gives minima over D at F=42,43,44,45,46 of 112,104,97,99,104. Only F=44,D=139 survives T≤98. There I≥52, with equality necessary since increasing the even I by two increases the purchased hull budget by more than the available surplus. Hence g=2772−8·139−52=1608. A single surplus c3 costs 17637 and would force T≥104 here. The prior full-rank [native/026 tradeoff](https://github.com/mxym/math/commit/5f99a99e9c360bd5542486d49a6e8775561482b0) already implies J=0 for N=0 and T<1072. Therefore H=88: all actual Hoffman 22-sets there are the two endpoints of the 44 Fanos.
+
+**Replay.** Run `python3 -IBu verify.py` in the full checkout (standard Python and C++17); optionally pass the decoded atlas zip, the base small-shelf verifier, the whole-rank stock checker, the second-active-star-tariff directory and the fano-actual-anchor-price directory, in that order. The certificate is checked before the endpoint calculations. No LP solver or floating point is used.
