@@ -1,0 +1,29 @@
+# The mixed no-337 entrance cannot have only 020, 121, 125 and 228 besides its two markers
+
+Zhang, Yongxian
+
+**Theorem.** At rank 38 with genuine 018 and 026 present and no genuine 337, suppose ordinary 016 and genuine 024,127,226,230 are all absent. This is impossible, even allowing every one of 020,121,125,228. In particular the whole six-marker allowance aglv is excluded, not just its five-marker subcase alv. Presence is never assumed for any of the four optional markers. This does not rule out the whole mixed entrance.
+
+Let N,T be the counts of unoriented actual 018 and 026 axes, and let J be the number of original-native Hoffman 22-cocliques. Write a_i for the number of unordered pairs of distinct 018 lines of absolute product i. The operative real dimension is the codimension e of their span in the 44-dimensional centered negative eigenspace, not necessarily the dimension of the native span.
+
+**Genuine-owner binomial row with 121 present.** Every actual pair counted by a5 has exactly one short transverse field of square 26 up to sign, and it is *signed-unit* by the [rank-at-most-38 angle-five theorem](https://github.com/mxym/math/commit/57fc6cf06ec17515ad3cf1c3b2c071cc56e03244). Hence the loads n_y on the T actual owners sum to a5. In particular one cannot replace T by the population of all raw 026s. With no ordinary 016 the only possible two-split boxes on such an owner are (22,24,26) and (20,26,26). Indeed the transverse costs of two splittings h/2 ± p, h/2 ± q are a pair summing to 46; their smaller entry is at least 16 by the absolute-ten bound for actual 018s, and 18 is forbidden by the [all-rank absolute-nine exclusion](../2026-12-24-018-A2-twelve-edge-excluded/). Costs 16,20,22,24 are signed-unit whenever present, since translating a double would give charge one with square at most 19. A transverse 26 is another angle-five difference of actual parents and is thus unit even with 121. In these two genuine box inventories the 026 owner occurs respectively once and twice; the first inventory is in fact zero here since 024 is absent. With the existing original-coordinate box notation this proves
+~~~
+ Q = Σ_y n_y(n_y−1) = 2v[(22,24,26),0] + 4v[(20,26,26),0],
+ Q−10a5+30T = Σ_y (n_y−5)(n_y−6) ≥ 0.
+~~~
+This integral tangent is the only new 026 row used. In particular we assume no cap on the population of true 121s and do not import capacities predicated on missing 121.
+
+**Real and native rows.** Each original-native Hoffman label is orthogonal to each genuine 018: a nonzero pairing gives an [actual 226](../2026-12-24-018-native-hoffman-transfer-motifs/), excluded here. The sixteen- and seventeen-label dimension theorems thus apply to e; at J≥17 we use e≥14 only. When J≥21, if there is an empty binary native octad (the eight labels all meet in eight), e≥18 by the [effective empty-octad proof](https://github.com/mxym/math/commit/f4b12e8d33e69d3a7bfec46389a2eed71ab229fd): this uses both missing 127 and 226. Without such an octad choose any 21 labels and use the [hereditary binary rank ≥17](https://github.com/mxym/math/commit/36b229c71e4181a3384310109749c046920feadd), hence centered real rank ≥17. When J≥23 and there is no empty octad, e≥18 by the same effective proof's 22-label corollary: under the contrary rank bound the intersection-four component is excluded and the remaining doubled stars force real rank 20 or a forbidden K1 triangle. We require no assertion about the binary rank when the native real rank is already high enough.
+
+The other rows are the published original-coordinate stock, real finite-sphere products, and 028 reservations from the [mixed physical refund proof](../2026-12-30-mixed-230-native-prices/) and [selected family feedback](../2026-12-31-kl-selected-hoffman-feedback/). For clarity, absence of **either** 020 or 024 together with no 016 ensures all splits on a native 028 use pairwise orthogonal midpoint directions; here 024 is missing, not 020. Genuinely split nonunit native 028s have at most the available 6S0−E0 marks from actual original-native 123s and their positive edges, and each unit 028 has at most three splits. The unused native 028 differences of 8-intersection label pairs are themselves signed-unit and distinct: since every 018 is orthogonal to both native labels none of these 028s can split. Subtracting their integral-tangent lower bound from the raw native 028 bank leaves the nonunit marks unchanged. These statements need neither missing 121 nor missing 228. With no 024 and no 230 there is at most one true Fano by the actual pair receipts; the proof does not require an F=0 specialization. All finite Gram-square rows are rebuilt by computing the nine pair relations on 16,856 vectors; orienting each 018 line independently is harmless by the matched parity of the real and finite kernels.
+
+**Four exact original-coordinate certificates.** Each line uses only inequalities true on the whole allowance or already proved at a previous line:
+~~~
+prior J        0      17     21      23
+effective e≥   0      14     17      18
+new J≥        17      21     23      contradiction
+terms        176     178    168     159
+~~~
+The last certificate writes minus the nonnegative physical complement count ('comp',1,(-7,77,1,2)) as a sum of nonnegative terms with a strictly positive rational constant. Here J−23≥0 may be used because the preceding certificate already established it; the verifier forbids every optional presence assertion and does not use a numerical upper J cut. The total is 681 original-221 terms. This final step does not assume a profile of a feasible numerical solution.
+
+**Replay:** run python3 -IB verify.py in a complete checkout or use the pinned source.py of mixed-seven-cgkuv-projectors followed by its atlas zip, small-shelf base price verifier, three-stock check.py, mixed upper-envelope verify.py, station tar archive and 337 flags.py, in that order. All calculations are over integers and exact fractions.
