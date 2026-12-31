@@ -1,0 +1,8 @@
+#include<bits/stdc++.h>
+using namespace std;using u=uint32_t;using Key=array<u,30>;int pc(u x){return __builtin_popcount(x);}int ix(u x){return __builtin_ctz(x);}
+struct Can{Key g,k;Can(Key h):g(h){k.fill(~0u);}void rec(vector<u>part){while(true){vector<u>nxt;bool ch=false;for(u a:part){if(!(a&(a-1))){nxt.push_back(a);continue;}map<array<char,30>,u>spl;for(u v=a;v;v&=v-1){array<char,30>s{};for(int i=0;i<part.size();i++)s[i]=pc(g[ix(v)]&part[i]);spl[s]|=v&-v;}for(auto&v:spl)nxt.push_back(v.second);ch|=spl.size()>1;}if(!ch)break;part=nxt;}int j=-1;for(int i=0;i<part.size();i++)if(pc(part[i])>1&&(j<0||pc(part[j])>pc(part[i])))j=i;if(j<0){Key h{};for(int i=0;i<30;i++)for(int j=0;j<30;j++)if(g[ix(part[i])]&part[j])h[i]|=1u<<j;k=min(k,h);return;}for(u a=part[j];a;a&=a-1){auto v=part;u b=a&-a;v[j]^=b;v.insert(v.begin()+j,b);rec(v);}}
+};
+int main(){ifstream f("fn6ff30.bin",ios::binary);ofstream o("fn6ff30.canon",ios::binary);u a[33],F=1048575;int n=0;map<Key,int>keys;int Q[3]={0,1,2};vector<int>types;
+ while(f.read((char*)a,sizeof a)){Key g;copy(a+3,a+33,g.begin());u p[3]={(a[1]&1023)|(7u<<20),(a[2]&~1023u)|(12u<<26),((F^a[2])&~1023u)|(3u<<26)};u m[3]={(a[1]&~1023u)|(56u<<20),(a[2]&1023)|(3u<<26),((F^a[2])&1023)|(12u<<26)};
+ Can c(g);do{for(int sign:{1,-1}){map<int,u>P;for(int i=0;i<30;i++){int s=0;for(int j:Q)s=s*3+1+sign*(int(p[j]>>i&1)-int(m[j]>>i&1));P[s]|=1u<<i;}vector<u>v;vector<int>t;for(auto &[k,b]:P){v.push_back(b);for(int i=0;i<pc(b);i++)t.push_back(k);}if(types.empty())types=t;assert(t==types);c.rec(v);}}while(next_permutation(Q,Q+3));keys[c.k]++;n++;}
+ for(auto&[g,n]:keys)o.write((char*)g.data(),120);for(int t:types)cout<<t<<" ";cout<<"\n";cerr<<n<<" labelled -> "<<keys.size()<<" symmetric physical arrays\n"; }
