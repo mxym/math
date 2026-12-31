@@ -1,0 +1,32 @@
+# Every exterior 024 balances the other supports and blind sets; no double cube
+
+Zhang, Yongxian
+
+Fix the zero complement B of size 55 of an actual 444 in an SRG(99,14,1,2). Every two exterior 024 axes f,g are balanced on one another's support and blind seven-set: f·|g|=f·1_{K_g}=0. For their absolute product j=0,2,4,6,8 the possible common support sizes are contained in
+~~~
+j        0       2        4    6  8
+s     0,8,12  2,10,14  4,12   6  8
+~~~
+Consequently there are at most **20** exterior 024 lines on a given B; at most **15** if their real span has dimension at most seven. All statements are independent of seven-rank and palette.
+
+We use the notation and two-shore count in the [even-angle theorem](../2026-12-31-444-exterior-even-angles/). Orient for j≥0. Let W,X be the aligned/opposed shared sites and U,V the private sites of f,g. At j=0 the only unequal candidate for the f−g double distribution on X is 4:3, with |X|=|W|=7 and |U|=10. Since −g is also a zero-product representative, W must likewise split 4:3 on f-signs. The four-vertex shore of X must have degrees ≥2 and its neighbor-pair sum is at most 2 binom(3,2)=6. Its edge count E is therefore ≤9 (already 3,3,2,2 cost eight pairs). Its four sites require 16−E≥7 further, *distinct* opposite-sign neighbors in U: they cannot touch W, and each U-site sees at most one site of the given g-sign. But either private shore has at most 12−3−3=6 sites. This excludes the 4:3 shape.
+
+The remaining nonunit cases have X split equally, k:k, k=2,3,4. For k=2,3 each private shore has at least 4,5 sites respectively by the X-to-U budget in the even-angle theorem. For k=4 the X-to-U budget is ≥4: summing binom(deg,2) over four vertices is at most 12, giving E≤12. The even-angle proof gives a_large−a_small=4d and u_small≤7+2L−3d, 2L+3d≤7. Here d is the shore-size difference in U, and the a's are its height-one counts for g. The argument only required equality of the two double populations; it applies verbatim to k=4. Since |U| is even, d>0 would imply d≥2 and u_small≤1, impossible. Thus both U shores have the same size, and W, too, is balanced. In the signed-unit case W is balanced by the [small aligned intersection theorem](../2026-12-31-444-exterior-no-nine/). It follows that f·|g|=0; applying this to the opposite role also balances g·|f|. This includes f=g by signed balance. By the [127 inverse](../2026-12-31-444-exterior-short-lattice/), the half-sum of the two recovered true fields is
+~~~
+ μ_g=(A−3I)|g|/2−1−1_Z=1_(P_g)−1_(K_g)−|g|/2 .
+~~~
+Taking its product with f, using Af=−4f and f=0 on Z, balances K_g as claimed.
+
+**The 16-contact endpoint.** Here j=0 and both X and W have four sites per shore, by f−g and f+g. Each U shore has size four. Each of the four sites in X_s has four f-opposite neighbors in X or U, and no U vertex can receive twice from that X shore. Thus X has ≥12 edges. The pair bound above gives exactly twelve, equality requiring constant degree three (the minimum of the four binomial terms for degree sum twelve is twelve). Hence X induces K₄,₄ minus a perfect matching, the cube. Replacing g by −g gives the same for W. No W vertex is adjacent to any X vertex: they agree in one of the two fields. Every U or V site sees one vertex of each cube; these have opposite signs in the other field. It can therefore have no neighbors in the *other* private set (already one in each signed shore of that field), and its internal private degree is two. Each cube site has one neighbor in each private set and one remaining B neighbor. K_f and K_g are both entirely outside the union of the two supports.
+
+Put b=|K_f∩K_g|, p=|P_f∩P_g|. The squared norm of μ_f−μ_g is on one hand 16−2p+14−2b+16/4 because both blind sets avoid the full union of supports. On the other hand put d=1_U−1_V. Then d²=16 and dᵀAd=32 (two internal eight-edge sets, no cross). Using (A−3I)²=21I−7A+2J gives norm (21·16−7·32)/4=28. Thus p+b=3.
+
+**All physical local rows.** Group U,V,W,X by their two signs, eight groups of four. On B outside them classify by each of the two heights 0 or 1, yielding b,7−b,7−b,9+b sites. Within Z group by both heights 2 or 3, yielding 28+p,8−p,8−p,p. Empty colors are discarded. The files enumerate over the four b values separately. Every site outside a cube sees at most one neighbor in each of its two shores, since any pair in a cube shore already has both common neighbors inside. For each central color, list all allocations of its six (or ten) B neighbors and its eight (or four) Z neighbors among the colors, absent loops. The two fields prescribe 0 and 4 signed neighbors on their supports, and exactly the specified height of each sign off support. Cube and private links obey the preceding paragraph. At a site x, the Y=1_P−1_K−1_(positive shore) field satisfies AY=−2−4Y, i.e. d_P=d_K+d_(positive shore)−2−4Y. In particular d_P=2 on the 024 support, 3 or 4 on its blind sites (the blind graph is P₄+P₃), and zero on P itself. The [seven-core pair budget](../2026-12-31-127-long-seven-core/README.md) leaves only two sites off the support, blind set and P with two positive neighbors, all others having ≤1; both exceptional sites have height two by the [two-surplus-site theorem](../2026-12-31-127-long-two-poles/README.md). We thus allow d_P≤1 on height-one B and ≤2 on height-two Z.
+
+The aggregate feasibility check uses no floating point. For a color i (population c_i) and its neighbor vector v at a site of color a, impose the population rows, undirected edge symmetry, and for each i≤j the SRG row with coefficient
+~~~
+ v_i(v_j−[i=j])+[a=i]v_j,      right side 2c_i(c_j−[i=j]).
+~~~
+This follows by counting ordered length-two walks, with the one-step correction from A²=12I−A+2J. For b=0,1,2 the common pole has no permissible neighborhood (it sees ≥6−b distinct blind sites; its six sites in each support have at most four duplicated cube neighbors, giving ≥8 others and exceeding its ten B neighbors). At b=3 the printed 26 integer row weights make the sum of the colorwise minimum column costs exceed the weighted right side by 16. Every actual graph would have equality. This excludes the last double cube.
+
+The even-angle two-point table now gives the stated list. In particular 10s+j²≤144 on every distinct pair. Cauchy over the 55 coordinate multiplicities and the Gram frame inequality in dimension d yield N≤67.2/(576/55+57.6/d−14.4), rounding to 20 and 15. Nothing here asserts the existence of either extremal family. Run `python3 -IB verify.py` (standard library only).
