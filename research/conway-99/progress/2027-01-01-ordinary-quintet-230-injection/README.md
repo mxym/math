@@ -1,0 +1,29 @@
+# A genuine 230 pays at most once for any four-contact ordinary outsider
+
+Zhang, Yongxian
+
+In a putative station-rank-38 Conway graph, with no palette hypothesis, let E count actual pairs (S,g) consisting of a fivefold ordinary-016 square S and an unoriented outside ordinary axis g meeting four of its occupants at absolute product four. Let G230,0 count genuine charge-two, cost-30 fields with independent four-point positive shore. Then **2E ≤ G230,0**. Both receipts of each pair are genuine and are not reused by any other pair, even at a different positive diagonal. This is not an exclusion of E>0.
+
+## One receipt and its inverse
+
+Use the [four-contact theorem](../2027-01-01-ordinary-quintet-singletons-satellites/) and its notation. On either chosen diagonal p,q orient the square sign s and all five occupants f_i positively there. Orient g so its contacts have signs +++−; r is the negative arm, o the omitted arm. Write W for the signed genuine 020 of the pencil, B=W−g−f_r and Z=f_o−B. The receipt Y=d_p+d_q−Z is genuine (d_x=(3I−A)e_x); reversing the square orientation gives the other, distinct receipt.
+
+For precision let H_i be the four private W sites in arm i, and Q_i the four g sites in a contacted arm. Remove H_o,H_r, and all eight g∩W sites from W; call the four remaining signed sites R. They are two positive and two negative: H_o and H_r each split 2+2, and g∩W contains four of each sign, since its four positive-contact wings visit the four roots once, and its three positive subsidiary squares each split 2+2. All sites in R belong to positive arms and miss S and its neighborhood. Let u be the four chosen positive-arm wings, v the four unchosen negative-arm wings, and w all eight omitted-arm wings, signed as on their respective original arms. Pointwise
+       
+    Z = 2s − R + u + v + w.
+
+At a root precisely four of its ten wings occur in u+v+w (one, one, two respectively), with opposite sign to the root. Four triangle caps are unused. Thus Y is positive exactly on p,q and the two positive sites y,z of R. All four are independent since the W shores are independent and W is blind to the square. The other diagonal is zero. Of the two p-wings in any positive arm only a chosen wing of u can have Y-value zero; all its other p-wings have Y-value −1. Across all positive arms only one p-wing is chosen. The same holds at q.
+
+Given Y and its actual marked positive pair {p,q}, the two common neighbors determine the other diagonal, hence the pencil and its five occupants (the ordinary square cap is five). Z=d_p+d_q−Y. Since Z=f_o+f_r+g−W and W·f_i=4, its scalar products on the five signed arms are 16 on o, 12 on r, 8 on the three positive contacts. Therefore g=Z+W−f_o−f_r is recovered. No orientation choice doubles this inverse.
+
+## Even complementary marks cannot be reused
+
+Recall the [ordinary same-shore rule](../2026-12-28-rank38-ordinary-016-cap142/): if two distinct ordinary axes contain two common positive sites, both axes contain both actual common neighbors on their negative shores. Every ordinary support has the known 8+8 bipartite C8 core of valency four. Relative to any square on this core, the four dark sites, those outside the square that are not adjacent to it, induce a graph with minimum degree one and no square. The standard-library verifier checks this on all twenty actual squares of the labelled core, without any quotient or assumed signage on a new square.
+
+**A crossing pair**, say {p,y}, cannot be marked by a second receipt. Let f be the original positive arm containing y; it also contains p positively. A new fivefold pencil on that diagonal has an occupant distinct from f. By the same-shore rule both common neighbors of p,y are in f. Because y avoids S and the f core uses no triangular caps of S, both are the two negative p-wings of f. At most one is zero on Y. But a marked diagonal has both common neighbors zero. This excludes all four crossing pairs; it does not claim that no crossing pair can have two zero common neighbors without being marked.
+
+Suppose instead that {y,z} is a second marked pair. If y,z belong to the same original arm f, its subsidiary square Q uses two W sites, necessarily the two negative dark sites of f; its two wings are positive. There is a new occupant different from f, hence the two common neighbors of y,z are both in f. They cannot both be dark sites (the four dark sites induce no square), and they cannot be on S because W is blind. At least one is a negative wing, outside Q, at p or q. That wing is −1 on Y, contradicting the second marked pair. Thus y,z belong to different positive arms. By reversing the roles of the two receipts, p,q likewise belong to different positive arms of the new pencil.
+
+Take the original positive arm f containing y. It misses z. Each of the new positive arms containing respectively p and q contains both y,z, so is distinct from f. Apply the same-shore rule first to p,y and then to q,y. Within f, y must see both negative p-wings and both negative q-wings. These are four distinct neighbors, already the entire valency of y in f. But y is a dark site of f and has at least one further dark neighbor, not a wing. This contradiction rules out complementary marked pairs and proves the inventory bound.
+
+**Unmarked comparison.** For any genuine 230 with e positive-shore edges, the sum of its four positive sites' negative-shore degrees is 32+2e (the field equation). The sum of their pairwise negative-neighborhood intersections is at least 6+2e, since at most 26 negative sites are available. The sum is at most 12−e−2h, where h counts positive nonedges with both common neighbors zero. Consequently 2h≤6−3e. A marked positive pair is among these h, but it is the additional fivefold geometry above, not this unmarked count, that makes the receipt globally unique.
