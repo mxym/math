@@ -1,0 +1,29 @@
+# A pure two-angle octad has an unpinned positive pencil
+
+Zhang, Yongxian
+
+In a station-rank-38 SRG(99,14,1,2), select any eight distinct actual Fano axes with all pairwise absolute products two. Call a triple **positive** if its three Gram entries multiply to a positive number; equivalently, all three products can be oriented +2. Call it **unpinned** if its three physical supports have no common site. Then:
+
+* At least eight positive triples are unpinned, and two unpinned positive triples can be chosen on disjoint *axis labels*.
+* Some base pair belongs to two distinct unpinned positive triples. Thus the same oriented pair of Fanos has two distinct +2,+2 satellites, neither of which uses either site of the base common edge.
+* In the signed eight-type with 24 negative triangles, at least two base pairs have this property. This type also has an unpinned pencil whose two satellites have product +2, and one whose satellites have product −2, after orientation to the same base. These two assertions need not use different base pairs.
+
+No palette exclusions enter. This is necessary for an octad, not an exclusion of the octad. A triangle of axis labels is not required to be a triangle of vertices in the underlying graph.
+
+## Finite packing on eight labels
+
+Use the two signed representatives of the [absolute-two octad catalogue](../2026-12-31-fano-two-clique-cap-eight/README.md); the first and second have respectively 24 and 32 negative triangles. Each physical site supports at most four of these axes by consistency of the local signs (one may also exhaust all five-subsets of both representatives). Each pair of axes shares the endpoints of an actual edge, with exactly the two opposite signs on either axis. No three axes share two sites by the [two-Fanos-per-edge theorem](../2027-01-01-fano-coedge-at-most-two/README.md).
+
+A record is a consistent signed triple or quadruple of labels, representing **all** eight memberships at a site of multiplicity at least three. Two different site records cannot be chosen together if they share three labels, or if they use the same signed slot of a shared pair. Thus any actual octad yields a compatible choice of records. Its pinned triples are precisely the triples contained in the chosen records. This characterization is one-way: some abstract record choices need not have physical realizations.
+
+Each type admits the eight base pairs listed explicitly in packing.py, each having only two site slots. Every triple record consumes at least one such slot and each quadruple at least two in type I, four in type II. Direct subset recursion gives at most four simultaneous quadruple records in type I and two in type II. Hence the number of pinned triples, n3+4n4, is at most 24 of 32 or 16 of 24, respectively.
+
+For two putatively unpinned triples forbidden simultaneously, require that at least one record containing either triangle is selected. Test all disjoint pairs of triples this way: no compatible selection covers the requirements in either signed type. For the analogous requirement on positive triangles sharing two labels, in type I one may exempt any single base pair and still obtain no selection. Restricting requirements instead to either sign of the satellite pair also gives none. For type II test all shared pairs without exemptions; there are exactly eight possible record selections, with eight triple sites and two quadruple sites each.
+
+The branching oracle picks an uncovered requirement with the fewest remaining candidate records, and branches on its first selected record (previous candidates in that requirement are excluded). In exhaustive mode all compatible extensions are enumerated also when every requirement is covered. Quotient the eight residual selections using signed permutations preserving the actual Gram matrix: fixing the first sign determines all others up to a joint reversal. All eight form one orbit.
+
+## Check on the actual physical union
+
+Reconstruct the representative by first naming its ten high sites, then filling each uncovered signed pair slot, then naming enough distinct private sites per shore to reach seven. The resulting 70-site signed table is fully determined up to names of identical private sites. Use variables for its unknown adjacencies. As in the [earlier odd support certificate](../2027-01-01-fano-eight-odd-support-twelve/README.md), the two shores are independent, internal degree four, each same-shore pair has two opposite common neighbors, and any external site has either one neighbor on each shore or none. In the latter case it is blind. There are fifteen independent blind sites per axis, each other actual shore contains exactly one of them, and a pair of axes has two common blinds. See the [physical Fano pair theorem](../2026-12-24-fano-k2-common-edge.md) and [blind intersection census](../2026-12-31-fano-venn-cubic-native/README.md). Impose degree at most fourteen, and degree-of-common-neighborhood plus the adjacency indicator at most two. It suffices to include only common-neighbor summands where one of the constituent edges is prescribed. The 29 omitted sites impose no further restrictions in this test. **No assumption on the XOR weight or its induced graph is made.**
+
+Run `python3 -IBu verify.py` using Python standard library and a C++17 compiler. Optionally specify `--upstream PATH` for the unchanged two C++ files truelearn.cpp and rupcheck.cpp from the linked odd-support package. The first generates a certificate, the second verifies every added clause independently by unit propagation and requires the empty clause. The complete replay generates 62,567 Boolean variables and 180,940 clauses, then checks 95,345 RUP additions. The quicker `--front-only` stops before the physical check and does not prove the type-II pencil conclusion.
