@@ -1,0 +1,31 @@
+# Common signed edge constraints: five fields are the maximum not ruled out here
+
+Zhang, Yongxian
+
+In the L+226 palette, on twelve odd sites with five positives, no pole, a fixed negative-double set I inducing just one edge supports **at most five distinct signed four-direction fields**. It need not support five, and this is not a cap on presentations of a single W. We exclude *all six*, not just one possible charge-six centroid. The check below can use the short-field part of the preceding [six-field centroid theorem](../2026-12-31-twelve-six-repeats-cubic-center/) before its 104-field enumeration. In particular, this proof does not need the 104 enumeration, a charge-two norm-22 exclusion, or the distribution of the individual positive roots of a 337.
+
+Suppose six fields exist. Write I=J∪H, where J consists of its 19 isolates and H consists of its two adjacent ends. As in the preceding theorem, X_i=−4·1−(3 Id−A)1_I−3W_i are integral charge-three fields of squared norm 97. The distance-18 graph has no triangle. Recall briefly why the squared distances here are all 18 or 20, even without ruling out cost 104: letting a count 18-pairs and b sum half the excess over 20, the mass bound for ΣX_i/3 gives a−b≥8; Mantel gives a≤9. A possible single 22 then requires K3,3 as the 18-graph, and a three-field centroid on its part would have squared norm 35 with 19 independent negative points, impossible by the previous short-field proof. All pair axes are unit (a double on a neutral of cost ≤20 shifts to charge ±1 of norm ≤15, below the established minimum 21). Consequently outside I, the nonzero W_i at any given vertex all have the same sign.
+
+Both shores of each pair axis are independent. For true 018 this is the known all-rank shore theorem. For a true 020, if positive points p,q are adjacent, d_p+d_q−f has charge two and norm 36+20−28=28. It is unit: a positive double would shift to charge one with norm at most 15, a negative double to charge three with norm at most 31. Thus it would give a missing genuine 228. Reverse f for its other shore.
+
+Every integral triple center (X_i+X_j+X_k)/3 has cost at most 41 since a triangle of three 18 distances is impossible. It takes values in [−2,2]: a triple-valued site in either direction shifts the norm below the mass bound of charge two or four. It has at most one positive double. Indeed subtracting d_p at a positive double gives a charge-two field of norm at most 24, which has no double sites: a positive double there shifts to charge one with norm at most 11, and a negative double to charge three with norm at most 27. A second former +2 would still be at least +2 after the first shift. This argument **allows** native 222 and does not otherwise classify the triple centers.
+
+## The 129 station roles
+
+Let j=d_J(y), l=d_H(y). At an exterior station y record the common sign s (0 if all six fields vanish) and the subset S of the six indices for which W_i(y)=s is nonzero. Put a=|S|. Then j≤7 by independence of J, 0≤l≤2. At a triple of labels selecting k of S its center value is j+l−4−sk. Require it to be in [−2,2] for every feasible k. Alongside these exterior roles, the single J role has (j,l)=(0,0) and the H role (0,1); both have empty label subset, base value −2 rather than 0. Thus 129 roles suffice; their populations are unknown nonnegative integers.
+
+Use 19,2,99 for the sizes of J,H and the whole graph. Sum a separately over each sign to obtain 30 positive and 42 negative incidences. Exactly one site has l=2 by λ=1. The sum over vertices of binom(a,2) is the total pair-intersection of the twelve-odd supports. Each pair contributes 12−d_ij/2, so this total is at least 12 binom(6,2)−4·6²=36 by the earlier variance bound; at most 2 binom(6,2)+floor(6²/4)=39 by Mantel. The sum of all positive doubles over individual stations and triples is at most binom(6,3). A station contributes binom(a,k)binom(6−a,3−k) when its center value at k is +2.
+
+## Common physical edges, not six separate neighbor counts
+
+For each site's six values take the high labels to be S for positive sign, its complement for negative sign, and empty for a constant role (the full set would be equivalent there). If x,y are adjacent, then their high sets are disjoint or have union all six labels. Otherwise labels i,j can be chosen high at both, respectively low at both, giving a same-shore edge of W_i−W_j. This one condition couples *every* difference on the same real edge.
+
+For a pair of roles with support sizes a,b, attach h=|S_x∩S_y|. Range over all possible h, intersect one concrete representative pair of subsets and impose the common-high rule. Since the rule is permutation-invariant, this suffices and requires no automorphism of the actual fields. Exclude a J neighbor of a site with j=0 and an H neighbor of a site with l=0. The one cap with l=2 sees no private H-wing site by λ=1 and has no loop; thus two non-H roles with l=2 and l'>0 cannot give an edge. There are 5,704 unordered edge roles. Each real edge counts once with its actual two roles and its intersection size.
+
+For each station role sum seven identities over its member sites. The degrees count 14, then the numbers of J- and H-neighbors count j,l. The sums of the neighbors' j and l counts are respectively 38−j+12[y∈J] and 4−l+12[y∈H], by A²=12 Id−A+2·11ᵀ. The final two rows sum AW_i(y)=−8−4W_i(y), respectively for i∈S_y and i outside S_y. An oriented edge toward a station of sign t, base c, subset size b contributes ac+th to the first field sum and (6−a)c+t(b−h) to the second. For equal station roles, both endpoint incidences still contribute separately to these seven equations. The station, edge, and three inequality-slack variables are each bounded above respectively by 99, 693, and 693 (the actual slacks are smaller).
+
+**Exact certificate.** The 656 nonzero integer multipliers on the 912 equations demand 999,970; the sum over columns of their upper bounds times their positive prices is only 473,715. The strict deficit 526,255 eliminates all six-field families in this band. Replay with standard Python only:
+~~~
+python3 -IB verify.py
+~~~
+The two inputs are this checker and prices.json. No prior solver call, prior elimination of opposite-shore positive roots, or individual square census is needed to reconstruct its columns.
