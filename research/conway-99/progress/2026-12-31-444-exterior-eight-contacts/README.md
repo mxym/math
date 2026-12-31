@@ -1,0 +1,28 @@
+# The actual blind and pole sets at exterior product eight; at most 19 lines
+
+Zhang, Yongxian
+
+For two exterior 024 lines f,g of a fixed 444, at absolute product eight their two seven-blind sets are disjoint, their eight positive pole sets meet exactly once, and each support includes four sites of the other's blind set. Their common eight-set (after acute orientation) has ten or eleven induced edges. This does not exclude the two surviving types. For the entire 444 complement there are at most **19** exterior 024 lines, in every rank and palette.
+
+**Counting terms simultaneously.** Use the [balanced-overlap theorem](../2026-12-31-444-exterior-balanced/README.md) and its notation W,X,U,V. In each f or g sign, X has k sites, W has l=k+j/2 and each private set u=12−k−l. Its two private shores have the same number a of sites active for the other field, by the signed-shore edge count in that theorem. The same a holds for both roles: put A=4k−E_X and B=4l−E_W, where E denotes induced edges. These are respectively the per-shore private-to-X and private-to-W counts on either field. Each active private point sees one site per sign of the other field. Thus the total private-to-private edge count equals 2(2a−A−B) from either field, forcing the a values to agree. A private shore's total internal edge count to the opposite private shore in its own field is 4u−A−B. Each blind set hits the other support in v=2(u−a); its intersection b with the other blind set is at most 7−v.
+
+Set p=|P_f∩P_g|. As in the balanced-overlap theorem, the half-sum μ_f=(A_graph−3I)|f|/2−1−1_Z equals 1_(P_f)−1_(K_f)−|f|/2 (A_graph denotes the adjacency matrix). With d=1_U−1_V, d²=4u and dᵀA_graph d=4(4u−2a). Computing (μ_f−μ_g)² by this equation and by its coordinate expression gives
+~~~
+  14a−7u = 30−2(p+b)−3u+4a,       p+b=15+2u−5a .
+~~~
+
+The [nonunit mass proof](../2026-12-31-444-exterior-unit36/README.md) has a useful correction here. For h=f−g write m=24−j−2k for its one-shore mass and e=a−B for the number of edges within each h-shore (from U_s to V_{−s}). They all join two singles; every double has no same-sign neighbor. In the positive-shore weighted codegree upper bound one loses one for each adjacent pair on that shore, hence e. In the negative-shore lower bound, each endpoint of a same-shore edge needs at least one extra positive-neighbor unit beyond four; binom(4+h,2)−binom(4,2)≥4h. Thus a further ≥8e is spent, also when an endpoint occurs on multiple edges. With the 44-site two-three tangent this yields
+~~~
+   9(a−B)≤(m−11)(m−12)−4k.
+~~~
+This remains valid for k=0 by the [signed-unit excess formula](../2026-12-31-444-exterior-short-lattice/README.md). For f+g the doubles are on W and the own-shore edges number a−A; use the same bound with k replaced by l and m replaced by m+j=24−2k. On either W or X of shore size n≤4 the maximum edge numbers are 0,1,4,7,12 by two-codegrees on each shore.
+
+**Twelve cases at eight.** The difference is signed-unit, k=0,l=4,u=8; r=8−a is the number of other-field blind sites in each private shore. The equations give p+b=5r−9, 0≤b≤7−2r, so r=2 or 3 and b=0 or 1. The unit difference has sixteen sites per shore; its same-shore edge count e satisfies 0≤e≤2. Of each private shore's eight points, r are blind, 8−r−e see W, and e are active but do not see W. E_W=8+r+e; every W vertex has two to four W-neighbors, since both signed fields need four opposite sites and B-degree is six.
+
+Group the two private sets by field sign and these three types, W by its two signs, the other fifteen B-sites by their two heights, and Z by membership in the two pole sets. Every permitted star in stars.py has the full 6/8 or 10/4 B/Z valencies. Enforce each 024 signed-neighbor equation, its exact heights, the W counts just explained, both 127 equations, and the possible pole-neighbor counts from the [seven-core](../2026-12-31-127-long-seven-core/README.md) and [two-surplus-poles](../2026-12-31-127-long-two-poles/README.md) theorems. At r=3 the two actual differences Y_f^s−Y_g^s (using the same signed shore s) have norm 14a−7u+(48−2j)/4=22: the cross term is zero by balance. They are signed-unit and each shore is a matching; this last fact follows directly by translating a same-sign edge to a unit charge-two norm-30 field, as proved in the [reverse ordinary three theorem](../2026-12-31-reverse-ordinary-three/README.md). At r=3 all six records have an empty required color. For r=2 the four inadmissible records have strict integer prices on all generated columns. The population, edge-transpose, and full two-step rows and the minimum-column test are as in the balanced-overlap theorem. The two surviving records have r=2,b=0,p=1,e=0/1. The enumerator is a necessary relaxation, not a completion test.
+
+**Global bound.** The verifier enumerates k,l,u,a,E_X,E_W,b,p with the preceding integer inequalities and the balanced-overlap table (particularly k≤3); it retains the two actual conditions at eight. The resulting 23 relaxed records, with s=|supp f∩supp g|, all satisfy
+~~~
+  6(7s−2v+4b)+5j² ≤ 608 .
+~~~
+For each line use the two B-row indicators S and K of sizes 24 and 7. The positive definite matrix [[7,−1],[−1,4]] yields the displayed two-set scalar product, since both cross-intersections have size v. Coordinate Cauchy for this matrix gives the lower bound N²(7·24²−2·24·7+4·7²)/55 on its sum over all ordered pairs. The sum of j² is at least 576N²/8; the diagonal of the combined score is 4056. Hence N≤(4056−608)/(6·3892/55+5·576/8−608)<20. All axes are counted without sign. Run `python3 -IB verify.py` for a solver-free, complete integer replay.
