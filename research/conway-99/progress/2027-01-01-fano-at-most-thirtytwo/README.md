@@ -1,0 +1,29 @@
+# A rank-38 Conway graph has at most 32 genuine Fano axes
+
+Zhang, Yongxian
+
+For a putative SRG(99,14,1,2) of station rank 38 over F7, the total number F of genuine unoriented Fano axes is at most **32**, with no marker hypothesis. This rules out the complete F=33 layer, not any whole entrance or rank. The [physical bound F≤33](../2027-01-01-fano-five-at-a-vertex-33-total-510/) and [induced defect graph](../2027-01-01-fano-33-defect-graph/) give the starting point.
+
+**Passing to exactly thirty axes.** Suppose F=33. Write h≤3 for the number of strong pairs (absolute product four). They are a matching. All other distinct pairs have absolute product one or two, called weak; call the two-pairs blue. For an axis f let d be its strong degree, s the total deficit on its 14-site support, and b its blue degree. The physical intersection table gives b=24−3d−s, with 0≤s≤3−2d. In particular b≥21 for d=0 and 20≤b≤21 for d=1. The [common-neighbour argument](../2027-01-01-fano-33-thirteen-common-neighbours/) gives two weak anchors with at least thirteen mutually weak common blue neighbours. Here is the counting step for convenience. The total blue degree is 627+Σδ²−6h≥710−4h≥698, using Σδ²=99−2(n₁+n₂)+10z and n₁+n₂+h≤8 in the defect notation. Summing common blue neighbours over anchor pairs therefore gives at least 33·210+5·21=7035. Removing strong anchor pairs costs at most 3·21. For every strong pair inside a common-neighbour set, removing one of its ends costs one; summed over weak anchor pairs such a strong pair costs at most binom(21,2). The remainder is at least 6342>12·528.
+
+Keep the anchor pair and thirteen such neighbours. They contain no strong pair. Delete one endpoint of each strong pair without touching these fifteen axes; then delete arbitrary additional unprotected axes until exactly three have been deleted. Every one of the thirty survivors has blue degree at least **18** among the thirty: if d=0 it lost at most three blue neighbours; if d=1 it lost its strong partner and hence at most two blue neighbours.
+
+**Finite model and complete domain.** The residue classes of the actual neutral fields are in the six-dimensional nondegenerate square-discriminant F7 space, with the real integral inner products reduced mod 7 (the rank-38 quadratic-space fact used e.g. in [the rooted Gram argument](../2026-12-31-fano-seven-light-sixteen/)). The axes have norm 14, hence are isotropic. On a weak family all off-diagonal products are nonzero and their residues ±1, ±2 distinguish the two absolute products. In particular no two selected vectors are proportional. Orient the anchors to product a=1 or 2. They form a hyperbolic plane with basis e,e' of product one, and the anchors are e and a e'. The four-dimensional orthogonal complement has nonsquare determinant because the plane has determinant −1, a nonsquare mod 7. By classification of nondegenerate quadratic forms in odd finite characteristic it has model diag(1,1,1,3). Use the order (t,u,v) for te+ue'+v. Orient every other point to u=1 or 2. Exactly the following candidates need be considered:
+```
+u∈{1,2},   at∈{1,2,5,6},  v∈F7^4,   2tu+v·v=0.
+```
+There are 2800. Two candidates are compatible precisely when their product tu'+ut'+v·v' is ±1 or ±2. The common blue candidates are the 700 with u=2 and at=±2. At least seven of the thirteen share the same sign at the second anchor, i.e. the same t.
+
+In a fixed common-blue t-layer the residual v has specified **nonzero** norm −4t; take one first v by orthogonal transitivity. For a second compatible point in that layer its orbit under the stabilizer of the first is determined by its product with v and its dependence on v (record the scalar in a dependent pair). Indeed the corresponding span map is then a linear isometry and Witt extension applies, including when that span is degenerate. These isometries fix the two anchors. The two t-layers together give ten ordered starting representatives for each a. No station graph automorphism is assumed.
+
+**Integer exhaustion.** Extend each representative to seven compatible points in its own t-layer. Retain the full common compatibility list in *both* layers, then extend to thirteen in their union. This covers every eligible set, possibly more than once. At either depth, repeated removal of independent color classes partitions the current choices. While branching backwards, the available prefix is covered by the color classes up to the current label; prune only if that many additional points could not reach the target.
+
+For each thirteen, intersect the compatibility lists of all its members on the entire 2800-point domain. The intersection excludes the selected points themselves (self-product zero). Fifteen further points are required in addition to the two anchors and the thirteen. Repeatedly remove optional points whose blue degree in the two anchors, thirteen and entire current pool is less than eighteen. Reject also if a fixed point has insufficient degree or fewer than fifteen options remain. Every actual extension would survive every pass. **No pool survives:** the minimum-degree test suffices without an assumption that mere pairwise compatibility is realizability.
+```
+anchor a   rooted sevens   thirteen records   pools with ≥15 options   after degree test
+1             5,097,866         55,906,076                   94,752                   0
+2               350,184             67,592                    3,264                   0
+```
+These are search records, not counts of unlabeled configurations. This is a contradiction for both possible anchors.
+
+**Reproduction.** Run `python3 -IBu verify.py` with a C++17 compiler. Both finite domains, all matrices and all search records are constructed afresh. The program checks the full counts and zero survivors; no LP, external dataset or saved enumeration is used.
