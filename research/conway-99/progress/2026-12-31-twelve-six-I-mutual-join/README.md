@@ -1,0 +1,29 @@
+# Reciprocal 42-station overlap test at six positives: population 2677
+
+Zhang, Yongxian
+
+**Upstream convention.** Use the [Hoffman-safe verification](../2026-12-31-twelve-six-seven-222-safe/) for the twelve-odd six-positive source domain. It admits all charge-two norm-22 fields and gives the same 80 retained populations and pair masks.
+
+This is a finite check in the L+226 palette at rank 38. On a physical square with all four one-negative-cap 226 directions occupied, let W be the sum of the four fields minus the four corner station columns. Assume W has twelve odd sites and six positive sites. Consider the particular 8-field population indexed 2677 in the published twelve-six census. It has 22 double-negative sites I; k=e(I) is already restricted to 4,5,6 by the preceding all-parent results. No other parent is identified with 2677 by this computation. An apparent charge-two field of cost 22 is **permitted**, and the original 80 complete edge masks agree with the conservative Hoffman-safe replay.
+
+**Result.** Population 2677 cannot occur. The complete coverage, keeping parent diagrams separate from agreeing pairs of diagrams, is:
+
+| k | Original 26-site geometries | After sign tests | Agreeing 42-site pairs | Soft-budget pair stops | Unresolved after exact second pass |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 2,025 | 447 | 1,266 | 0 | 0 |
+| 5 | 23,711 | 6,908 | 26,118 | 6 | 0 |
+| 6 | 25,911 | 6,823 | 18,012 | 7 | 0 |
+
+The combined 45,396 candidate pairs are counted only once. At k=5 the six soft stops belong to three original rows, and at k=6 the seven stops belong to six rows. Rechecking those whole rows (including already impossible entries) visits 12 and 18 pairs, respectively, not another 30 potential examples. Every mandatory strong-pass search finishes without a budget stop or extension. This result does not exclude the other four residual indices.
+
+**The two named cores.** The original 26-station board is obtained by putting the twelve odd sites on the previous named 14-site corner/marked kernel; the complementary 26-station board names the four corners and every double-negative site. They have ten named stations in common (the four corners and six I sites). A state consists of the true 16-by-26 rectangular adjacency matrix between the other 16 complementary sites and the original core; its ten common columns are already prescribed. Relabeling identical row types in either local source alone does not identify the two different local stations. Fixed common types are unique in the complementary core, as checked explicitly. When a complementary exterior row is represented modulo type-preserving graph symmetries, masks.py expands its named mask through **all generators used to compress the source domains**, retaining the entire orbit, not just a canonical mask. No extra symmetry is required in the finished 42-station graph. The two boards may not be concatenated into a purported example: all 57 unlisted stations would still need an extension.
+
+**Row/column pruning.** Every true one of the sixteen new I stations must take an originally allowed exterior mask, matching the ten common coordinates and the already compiled original-star lists. A noncommon old station, viewed from the complementary I board, must take an allowed mask of its own type and common bits (used for k=5,6). At an old station, the exact number of new I neighbors is d_I minus previously named I neighbors. From the known field W on an actual station v with odd signed shore P−M, d_I(v)=4+2W(v)+(d_P(v)−d_M(v))/2. For an old/new pair with their edge bit b, their common neighbors *among both disjoint pieces*, plus b, cannot exceed two. For an old/old pair the capacity remaining for simultaneous new neighbors is exactly 2−adjacency−already named common neighbors. Removing an old row mask lacking support against any other old row, or any of the sixteen new masks, is therefore necessary; cutting options by a lower bound on common neighbors is safe. After fixing all neighbors in both pieces, remaining named negative-mother and corner-class demands must be compatible with the remaining population of station types (the earlier audited physical finance bound). None of these restrictions assumes that a globally consistent matching of the remaining 57 rows already exists.
+
+**Branching.** At each node the verifier tries every remaining individually admissible option of the least-domain new station under those capacities. The projection tests use the preceding integer −4 and +3 eigenspace Gram matrices. For undecided soft-budget checks, the strong verifier also includes the actual integral signed-transfer field and tests the second station projection jointly; it uses exact GMP rationals/integers. In any PSD Gram matrix the Schur complement on an independent block is PSD; checking its diagonal, pair minors, or full pivots is necessary. No rejection relies on the converse, and a computation-limited branch is *not* counted as impossible. The new verifier rebuilds both original sides and all supplementary masks, then verifies every agreement per parent and every second-pass receipt.
+
+For example, from this folder:
+```sh
+OPENBLAS_NUM_THREADS=1 CONWAY12_EDGE=4 python3 -IB verify.py ../2026-12-31-twelve-six-two-parents ../2026-12-31-twelve-six-I-three ../2026-12-31-twelve-six-poles ../2026-12-31-ten-four-rootcharts-v1 ../2026-12-31-twelve-six-opposite-frozen ../2026-12-31-twelve-six-marked-core ../2026-12-31-twelve-six-seven-full ../2026-12-31-twelve-six-I-dual-spectrum ../2026-12-31-twelve-six-I-dual-outer ../2026-12-31-twelve-six-I-dual-join ../2026-12-31-twelve-six-I-dual-rest
+```
+Repeat with 5 and 6, or omit CONWAY12_EDGE for all three. An optional final argument is the pinned 503-row source stream. In the Hoffman-safe replay its provenance is certified by identical complete retained edge-permission masks.
