@@ -1,0 +1,75 @@
+from itertools import combinations,combinations_with_replacement
+from collections import defaultdict,Counter
+def b2(a):return a*(a-1)//2
+def group_frames(k,j):
+ A=list(range(2*j))+list(range(2*j,2*(k-j),2));G={}
+ for m in range(1<<k):
+  hi={A[t]for t in range(k)if m>>t&1};u=sum((x^1)not in A for x in hi);q=sum(2*i in hi and 2*i+1 in hi for i in range(j))
+  key=len(hi),u,q
+  if key not in G:G[key]=(tuple(A),hi)
+ return G
+def population(k,j,m,s,level,frame):
+ A,H=group_frames(k,j)[frame];G={t:(int(t in H),int((t^1)in A),int((t^1)in H))for t in A}
+ # by tag T==(high/low,paired,mate-high), then actual full degree c
+ N=Counter(G.values());rid={};ineq=set();rhs={'a':4*m,'b':2*m,'c':2*s,'M':m};cols=[]
+ def add(f,obj=0):
+  col=[]
+  for z,x in f.items():
+   if x:col.append((rid.setdefault(z,len(rid)),x))
+  cols.append((col,obj))
+ for T,v in N.items():rhs['pop',T]=v
+ Tlist=set();pairs=Counter();triples=Counter();quartets={}
+ for t in range(2,5):
+  for I in combinations(A,t):
+   if any((i^1)in I for i in I):continue
+   K=tuple(sorted(G[i]for i in I))
+   if t==2:pairs[K]+=1
+   if t==3:triples[K]+=1
+   if t==4:quartets[K]=1
+ for T,size in sorted(N.items()):
+  high,e,mateH=T
+  for a in range(1,m+1):
+   for b in range(a+1):
+    for c in range(2,k-e):
+     if (c>=level)!=bool(high):continue
+     x=3*a-b;L=lambda w:b2(w)-max(0,w-(k-j-1));u=min(c,k-2*j-(1-e))
+     if c+b>k-1-e or x<c or 3*a>L(c+b) or 3*a-2*b>L(c) or x>u*((k-2-e)//2)+(c-u)*((k-3-e)//2):continue
+     ty=T,c;Tlist.add(ty);dd={('pop',T):1,'a':a,'b':b,'c':c,('deg',ty):c,('n',ty):x,('r',ty):a-b,('i',ty):2*b}
+     # Each mate-pair fully present among c has two memberships, each has escape from the used 2n-x slots.
+     dd['mates',ty]=2*(c-j+e);ineq.add(('mates',ty))
+     # Each tip eligible in the same tag neighbor set except self and active mate.
+     for B,nb in N.items():
+      w=nb-int(T==B)-int(e and B==(mateH,1,high))
+      dd['nbr',ty,B]=-w;ineq.add(('nbr',ty,B))
+     add(dd)
+ for tu,tv in combinations_with_replacement(sorted(Tlist),2):
+  T,c=tu;B,d=tv
+  pair=tuple(sorted((T,B)))
+  if not pairs[pair]:continue
+  for n in range(1,(k-2-T[1]-B[1])//2+1):
+   for x in range(n+1):
+    for y in range(n-x+1):
+     r=n-x-y
+     if 2*n-x>c-1 or 2*n-y>d-1:continue
+     dd=defaultdict(int); dd['pairs',pair]+=1
+     for uu,i,other in ((tu,x,B),(tv,y,T)):
+      v,g=uu
+      for role,qty in [('deg',1),('n',n),('r',r),('i',i)]:dd[role,uu]-=qty
+      dd['mates',uu]-=(int(other[1] and 2*n-i<g-1)+2*int(not other[1]));dd['nbr',uu,other]+=1
+      dd['aspriv',v,other]+=i
+     dd['spine',pair]+=r;add(dd,b2(n))
+ for K in sorted(quartets):
+  for private in set(tuple(sorted((K[i],K[l])))for i,l in combinations(range(4),2)):
+   sQ=list(K)
+   for q in private:sQ.remove(q)
+   sp=tuple(sQ);dd=defaultdict(int);dd['M']=1;dd['spine',sp]-=1;dd['pairs',private]+=1
+   for a in private:
+    for b in sp:dd['aspriv',a,b]-=1
+   for t in combinations(K,3):dd['triples',t]+=1
+   add(dd,0)
+ for pair,v in pairs.items():rhs['pairs',pair]=v;ineq.add(('pairs',pair))
+ for t,v in triples.items():rhs['triples',t]=v;ineq.add(('triples',t))
+ for t in rhs:rid.setdefault(t,len(rid))
+ RHS=[0]*len(rid)
+ for t,v in rhs.items():RHS[rid[t]]=v
+ return cols,rid,RHS,{rid[t]for t in ineq if t in rid}
