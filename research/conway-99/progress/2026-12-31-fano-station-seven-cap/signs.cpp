@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;using Z=__uint128_t;Z bit(int i){return Z(1)<<i;}int ord(Z z){return (uint64_t)z?__builtin_ctzll((uint64_t)z):64+__builtin_ctzll((uint64_t)(z>>64));}int S[8],I[14][14],ex[84],ey[84],choice[8];vector<Z>opts[8];int rows=0,can=0,gen=0;
+void emit(){cout<<"[0,0,"<<rows<<","<<gen++<<",[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13]],[";for(int i=0;i<8;i++)cout<<(i?",":"")<<S[i];cout<<"],[";for(int i=0;i<8;i++){if(i)cout<<',';cout<<'[';Z t=opts[i][choice[i]];bool first=true;for(;t;t&=t-1){int j=ord(t);cout<<(first?"":",")<<'['<<ex[j]<<','<<ey[j]<<']';first=false;}cout<<']';}cout<<"]]\n";}
+void dfs(int done,Z used){if(done==255){emit();return;}int id=-1,dm=0,m=9;for(int j=0;j<8;j++)if(!(done>>j&1)){int d=0;for(int i=0;i<(int)opts[j].size();i++)if(!(opts[j][i]&used))d|=1<<i;int sz=__builtin_popcount(d);if(!sz)return;if(sz<m){m=sz;dm=d;id=j;}}for(int z=dm;z;z&=z-1){int q=__builtin_ctz(z);choice[id]=q;dfs(done|(1<<id),used|opts[id][q]);}}
+int main(){int t=0;for(int i=0;i<14;i++)for(int j=i+1;j<14;j++)if((i^1)!=j){ex[t]=i;ey[t]=j;I[i][j]=I[j][i]=t++;}
+ int a[7];while(cin>>a[0]){for(int j=1;j<7;j++)cin>>a[j];rows++;fill(S,S+8,0);for(int j=0;j<7;j++)for(int k=0;k<8;k++){if(a[j]/256>>k&1)S[k]|=1<<(2*j);if(a[j]%256>>k&1)S[k]|=1<<(2*j+1);}Z P=0;for(int f:S)for(int q=0;q<84;q++)if((f>>ex[q])&(f>>ey[q])&1)P|=bit(q);
+ bool good=true;for(int j=0;j<8;j++){int r[3],k=0;for(int i=0;i<7;i++)if(!(S[j]>>(2*i)&3))r[k++]=i*2;if(k!=3)abort();opts[j].clear();for(int u=0;u<8;u++){int x=r[0]+(u&1),y=r[1]+(u>>1&1),z=r[2]+(u>>2&1);Z m=bit(I[x][y])|bit(I[x^1][z])|bit(I[y^1][z^1]);if(!(P&m))opts[j].push_back(m);}if(opts[j].empty())good=false;}
+ if(good){can++;dfs(0,0);}if(!(rows%50000))cerr<<rows<<' '<<can<<' '<<gen<<endl;}
+ cerr<<"FINAL "<<rows<<' '<<can<<' '<<gen<<endl;}
