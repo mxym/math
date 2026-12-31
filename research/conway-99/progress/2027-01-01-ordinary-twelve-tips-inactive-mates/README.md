@@ -1,0 +1,19 @@
+# Twelve active tips with the two missing tips mated allow at most twenty ordinary axes
+
+Zhang, Yongxian
+
+In any putative station-rank-38 Conway graph and for any palette, at a station x suppose exactly twelve incident tips are used by ordinary 016 axes through x. If the other two tips are each other's mates in the neighborhood matching, **at most 20** ordinary axes pass through x. In particular for m=21,22 or 23 the twelve active tips have exactly five complete mate pairs, not six. No absence of a short field, no assumption about nearby empty stars, and no minimal collision cost is required.
+
+Orient each of the m axes through x positively there. It has four negative tips in the neighborhood of x, all nonmates. There are 84 nonmate tip pairs; the other common neighbor of each pair identifies one of the 84 nonneighbors of x, bijectively. By the [same-shore rule and ordinary-star geometry](../2026-12-28-rank38-ordinary-016-cap142/), each block of four selected tips has five full pairs, whose remote labels are positive in that axis. Each axis additionally has two positive remote labels not full in it; each has only one selected tip and cannot be positive in a second axis, since two ordinary axes sharing x and that remote positive site would both contain both common neighbors. The [star inventory](../2026-12-31-rank38-ordinary-square-stars-313/) therefore occupies precisely s+2m distinct positive remote labels if s labels are full. No tip triple repeats.
+
+**Disjoint negative-tip blocks.** For a remote label y consider the axes through x taking y negatively. If two such axes shared a selected negative tip t, both would contain the two common neighbors of t and y positively. Neither common neighbor is x, since y is not adjacent to x. The axes would then already share at least two positive sites in addition to x, which is forbidden by the same-shore rule and the ordinary intersection spectrum. Thus their four-tip blocks are pairwise disjoint. They cannot use either of the two tips defining y because its shore is independent. If y's label contains b active tips, its opposite multiplicity is at most floor((k−b)/4), where k is the number of active tips through x.
+
+**One inactive tip.** Let i be inactive, t its mate, and r the number of ordinary axes on xt. Its twelve neighbors outside the closed neighborhood of x are the remote labels of pairs {i,j}, j different from i,t. Write a_i for the number of these twelve labels positive in an axis through x; since i is inactive each such label is extra and is positive in a unique axis. For each axis f under consideration f(i)=0, so the sum of its neighbors' f-values is zero. Of these neighbors, x contributes +1, t contributes −1 exactly for the r axes, and all remaining values come from the twelve labels. Summed over the m axes, the total opposite multiplicity on those labels is exactly m+a_i−r.
+
+Now let both i,t be inactive mates; r=0. Each of the twelve labels at i has exactly one active tip. Its opposite multiplicity is at most floor((12−1)/4)=2. Thus a_i≤24−m, and likewise a_t≤24−m. The two sets of twelve labels are disjoint (mates form no label). The remaining 60 labels are on active-active pairs. Consequently s+2m≤60+a_i+a_t≤108−2m. Each full active-active pair excludes its own two tips and both their distinct active mates. Of the remaining eight active tips each block using the pair needs two; they are disjoint across its different occurrences by tip-triple uniqueness. So each full label can be used at most four times. There are 5m full uses, giving
+
+    5m ≤ 4s,       s+4m ≤ 108,       21m ≤ 432.
+
+This proves m≤20. The inequality alone does not assert existence at 20, nor does it exclude the different twelve-tip state with nonmated inactive tips.
+
+Run python3 -IB verify.py for the exact incidence and integer checks.
