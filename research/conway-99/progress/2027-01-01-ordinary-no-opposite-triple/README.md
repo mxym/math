@@ -1,0 +1,35 @@
+# No nonedge supports three opposite ordinary lines
+
+Zhang, Yongxian
+
+Scope: a putative station-rank-38 SRG(99,14,1,2), on an arbitrary palette. No nonedge x,y can lie on opposite shores in three different ordinary 016 lines. In the notation of the ordinary flow inventory, P₃=0. The program never interprets a local completion as an SRG.
+
+## Necessary marked board
+
+Fix the positive root x, negative root y and orient the genuine 018 field B paid by the nonedge. We use the [three-source inverse](../2027-01-01-ordinary-opposite-triple-blind-matching/README.md) and the [independent-shore condition](../2027-01-01-ordinary-opposite-triplets-edgeless-018/README.md). The nine positives and nine negatives of B are partitioned into three corresponding triples, one on each shore for each ordinary source. Both roots are blind to B. Besides the roots and these six privates, each source contains four x-exclusive neighbors (negative) and four y-exclusive neighbors (positive). These triples of four sets partition all twelve exclusive neighbors at each root, without repeats. We name the two common neighbors c,d as well: they cannot be adjacent, because an edge cannot have both x and y as common neighbors. There are therefore exactly 18+2+24+2=46 different named stations, including both complete root neighborhoods.
+
+The [height-three theorem for a pencil](../2027-01-01-ordinary-height-three-single-pencil/README.md) proves that a B-height-three vertex cannot see just one root, or both. Hence every named exterior neighbor of either root has B-height at most two. We do **not** assume the whole graph is free of height-three stations. At a vertex outside an ordinary field f, its two shore-neighbor counts are equal by Af=−4f. The possible heights are 0,1,2: the graph of positive pairs with room for an additional common neighbor outside the ordinary support has no triangle (the eight-vertex ordinary table checks this directly). In the whole graph there are exactly eight exterior height-two sites, since the 28 pairs of positives require 56 common neighbors with pair multiplicities, of which 8·binom(4,2)=48 occur in the negative shore. The positive shore sends 8·10=80 edges outside, yielding 64 height-one and 11 height-zero sites. We use only upper bounds eight and eleven on the named exterior stations.
+
+## Building the complete domain
+
+The front is the exact 26-support atlas and private-partition test from the cited height-three paper. It is rebuilt, not supplied as an unproved list. The included corecheck enumerates all 64 ordered opposite nonedges in the ordinary C8 and checks that both private degree sequences equal (2,2,2) or both equal (2,2,3); it also checks the triangle-free residual-pair property used for exterior heights. The first condition gives 1,893 partitions before enforcing the two common-neighbor capacities from the actual C8 supports; 561 remain. For each B graph enumerate its actual permutations of each shore, optionally exchanging shores. A permutation on the first shore determines the action on the other shore from its nine distinct neighborhood masks; only maps that reproduce the full incidence are retained. An exchange of shores also exchanges the two roots and reverses all signs. Apply these permutations to the *whole paired triple partition*; label-order permutations of the three independent ordinary sources do not matter. This gives 116 disjoint orbits, with weights summing to 561. No supposed isomorphism of unmarked 46-vertex graphs is needed.
+
+Three ordinary supports in one pencil meet only in x and y. Enumerate the two assigned opposite nonadjacent roots in the canonical ordinary C8 support. Record the induced 3-by-3 private matrix, the six residual same-shore common-neighbor capacities, and an ordered pair of lists of four exclusive-tip contacts to its private points, **including the complete 4-by-4 adjacency between the two lists of tips**. Each such list may be sorted up to simultaneous relabeling of identically marked tips, including their cross adjacency. The three sources have disjoint tip sets, so their orderings may be chosen independently without losing any layout. Every source's actual 16-vertex induced graph is now fixed upon choosing its permitted deck. Its two shores are independent. All undetermined edges across the three sources or to other privates remain Boolean variables.
+
+## Necessary constraints and independent proof checks
+
+For every pair of distinct named vertices u,v the number of their **named** common neighbors, plus their adjacency indicator, is at most two. Equality is required if u or v is a root, as then *all* these common neighbors are named. For every vertex outside a particular marked ordinary support, its contacts in the two shores are equal and at most two. The number of these named vertices of ordinary height two or zero is bounded as above. The exterior B heights of the 26 tips are balanced and at most two. These tests never require any other pair of vertices to exhaust its full common-neighbor budget in the board.
+
+Proof generation uses python-sat's Glucose4 engine with sequential-counter cardinalities. The independent C++ checker accepts only clausal additions verified by reverse unit propagation and must reach the empty clause. An empty initial solver trace does not count: an explicitly tested empty clause is accepted only if the current formula already propagates to a contradiction. If any board has a local model or any certificate fails, the final verifier stops without a proof of universal exclusion. Manifest row format: orbit id, B-core id, private partition id, orbit size, DIMACS clause count, variable count, SHA-256. Every physical orbit and every formula digest is compared to the committed ledger.
+
+Run `python3 -IBu verify.py`. For a staged replay use `--front --workdir DIR` then `--reuse-front --workdir DIR --range LO HI` (half-open, complete range [0,116)). Pass `--pysat-path DIR` for a python-sat local installation. Python 3.10+, Node.js, C++17 and python-sat are used; no numerical solver or external graph data is required.
+
+## Whole-domain result and inventory consequence
+
+The verifier has excluded all 116 representatives, with total orbit weight 561. It generated 16,476,792 clauses over all boards. The independent reverse-unit-propagation replay validated 169,014 added clauses and reached a contradiction on each representative. None was left for a later rank-based or numerical test.
+
+In the [exceptional-pair transfer](../2027-01-01-ordinary-exceptional-pair-bill-561/README.md), the only use of a third opposite ordinary field was the local allowance δ. Since there is none, δ=0 at every station on every palette. In particular, at a nonempty station the two sharp inequalities for the no-018 case now hold without assuming the absence of 018:
+
+    I ≤ z + 3v + 12w,      O + z ≤ m + R + 2v + 12w.
+
+This conclusion applies to a fixed *physical* nonedge in the graph; it is not a restriction just on one 018 owner. It does not exclude the possibility of two opposite ordinary lines, or the whole rank-38 graph.
