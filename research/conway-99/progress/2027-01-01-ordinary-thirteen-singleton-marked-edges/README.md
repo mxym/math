@@ -1,0 +1,42 @@
+# Mark the singleton at a thirteen-tip ordinary star
+
+Zhang, Yongxian
+
+In a putative station-rank-38 SRG(99,14,1,2), on every palette, take the 23 ordinary 016 lines through a vertex with thirteen active tips. Write s for its count of full pairs and P for the sum of binom(load,2) on them. **s=36 is impossible; at s=37 one has P≥129.** The previous [bounds](../2027-01-01-ordinary-thirteen-tip-load-deficit/README.md) were 137 and 126 respectively. This packet does not by itself decide the cases s<36 or s≥38. It does not assume the absence of 018 or 026, any empty station, or a choice of global endpoint.
+
+## One marked tip
+
+The 13 tips have six complete mate pairs and one singleton q whose physical mate is inactive. Use the [ordinary diamond rules](../2027-01-01-ordinary-star-full-edge-23/README.md): each block is a four-set of nonmates with five full edges and one private nonedge; private pairs and three-element subsets do not recur. Every full edge has positive load. Thus there are 72 nonmate pairs, of which 23 are private, s full, and 49−s are gaps. Through every full pair its other two corners in each occurrence are distinct. Paired--paired edges have load at most four; singleton--paired edges have load at most five. Two distinct blocks share at most one pair, whence P≤binom(23,2)=253.
+
+At any tip put a=number of blocks, b=private occurrences, c=full degree, g=gaps and e=0 at q, 1 elsewhere. Then b+c+g=12−e and b≤a. Among its potential partners there are at most six mate classes, so write L(w)=binom(w,2)−max(0,w−6). In its link a private-at-tip occurrence uses one pair among the c full neighbors and every other occurrence three, all distinct; any block uses three pairs among all c+b partners. Adding the full edge loads gives
+
+    3a−2b≤L(c),      3a≤L(c+b),      c≤3a−b≤(5−e)c+e.
+
+There are s+46 distinct positive far labels, of which at most 72 lie on two active tips; at least O=s−26 lie on edges of the far-label diagram incident to the unique inactive mate of q. At most one can be sent by each of the 12 paired active tips, and sending requires a private occurrence there. Hence at most 38−s paired tips can have b=0. At the inactive mate, its negative incidence count on the twelve far neighbors is 23+O'−a_q where O'≥O is the actual number sent; by the [no-opposite-triple theorem](../2027-01-01-ordinary-no-opposite-triple/README.md) it is at most 24. Thus a_q≥s−27.
+
+When a paired tip has a=1,2,3 or 4, deleting its blocks leaves 22,21,20 or 19 blocks, respectively, and at most 12 tips. Eleven or fewer cannot support 19. Hence all remaining 12 tips are active and form five complete mate pairs. Their surviving full count is at most s−c. For 22 or 21 remaining lines apply the [22-line bound](../2027-01-01-ordinary-twelve-22-requires-36/README.md) or [21-line bound](../2027-01-01-ordinary-twelve-21-requires-34/README.md), giving s−c≥36 or 34, respectively. For the remaining two cases use the [twelve-tip balance](../2027-01-01-ordinary-twelve-tip-full-balance/README.md), giving s−c≥(23−a)+12. In particular with s=36 or 37 every paired tip has a≥2, since c≥2 always. The first link bound therefore gives c≥3 at all tips, including q where a_q≥9.
+
+Delete t and additionally the full edges among the other corners of its through-blocks. These edges are distinct: 3b+2(a−b) are deleted in the second operation. The resulting graph has R=s−c−2a−b=s−(12−e−g)−2a edges. The e+g mate or gap partners retain their full degree ≥3 and the b private partners retain full degree minus two, hence ≥1. Counting edges incident to any i of the former and j of the latter gives R≥3i+j−binom(i+j,2). We use every such scalar test. loc() now enumerates all possible singleton types Q=(A,B,C,G), not representative samples.
+
+## Incidences of actual edges before and after marking q
+
+The 12 other tips split into F (full to q), P (private to q), and G (gap to q), of sizes C,B,G. Here P as a set name is distinct from the collision number. For a type-F tip t, let n be the load of qt, and x,y the numbers of these n blocks private at q,t respectively. Put r=n−x−y. The bounds x≥max(0,2n+1−C,n−A+B), y≥max(0,2n+1−c,n−a+b), x≤B, y≤b follow from the 2n distinct other corners, and from at most A−B (or a−b) nonprivate occurrences at that tip. For P/G tips set n=x=y=r=0 **as full-edge marks**: a P tip does have one common block with q, but qt is not a full edge. Over F tips the sums of n,x,y are 3A−B,2B,2(A−B).
+
+Mark those full or private pairs of the 12 tips that occur in a q-block. Each is marked at most once, since otherwise three tips recur. A q-block where q is private has a second private endpoint in P and two central endpoints in F. It marks one FF full edge with two central endpoints and two FP full edges private at P. A block where q is central has one other central and two private endpoints, all in F. It marks two FF full edges each private at exactly one endpoint, plus the private FF pair. Thus at a type-F tip the marked incident requirements are:
+    
+    FF full, both central                       x
+    FF full, private here / private there       y / 2r
+    FP full, private there                      x
+    FF private pair                             y
+
+At every P tip exactly two PF full edges are marked, with the P endpoint private. Gap tips have no marked edges. This is a count on the *same* 12 stations; it is not the sum of independent prices for two unrelated stars.
+
+The full graph on these 12 tips has s−C edges; of them 2A+B are marked. In the unmarked remainder (with W=s−C−2A−B edges), the full degree of a paired tip is d=c−1−2n+y for F, c−2 for P, and c for G. We require 0≤d≤W and for each integer D≥1 put a cap on the number of paired tips with d≥D: if jD−binom(j,2)>W then there are at most j−1 such tips.
+
+For a type at the 12 tips demand all full edge incidences **apart from any qt full edge**: c−[F] distinct edges, full load 3a−b−n, private-at-this-end multiplicity 2b−y, and both-central multiplicity a−b−r. The last equality holds since every block central at t offers exactly one other central endpoint. Demand b−[P] distinct incident private pairs apart from q. Full and private neighbors in each of the three roles may not exceed that role's population, subtracting the tip itself in its own role. Finally the existing [paired-tip theorem](https://github.com/mxym/math/commit/68309f064bb82811a10ab7ddf4d77a8d5e5ca1eb) gives a_t+a_mate≤18 when m=23. At every threshold j=10,...,17 there are no more paired tips of load ≥j than paired tips of load ≤18−j. No matched signatures across different vertices of the 99-graph are being assumed.
+
+## The integer certificate
+
+Each true paired tip gives a vertex column with the above demands and totals. Distinct full edges and private pairs among them give edge columns. The endpoints are identified by (F/P/G, full degree c, indicator a=b); finer individual labels are deliberately forgotten. On an unmarked full edge of load n let x and y count private uses at its two ends, r=n−x−y≥0. The ordinary corner constraints give x≥2n+1−c, y≥2n+1−c' and an all-private endpoint must have its own x or y equal to n. A marked copy of this edge can carry an FF both-central mark only if r>0, an arrow at one endpoint only if its private count is positive, and an FP mark only when private at the P endpoint. Every full edge pays binom(n,2) once. A private-pair column can be marked only between two F tips; all private-pair columns cost zero. The cost of the qt full edges is paid on the corresponding F-tip columns. Therefore actual columns have total cost exactly P and meet all required row balances or upper bounds.
+
+Run `python3 -IBu verify.py` from this directory. Only the Python standard library is required. All Q types are regenerated in the literal deterministic order. All integer weights are multiplied against every regenerated column, with the sign of every inequality multiplier checked. If the minimum scaled residual on a vertex column is v and on any other column e', from any scaled right-hand side R' we obtain the rigorous lower numerator R'+12v+(s−C+23−B)e', since an actual selection contains exactly that many vertex and edge columns. The proof makes no numerical tolerance assumptions and does not use an LP solver at verification time. Price files are split on whole cases. A positive price larger than 253 excludes the case; otherwise it is only a necessary lower bound.
