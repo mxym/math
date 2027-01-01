@@ -1,0 +1,16 @@
+# The four-prism alternative requires two different genuine original 446s
+
+**Zhang, Yongxian.** Use the same assumptions as in the README. Write G,G′ for the two original 339s and choose G positive on the even rim roots, G′ positive on the odd ones, with the broken group at 0. Write Sᵢ=D1_{Tᵢ} for the station sum of the good triangle i (i=1,...,5). Assume its four successive good–good blocks are full. The following proof does not use the reduction to five numerical board representatives.
+
+Let x be the exterior point hitting roots 1,5 and y the one hitting 2,4. Each is unique: the roots of each pair are at cycle distance two, already have one common neighbor on the cycle and no other shared named tip. Each is a double contact (the six-cycle census allows no exterior triple contact), so G=G′=−1 at both.
+
+An exterior double contact touching a good tip at i must touch root i+3 (indices mod 6). Indeed it is negative in both fields; in the 339 where the good tip is negative the tip has two negative neighbors, one its tip mate and one other. The latter must see root i+3: the two common neighbors needed with that root are accounted for by one opposite tip and this further negative neighbor (the rim zero-neighbors at that root are its two adjacent rim roots and its two exceptional tips). In particular x can touch good tips only in groups 2 or 4. But each tip at 2 already has two common neighbors with root 1, namely root 2 and its full-block tip neighbor at 1. The same holds at 4 with 5. Dually y can touch only groups 1 or 5, where the full blocks toward 2 or 4 prohibit this. Thus neither x nor y sees **any good tip**. No assumption on their contacts to the unmatched tips at 0 is needed.
+
+Form the following two actual original fields of charge three:
+```
+ X=G−1−S₂−S₃−S₄,          Y=−G+2G′−1−S₁−S₃−S₅ .
+```
+The 8-by-8 Gram matrix of (G,G′,S₁,...,S₅,1) is determined by G²=G′²=39, G·G′=18, triangle costs 39, distinct Sᵢ·Sⱼ=18−7hᵢⱼ (physical cross edge count), G·Sᵢ=4 at odd i and 25 at even i, G′·Sᵢ=29−G·Sᵢ, masses −33 and 1²=99. This gives X²=Y²=39 and X·Y=11. At x, neither a root nor a good tip of 2,3,4 is hit; at y, neither a root nor a good tip of 1,3,5 is hit. Consequently X(x)=Y(y)=−2. Conversely X(y)=Y(x)=0 since there are exactly two contacts to the respective selected unions. By the [original 339 classification](../2027-01-02-native339-seven-frames/README.md), adding the negative double's station column gives a genuine original 446: these are two **different** fields Fₓ=X+dₓ, Fᵧ=Y+dᵧ because each genuine 446 has only one positive site, here x and y respectively. In fact Fₓ·Fᵧ=25−7[x~y] since F·d_v=7F(v)+6 for a charge-three original F. Thus the double payment requires an actual pair of original 446s with product 25 or 18, not just two formal rows of the same field. This is **not** an inverse bound on the frames per 446 pair.
+
+In particular for Q≤1 one can take E₅=0 in the accompanying partial-block stock theorem. Every five-mate frame demands two distinct high original 339 receipts without an exception. Combining over a graph counts shared physical receipts according to that theorem; the two 446 charges above are not subtracted independently again. At arbitrary Q the checker's 308/5 alternative remains valid.
+
