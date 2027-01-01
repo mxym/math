@@ -1,0 +1,40 @@
+# Counting all genuine 236s, including the nonnative Fano corrections
+
+Zhang, Yongxian
+
+In an SRG(99,14,1,2) let Gabc count all integral fields of charge a and squared norm bc, without identifying opposite neutral fields. A field h satisfies Ah=−4h−2a·1 and has mass −11a. A genuine field has only coordinates 0,±1. Put f=G014, so f is **twice the number of Fano axes**. Let T=G123−99−7f be the genuine 123 count, E their number of positive edges, H=G222 the number of Hoffman sets, Q the genuine 446 count, and P the number of those whose positive has two adjacent zero neighbors. Let K count genuine 236 fields. Then, with no rank or palette assumption,
+    
+    K = G236 − 3G339 + 66H + Q − 15T + 2E − 49f.
+
+A second exact reading uses A, the total number of positive singles of raw 236s. Write B=T+E−P+21f and I=G339−231−22H−Q−B for the counts of genuine 339s with one/no positive edge. Set M=3I+B+2(Q−P). Then
+
+    K = G236 − 693 − 17T − 91f − M,
+    7K = A − 66T + 2E − 259f − 6M.
+
+This extends [the native 236 count](../2027-01-01-native236-odd-stock/README.md) to the whole graph. In a region closed under station shifts and sign, the same decompositions hold with the actual region-specific populations (the 99 station, 231 triangle and 693 adjacent-pair sums are all original). In particular rank 38 admits the two **disjoint** stocks K_native and K−K_native. Global counts cannot be substituted directly for native counts.
+
+## The extra fields over each oriented Fano
+
+Write d_x=(3I−A)e_x and D_S=Σ_{x∈S}d_x. For h of charge a, h·d_x=7h(x)+2a and d_x²=23. A positive double in a raw 123 shifts to a Fano F, with the pivot x negative in F. A positive triple gives a station itself, and a negative double would shift to charge two, norm at most 22 with a positive pivot (at −2); this is impossible. A Fano has seven independent sites on each nonzero shore, its cross-degree is four, and every same-shore pair has both its common neighbors in the opposite shore. Thus each of the 70 bright exterior stations sees exactly one vertex on each shore; the other 15 are blind. For x in F⁻ the ten zero neighbors of x are bright. They and the four positive neighbors comprise N(x)=7K₂. Exactly four of the ten are paired to an F-positive there; the remaining six are paired with each other.
+
+Classify a raw 236 with a positive double at v by taking away d_v. In the additional case h=F+d_x+d_v, the site v is a negative single of F+d_x. It is one of the ten bright neighbors just listed or one of the six other F-negatives. In the former case v is the only positive double, and gives **70f** fields in total (x and F are recovered from the residual 123). The positive singles are x and the old positives missing both x and v. There are four positive singles when v is paired with an F-positive neighbor of x and three otherwise; they are independent. In the latter case the unordered pair x,v consists of two F-negatives. They are exactly the two positive doubles, and subtracting both stations recovers F. The four positive neighbors of each have intersection two, and hence there is one uncovered positive single. This gives **21f** further fields. Combined, this is 91f fields, 7(4·4+6·3)f+21f=259f positive singles, all isolated within their respective positive-single graphs.
+
+All other classes have the same proof as the native count. For explicitness: the literal class contributes the 693 adjacent-pair sums and no positive singles; each genuine 123 contributes seventeen negative marks giving a unique positive double each, with 66−2e positive singles altogether for a 123 with e=0 or 1 positive edges. A 236 with a negative double and no positive double has exactly one negative double (two shifts give charge four of cost at most 46 with two positive pivots if the marks are nonadjacent, lower if adjacent). A triple is excluded by one shift. Shift its double up to a raw 339 with a marked isolated positive single: either one of 3I+B in genuine 339s, or one of 2(Q−P) in the negative-double 339s whose two positives are nonadjacent. In the latter case both positives see the negative double and undoing the shift removes the old double. These are M fields of six positive singles each. The 339 triangle is always literal, a positive double corresponds to one of 22H, a negative double to one of Q. The two-edge positive path is impossible, and the one-edge zero-cap case contributes exactly 21f, by [the previous all-rank 339 one-edge proof](../2027-01-01-042-pair-native339-bank/README.md); the remaining one-edge fields contribute T+E−P by [the negative-edge/446 identity](../2026-12-22-123-negative-edge-339-446-link-identity.md). This proves both readings.
+
+## Odd shores and a disjoint global 137 reserve
+
+For raw 236s let R count edges between two +1 sites and W the total three-vertex positive-single paths. Such graphs have components K₁, K₂ and P₃; the [rank-free half-edge identity](../2027-01-01-236-137-halfedge-ledger/README.md) gives W=9T−5E. The literal plus true-123 positive-double classes alone use 66T−10E isolated singles (each true positive edge survives four times). The Fano positive-double classes use a further 259f. Arguing as in the native count with seven positive sites on a genuine 236 gives
+
+    6K₀+4K₁ ≤ A−2R−48T−259f−K,
+
+where K₀,K₁ are genuine fields with zero/one positive edge. Further let U=G028−12T+2E−21f be the oriented genuine 028 count. Then
+
+    Δg = G137 − 14U − 129T + 27E − 274f − 154H − K ≥ 0.
+
+Indeed reversing a +2 in a 028 gives a positive-single mark on a raw 123 under reflection. A true 123 supplies 6 marks in each orientation, the doubly counted two-sided cases arising twice per positive edge. A station has no positive singles. The residual 123=F+d_x has three positive singles v missing x; D_v−(F+d_x) has a double of each sign, with unique marked positive double v. There are 21f oriented such 028s, not 42f; negation exchanges roles of (F,x,v) and (−F,v,x). Each of them has ten positive singles.
+
+Next reverse a +2 in a 137 by subtracting its station, marking a negative single of a raw 028. By neutral sign symmetry these marks total 14U+144T−28E+210f (the original true-123 coefficient enumeration is [here](../2026-12-21-six337-97958-108381/README.md); the extra 210f is 10·21f). Two +2s are nonadjacent and invert after subtracting both stations and negation to a nonadjacent positive-single pair in a raw 123: 15T−E+21f choices. Three +2s would be independent and subtracting three stations would give charge −2 and cost 22 with negative pivots, impossible. Hence 14U+129T−27E+189f fields have at least one +2. The +3s are precisely F+d_x with x any of the 85 F-zero sites; none has a +2. The −3s are the 77H negative-triple fields and have neither positive multiple nor negative double. Another 77H genuine 137s have a positive triangle, as in the [Hoffman triangle census](../2026-12-21-six337-97958-108381/README.md). These stocks are pairwise disjoint.
+
+Finally each isolated positive x of a genuine 236 Y supplies Y−d_x of charge one and cost 37, with unique negative double at x and no other multiple. This is injective, and each Y has an isolate by the [three-edge shape theorem](../2026-12-21-last-six-H2-no-singleton/README.md) (three edges are a matching; with at most two edges there is an isolate). This accounts for at least K further fields. The proof works on the whole population or a sign-paired subset of residue classes; in rank 38 one may thus also assert Δg−Δ_native≥0. These are counts, not a claim that a particular branch is empty. The separate nonnative rows do not raise the known 691-axis relaxed L+226 lower endpoint when added by themselves.
+
+**Exact replay.** `python3 -IB verify.py /path/to/rank38-four-families.zip [/path/to/native236-odd-stock/rows.py]` uses only the standard library, with hashes pinned for both inputs. It checks the two independent genuine-236 counts coefficientwise and four single-site Fano corrections against the full rank-38 atlas (138 base coordinates embedded in 221). The geometric equalities themselves are not rank-restricted.
