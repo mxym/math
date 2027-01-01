@@ -1,0 +1,13 @@
+# The contact shores of three or four absolute-one arms of a four-star
+
+Zhang, Yongxian
+
+At station rank 38, take a genuine Fano centre and three strong neighbours, with each of the three arm–arm absolute products equal to one. Orient the arms to have product +4 with the centre. Write g_ij for their mutual signed products (±1), and r_ij for the sign on arm i at its single common station with arm j. **On arm i the two contact stations have opposite signs if and only if the triangle product is negative and the product between the other two arms is negative.** The statement distinguishes opposite shores, not different stations: two same-shore stations need not agree.
+
+For three arms the signed products determine all six directed r_ij up to simultaneous sign reversal. For four pairwise absolute-one arms about a strong centre the analogous assertion holds for all twelve directed signs. For four arms only 15 of the 64 named mutual sign patterns pass the local test. This is not an existence assertion for those 15. It is hereditary on a chosen star; it does not require the rest of the family to lack absolute two.
+
+Use the [Fano square and blind trace](../2027-01-01-fano-five-neighbours-no-two-twelve/) on the central fourteen sites. Each arm agrees there with the centre on one of the 21 squares, and is blind on the uniquely determined pair with no incident edge into its square or to each other. Squares of two arms have overlap at most one by the pair's single contact. No assumption is made about the positions of any unidentified sites.
+
+Take an ordered list of k distinct squares and their blind pairs, with k=2,3,4. For a pair of square/blind traces (S_i,W_i),(S_j,W_j), try all four choices of g_ij,r_ij=±1, and set r_ji=g_ij r_ij. If the squares touch, g_ij must be positive because both arms were oriented to have the central sign on that site. Every site of S_i ∩ (S_j ∪ W_j) must have the central sign r_ij. Indeed on a single-contact pair the three sites of arm i blind for j all carry the sign on i at their unique common support station. Apply the same test at j with its own directed sign. Enumerating the 21 square maps as ordered lists, *without* taking any quotient, and grouping the survivors only by their named product pattern gives respectively 2,8,15 possible product arrays, each with precisely two directed arrays, negatives of one another. For k=3 the stated iff is checked separately on all three arms of both arrays in each of the eight sign patterns. Everything is necessary on real stations, not just a residue test. A shore interchange explains why the two choices occur in pairs.
+
+Run `python3 -IB verify.py`; standard library, no inputs.
