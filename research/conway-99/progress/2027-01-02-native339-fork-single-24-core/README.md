@@ -1,0 +1,21 @@
+# The exceptional five-mate has one labeled 24-vertex extension at its six signed witnesses
+
+**Zhang, Yongxian.** In rank 38 without ordinary 016 or genuine 026, 121, 230, take original genuine-123 and Hoffman counts both zero. For an exceptional five-mate (no partial block), use the labels and the five old 18-site graphs of the [compact norm-42 field](../2027-01-02-native339-fork-compact042/README.md). Its two edge alternatives are now reduced to **one**. In the order 02,04,24,13,15,35 the complete old masks of the six distance-two witnesses are
+```
+131077, 529, 20, 10, 34, 40.
+```
+Their sole internal edge is 02–04. Thus each of the five initial geometries has exactly one **necessary** labeled 24-site graph, not a proved extension. The other six of the twelve rare vertices, namely the common neighbors of the three opposite-rim pairs, are not yet determined outside the initial 18.
+
+More precisely, number the complete old twelve-witness profiles starting at zero in the deterministic order of the [rare-pair atlas](../2027-01-02-native339-fork-rare-pairs/README.md) `domains` output. From the 17 retained by the compact-field theorem in each case, 53 out of 85 geometry–profile combinations are impossible. There remain at most 11,3,11,4,3 respectively for geometries 390,391,394,395,396. This includes both of the alternative-edge profiles 25 and 30 being impossible for every geometry. Retained here means **not excluded by this bank of integer certificates**, not that a relaxation, much less a graph, extends there.
+
+## All 75 unnamed sites
+
+With r and s the old-18 and signed-six restrictions of the neutral field R, K the actual 24-site adjacency, and m any permitted old exterior mask, an additional site has adjacency vector v=(m,t) where ts=−mr. List all 64 binary t, enforcing this equation, the known rim cell and vK+v≤2 componentwise. Remove all six already-named distance-two cells entirely. In each opposite-rim cell only the old masks and multiplicities in the given twelve-list are allowed; the two sites there need not have distinct masks. Beyond these restrictions, keep every old exterior column allowed by the pinned upstream generator: there is **no** conditional supporting-face pruning or candidate LP input.
+
+The 25 original cost-39 fields have known values on the 24 sites and at each exterior column: those values already depend on m. A true field has at most one negative double, and the numbers of positive singles and negative doubles add to three. At a negative double the exact neighbor sum is +2: it sees both positives and no other negative. Impose these necessary sign conditions both ways between a named station and a candidate, and do not allow a new exceptional sign if the quota is exhausted. No assumed edge between two unnamed sites is used.
+
+Copy all prior equalities and upper rows, subtracting the contributions of the six named witnesses. Require the exact multiplicities of the opposite cells' old masks. For every new named site i require remaining degree 14−deg_K(i), codegree with every earlier named j equal to 2−Kij−(K²)ij, and for each of the 25 fields Z the remaining signed neighbor sum −4Z(i)−6−(KZ)(i). A certificate may additionally use for every triple of known sites the upper bound that at most one vertex is adjacent to all three, after subtracting the common neighbors already named. Two distinct common neighbors of a triple would themselves have at least three common neighbors, which is impossible. The switch 0/1 in each price records precisely whether the triple rows were included.
+
+The unknowns are nonnegative counts of the 75 actual stations at the resulting columns. Each supplied integer combination has nonnegative weights on all upper bounds and nonnegative value on every column but strictly negative right side. The verifier reconstructs each claimed case, checks every sign, the machine-integer magnitude bound and every remaining index, and compares the final counts. The computation does not use floating infeasibility.
+
+**Replay.** Place this folder next to the compact-field and its public ancestor folders; run `OPENBLAS_NUM_THREADS=1 python3 -IB verify.py`. Optional argument 1 is the compact-field folder and argument 2 the rare-pair folder for testing locally renamed copies. No optimizer is involved in the replay.
