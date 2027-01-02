@@ -1,0 +1,20 @@
+#include<bits/stdc++.h>
+using namespace std;using V=uint64_t;int pc(V a){return __builtin_popcountll(a);}int lo(V a){return __builtin_ctzll(a);}V bit(int i){return 1ULL<<i;}
+extern "C" void dsyev_(char*,char*,int*,double*,int*,double*,double*,int*,int*);
+struct Form{int n=0;int D[45][45]{};double I[45][45]{};bool init(){int l=4096,ee=0;double a[2025],ev[45],wk[4096];for(int i=0;i<n;i++)for(int j=0;j<n;j++)a[i+n*j]=D[i][j];char v='V',u='U';dsyev_(&v,&u,&n,a,&n,ev,wk,&l,&ee);if(ee)return true;for(int k=0;k<n;k++){if(ev[k]<-1e-7){long long x[45],q=0;for(int i=0;i<n;i++)x[i]=llround(4096*a[i+k*n]);for(int i=0;i<n;i++)for(int j=0;j<n;j++)q+=x[i]*D[i][j]*x[j];if(q<0)return false;}double s=ev[k]>1e-7?1./ev[k]:1000.;for(int i=0;i<n;i++)for(int j=0;j<n;j++)I[i][j]+=s*a[i+k*n]*a[j+k*n];}return true;}
+ bool ok(int const*z,int diag){double v[45]{},a=0;for(int i=0;i<n;i++){for(int j=0;j<n;j++)v[i]+=I[i][j]*z[j];a+=v[i]*z[i];}if(a<diag+1e-7)return true;long long x[45];__int128 q=diag*256*256;for(int i=0;i<n;i++){if(!isfinite(v[i])||abs(v[i])>100000)return true;x[i]=llround(256*v[i]);q-=2LL*x[i]*z[i]*256;}for(int i=0;i<n;i++)for(int j=0;j<n;j++)q+=(__int128)x[i]*D[i][j]*x[j];return q>=0;}};
+extern "C" int filt(int n,V const*T,V fp,V fm,V hh,long long*stats){V f=fp|fm,d=65535,dp=255,dm=65280,all=bit(n)-1,ww=0,pb=0;for(int i=0;i<n;i++){if(!(bit(i)&f)&&!(T[i]&f))ww|=bit(i);if(!(bit(i)&d)&&!(T[i]&d))pb|=bit(i);}V cc=fm|ww;Form G[2];G[0].n=n+1;G[1].n=n;for(int i=0;i<n;i++){for(int j=0;j<n;j++){int a=(T[i]>>j)&1;G[0].D[i][j]=27*(i==j)-9*a+1;G[1].D[i][j]=44*(i==j)+11*a-2;}G[0].D[i][n]=G[0].D[n][i]=9*int(cc>>i&1)-2;}G[0].D[n][n]=22;if(!G[0].init()||!G[1].init())return 1;
+ map<V,int> F,D;for(V p=fp;p;p&=p-1)for(V q=fm;q;q&=q-1)F[(p&-p)|(q&-q)]=2-int(T[lo(p)]>>lo(q)&1);F[0]=15;D[0]=11;for(int i=0;i<8;i++)for(int j=8;j<16;j++)D[bit(i)|bit(j)]=2-int(T[i]>>j&1);for(V h=hh;h;h&=h-1){V u=T[lo(h)]&d;D[u]++;for(V p=u&dp;p;p&=p-1)for(V q=u&dm;q;q&=q-1)--D[(p&-p)|(q&-q)];}for(int i=0;i<n;i++){if(!(bit(i)&f))--F[T[i]&f];if(!(bit(i)&d))--D[T[i]&d];}
+ int need[45][45]{},cap[45][45]{};V ban[45]{};for(int i=0;i<n;i++)for(int j=0;j<=i;j++){int z=i==j?14-pc(T[i]):2-int(T[i]>>j&1)-pc(T[i]&T[j]);need[i][j]=need[j][i]=z;if(z<0)return 2;if(!z && i!=j){ban[i]|=bit(j);ban[j]|=bit(i);}}
+ auto good=[&](V m){for(V a=m;a;a&=a-1)if(ban[lo(a)]&m)return false;for(int i=0;i<n;i++)if(pc(T[i]&m)>2-int(m>>i&1))return false;return true;};V extra=all&~(d|f);int z[45],y[45];std::map<V,int> fc,dc;std::vector<pair<V,int>> col;int hc[45][3]{},bc[45][2]{};int total=0;
+ for(auto [a,i]:F)if(i>0)for(auto [b,j]:D)if(j>0&&!((a^b)&d&f)){V ab=a|b;if(!good(ab))continue;for(V s=extra;;s=(s-1)&extra){V m=ab|s;int u=pc(m&hh),h=pc(b&dp);if((h?u<=3:(2<=u&&u<=5))&&!(a==0&&(m&ww))&&(a==0||pc(m&ww)<=3)&&good(m)){
+ for(int t=0;t<n;t++){z[t]=1-9*int(m>>t&1);y[t]=-2+11*int(m>>t&1);}z[n]=a?-2:7;
+ if(G[0].ok(z,28)&&G[1].ok(y,42)){int k=pc(m)>=3?1:min(i,j);col.push_back({m,k});fc[a]+=k;dc[b]+=k;for(V x=m;x;x&=x-1){int r=lo(x);for(V v=m;v;v&=v-1)cap[r][lo(v)]+=k;hc[r][h]+=k;bc[r][!!a]+=k;}total+=k;}}
+ if(!s)break;}}
+ stats[0]=col.size();stats[1]=total;if(total<99-n)return 3;for(auto [v,k]:F)if(fc[v]<k)return 4;for(auto [v,k]:D)if(dc[v]<k)return 5;for(int i=0;i<n;i++)for(int j=0;j<=i;j++)if(cap[i][j]<need[i][j])return 6;
+ for(int i=0;i<n;i++){if(bc[i][0]<((bit(i)&(f|ww))?0:3)-pc(T[i]&ww))return 7;int h=pc(T[i]&dp);if((hh&bit(i))&&hc[i][0]<4-pc(T[i]&pb))return 8;}
+
+#include "prune.inc"
+ return 0;}
+static Form core[2];static V fc0,fm0;extern "C" int start28(V const*T,V fp,V fm){fc0=fp|fm;fm0=fm;for(int l=0;l<2;l++){core[l]=Form{};core[l].n=28+(l==0);}for(int i=0;i<28;i++){for(int j=0;j<28;j++){int a=T[i]>>j&1;core[0].D[i][j]=27*(i==j)-9*a+1;core[1].D[i][j]=44*(i==j)+11*a-2;}int c=(fm>>i&1)||(!(bit(i)&fc0)&&!(T[i]&fc0));core[0].D[i][28]=core[0].D[28][i]=9*c-2;}core[0].D[28][28]=22;return core[0].init()&&core[1].init();}
+extern "C" int allow28(V v){int z[45],y[45];for(int i=0;i<28;i++){z[i]=1-9*int(v>>i&1);y[i]=-2+11*int(v>>i&1);}z[28]=v&fc0?-2:7;return core[0].ok(z,28)&&core[1].ok(y,42);}

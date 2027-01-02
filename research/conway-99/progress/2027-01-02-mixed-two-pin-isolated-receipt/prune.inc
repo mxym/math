@@ -1,0 +1,11 @@
+struct Row{vector<pair<int,int>> e;int r;};vector<Row> rows;vector<int> capex;for(auto p:col)capex.push_back(p.second);auto put=[&](int b,auto wt){Row r;r.r=b;int sum=0;for(int k=0;k<int(col.size());k++){int v=wt(col[k].first);if(v){r.e.push_back({k,v});sum+=v*col[k].second;}}if(b<0||b>sum)return false;if(sum)rows.push_back(r);return true;};
+if(!put(99-n,[](V){return 1;}))return 9;for(auto [m,k]:D)if(!put(k,[&](V v){return int((v&d)==m);}))return 9;for(auto [m,k]:F)if(!put(k,[&](V v){return int((v&f)==m);}))return 9;
+auto load=[&](V v){return pc(v&hh)-(v&d?0:2);};V low=all&~(d|hh|pb);int knownw=0,lows=0,bls=0;int ht[45]{};for(int i=0;i<n;i++)if((bit(i)&(pb|low))){int u=ht[i]=load(T[i]);if(u<0||u>3)return 9;knownw+=u*(u-1)/2;(bit(i)&low?lows:bls)+=u;}
+if(!put(48-lows,[&](V v){return v&d?load(v):0;})||!put(10-bls,[&](V v){return v&d?0:load(v);})||!put(9-knownw,[&](V v){int u=load(v);return u*(u-1)/2;}))return 9;
+for(int i=0;i<n;i++){V a=bit(i);for(int j=0;j<=i;j++){V zz=a|bit(j);if(!put(need[i][j],[&](V v){return int((v&zz)==zz);}))return 9;}
+ if(!put((a&(ww|f)?0:3)-pc(T[i]&ww),[&](V v){return int(bool(v&a)&&!(v&f));}))return 9;
+ int bb=a&d?0:a&hh?4:a&low?1+ht[i]:ht[i];if(!put(bb-pc(T[i]&pb),[&](V v){return int(bool(a&v)&&!(v&d));}))return 9;
+ if(a&(low|pb)){int qw=(a&low?10:14)-3*ht[i];for(V s=T[i];s;s&=s-1)qw-=ht[lo(s)];if(!put(qw,[&](V v){return (v&a)?load(v):0;}))return 9;}}
+int nodes=0;auto search=[&](auto&&self,vector<int>lb,vector<int>ub)->bool{if(++nodes>32)return true;int best=-1,len=INT_MAX;bool change;do{change=false;len=INT_MAX;best=-1;for(int i=0;i<int(rows.size());i++){auto const&r=rows[i];int l=0,h=0,op=0;for(auto [j,a]:r.e){l+=lb[j]*a;h+=ub[j]*a;op+=ub[j]>lb[j];}if(r.r<l||r.r>h)return false;for(auto [j,a]:r.e){int v=max(lb[j],ub[j]-(h-r.r)/a),w=min(ub[j],lb[j]+(r.r-l)/a);if(v>w)return false;if(v!=lb[j]||w!=ub[j])change=true,lb[j]=v,ub[j]=w;}if(l<r.r&&op&&op<len)len=op,best=i;}
+ for(int j=0;j<int(col.size());j++)if(lb[j])for(int k=0;k<int(col.size());k++)if(k!=j&&ub[k]&&pc(col[k].first&col[j].first)>=3){if(lb[k])return false;ub[k]=0;change=true;}
+ }while(change);if(best<0)return true;for(auto [j,a]:rows[best].e)if(ub[j]>lb[j]){auto nx=lb;nx[j]++;if(self(self,nx,ub))return true;ub[j]=lb[j];}return false;};if(!search(search,vector<int>(col.size()),capex))return 10;
