@@ -1,0 +1,25 @@
+# Marked Fano edges give uniquely owned genuine 042s
+
+Zhang, Yongxian
+
+In an SRG(99,14,1,2), denote by f=G014 the number of oriented (signed) genuine Fano fields and by F=f/2 their number of unoriented axes. With no rank or palette assumption, at least **28f distinct genuine signed 042s** exist, or 28F distinct unoriented genuine 042 axes. Exactly 28f signed fields satisfy the mod-three test below. No multiplicity for a potential reorientation is hidden in this count.
+
+**Construction.** Fix an oriented Fano field g and any one of its 28 edges pq, p positive, q negative. Its support S is a bipartite symmetric 2-(7,4,2) design, with a positive and a negative shore of size seven. Its 15 blind points W miss S; the other 70 points each see one site on each shore. A positive–negative pair has 2 minus its adjacency indicator many bright contacts (no common neighbor in the bipartite support). This is the same Fano model as in the [seven independent positive 236 construction](../2027-01-02-fano-independent-236/).
+
+Let P be the other three positive neighbors of q, H the other three negative neighbors of p, P' the three remaining positives and Q' the three remaining negatives. Put D=3I−A and
+          
+    z = 1_P−1_H,                 Y = Dz−3g.
+
+Each vertex in P has exactly one neighbor in H (count its common neighbors with p, one being q); similarly in H. The other three bipartite graphs P×Q', P'×Q', P'×H are 2-regular, hence 6-cycles. For example, each P' has two neighbors in H since it is nonadjacent to q and has two common neighbors with p. This gives all the degrees and their transposes. Direct substitution gives Y=+1 on P and Q', −1 on H and P', and zero at p,q and all W. At a bright point whose two Fano neighbors are i positive, j negative, Y=[j∈H]−[i∈P]. There are 15 positive bright points: the ten bright contacts per member of H give 30, from which the 2·9−3=15 contacts of P×H must be subtracted. Likewise there are 15 negative bright points. Thus Y is a genuine signed-unit neutral −4 eigenfield with 21 positives and 21 negatives. Here A²=12I+2J−A gives ADz=−4Dz since z has zero sum.
+
+**Either marked component recovers the source.** P∪Q' is a whole 6-cycle component of the graph on the positive shore of Y: no positive bright point touches P or Q'. Likewise H∪P' is a whole negative component. From the marked positive component, find its intrinsic bipartition. Precisely one of its color classes has a common neighbor: P has q; no point outside S sees three Q', and no point of S does either (p sees none, and P and P' each have degree two to Q'). This identifies P,Q' and q uniquely; a triple cannot have two common neighbors in this graph. Each pair in Q' has one common neighbor in P along the cycle. Its other common neighbor belongs to P', and the three pairs exhaust P'. In turn each pair in P' has one common neighbor in Q' and one in H, giving H. The common neighbor of all H is p. Thus the entire physical signed field g and directed edge pq are recovered. A negative component serving as the marked one is recovered by applying this argument to −Y and reversing signs and endpoints.
+
+**Uniqueness without a mark.** If Y had two different sources g and g', the two positive marked components would therefore be distinct and disjoint, as would the two negative ones. Thus all 12 nonzero sites of Y on S_g are outside S_{g'}. They are outside W_{g'} as well, since Y vanishes there. Write t=|S_g∩S_{g'}|, u=|S_g∩W_{g'}|, v=|W_g∩W_{g'}|. It follows that t+u≤2. But the Fano indicator equations
+          
+    A 1_S = 2(1+1_S−1_W),       A 1_W = 3(1−1_S−1_W)
+
+give 3(14−t−u)=2(15+u−v) by symmetric adjacency applied to S_g and W_{g'}. Hence 2v=3t+5u−12≤−2, a contradiction. The 28 sources per signed field are all distinct. Changing the sign of g reverses pq and changes Y to −Y.
+
+**A recognition test using only Y.** Given a genuine signed 042 Y, it is an image if and only if one can choose an ordered edge (p,q) of zero sites, an independent triple P of its positives adjacent to q and an independent triple H of its negatives adjacent to p, such that D(1_P−1_H)≡Y mod 3, coordinatewise. Necessity follows above. Conversely at any point of P the residue condition requires 2+deg_H to be divisible by three, so its cross degree is one; likewise for H. At p at most one neighbor is in P (the adjacent pair p,q has only one common neighbor), and all H are neighbors, so the congruence forces none in P; similarly q sees none of H. Writing z=1_P−1_H, zᵀDz=24 and D²=7D+2J, so ||Dz||²=168. Since DY=7Y, Y·Dz=42. Consequently (Dz−Y)/3 is an integral neutral −4 eigenfield of squared norm (168+42−2·42)/9=14, hence an actual Fano field by the norm-14 classification. It equals +1 at p and P, and −1 at q and H. Thus P,H really are the other three marked neighbors on each side, and this prescription gives exactly the source above. In particular the qualifying choice is unique.
+
+Run `python3 -IB verify.py` for a standard-library incidence check with both orientations, every edge, and all bright contacts. The argument for no second component-owner is not a numerical rank test.
