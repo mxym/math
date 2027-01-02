@@ -1,0 +1,27 @@
+# Three original separating planes and the nine Fano windows
+
+**Zhang, Yongxian.** Throughout the rank over the field with seven elements is 38. Assume no ordinary 016 and no genuine 026, 121 or 230. For each graph-wide unoriented Fano count F=0,…,8 the graph-wide unoriented genuine-018 count N now satisfies, respectively,
+```
+711 709 706 703 701 698 696 693 691.
+```
+In particular **N≥709 on L+226**, where F≤1. Neither that palette nor the entire rank is excluded. The windows use the original-constituent prices; do not replace an original count by a true count summed over all residues.
+
+Start at the [pure-quartet floors](../2027-01-02-native339-pure-quartet/). The same paper's positive-T floors are 714,712,710,708,705,703,700,698,696; an original Hoffman indicator is over the original budget at every newly excluded cell. Thus only the T=H=0 part is searched. Use its notation K=genuine original 236, I=genuine original 339 with three independent positive sites, Q=one-negative-double original 339s, U=unoriented genuine original 028s. The quantities Δ,d,M are the [original 137 deficit accounts](../2027-01-01-native137-double-defect/). Here g_i counts genuine fields having exactly i missing positive pairs, g=sum g_i, q≤Q counts high negative-double fields, a=g+q, k=g₂+g₃, c=2a+k, M=a+k+g₃. The number of five-matched frames is at least b=max(0,I+a+k−d+2Q−q). Six-matched frames have already been excluded in these hypotheses.
+
+**Three planes.** p0,p1,p3 include the fixed affine origins and the complete nonzero exact rational prices. Given a price, with coefficient w_j for `fixj`, the global inequality is
+```
+1 + Σ_j w_j (j − fixed_j) ≤ 0.
+```
+The normalization is not optional. The signed sum of all its original rows, including these formal fixing rows, is exactly minus the constant one on all 221 coordinates. Every non-fixing equality is in the allowed hypotheses or the original color equalities, all inequalities have positive multipliers, and the 83 unused higher coordinates are zero. They are three distinct planes (36, 37 and 44 nonzero weights); the numerical optimizer is not part of verification.
+
+**Receipt graph at a single mark.** Write E(v)=min{binom(v,2), floor(3v²/8), floor((v(v+1)−2[3∤v])/3)}, the [published dot-four graph bound](../2027-01-02-native339-pivot-surplus/). At Q=0, b≤E(g) by [single-collision](../2027-01-02-native339-five-single-collision/). At Q=1 mark the unique negative-double 339 X, and let l of the k genuine strong receipts (at least two missing pairs) have product 11 with X. By the [marked single-star account](../2027-01-02-native339-five-single-stars/), an edge pays at most two units toward twice the nonexceptional count, except a strong-strong edge seen as (11,4) by X, which can pay three. This includes unmarked singletons and does not assume every eligible edge is used. Thus the extra units are at most min{E(k),l(k−l)}. There are no exceptional frames when Q≤1. For q=0 use e≤E(g). For q=1, X is itself one of the a=g+1 high fields, so
+```
+e ≤ min{E(a), E(g)+g−l, floor((a(a+1)−2[3∤a]−2l)/3)}.
+```
+The l products 11 cannot be 4-edges to X. For the third bound use the centered Gram sum from the cited pivot paper: after dividing by 14 relative to the maximal product 25, a 4 costs 3 and an 11 costs 2, on different unordered pairs; the centered squared length is at least 28 if 3 does not divide a. Taking the maximum over the integer l of 2e_upper+min{E(k),l(k−l)} bounds 2b.
+
+For Q≥2, nonexceptional frames are at most E(a)+E(k). The published [one-side inverse](../2027-01-02-native339-five-one-side-inverse/) permits at most min(floor((g+Q−2)/2),floor((I+Q−3)/6)) exceptional frames per pair of hubs; allow all binom(Q,2) pairs, truncating below at zero. No individual exceptional board or unproved eight-field extension is excluded here.
+
+**The integer sweep.** The interval loops are an intentionally weakened rearrangement of the frozen [five-exceptional census](../2027-01-02-native339-five-exceptional-pair/verify.py) and the original two-pivot planes. Retain its published u0,u1,q0,i0,i1, H, 702 planes and two-pivot affine planes. Enforce the same Δ,d,Q budgets, the indicated I lower and upper bounds, parity of K−I−d and I−g, M between max(0,2d−Δ) and min(d,Δ), I−g≤min(Δ−M,2(d−c−2(Q−q))). For a fixed d,Q,I scan q=0,…,Q, a=q+(I mod 2),q+(I mod 2)+2,…, k=0,…,g=a−q; then all 0≤g₃≤k are possible unless one of those scalar inequalities rejects. All three prices happen to have zero coefficient on M. Thus they reject entire parameter rows before the missing-pair count is split. The edge receipts bound b. No lower bound from additional exceptional-frame census cuts is needed. After all unequal new lower endpoints have been proved impossible, the checked first relaxation point in each window is explicitly **not** a realizable graph.
+
+**Fresh replay.** Put this directory beside `2027-01-01-native236-odd-stock`, `2027-01-02-native339-gram-interval`, `2027-01-02-native339-702-stock-exclusion` and `2027-01-02-native339-two-pivot-stock`. Run `python3 -IB replay.py /absolute/path/to/rank38-four-families.zip`. The zip SHA-256 is `3e20f47582de49a034efe70b23ee6a7a8354dd4e2f70b86c7f32ed633323de7c` (concatenate then base64-decode the thirteen chunks in `2026-12-23-rank38-four-family-overlap-2986`). Python's standard library and a C++17 compiler with signed 128-bit integers suffice. Exact source-coordinate and integer tests only; no LP solver or untracked state.
