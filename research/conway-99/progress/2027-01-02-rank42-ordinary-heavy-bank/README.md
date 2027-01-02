@@ -1,0 +1,41 @@
+# Rank 42: twenty-four ordinary directions force the absence of every heavy square
+
+Zhang, Yongxian. Conditional necessary restrictions for an SRG(99,14,1,2); no marking exclusions. Ordinary fields are the actual neutral signed 016 fields, considered up to overall sign; D is their number. A heavy pair has absolute real product four.
+
+* In any rank a family oriented with all mutual products +2 has at most **22** axes. At 22, precisely 44 sites are covered three times and 55 four times.
+* In Seidel rank 42, **a heavy pair implies D≤23**. If D≥24, all ordinary fields lie in at most two perpendicular residue directions, each a coherently oriented +2 family. In particular there are no heavy pairs. This is a structural refinement of the previous [unconditional D≤39](../2027-01-02-rank42-ordinary-residual-four/README.md), not its replacement.
+* At this rank at most six ordinary axes pass through any physical edge. Six forces a three-by-three grid at either end, and exactly six ordinary fields through each endpoint. If five pass through an edge both endpoints still have at most six. At any site carrying both sides of the heavy graph there are at most six fields, at most nine heavy pairs.
+
+The checker is standard-library Python. Run `python3 -IB verify.py`. Its only enumeration is of small nonnegative integers and determinants of order at most four.
+
+## Physical inputs and the coherent bound (rank-free)
+
+An ordinary axis has independent shores 8+8 and degree four across, with every two sites of one shore having one or two common neighbours on the other. At a given site, the other seven same-shore sites account for 4·3=12 such common neighbours counted with multiplicity: five have two. Thus an axis contains five actual alternating squares at each of its 16 sites, 20 in total. See the [ordinary core](../2026-12-21-norm16-cap-2310-and-rank38-support.md) and the [all-rank no-light theorem](../2027-01-02-all-rank-ordinary-no-light-pair/README.md). We use its full conclusion: sharing a square gives a heavy pair and exactly the four square sites; otherwise a repeated same-shore pair can occur only as the *entire* intersection, with private diagonals using different common neighbours.
+
+Orient a +2 collection as stated. If any of the four sign cells of a pair contains two sites, the no-light theorem (allowing reversal of a source) makes those two sites the entire intersection, since a heavy pair would have absolute product four. In this case both products are positive. Otherwise each sign cell has size at most one, and achieving product +2 forces the two positive-product cells and no negative-product cells. Thus the signs of all fields at every occupied site agree. Let m(x) be the local multiplicity and s the sum of the oriented fields. Then |s(x)|=m(x), not merely ≤m(x). Consequently Σm=16n, Σm²=14n+2n². Cauchy gives 58n≤1386, hence n≤23. At n=23 integral balancing gives Σm²≥28·9+71·16=1388>1380. At 22 the balanced minimum is attained, giving the stated distribution.
+
+## The four residue directions and the edge bound
+
+Use [the rank-42 residue calculation](../2027-01-02-rank42-ordinary-forty-three/README.md): the lattice of integral minus-four eigenfields is primitive, hence its reduction injects into the ambient mod-seven space. It has real rank 44; the 42 independent reduced columns of Q=27I−9A+J are in its radical. The nondegenerate quotient therefore has dimension at most two. Dimension zero has no norm-two axis, dimension one at most one projective norm-two direction. In dimension two the determinant is **square, not a free choice**: the actual plane is anisotropic. With an orthogonal norm-two basis its four projective norm-two classes can be oriented as (1,0),(0,1),(2,2),(2,−2). Products between distinct fields in those directions lift uniquely since only absolute values 0,1,2,4 are possible. Within a bucket they are +2, within either perpendicular pair of buckets they are zero, and between the two pairs they are ±4. Thus the heavy graph on the fields is complete bipartite, sides of sizes X,Y. There is no assertion for an unrealized alternate plane type.
+
+At a physical site p orient every passing field to be positive there, and form its block of four negative neighbours amongst the fourteen tips. Two blocks on the same side meet at most once: if they had two common tips then those two negative sites would have the *same* common positive p, so could not be the private exception. Two blocks on opposite sides meet exactly twice, since their intersection is a square through p. At an edge pq the q-containing blocks, with q deleted, are triplets on the twelve tips other than q and its mate. Same-side triplets are disjoint; opposite-side triplets meet exactly once. A pure edge has at most four, a mixed edge has at most three in either part. At six, the two threes meet in nine distinct positions, a three-by-three grid at either end. Any additional field through p but not pq would have to meet all three opposite disjoint triples twice, impossible in a four-element block. At a five-edge the split is 3+2, and the mixed-site bound proved below applies.
+
+## Mixed sites and total populations
+
+Let u,v be the two local side counts. If both are positive they are ≤5 each: through p each opposite-side field uses a distinct actual square of any fixed field (two using the same square would themselves be heavy). Let r_i,s_i be the tip occurrence counts on the two sides. Then Σr_i²≤4u+u(u−1), Σs_i²≤v(v+3), and Σr_i s_i=2uv. Cauchy yields (u−1)(v−1)≤4. The possibility (2,5) and its reverse are excluded: equality in all inequalities forces s_i=(5/2)r_i. Every r_i is even, forcing two identical four-blocks on the same side. Among the remaining possibilities u+v≤6 and uv≤9.
+
+Assume at least one heavy pair, order X≥Y>0. Each f on the Y side has X distinct heavy squares, so X≤20. If X=20, all its squares are used and all its 16 sites have u=5, hence v=1. Thus all Y axes are disjoint; because these axes occupy at most two directions, and a pair in one direction has real product +2, Y≤2.
+
+We have Σu=16X, Σv=16Y, Σuv=4XY and, on the support of every f in Y, Σu=4X. The permitted mixed states, as well as every pure state, satisfy
+~~~
+3(u+v)−2uv ≥ |u−v|.
+~~~
+Summation gives XY≤4X+8Y. For v>0 we also have u/v≥3u−10: at u=5 one has v=1, at u=4 one has v≤2, and for u≤3 it is immediate. Sum over each f in Y, then over f; the left side counts only mixed-site X-incidences and is at most 16X. Hence 4X≥Y(3X−40). These inequalities force X+Y≤24, with equality only at (16,8) and (12,12).
+
+At either equality case XY=4X+8Y. Therefore every site saturates the pointwise inequality and u≥v at every site (for X=Y they must be equal). The only equality states are (0,0),(3,3),(4,2),(2,4). At (16,8), Σ(u−v)=128 forces 64 sites (4,2), already exhausting all Y-incidences. At (12,12), Σu=192 forces 64 sites (3,3). In either case **35 sites Z are simultaneously zero** on all 24 fields.
+
+Let P=Q/63, the orthogonal projector onto the 44-dimensional real minus-four space. The Q submatrix on Z has trace 980 and squared Frobenius norm 784·35+35·34+126e(Z), since its off-diagonals are 1 or −8. The upper nonconstant adjacency eigenvalue is 3, so 2e(Z)≤3·35+11·35²/99<242 and e(Z)≤120. The squared norm is at most 43750. Thus rank Q_Z ≥ ceil(980²/43750)=22. The projected station vectors in Z are orthogonal to all 24 fields, leaving at most 22 dimensions for them.
+
+Finally let n=(a,X−a,c,Y−c), U the four-bucket indicator matrix, C the four-by-four integer matrix in the cited residue calculation divided to diagonal one (explicit in the verifier). The actual Gram is 14I+2UCUᵀ. Its nullity is that of 7I+C diag(n), since 7 is nonzero (the usual kernel correspondence for I+AB and I+BA, valid for empty buckets). For every split of (16,8) and (12,12), at least one order-three minor is nonzero; the rank of the Gram of 24 fields is at least 23. This contradicts the preceding 22-dimensional bound, completing the proof.
+
+In particular at D≥24 the local station row in the two remaining perpendicular buckets has exact weight |s₁|+|s₂|, where s₁,s₂ are its signed bucket sums. One may use this equality rather than the weaker parity-and-interval relaxation in residual projection tests.
