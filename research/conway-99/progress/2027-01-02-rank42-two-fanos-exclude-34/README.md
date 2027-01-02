@@ -6,7 +6,9 @@ Let D be the number of ordinary norm-16 axes and F the number of Fano norm-14 ax
 
 **D = 34 implies F ≤ 1. Equivalently, F ≥ 2 implies D ≤ 33.**
 
-Both types are counted up to sign. This closes the two-Fano endpoint, not the whole rank. The new obstruction is a rational plane left by projecting away four physical stations. A trace test and a determinant test on its vectors are incompatible.
+Both types are counted up to sign.
+
+**Scope and priority.** This is an independent argument for a narrower statement, not an improvement to the Fano bound. The [earlier physical Fano theorem](../2026-12-24-no-orthogonal-fano/#from-eligible-roots-to-all-physical-fano-fields) already excludes any two perpendicular Fano axes at every rank, hence F ≤ 1 at rank 42 without assuming D = 34. The following argument does not use that stronger exclusion. Its obstruction is a rational plane left by projecting away four physical stations. A trace test and a determinant test on its vectors are incompatible.
 
 ## 1. Four stations missed by all ordinary axes
 
