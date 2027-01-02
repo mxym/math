@@ -32,6 +32,14 @@ for z,c in zeros(4):
    oth=[j for j in range(4)if len(set(z[i])&set(z[j]))==1]
    assert len(oth)==2
   for i in range(4):
+   near=[j for j in range(4)if len(set(z[i])&set(z[j]))==1]
+   assert len(near)==2 and len(set(near))==2 and i not in near
+   for j in near:assert len(set(z[i])-set(z[j]))==1
+   # X endpoints in those two distinct, anticomplete matching rows.
+   for d,e in product(range(3),repeat=2):
+    vals=(2-d,d,2-e,e)
+    assert 1 in vals or (vals[:2].count(2)==vals[2:].count(2)==1)
+  for i in range(4):
    # Adjacent-row test visits each nonzero block (i,j).
    for j in range(4):
     if j in z[i]:continue
